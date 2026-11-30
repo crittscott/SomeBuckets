@@ -7,12 +7,18 @@ architectury {
     fabric()
 }
 
-// FTB Chunks is available on Fabric and NeoForge only; keep its adapter out of common/Forge.
-sourceSets.main.java.srcDir rootProject.file('common/src/compat/java')
-
 rootProject.configureGameTests(project)
 
 loom {
+    if (project(':common').loom.accessWidenerPath.isPresent()) {
+        accessWidenerPath = project(':common').loom.accessWidenerPath
+    }
+
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = 'somebuckets.refmap.json'
+    }
+
     mods {
         main {
             sourceSet sourceSets.main
@@ -51,14 +57,7 @@ configurations {
     }
 }
 
-repositories {
-    maven { url = 'https://maven.ftb.dev/releases' }
-}
-
 dependencies {
-    // Optional claim integration; never bundled or required.
-    modCompileOnly "dev.ftb.mods:ftb-chunks-fabric:${ftb_chunks_version}"
-
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
@@ -67,7 +66,7 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
-// Expands ${...} placeholders in fabric.mod.json (this module's own resource).
+// Expands ${...} placeholders in fabric.mod.json and this module's Mixin config.
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = rootProject.sharedModProperties + [
             fabric_loader_version: fabric_loader_version,
@@ -75,8 +74,25 @@ tasks.named('processResources', ProcessResources).configure {
     ]
     inputs.properties replaceProperties
 
-    filesMatching('fabric.mod.json') {
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
         expand replaceProperties
+    }
+}
+
+// Expands ${...} placeholders in the gametest fabric.mod.json and the shared fixtures' pack.mcmeta.
+tasks.named('processGametestResources', ProcessResources).configure {
+    var replaceProperties = [
+            mod_version          : mod_version,
+            fabric_loader_version: fabric_loader_version,
+            fabric_api_version   : fabric_api_version,
+    ] + rootProject.packFormatProperties
+    inputs.properties replaceProperties
+    inputs.property('modGameTestProperties', providers.provider {
+        project.findProperty('modGameTestProperties') ?: [:]
+    })
+
+    filesMatching(['fabric.mod.json', 'pack.mcmeta']) {
+        expand replaceProperties + (project.findProperty('modGameTestProperties') ?: [:])
     }
 }
 
@@ -87,4 +103,9 @@ shadowJar {
 
 remapJar {
     inputFile.set shadowJar.archiveFile
+}
+
+// The mod's own additions to this module: dependencies, repositories, runs, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }

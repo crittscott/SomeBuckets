@@ -1,0 +1,11 @@
+// Optional protection integrations are never bundled or required.
+
+repositories {
+    maven { url = 'https://maven.ftb.dev/releases' }
+}
+
+// This adapter is shared only by the loaders with FTB Chunks.
+sourceSets.main.java.srcDir rootProject.file('common/src/compat/java')
+dependencies {
+    modCompileOnly "dev.ftb.mods:ftb-chunks-fabric:${ftb_chunks_version}"
+}

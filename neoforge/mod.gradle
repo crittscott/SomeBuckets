@@ -1,0 +1,26 @@
+// Some Buckets native loot data, access rules, and loader additions.
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+loom {
+    runs {
+        data {
+            data()
+            environment 'data'
+            forgeTemplate 'data'
+            name 'Data'
+            source sourceSets.main
+            programArgs '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', rootProject.file('common/src/main/resources').absolutePath
+        }
+    }
+}
+
+repositories { maven { url = 'https://maven.ftb.dev/releases' } }
+sourceSets.main.java.srcDir rootProject.file('common/src/compat/java')
+dependencies {
+    modCompileOnly "dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}"
+}
+
+rootProject.configureNativeDataGeneration(project)

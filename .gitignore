@@ -23,7 +23,10 @@
 **/crash-reports/
 
 # other
+/.validation/
 /review-*.md
-/handoff-*.md
 /othersource/
-/work/
+/othersourcecode/
+/tmp/
+/port-*.md
+/handoff*.md

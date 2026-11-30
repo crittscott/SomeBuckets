@@ -1,4 +1,4 @@
-# Code review decisions
+# Some Buckets review decisions
 
 Settled review policy and accepted behavior for this project. Read this before reviewing or implementing a finding. These decisions override general preferences in the review prompt, CLAUDE.md, and code-conventions.md where they conflict. A new, demonstrated defect may justify revisiting a decision; preference, speculation, and a different architecture do not.
 
@@ -16,8 +16,8 @@ These decisions apply across release checkouts where the relevant behavior exist
 ## Development and build
 
 - Manual play-testing uses MultiMC, not the development runServer environment. GameTest worlds under the loader's `run/` directory are disposable. `cleanDev` is an explicit reset of local build and loader run contents.
-- Keep build environments and documentation structure as close across Minecraft versions as reasonable. Keep each checkout's dependency versions, loader layout, and metadata compatibility declarations.
-- Common owns production `pack.mcmeta`. Forge and NeoForge development runs group common with their main source sets through `loom.mods`. Production bundling includes transformed common. Keep the loader's access rules, Mixins, and common classpath arrangement together when considering changes.
+- Keep build environments and documentation structure as close across Minecraft versions as reasonable. Modkit owns platform pins and derived compatibility declarations; preserve the mod's optional integration versions and loader selection.
+- Common owns production `pack.mcmeta`. Forge and NeoForge development runs receive transformed common through their development configurations. Production bundling includes transformed common. Keep the loader's access rules, Mixins, and common classpath arrangement together when considering changes.
 - Forge and NeoForge use native loot generation with loader-specific data templates and the shared isolated launcher. Archive tasks use fresh generated modifiers, and resource processing provides the baseline needed to launch datagen. Keep that dependency direction.
 
 ## Loader integration
@@ -25,3 +25,7 @@ These decisions apply across release checkouts where the relevant behavior exist
 - Fabric adds structure-loot pools through its runtime callback. Forge and NeoForge register native global loot modifiers. The common reward-to-target mapping supplies both paths.
 - FTB Chunks is an optional compile-only protection integration on Fabric and NeoForge. The adapter source set is shared by those two loaders.
 - Keep loader-native storage and protection adapters at their respective boundaries. Common owns transaction rules, authorization orchestration, and bucket state.
+
+## Validation ownership
+
+The owner runs Gradle and the staged validation runner, as specified in mod-notes.md.
