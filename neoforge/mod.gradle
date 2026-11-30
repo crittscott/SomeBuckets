@@ -1,0 +1,25 @@
+// Some Buckets native loot data, access rules, and loader additions.
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+def commonResources = project(':common').tasks.named('processResources', ProcessResources)
+
+loom {
+    runs {
+        data {
+            clientData()
+            name 'Data'
+            source sourceSets.main
+            programArgs '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', commonResources.get().destinationDir.absolutePath
+        }
+    }
+}
+
+rootProject.configureNativeDataGeneration(project)
+
+// Native data runs read common's processed resource templates.
+tasks.named('runData').configure {
+    dependsOn project(':common').tasks.named('classes')
+}

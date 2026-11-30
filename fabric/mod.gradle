@@ -1,0 +1,14 @@
+// Optional protection integrations are never bundled or required.
+
+repositories {
+    maven { url = 'https://maven.nucleoid.xyz/' }
+}
+
+dependencies {
+    compileOnly("eu.pb4:common-protection-api:$rootProject.common_protection_api_version") {
+        transitive = false
+    }
+    runtimeOnly("eu.pb4:common-protection-api:$rootProject.common_protection_api_version") {
+        transitive = false
+    }
+}
