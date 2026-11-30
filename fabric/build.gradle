@@ -10,10 +10,13 @@ architectury {
 rootProject.configureGameTests(project)
 
 loom {
-    accessWidenerPath = file('src/main/resources/somebuckets.accesswidener')
+    if (project(':common').loom.accessWidenerPath.isPresent()) {
+        accessWidenerPath = project(':common').loom.accessWidenerPath
+    }
 
     mixin {
-        useLegacyMixinAp = false
+        useLegacyMixinAp = true
+        defaultRefmapName = 'somebuckets.refmap.json'
     }
 
     mods {
@@ -21,7 +24,7 @@ loom {
             sourceSet sourceSets.main
             sourceSet project(':common').sourceSets.main
         }
-        'somebuckets-gametest' {
+        somebuckets_gametest {
             sourceSet sourceSets.gametest
         }
     }
@@ -54,16 +57,7 @@ configurations {
     }
 }
 
-repositories {
-    maven { url = 'https://maven.architectury.dev/' }
-    maven { url = 'https://maven.nucleoid.xyz/' }
-}
-
 dependencies {
-    // Optional protection integrations, called only when present; neither is bundled or required.
-    modCompileOnly "dev.architectury:architectury-fabric:${architectury_api_version}"
-    modCompileOnly "eu.pb4:common-protection-api:${common_protection_api_version}"
-
     modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
 
     modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
@@ -72,7 +66,7 @@ dependencies {
     shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
 }
 
-// Expands ${...} placeholders in fabric.mod.json (this module's own resource).
+// Expands ${...} placeholders in fabric.mod.json and this module's Mixin config.
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = rootProject.sharedModProperties + [
             fabric_loader_version: fabric_loader_version,
@@ -80,8 +74,25 @@ tasks.named('processResources', ProcessResources).configure {
     ]
     inputs.properties replaceProperties
 
-    filesMatching('fabric.mod.json') {
+    filesMatching(['fabric.mod.json', '*.mixins.json']) {
         expand replaceProperties
+    }
+}
+
+// Expands ${...} placeholders in the gametest fabric.mod.json and the shared fixtures' pack.mcmeta.
+tasks.named('processGametestResources', ProcessResources).configure {
+    var replaceProperties = [
+            mod_version          : mod_version,
+            fabric_loader_version: fabric_loader_version,
+            fabric_api_version   : fabric_api_version,
+    ] + rootProject.packFormatProperties
+    inputs.properties replaceProperties
+    inputs.property('modGameTestProperties', providers.provider {
+        project.findProperty('modGameTestProperties') ?: [:]
+    })
+
+    filesMatching(['fabric.mod.json', 'pack.mcmeta']) {
+        expand replaceProperties + (project.findProperty('modGameTestProperties') ?: [:])
     }
 }
 
@@ -92,4 +103,9 @@ shadowJar {
 
 remapJar {
     inputFile.set shadowJar.archiveFile
+}
+
+// The mod's own additions to this module: dependencies, repositories, runs, and resource handling.
+if (file('mod.gradle').exists()) {
+    apply from: 'mod.gradle'
 }

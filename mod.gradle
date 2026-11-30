@@ -1,0 +1,43 @@
+// Some Buckets native loot generation and build additions.
+
+ext.configureNativeDataGeneration = { Project loaderProject ->
+    def generated = loaderProject.layout.projectDirectory.dir('src/generated/resources')
+    def dataRun = loaderProject.tasks.named('runData')
+    def processed = loaderProject.tasks.named('processResources', ProcessResources)
+
+    // Loom advertises every declared dev mod to the loader, including the GameTest support mod.
+    // Its class and metadata outputs must exist even when the selected run only generates data.
+    def launcher = loaderProject.sourceSets.create('datagenLauncher')
+    launcher.java.srcDir rootProject.file('common/src/datagenLauncher/java')
+
+    // The runtime launch chain can return while non-daemon workers keep the JVM alive.
+    // This isolated launcher exits after that chain returns and is absent from mod archives.
+    dataRun.configure {
+        dependsOn loaderProject.tasks.named('gametestClasses')
+        dependsOn loaderProject.tasks.named(launcher.classesTaskName)
+        classpath += launcher.output
+
+        doFirst {
+            systemProperty 'somebuckets.datagen.mainClass', mainClass.get()
+            mainClass.set('com.github.crittscott.somebuckets.datagen.DataRunLauncher')
+        }
+    }
+
+    loaderProject.sourceSets.main.resources.exclude '.cache/**'
+    ['jar', 'shadowJar'].each { taskName ->
+        loaderProject.tasks.named(taskName).configure {
+            dependsOn dataRun
+            from(generated) { exclude '.cache/**' }
+            eachFile { details ->
+                if (details.path.matches('data/[^/]+/loot_modifiers/.*') &&
+                        details.file.toPath().startsWith(processed.get().destinationDir.toPath())) {
+                    details.exclude()
+                }
+            }
+        }
+    }
+    loaderProject.tasks.named('sourcesJar').configure {
+        dependsOn dataRun
+    }
+}
+
