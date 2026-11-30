@@ -1,0 +1,16 @@
+// Optional protection integrations are never bundled or required.
+
+loom.mixin.useLegacyMixinAp = false
+
+repositories {
+    maven { url = 'https://maven.nucleoid.xyz/' }
+}
+
+dependencies {
+    modCompileOnly("eu.pb4:common-protection-api:$rootProject.common_protection_api_version") {
+        transitive = false
+    }
+    modLocalRuntime("eu.pb4:common-protection-api:$rootProject.common_protection_api_version") {
+        transitive = false
+    }
+}

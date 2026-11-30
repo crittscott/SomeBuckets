@@ -1,0 +1,3 @@
+// Additions to the common module for Some Buckets.
+
+loom.mixin.useLegacyMixinAp = false
