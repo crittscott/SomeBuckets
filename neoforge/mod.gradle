@@ -1,0 +1,18 @@
+// Some Buckets native loot data, access rules, and loader additions.
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+loom {
+    runs {
+        data {
+            clientData()
+            name 'Data'
+            source sourceSets.main
+            programArgs '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', rootProject.file('common/src/main/resources').absolutePath
+        }
+    }
+}
+
+rootProject.configureNativeDataGeneration(project)

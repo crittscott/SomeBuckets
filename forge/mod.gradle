@@ -1,0 +1,67 @@
+// Some Buckets native loot data, access rules, and loader additions.
+
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+loom {
+    runs {
+        data {
+            data()
+            environment 'data'
+            forgeTemplate 'data'
+            name 'Data'
+            source sourceSets.main
+            programArgs '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', rootProject.file('common/src/main/resources').absolutePath
+        }
+    }
+}
+
+loom.forge.mixinConfig 'somebuckets.common.mixins.json'
+shadowJar { manifest.attributes 'MixinConfigs': 'somebuckets.common.mixins.json' }
+
+def commonAccessWidener = rootProject.file('common/src/main/resources/somebuckets.accesswidener')
+def forgeAccessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
+def commonAccessMirror = [
+        'accessible field net/minecraft/world/entity/item/ItemEntity target Ljava/util/UUID;':
+                'public net.minecraft.world.entity.item.ItemEntity target',
+        'accessible method net/minecraft/world/item/MobBucketItem playEmptySound (Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;)V':
+                'public net.minecraft.world.item.MobBucketItem playEmptySound(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/core/BlockPos;)V',
+]
+
+tasks.register('verifyCommonAccessMirror') {
+    inputs.files(commonAccessWidener, forgeAccessTransformer)
+
+    doLast {
+        def commonEntries = commonAccessWidener.readLines('UTF-8')
+                .collect { it.trim() }
+                .findAll { it && !it.startsWith('#') && !it.startsWith('accessWidener ') }
+                .toSet()
+        if (commonEntries != commonAccessMirror.keySet()) {
+            throw new GradleException('Update verifyCommonAccessMirror for the changed common access widener')
+        }
+
+        def forgeEntries = forgeAccessTransformer.readLines('UTF-8')
+                .collect { it.trim() }
+                .findAll { it && !it.startsWith('#') }
+                .toSet()
+        def missing = commonAccessMirror.values().findAll { !forgeEntries.contains(it) }
+        if (!missing.isEmpty()) {
+            throw new GradleException("Forge access transformer is missing common entries: $missing")
+        }
+    }
+}
+
+tasks.named('check').configure {
+    dependsOn tasks.named('verifyCommonAccessMirror')
+}
+
+
+afterEvaluate {
+    def templates = loom.forgeRunsProvider.templates
+    templates.findAll { it.name.equalsIgnoreCase('dataClient') }.each {
+        templates.remove(it)
+    }
+}
+
+rootProject.configureNativeDataGeneration(project)
