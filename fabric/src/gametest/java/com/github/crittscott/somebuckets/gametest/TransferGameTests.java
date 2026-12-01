@@ -43,53 +43,70 @@ public final class TransferGameTests {
     }
 
     /**
-     * No in-game form: invokes Fabric's item-use callback for a player holding an empty bucket in the
-     * main hand and a Big Bucket of water in the off hand, looking down at a block within reach.
-     * Guards that a targeted block leaves the use to the main-hand item: the callback passes and
-     * neither bucket changes.
+     * No in-game form: invokes Fabric's item-use callback for a player holding an empty bucket in
+     * the main hand and a Big Bucket of water in the off hand, looking down at a block within
+     * reach. Guards that a targeted block leaves the use to the main-hand item: the callback passes
+     * and neither bucket changes.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void foreign_main_hand_use_at_block_leaves_offhand_big_bucket_alone(GameTestHelper helper) {
+    public void foreign_main_hand_use_at_block_leaves_offhand_big_bucket_alone(
+            GameTestHelper helper) {
         helper.setBlock(PLAYER_POS.below(), Blocks.STONE);
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, PLAYER_POS);
-        GameTestSupport.check(player.pick(SURVIVAL_BLOCK_REACH, 1.0F, false).getType() == HitResult.Type.BLOCK,
+        GameTestSupport.check(
+                player.pick(SURVIVAL_BLOCK_REACH, 1.0F, false).getType() == HitResult.Type.BLOCK,
                 "Block-click fixture found no block in reach");
         ItemStack big = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
         ItemStack bigBefore = big.copy();
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
         player.setItemInHand(InteractionHand.OFF_HAND, big);
 
-        InteractionResult result = UseItemCallback.EVENT.invoker()
-                .interact(player, player.level(), InteractionHand.MAIN_HAND).getResult();
+        InteractionResult result =
+                UseItemCallback.EVENT
+                        .invoker()
+                        .interact(player, player.level(), InteractionHand.MAIN_HAND)
+                        .getResult();
 
-        GameTestSupport.check(result == InteractionResult.PASS, "Item-use callback acted with a block in reach");
-        GameTestSupport.check(player.getMainHandItem().is(Items.BUCKET) && player.getMainHandItem().getCount() == 1,
+        GameTestSupport.check(
+                result == InteractionResult.PASS, "Item-use callback acted with a block in reach");
+        GameTestSupport.check(
+                player.getMainHandItem().is(Items.BUCKET)
+                        && player.getMainHandItem().getCount() == 1,
                 "Main-hand bucket changed with a block in reach");
-        GameTestSupport.assertSameStack(bigBefore, player.getOffhandItem(), "Off-hand Big Bucket changed");
+        GameTestSupport.assertSameStack(
+                bigBefore, player.getOffhandItem(), "Off-hand Big Bucket changed");
         helper.succeed();
     }
 
     /**
-     * No in-game form: invokes Fabric's item-use callback for a player holding an empty bucket in the
-     * main hand and a Big Bucket with two units of water in the off hand, looking at the sky. Guards
-     * that the mod's callback is registered and consumes the use with the transfer: the empty bucket
-     * becomes a water bucket and the Big Bucket keeps one unit. That Fabric API fires the callback
-     * before the main-hand item's own use is Fabric API's contract, not checked here.
+     * No in-game form: invokes Fabric's item-use callback for a player holding an empty bucket in
+     * the main hand and a Big Bucket with two units of water in the off hand, looking at the sky.
+     * Guards that the mod's callback is registered and consumes the use with the transfer: the
+     * empty bucket becomes a water bucket and the Big Bucket keeps one unit. That Fabric API fires
+     * the callback before the main-hand item's own use is Fabric API's contract, not checked here.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void foreign_main_hand_use_gives_offhand_big_bucket_priority(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
         player.setXRot(-90.0F);
-        GameTestSupport.check(player.pick(SURVIVAL_BLOCK_REACH, 1.0F, false).getType() == HitResult.Type.MISS,
+        GameTestSupport.check(
+                player.pick(SURVIVAL_BLOCK_REACH, 1.0F, false).getType() == HitResult.Type.MISS,
                 "Air-click fixture found a block in reach");
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
-        player.setItemInHand(InteractionHand.OFF_HAND, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
+        player.setItemInHand(
+                InteractionHand.OFF_HAND,
+                GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
 
-        InteractionResult result = UseItemCallback.EVENT.invoker()
-                .interact(player, player.level(), InteractionHand.MAIN_HAND).getResult();
+        InteractionResult result =
+                UseItemCallback.EVENT
+                        .invoker()
+                        .interact(player, player.level(), InteractionHand.MAIN_HAND)
+                        .getResult();
 
-        GameTestSupport.check(result.consumesAction(), "Item-use callback did not consume the transfer");
-        GameTestSupport.check(player.getMainHandItem().is(Items.WATER_BUCKET),
+        GameTestSupport.check(
+                result.consumesAction(), "Item-use callback did not consume the transfer");
+        GameTestSupport.check(
+                player.getMainHandItem().is(Items.WATER_BUCKET),
                 "Main-hand bucket was not filled from the off hand");
         GameTestSupport.assertFluid(player.getOffhandItem(), Fluids.WATER, 1000);
         helper.succeed();

@@ -23,7 +23,11 @@ public record StoredFluid(Fluid fluid, int amount, @Nullable CompoundTag variant
         this(fluid, amount, null);
     }
 
-    /** @return a detached copy of the variant NBT, or {@code null} when no variant is stored */
+    /**
+     * Returns the variant payload without sharing mutable NBT with callers.
+     *
+     * @return a detached copy of the variant NBT, or {@code null} when no variant is stored
+     */
     @Nullable
     @Override
     public CompoundTag variantTag() {

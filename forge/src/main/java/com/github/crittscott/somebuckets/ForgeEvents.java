@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets;
 
 import com.github.crittscott.somebuckets.interaction.HeldTransfers;
 import com.github.crittscott.somebuckets.item.MBItem;
+
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -18,10 +19,14 @@ import net.minecraftforge.fml.common.Mod;
 public final class ForgeEvents {
     private ForgeEvents() {}
 
-    /** Lets a held Mob Bucket capture before the target's own reaction ({@link MBItem#preemptInteraction}). */
+    /**
+     * Lets a held Mob Bucket capture before the target's own reaction ({@link
+     * MBItem#preemptInteraction}).
+     */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        InteractionResult result = MBItem.preemptInteraction(event.getEntity(), event.getHand(), event.getTarget());
+        InteractionResult result =
+                MBItem.preemptInteraction(event.getEntity(), event.getHand(), event.getTarget());
         if (result.consumesAction()) {
             event.setCanceled(true);
             event.setCancellationResult(result);
@@ -37,7 +42,8 @@ public final class ForgeEvents {
         Player player = event.getEntity();
         if (HeldTransfers.tryOffHandPriority(player, event.getHand(), player.getBlockReach())) {
             event.setCanceled(true);
-            event.setCancellationResult(InteractionResult.sidedSuccess(player.level().isClientSide));
+            event.setCancellationResult(
+                    InteractionResult.sidedSuccess(player.level().isClientSide));
         }
     }
 }

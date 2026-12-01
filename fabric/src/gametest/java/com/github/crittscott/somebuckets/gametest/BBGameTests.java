@@ -10,7 +10,8 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper helper) {
+    public void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(
+            GameTestHelper helper) {
         BBScenarios.player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
 

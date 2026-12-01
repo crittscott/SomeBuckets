@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.util.BucketState;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -19,23 +20,25 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.Nullable;
+
 /**
  * Draws a Junk Bucket: its vessel, a stable icon for each stored stack, and a foreground that
- * repaints the vessel outside its opening so the icons appear to sit inside it. Each loader supplies
- * the baked vessel from its own custom item renderer hook.
+ * repaints the vessel outside its opening so the icons appear to sit inside it. Each loader
+ * supplies the baked vessel from its own custom item renderer hook.
  */
 @Environment(EnvType.CLIENT)
 final class JunkBucketRenderer {
     // Compress child-model thickness so every item remains between the vessel and foreground.
     private static final float CHILD_DEPTH_SCALE = 1.0F / 256.0F;
+
     /** Depth of the foreground cover, in front of every icon {@link JunkIconLayout} places. */
     static final float FOREGROUND_DEPTH = 8.875F;
 
-    private static volatile Foregrounds foregrounds;
+    @Nullable private static volatile Foregrounds foregrounds;
 
     private JunkBucketRenderer() {}
 
@@ -49,10 +52,10 @@ final class JunkBucketRenderer {
     private record Rectangle(float minX, float maxX, float minY, float maxY) {}
 
     /**
-     * Repaints the vessel outside its opening at a depth in front of the stored items. The quads are
-     * packed by hand because this model is drawn through vanilla's {@link ItemRenderer}, which takes
-     * {@link BakedQuad}s in vanilla's block vertex format ({@code DefaultVertexFormat.BLOCK}: position,
-     * color, texture, light, normal).
+     * Repaints the vessel outside its opening at a depth in front of the stored items. The quads
+     * are packed by hand because this model is drawn through vanilla's {@link ItemRenderer}, which
+     * takes {@link BakedQuad}s in vanilla's block vertex format ({@code DefaultVertexFormat.BLOCK}:
+     * position, color, texture, light, normal).
      */
     private static final class ForegroundModel extends DelegatingBakedModel {
         private static final int COLOR = 3;
@@ -64,7 +67,7 @@ final class JunkBucketRenderer {
         private static final int VERTEX_COLOR = 0xFFFFFFFF;
         private static final int VERTEX_STRIDE = 8;
 
-        private volatile List<BakedQuad> cover;
+        @Nullable private volatile List<BakedQuad> cover;
         private final Direction face;
 
         private ForegroundModel(BakedModel vessel, Direction face) {
@@ -76,9 +79,7 @@ final class JunkBucketRenderer {
             TextureAtlasSprite sprite = faceSprite(vessel, face);
             if (sprite == null) return List.of();
 
-            return rectangles().stream()
-                    .map(rectangle -> quad(sprite, rectangle, face))
-                    .toList();
+            return rectangles().stream().map(rectangle -> quad(sprite, rectangle, face)).toList();
         }
 
         private List<BakedQuad> cover() {
@@ -100,23 +101,28 @@ final class JunkBucketRenderer {
         }
 
         @Override
-        public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side,
-                                        RandomSource random) {
+        public List<BakedQuad> getQuads(
+                @Nullable BlockState state, @Nullable Direction side, RandomSource random) {
             return side == null ? cover() : List.of();
         }
 
-        private static BakedQuad quad(TextureAtlasSprite sprite, Rectangle rectangle, Direction face) {
+        private static BakedQuad quad(
+                TextureAtlasSprite sprite, Rectangle rectangle, Direction face) {
             float minX = rectangle.minX();
             float maxX = rectangle.maxX();
             float minY = rectangle.minY();
             float maxY = rectangle.maxY();
-            float[][] corners = face == Direction.SOUTH
-                    ? new float[][] {{minX, maxY}, {minX, minY}, {maxX, minY}, {maxX, maxY}}
-                    : new float[][] {{maxX, maxY}, {maxX, minY}, {minX, minY}, {minX, maxY}};
+            float[][] corners =
+                    face == Direction.SOUTH
+                            ? new float[][] {{minX, maxY}, {minX, minY}, {maxX, minY}, {maxX, maxY}}
+                            : new float[][] {
+                                {maxX, maxY}, {maxX, minY}, {minX, minY}, {minX, maxY}
+                            };
             int[] vertices = new int[VERTEX_STRIDE * 4];
-            float depth = face == Direction.SOUTH
-                    ? FOREGROUND_DEPTH
-                    : BucketMouth.ITEM_MODEL_SIZE - FOREGROUND_DEPTH;
+            float depth =
+                    face == Direction.SOUTH
+                            ? FOREGROUND_DEPTH
+                            : BucketMouth.ITEM_MODEL_SIZE - FOREGROUND_DEPTH;
             int normal = face == Direction.SOUTH ? SOUTH_NORMAL : NORTH_NORMAL;
 
             for (int vertex = 0; vertex < 4; vertex++) {
@@ -125,10 +131,13 @@ final class JunkBucketRenderer {
                 int base = vertex * VERTEX_STRIDE;
                 vertices[base + POSITION] = Float.floatToRawIntBits(x);
                 vertices[base + POSITION + 1] = Float.floatToRawIntBits(y);
-                vertices[base + POSITION + 2] = Float.floatToRawIntBits(depth / BucketMouth.ITEM_MODEL_SIZE);
+                vertices[base + POSITION + 2] =
+                        Float.floatToRawIntBits(depth / BucketMouth.ITEM_MODEL_SIZE);
                 vertices[base + COLOR] = VERTEX_COLOR;
-                vertices[base + UV] = Float.floatToRawIntBits(Mth.lerp(x, sprite.getU0(), sprite.getU1()));
-                vertices[base + UV + 1] = Float.floatToRawIntBits(Mth.lerp(y, sprite.getV1(), sprite.getV0()));
+                vertices[base + UV] =
+                        Float.floatToRawIntBits(Mth.lerp(x, sprite.getU0(), sprite.getU1()));
+                vertices[base + UV + 1] =
+                        Float.floatToRawIntBits(Mth.lerp(y, sprite.getV1(), sprite.getV0()));
                 vertices[base + NORMAL] = normal;
             }
             return new BakedQuad(vertices, -1, face, sprite, true);
@@ -136,35 +145,50 @@ final class JunkBucketRenderer {
     }
 
     /**
-     * Draws the Junk Bucket. A left-hand view shows the vessel from behind, so the icons are mirrored
-     * through the vessel's depth and turned to face that side, and the foreground covers the back face.
+     * Draws the Junk Bucket. A left-hand view shows the vessel from behind, so the icons are
+     * mirrored through the vessel's depth and turned to face that side, and the foreground covers
+     * the back face.
      *
      * @param vessel the baked vessel model, without the custom-renderer flag
      */
-    static void render(BakedModel vessel, ItemStack bucket, ItemDisplayContext context, PoseStack pose,
-                       MultiBufferSource buffers, int light, int overlay) {
+    static void render(
+            BakedModel vessel,
+            ItemStack bucket,
+            ItemDisplayContext context,
+            PoseStack pose,
+            MultiBufferSource buffers,
+            int light,
+            int overlay) {
         Minecraft minecraft = Minecraft.getInstance();
         ItemRenderer renderer = minecraft.getItemRenderer();
         renderModel(renderer, bucket, vessel, pose, buffers, light, overlay);
 
-        boolean leftHand = context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
-                || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        boolean leftHand =
+                context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
+                        || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
         List<ItemStack> contents = BucketState.storedItemsView(bucket);
-        for (JunkIconLayout.Placement placement : JunkIconLayout.arrange(
-                contents, BucketState.getJunkLayoutSeed(bucket))) {
-            float depth = leftHand
-                    ? BucketMouth.ITEM_MODEL_SIZE - placement.depth()
-                    : placement.depth();
+        for (JunkIconLayout.Placement placement :
+                JunkIconLayout.arrange(contents, BucketState.getJunkLayoutSeed(bucket))) {
+            float depth =
+                    leftHand ? BucketMouth.ITEM_MODEL_SIZE - placement.depth() : placement.depth();
             pose.pushPose();
-            pose.translate(placement.centerX() / BucketMouth.ITEM_MODEL_SIZE,
+            pose.translate(
+                    placement.centerX() / BucketMouth.ITEM_MODEL_SIZE,
                     placement.centerY() / BucketMouth.ITEM_MODEL_SIZE,
                     depth / BucketMouth.ITEM_MODEL_SIZE);
             if (leftHand) pose.mulPose(Axis.YP.rotationDegrees(180.0F));
             pose.mulPose(Axis.ZP.rotation(placement.angle()));
             float scale = placement.size() / BucketMouth.ITEM_MODEL_SIZE;
             pose.scale(scale, scale, CHILD_DEPTH_SCALE);
-            renderer.renderStatic(contents.get(placement.index()), ItemDisplayContext.GUI,
-                    light, overlay, pose, buffers, minecraft.level, placement.index());
+            renderer.renderStatic(
+                    contents.get(placement.index()),
+                    ItemDisplayContext.GUI,
+                    light,
+                    overlay,
+                    pose,
+                    buffers,
+                    minecraft.level,
+                    placement.index());
             pose.popPose();
         }
 
@@ -175,16 +199,25 @@ final class JunkBucketRenderer {
             if (context == ItemDisplayContext.GUI && !vessel.usesBlockLight()) {
                 Lighting.setupForFlatItems();
             }
-            renderModel(renderer, bucket, leftHand ? current.north() : current.south(),
-                    pose, buffers, light, overlay);
+            renderModel(
+                    renderer,
+                    bucket,
+                    leftHand ? current.north() : current.south(),
+                    pose,
+                    buffers,
+                    light,
+                    overlay);
         }
     }
 
     private static Foregrounds foregroundsFor(BakedModel vessel) {
         Foregrounds current = foregrounds;
         if (current == null || current.vessel() != vessel) {
-            current = new Foregrounds(vessel, new ForegroundModel(vessel, Direction.SOUTH),
-                    new ForegroundModel(vessel, Direction.NORTH));
+            current =
+                    new Foregrounds(
+                            vessel,
+                            new ForegroundModel(vessel, Direction.SOUTH),
+                            new ForegroundModel(vessel, Direction.NORTH));
             foregrounds = current;
         }
         return current;
@@ -194,8 +227,9 @@ final class JunkBucketRenderer {
     private static List<Rectangle> rectangles() {
         List<BucketMouth.Span> mouth = BucketMouth.spans();
         if (mouth.isEmpty()) {
-            return List.of(new Rectangle(0.0F, BucketMouth.ITEM_MODEL_SIZE,
-                    0.0F, BucketMouth.ITEM_MODEL_SIZE));
+            return List.of(
+                    new Rectangle(
+                            0.0F, BucketMouth.ITEM_MODEL_SIZE, 0.0F, BucketMouth.ITEM_MODEL_SIZE));
         }
 
         List<Rectangle> out = new ArrayList<>();
@@ -208,12 +242,22 @@ final class JunkBucketRenderer {
                 out.add(new Rectangle(0.0F, span.minX(), span.minY(), span.maxY()));
             }
             if (span.maxX() < BucketMouth.ITEM_MODEL_SIZE) {
-                out.add(new Rectangle(span.maxX(), BucketMouth.ITEM_MODEL_SIZE, span.minY(), span.maxY()));
+                out.add(
+                        new Rectangle(
+                                span.maxX(),
+                                BucketMouth.ITEM_MODEL_SIZE,
+                                span.minY(),
+                                span.maxY()));
             }
             cursorY = Math.max(cursorY, span.maxY());
         }
         if (cursorY < BucketMouth.ITEM_MODEL_SIZE) {
-            out.add(new Rectangle(0.0F, BucketMouth.ITEM_MODEL_SIZE, cursorY, BucketMouth.ITEM_MODEL_SIZE));
+            out.add(
+                    new Rectangle(
+                            0.0F,
+                            BucketMouth.ITEM_MODEL_SIZE,
+                            cursorY,
+                            BucketMouth.ITEM_MODEL_SIZE));
         }
         return List.copyOf(out);
     }
@@ -222,11 +266,18 @@ final class JunkBucketRenderer {
      * The outer item renderer has applied the bucket transform and translated model coordinates by
      * -0.5. Compensate by +0.5 so the nested render applies its own -0.5 exactly once.
      */
-    private static void renderModel(ItemRenderer renderer, ItemStack stack, BakedModel model,
-                                    PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+    private static void renderModel(
+            ItemRenderer renderer,
+            ItemStack stack,
+            BakedModel model,
+            PoseStack pose,
+            MultiBufferSource buffers,
+            int light,
+            int overlay) {
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
-        renderer.render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, overlay, model);
+        renderer.render(
+                stack, ItemDisplayContext.NONE, false, pose, buffers, light, overlay, model);
         pose.popPose();
     }
 }

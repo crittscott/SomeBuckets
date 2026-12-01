@@ -170,7 +170,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.nbt.CompoundTag</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#variantTag()" class="member-name-link">variantTag</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>variantTag</code> record component.</div>
+<div class="block">Returns the variant payload without sharing mutable NBT with callers.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withAmount(int)" class="member-name-link">withAmount</a><wbr>(int&nbsp;newAmount)</code></div>
@@ -239,10 +239,10 @@ loadScripts(document, 'script');</script>
 <h3>variantTag</h3>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">variantTag</span>()</div>
-<div class="block">Returns the value of the <code>variantTag</code> record component.</div>
+<div class="block">Returns the variant payload without sharing mutable NBT with callers.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>variantTag</code> record component</dd>
+<dd>a detached copy of the variant NBT, or <code>null</code> when no variant is stored</dd>
 </dl>
 </section>
 </li>

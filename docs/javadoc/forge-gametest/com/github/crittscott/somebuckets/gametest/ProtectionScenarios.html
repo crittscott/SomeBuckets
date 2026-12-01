@@ -97,8 +97,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#adventure_player_cannot_eject_stored_items(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">adventure_player_cannot_eject_stored_items</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: in adventure mode, sneak and right-click the side of a block with a Junk Bucket holding
- carrots; no carrots appear beside the clicked face and the bucket keeps them.</div>
+<div class="block">In game: in adventure mode, sneak and right-click the side of a block with a Junk Bucket
+ holding carrots; no carrots appear beside the clicked face and the bucket keeps them.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#adventure_player_without_placement_permission_cannot_collect(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">adventure_player_without_placement_permission_cannot_collect</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -140,8 +140,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#refused_place_denies_aquatic_release_water(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">refused_place_denies_aquatic_release_water</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Forge only: on Fabric, placement posts only Architectury's and Common Protection API's checks,
- which the test environment lacks.</div>
+<div class="block">Forge only: on Fabric, placement posts only Architectury's and Common Protection API's
+ checks, which the test environment lacks.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#unhandled_block_interaction_lets_dispenser_fill_cauldron(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">unhandled_block_interaction_lets_dispenser_fill_cauldron</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -171,8 +171,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="adventure_player_cannot_eject_stored_items(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>adventure_player_cannot_eject_stored_items</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adventure_player_cannot_eject_stored_items</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: in adventure mode, sneak and right-click the side of a block with a Junk Bucket holding
- carrots; no carrots appear beside the clicked face and the bucket keeps them.</div>
+<div class="block">In game: in adventure mode, sneak and right-click the side of a block with a Junk Bucket
+ holding carrots; no carrots appear beside the clicked face and the bucket keeps them.</div>
 </section>
 </li>
 <li>
@@ -189,7 +189,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handled_block_interaction_denies_dispenser_cauldron_fill</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">A dispenser treats another mod taking the click at its target as refusal, since vanilla
  dispatch would not pass that click on to the item. In game: with a mod that acts on
- right-clicks at a cauldron, a dispenser holding a Source Bucket aimed at it does nothing extra.</div>
+ right-clicks at a cauldron, a dispenser holding a Source Bucket aimed at it does nothing
+ extra.</div>
 </section>
 </li>
 <li>
@@ -205,28 +206,30 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="refused_place_checks_fallthrough_destination(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>refused_place_checks_fallthrough_destination</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refused_place_checks_fallthrough_destination</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">Forge only, as for <a href="#refused_place_denies_aquatic_release_water(net.minecraft.gametest.framework.GameTestHelper)"><code>refused_place_denies_aquatic_release_water(net.minecraft.gametest.framework.GameTestHelper)</code></a>. A placement that falls
- through to the neighbor of the clicked block posts the place event for that neighbor. In game:
- standing outside a claim, right-click the side of a block with a Big Bucket of water where the
- space beside that side is claimed; no water appears and the bucket keeps both units.</div>
+<div class="block">Forge only, as for <a href="#refused_place_denies_aquatic_release_water(net.minecraft.gametest.framework.GameTestHelper)"><code>refused_place_denies_aquatic_release_water(net.minecraft.gametest.framework.GameTestHelper)</code></a>. A placement that
+ falls through to the neighbor of the clicked block posts the place event for that neighbor.
+ In game: standing outside a claim, right-click the side of a block with a Big Bucket of water
+ where the space beside that side is claimed; no water appears and the bucket keeps both
+ units.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="refused_place_denies_aquatic_release_water(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>refused_place_denies_aquatic_release_water</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refused_place_denies_aquatic_release_water</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">Forge only: on Fabric, placement posts only Architectury's and Common Protection API's checks,
- which the test environment lacks. In game: a dispenser holding a Mob Bucket with a cod, facing
- dry air inside a claim that denies fake players, places no water and keeps the cod.</div>
+<div class="block">Forge only: on Fabric, placement posts only Architectury's and Common Protection API's
+ checks, which the test environment lacks. In game: a dispenser holding a Mob Bucket with a
+ cod, facing dry air inside a claim that denies fake players, places no water and keeps the
+ cod.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="refused_pickup_denies_dispenser_absorption(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>refused_pickup_denies_dispenser_absorption</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refused_pickup_denies_dispenser_absorption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">Forge only: Fabric API has no item-pickup event. In game: a dispenser with an empty Junk Bucket
- facing two dropped diamonds, inside a claim that denies fake-player pickup, leaves them on the
- ground.</div>
+<div class="block">Forge only: Fabric API has no item-pickup event. In game: a dispenser with an empty Junk
+ Bucket facing two dropped diamonds, inside a claim that denies fake-player pickup, leaves
+ them on the ground.</div>
 </section>
 </li>
 <li>
@@ -251,7 +254,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unhandled_block_interaction_lets_dispenser_fill_cauldron</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Control for <a href="#handled_block_interaction_denies_dispenser_cauldron_fill(net.minecraft.gametest.framework.GameTestHelper)"><code>handled_block_interaction_denies_dispenser_cauldron_fill(net.minecraft.gametest.framework.GameTestHelper)</code></a>: with no mod
  taking the click, the dispenser's water Source Bucket fills the empty cauldron and stays
- assigned. In game: a dispenser holding a water Source Bucket facing an empty cauldron fills it.</div>
+ assigned. In game: a dispenser holding a water Source Bucket facing an empty cauldron fills
+ it.</div>
 </section>
 </li>
 </ul>

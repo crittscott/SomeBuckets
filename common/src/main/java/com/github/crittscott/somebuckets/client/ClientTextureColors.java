@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -9,12 +10,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.FastColor;
 
-import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+
+import javax.annotation.Nullable;
 
 /** Loads, averages, caches, and tints client texture colors. */
 @Environment(EnvType.CLIENT)
@@ -40,7 +42,8 @@ final class ClientTextureColors {
     /**
      * The alpha-weighted average color of a texture, or why there is none.
      *
-     * @param rgb the average color; meaningful only when {@code outcome} is {@link Outcome#OK}, 0 otherwise
+     * @param rgb the average color; meaningful only when {@code outcome} is {@link Outcome#OK}, 0
+     *     otherwise
      */
     record TextureAverage(Outcome outcome, int rgb) {
         static final TextureAverage NO_TEXTURE = new TextureAverage(Outcome.NO_TEXTURE, 0);
@@ -52,7 +55,8 @@ final class ClientTextureColors {
 
     /** The texture's cached average, read on first use. */
     static TextureAverage average(@Nullable ResourceLocation texture) {
-        return texture == null ? TextureAverage.NO_TEXTURE
+        return texture == null
+                ? TextureAverage.NO_TEXTURE
                 : AVERAGES.computeIfAbsent(texture, ClientTextureColors::readAverage);
     }
 
@@ -60,18 +64,23 @@ final class ClientTextureColors {
         AVERAGES.clear();
     }
 
-    /** The texture's average color, or {@code fallbackRgb} when it has none, multiplied by the tint. */
+    /**
+     * The texture's average color, or {@code fallbackRgb} when it has none, multiplied by the tint.
+     */
     static int color(@Nullable ResourceLocation texture, int argbTint, int fallbackRgb) {
         TextureAverage average = average(texture);
-        return FastColor.ARGB32.multiply(average.hasColor() ? average.rgb() : fallbackRgb, argbTint) & 0xFFFFFF;
+        return FastColor.ARGB32.multiply(average.hasColor() ? average.rgb() : fallbackRgb, argbTint)
+                & 0xFFFFFF;
     }
 
     private static TextureAverage readAverage(ResourceLocation texture) {
         ResourceLocation file = SpriteSource.TEXTURE_ID_CONVERTER.idToFile(texture);
-        Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(file);
+        Optional<Resource> resource =
+                Minecraft.getInstance().getResourceManager().getResource(file);
         if (resource.isEmpty()) return new TextureAverage(Outcome.NO_IMAGE, 0);
 
-        try (InputStream input = resource.get().open(); NativeImage image = NativeImage.read(input)) {
+        try (InputStream input = resource.get().open();
+                NativeImage image = NativeImage.read(input)) {
             long red = 0;
             long green = 0;
             long blue = 0;
@@ -88,7 +97,9 @@ final class ClientTextureColors {
                 }
             }
             if (weight == 0) return new TextureAverage(Outcome.FULLY_TRANSPARENT, 0);
-            int rgb = FastColor.ARGB32.color(0, (int) (red / weight), (int) (green / weight), (int) (blue / weight));
+            int rgb =
+                    FastColor.ARGB32.color(
+                            0, (int) (red / weight), (int) (green / weight), (int) (blue / weight));
             return new TextureAverage(Outcome.OK, rgb);
         } catch (IOException ignored) {
             return new TextureAverage(Outcome.READ_ERROR, 0);

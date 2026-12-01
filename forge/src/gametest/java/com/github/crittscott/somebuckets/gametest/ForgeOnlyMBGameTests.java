@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.MBItem;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -44,7 +45,8 @@ public final class ForgeOnlyMBGameTests {
      * order against a Forge {@code EntityJoinLevelEvent} listener that refuses the mob.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(GameTestHelper helper) {
+    public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.COD, null);
         UUID storedUuid = BucketState.copyFirstEntitySnapshot(bucket).getUUID("UUID");
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
@@ -53,38 +55,47 @@ public final class ForgeOnlyMBGameTests {
         player.setShiftKeyDown(true);
         int statBefore = player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()));
 
-        Consumer<EntityJoinLevelEvent> listener = event -> {
-            if (event.getLevel() == helper.getLevel()
-                    && event.getEntity() instanceof Cod
-                    && event.getEntity().getUUID().equals(storedUuid)) {
-                event.setCanceled(true);
-            }
-        };
+        Consumer<EntityJoinLevelEvent> listener =
+                event -> {
+                    if (event.getLevel() == helper.getLevel()
+                            && event.getEntity() instanceof Cod
+                            && event.getEntity().getUUID().equals(storedUuid)) {
+                        event.setCanceled(true);
+                    }
+                };
         InteractionResult result;
         MinecraftForge.EVENT_BUS.addListener(listener);
         try {
-            result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                    player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+            result =
+                    ((MBItem) bucket.getItem())
+                            .useOn(
+                                    new UseOnContext(
+                                            player,
+                                            InteractionHand.MAIN_HAND,
+                                            GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
         } finally {
             MinecraftForge.EVENT_BUS.unregister(listener);
         }
 
         GameTestSupport.check(!result.consumesAction(), "Rejected cod insertion reported success");
         GameTestSupport.assertBlock(helper, SPAWN, Blocks.WATER);
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 1,
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 1,
                 "Rejected cod insertion consumed the stored snapshot");
-        GameTestSupport.check(GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).isEmpty(),
+        GameTestSupport.check(
+                GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).isEmpty(),
                 "Entity-join cancellation still added the cod");
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem())) == statBefore,
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem())) == statBefore,
                 "Rejected entity insertion awarded a Mob Bucket use");
         helper.succeed();
     }
 
     /**
-     * Taking the mob from a held vanilla mob bucket runs its spawn initialization as a bucket spawn,
-     * so Forge's finalize-spawn event fires once. In game: take a Bucket of Tropical Fish from the
-     * creative menu, hold a Mob Bucket in the other hand and use it, then release the fish: it has a
-     * random pattern, as when emptying the vanilla bucket.
+     * Taking the mob from a held vanilla mob bucket runs its spawn initialization as a bucket
+     * spawn, so Forge's finalize-spawn event fires once. In game: take a Bucket of Tropical Fish
+     * from the creative menu, hold a Mob Bucket in the other hand and use it, then release the
+     * fish: it has a random pattern, as when emptying the vanilla bucket.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void held_mob_bucket_intake_finalizes_spawn_as_bucket(GameTestHelper helper) {
@@ -94,23 +105,30 @@ public final class ForgeOnlyMBGameTests {
         player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TROPICAL_FISH_BUCKET));
 
         int[] bucketSpawns = {0};
-        Consumer<MobSpawnEvent.FinalizeSpawn> listener = event -> {
-            if (event.getEntity() instanceof TropicalFish && event.getSpawnType() == MobSpawnType.BUCKET) {
-                bucketSpawns[0]++;
-            }
-        };
+        Consumer<MobSpawnEvent.FinalizeSpawn> listener =
+                event -> {
+                    if (event.getEntity() instanceof TropicalFish
+                            && event.getSpawnType() == MobSpawnType.BUCKET) {
+                        bucketSpawns[0]++;
+                    }
+                };
         InteractionResultHolder<ItemStack> result;
         MinecraftForge.EVENT_BUS.addListener(listener);
         try {
-            result = ((MBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+            result =
+                    ((MBItem) bucket.getItem())
+                            .use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         } finally {
             MinecraftForge.EVENT_BUS.unregister(listener);
         }
 
-        GameTestSupport.check(result.getResult().consumesAction(), "Bucket of Tropical Fish did not empty");
-        GameTestSupport.check(BucketState.getEntityCount(player.getMainHandItem()) == 1,
+        GameTestSupport.check(
+                result.getResult().consumesAction(), "Bucket of Tropical Fish did not empty");
+        GameTestSupport.check(
+                BucketState.getEntityCount(player.getMainHandItem()) == 1,
                 "Mob Bucket did not store the tropical fish");
-        GameTestSupport.check(bucketSpawns[0] == 1,
+        GameTestSupport.check(
+                bucketSpawns[0] == 1,
                 "Intake fired " + bucketSpawns[0] + " bucket finalize-spawn events instead of one");
         helper.succeed();
     }

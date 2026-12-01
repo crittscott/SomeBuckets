@@ -11,23 +11,25 @@ import java.util.List;
  */
 public final class ForgeServerConfig {
     public static final ForgeConfigSpec SPEC;
-    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> SOURCE_BUCKET_ALLOWED_CONTENTS;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>>
+            SOURCE_BUCKET_ALLOWED_CONTENTS;
 
     static {
         ForgeConfigSpec.Builder builder = new ForgeConfigSpec.Builder();
         builder.push(SBPolicy.CONFIG_SECTION);
-        SOURCE_BUCKET_ALLOWED_CONTENTS = builder
-                .comment(
-                        "Registry names of fluids that Source Buckets may use.",
-                        "Use " + SBPolicy.MILK_ID
-                                + " for milk. An empty list disables every Source Bucket content.",
-                        "Unknown registry names are ignored and logged when this config loads or reloads."
-                )
-                .defineListAllowEmpty(
-                        List.of(SBPolicy.ALLOWED_CONTENTS_KEY),
-                        SBPolicy.DEFAULT_ALLOWED_CONTENT_IDS,
-                        value -> value instanceof String id && SBPolicy.isValidContentId(id)
-                );
+        SOURCE_BUCKET_ALLOWED_CONTENTS =
+                builder.comment(
+                                "Registry names of fluids that Source Buckets may use.",
+                                "Use "
+                                        + SBPolicy.MILK_ID
+                                        + " for milk. An empty list disables every Source Bucket content.",
+                                "Unknown registry names are ignored and logged when this config loads or reloads.")
+                        .defineListAllowEmpty(
+                                List.of(SBPolicy.ALLOWED_CONTENTS_KEY),
+                                SBPolicy.DEFAULT_ALLOWED_CONTENT_IDS,
+                                value ->
+                                        value instanceof String id
+                                                && SBPolicy.isValidContentId(id));
         builder.pop();
         SPEC = builder.build();
     }

@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.crafting;
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
@@ -12,9 +13,10 @@ import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.IIngredientSerializer;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.stream.Stream;
+
+import javax.annotation.Nullable;
 
 /** Matches every loaded item that participates in Minecraft's standard spawn-egg system. */
 public final class ForgeSpawnEggIngredient extends AbstractIngredient {

@@ -6,6 +6,7 @@ import com.github.crittscott.somebuckets.fluid.FabricFluidVariants;
 import com.github.crittscott.somebuckets.network.FabricSBPolicyPayload;
 import com.github.crittscott.somebuckets.register.FabricItems;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
@@ -26,6 +27,8 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.item.SpawnEggItem;
 
+import java.util.Objects;
+
 /**
  * Fabric client bootstrap for the client platform, predicates, item tints, dynamic item rendering,
  * the resource-reload listener, the Source Bucket policy receiver, and the client {@code /sb}
@@ -40,34 +43,51 @@ public final class SomeBucketsFabricClient implements ClientModInitializer {
     private static ClientPlatform.FluidFacts fluidFacts(StoredFluid fluid) {
         FluidVariant variant = FabricFluidVariants.toVariant(fluid);
         TextureAtlasSprite sprite = FluidVariantRendering.getSprite(variant);
-        return new ClientPlatform.FluidFacts(sprite == null ? null : sprite.contents().name(),
+        return new ClientPlatform.FluidFacts(
+                sprite == null ? null : sprite.contents().name(),
                 FluidVariantRendering.getColor(variant));
     }
 
     @Override
     public void onInitializeClient() {
-        ClientPlatform.install(SomeBucketsFabricClient::fluidFacts, SpawnEggItem::byId,
-                FabricLoader.getInstance().getConfigDir(), "Fabric");
+        ClientPlatform.install(
+                SomeBucketsFabricClient::fluidFacts,
+                SpawnEggItem::byId,
+                FabricLoader.getInstance().getConfigDir(),
+                "Fabric");
         ClientPlatform.registerItemProperties(ItemProperties::register);
-        ClientPlatform.registerItemColors((color, item) -> ColorProviderRegistry.ITEM.register(color, item));
+        ClientPlatform.registerItemColors(
+                (color, item) -> ColorProviderRegistry.ITEM.register(color, item));
         FabricFluidContainerModel.registerModels();
         ModelLoadingPlugin.register(context -> context.addModels(JUNK_BUCKET_VESSEL_MODEL));
-        BuiltinItemRendererRegistry.INSTANCE.register(FabricItems.JUNK_BUCKET,
-                (stack, context, pose, buffers, light, overlay) -> JunkBucketRenderer.render(
-                        Minecraft.getInstance().getModelManager().getModel(JUNK_BUCKET_VESSEL_MODEL),
-                        stack, context, pose, buffers, light, overlay));
-        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES).registerReloadListener(
-                new SimpleSynchronousResourceReloadListener() {
-                    @Override
-                    public ResourceLocation getFabricId() {
-                        return new ResourceLocation(SomeBuckets.MODID, "client_colors");
-                    }
+        BuiltinItemRendererRegistry.INSTANCE.register(
+                FabricItems.JUNK_BUCKET,
+                (stack, context, pose, buffers, light, overlay) ->
+                        JunkBucketRenderer.render(
+                                Objects.requireNonNull(
+                                        Minecraft.getInstance()
+                                                .getModelManager()
+                                                .getModel(JUNK_BUCKET_VESSEL_MODEL),
+                                        "Junk Bucket vessel was not baked"),
+                                stack,
+                                context,
+                                pose,
+                                buffers,
+                                light,
+                                overlay));
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
+                .registerReloadListener(
+                        new SimpleSynchronousResourceReloadListener() {
+                            @Override
+                            public ResourceLocation getFabricId() {
+                                return new ResourceLocation(SomeBuckets.MODID, "client_colors");
+                            }
 
-                    @Override
-                    public void onResourceManagerReload(ResourceManager resourceManager) {
-                        ClientPlatform.reloadResources();
-                    }
-                });
+                            @Override
+                            public void onResourceManagerReload(ResourceManager resourceManager) {
+                                ClientPlatform.reloadResources();
+                            }
+                        });
         registerPolicyReceiver();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
                 dispatcher.register(ClientDiagnostics.commandTree(source -> source::sendFeedback)));
@@ -79,8 +99,10 @@ public final class SomeBucketsFabricClient implements ClientModInitializer {
      * read as remote policy.
      */
     private static void registerPolicyReceiver() {
-        ClientPlayNetworking.registerGlobalReceiver(FabricSBPolicyPayload.TYPE,
+        ClientPlayNetworking.registerGlobalReceiver(
+                FabricSBPolicyPayload.TYPE,
                 (payload, player, responseSender) -> payload.applyToClient());
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> SBPolicy.resetToDefaults());
+        ClientPlayConnectionEvents.DISCONNECT.register(
+                (handler, client) -> SBPolicy.resetToDefaults());
     }
 }

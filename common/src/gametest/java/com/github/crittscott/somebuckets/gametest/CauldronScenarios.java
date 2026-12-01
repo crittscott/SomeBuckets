@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.gametest.SharedGameTestSupport.GameEventRecorder;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -20,9 +21,9 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
- * Vanilla cauldron scenarios shared by both loaders. A right-click is dispatched as vanilla does for
- * a player: the cauldron's own block use (its interaction map) unless the player is sneaking, then
- * the held item. The loader's block-use event is not posted.
+ * Vanilla cauldron scenarios shared by both loaders. A right-click is dispatched as vanilla does
+ * for a player: the cauldron's own block use (its interaction map) unless the player is sneaking,
+ * then the held item. The loader's block-use event is not posted.
  */
 final class CauldronScenarios {
     private static final BlockPos CAULDRON = new BlockPos(4, 2, 4);
@@ -35,32 +36,43 @@ final class CauldronScenarios {
      * bucket keeps both units.
      */
     static void big_bucket_use_on_partial_water_cauldron_places_nothing(GameTestHelper helper) {
-        BlockState state = Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 2);
+        BlockState state =
+                Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 2);
         helper.setBlock(CAULDRON, state);
-        Player player = playerAbove(helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
+        Player player =
+                playerAbove(
+                        helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
 
         InteractionResult result = rightClick(helper, player);
 
-        GameTestSupport.check(!result.consumesAction(), "Big Bucket use on a partial cauldron consumed the action");
-        GameTestSupport.check(helper.getBlockState(CAULDRON).equals(state), "Big Bucket use changed the cauldron");
+        GameTestSupport.check(
+                !result.consumesAction(),
+                "Big Bucket use on a partial cauldron consumed the action");
+        GameTestSupport.check(
+                helper.getBlockState(CAULDRON).equals(state),
+                "Big Bucket use changed the cauldron");
         GameTestSupport.assertBlock(helper, CAULDRON.above(), Blocks.AIR);
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 2000);
         helper.succeed();
     }
 
     /**
-     * In game: hold a Big Bucket with two units of water and right-click an empty cauldron; it fills
-     * to the brim with water and the bucket keeps one unit.
+     * In game: hold a Big Bucket with two units of water and right-click an empty cauldron; it
+     * fills to the brim with water and the bucket keeps one unit.
      */
     static void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper helper) {
         helper.setBlock(CAULDRON, Blocks.CAULDRON);
-        Player player = playerAbove(helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
+        Player player =
+                playerAbove(
+                        helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
 
         InteractionResult result = rightClick(helper, player);
 
-        GameTestSupport.check(result.consumesAction(), "Big Bucket did not fill empty water cauldron");
+        GameTestSupport.check(
+                result.consumesAction(), "Big Bucket did not fill empty water cauldron");
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.WATER_CAULDRON);
-        GameTestSupport.check(helper.getBlockState(CAULDRON).getValue(LayeredCauldronBlock.LEVEL) == 3,
+        GameTestSupport.check(
+                helper.getBlockState(CAULDRON).getValue(LayeredCauldronBlock.LEVEL) == 3,
                 "Water cauldron was not filled to level 3");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 1000);
         helper.succeed();
@@ -87,7 +99,8 @@ final class CauldronScenarios {
 
         InteractionResult result = rightClick(helper, player);
 
-        GameTestSupport.check(result.consumesAction(), "Full water cauldron interaction did not succeed");
+        GameTestSupport.check(
+                result.consumesAction(), "Full water cauldron interaction did not succeed");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 1000);
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.CAULDRON);
         helper.succeed();
@@ -105,7 +118,8 @@ final class CauldronScenarios {
         InteractionResult collected = rightClick(helper, player);
         InteractionResult placed = rightClick(helper, player);
 
-        GameTestSupport.check(collected.consumesAction(), "Big Bucket did not collect lava cauldron");
+        GameTestSupport.check(
+                collected.consumesAction(), "Big Bucket did not collect lava cauldron");
         GameTestSupport.check(placed.consumesAction(), "Big Bucket did not refill lava cauldron");
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.LAVA_CAULDRON);
         GameTestSupport.assertEmpty(player.getMainHandItem());
@@ -124,7 +138,8 @@ final class CauldronScenarios {
         rightClick(helper, player);
 
         GameTestSupport.check(player.isUsingItem(), "Milk Big Bucket did not start drinking");
-        GameTestSupport.assertSameStack(before, player.getMainHandItem(), "Milk-cauldron interaction mutated bucket");
+        GameTestSupport.assertSameStack(
+                before, player.getMainHandItem(), "Milk-cauldron interaction mutated bucket");
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.CAULDRON);
         helper.succeed();
     }
@@ -135,11 +150,14 @@ final class CauldronScenarios {
      */
     static void partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper helper) {
         helper.setBlock(CAULDRON, fullWater());
-        Player player = playerAbove(helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000));
+        Player player =
+                playerAbove(
+                        helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000));
 
         InteractionResult result = rightClick(helper, player);
 
-        GameTestSupport.check(result.consumesAction(), "Partial Big Bucket did not take cauldron water");
+        GameTestSupport.check(
+                result.consumesAction(), "Partial Big Bucket did not take cauldron water");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 2000);
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.CAULDRON);
         helper.succeed();
@@ -150,7 +168,8 @@ final class CauldronScenarios {
      * nothing happens.
      */
     static void partial_water_cauldron_is_not_collected(GameTestHelper helper) {
-        BlockState state = Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 2);
+        BlockState state =
+                Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 2);
         helper.setBlock(CAULDRON, state);
         Player player = playerAbove(helper, GameTestSupport.big8());
 
@@ -158,17 +177,20 @@ final class CauldronScenarios {
 
         GameTestSupport.check(!result.consumesAction(), "Partial water cauldron was collected");
         GameTestSupport.assertEmpty(player.getMainHandItem());
-        GameTestSupport.check(helper.getBlockState(CAULDRON).equals(state), "Rejected interaction changed cauldron");
+        GameTestSupport.check(
+                helper.getBlockState(CAULDRON).equals(state),
+                "Rejected interaction changed cauldron");
         helper.succeed();
     }
 
     /**
      * In game: hold a Big Bucket of water and record your statistics; right-click a full water
-     * cauldron, then the emptied cauldron. The Big Bucket's "times used" statistic rises by two, "Cauldrons
-     * used" and "Cauldrons filled" by one each, and a nearby sculk sensor detects one fluid pickup and one
-     * fluid placement.
+     * cauldron, then the emptied cauldron. The Big Bucket's "times used" statistic rises by two,
+     * "Cauldrons used" and "Cauldrons filled" by one each, and a nearby sculk sensor detects one
+     * fluid pickup and one fluid placement.
      */
-    static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(GameTestHelper helper) {
+    static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
+            GameTestHelper helper) {
         helper.setBlock(CAULDRON, fullWater());
         ServerPlayer player = GameTestSupport.serverPlayer(helper, CAULDRON.above());
         player.setXRot(90.0F);
@@ -190,33 +212,40 @@ final class CauldronScenarios {
             recorder.remove(helper.getLevel());
         }
 
-        GameTestSupport.check(pickup.consumesAction() && placement.consumesAction(),
+        GameTestSupport.check(
+                pickup.consumesAction() && placement.consumesAction(),
                 "Player Big Bucket cauldron round trip failed");
         GameTestSupport.assertEmpty(player.getMainHandItem());
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.WATER_CAULDRON);
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()))
                         == itemUsesBefore + 2,
                 "Cauldron round trip did not award exactly two item-use statistics");
-        GameTestSupport.check(player.getStats().getValue(Stats.CUSTOM.get(Stats.USE_CAULDRON))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.CUSTOM.get(Stats.USE_CAULDRON))
                         == cauldronUsesBefore + 1,
                 "Cauldron pickup did not award exactly one cauldron-use statistic");
-        GameTestSupport.check(player.getStats().getValue(Stats.CUSTOM.get(Stats.FILL_CAULDRON))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.CUSTOM.get(Stats.FILL_CAULDRON))
                         == cauldronFillsBefore + 1,
                 "Cauldron placement did not award exactly one cauldron-fill statistic");
-        GameTestSupport.check(recorder.count(GameEvent.FLUID_PICKUP) == 1,
+        GameTestSupport.check(
+                recorder.count(GameEvent.FLUID_PICKUP) == 1,
                 "Cauldron pickup did not emit exactly one fluid-pickup game event");
-        GameTestSupport.check(recorder.count(GameEvent.FLUID_PLACE) == 1,
+        GameTestSupport.check(
+                recorder.count(GameEvent.FLUID_PLACE) == 1,
                 "Cauldron placement did not emit exactly one fluid-place game event");
         helper.succeed();
     }
 
     /**
-     * In game: hold an empty Source Bucket, right-click a lava cauldron, then right-click the emptied
-     * cauldron; the bucket is assigned to lava, the cauldron is refilled, and the bucket stays
-     * assigned. The Source Bucket's "times used" statistic rises by two, "Cauldrons used" and
+     * In game: hold an empty Source Bucket, right-click a lava cauldron, then right-click the
+     * emptied cauldron; the bucket is assigned to lava, the cauldron is refilled, and the bucket
+     * stays assigned. The Source Bucket's "times used" statistic rises by two, "Cauldrons used" and
      * "Cauldrons filled" by one each.
      */
-    static void player_source_cauldron_round_trip_assigns_and_remains_infinite(GameTestHelper helper) {
+    static void player_source_cauldron_round_trip_assigns_and_remains_infinite(
+            GameTestHelper helper) {
         helper.setBlock(CAULDRON, Blocks.LAVA_CAULDRON);
         ServerPlayer player = GameTestSupport.serverPlayer(helper, CAULDRON.above());
         player.setXRot(90.0F);
@@ -229,36 +258,44 @@ final class CauldronScenarios {
         InteractionResult pickedUp = rightClick(helper, player);
         InteractionResult placed = rightClick(helper, player);
 
-        GameTestSupport.check(pickedUp.consumesAction() && placed.consumesAction(),
+        GameTestSupport.check(
+                pickedUp.consumesAction() && placed.consumesAction(),
                 "Player Source Bucket cauldron round trip failed");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.LAVA, 1000);
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.LAVA_CAULDRON);
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()))
                         == itemUsesBefore + 2,
                 "Source cauldron round trip did not award exactly two item-use statistics");
-        GameTestSupport.check(player.getStats().getValue(Stats.CUSTOM.get(Stats.USE_CAULDRON))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.CUSTOM.get(Stats.USE_CAULDRON))
                         == cauldronUsesBefore + 1,
                 "Source cauldron pickup did not award exactly one cauldron-use statistic");
-        GameTestSupport.check(player.getStats().getValue(Stats.CUSTOM.get(Stats.FILL_CAULDRON))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.CUSTOM.get(Stats.FILL_CAULDRON))
                         == cauldronFillsBefore + 1,
                 "Source cauldron placement did not award exactly one cauldron-fill statistic");
         helper.succeed();
     }
 
     /**
-     * In game: hold an empty Big Bucket, right-click a full powder-snow cauldron, then right-click the
-     * emptied cauldron; the powder snow goes into the bucket and back, leaving a powder-snow cauldron
-     * and an empty bucket with no leftover content.
+     * In game: hold an empty Big Bucket, right-click a full powder-snow cauldron, then right-click
+     * the emptied cauldron; the powder snow goes into the bucket and back, leaving a powder-snow
+     * cauldron and an empty bucket with no leftover content.
      */
     static void powder_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
-        helper.setBlock(CAULDRON, Blocks.POWDER_SNOW_CAULDRON.defaultBlockState()
-                .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
+        helper.setBlock(
+                CAULDRON,
+                Blocks.POWDER_SNOW_CAULDRON
+                        .defaultBlockState()
+                        .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
         Player player = playerAbove(helper, GameTestSupport.big8());
 
         InteractionResult collected = rightClick(helper, player);
         InteractionResult placed = rightClick(helper, player);
 
-        GameTestSupport.check(collected.consumesAction(), "Big Bucket did not collect powder cauldron");
+        GameTestSupport.check(
+                collected.consumesAction(), "Big Bucket did not collect powder cauldron");
         GameTestSupport.check(placed.consumesAction(), "Big Bucket did not refill powder cauldron");
         GameTestSupport.assertBlock(helper, CAULDRON, Blocks.POWDER_SNOW_CAULDRON);
         GameTestSupport.assertEmpty(player.getMainHandItem());
@@ -266,8 +303,8 @@ final class CauldronScenarios {
     }
 
     /**
-     * In game: hold a Big Bucket with two units of powder snow and right-click a full water cauldron;
-     * nothing happens: no powder snow appears on top and the cauldron keeps its water.
+     * In game: hold a Big Bucket with two units of powder snow and right-click a full water
+     * cauldron; nothing happens: no powder snow appears on top and the cauldron keeps its water.
      */
     static void powder_big_bucket_use_on_water_cauldron_places_nothing(GameTestHelper helper) {
         BlockState state = fullWater();
@@ -276,43 +313,58 @@ final class CauldronScenarios {
 
         InteractionResult result = rightClick(helper, player);
 
-        GameTestSupport.check(!result.consumesAction(), "Powder Big Bucket acted on a water cauldron");
-        GameTestSupport.check(helper.getBlockState(CAULDRON).equals(state), "Powder use changed the cauldron");
+        GameTestSupport.check(
+                !result.consumesAction(), "Powder Big Bucket acted on a water cauldron");
+        GameTestSupport.check(
+                helper.getBlockState(CAULDRON).equals(state), "Powder use changed the cauldron");
         GameTestSupport.assertBlock(helper, CAULDRON.above(), Blocks.AIR);
         GameTestSupport.assertPowder(player.getMainHandItem(), 2);
         helper.succeed();
     }
 
     /**
-     * In game: hold a Big Bucket with two units of water, sneak, and right-click a partly filled water
-     * cauldron; as with a vanilla water bucket, water is poured on top of the cauldron, the cauldron
-     * keeps its level, and the bucket keeps one unit.
+     * In game: hold a Big Bucket with two units of water, sneak, and right-click a partly filled
+     * water cauldron; as with a vanilla water bucket, water is poured on top of the cauldron, the
+     * cauldron keeps its level, and the bucket keeps one unit.
      */
-    static void sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(GameTestHelper helper) {
-        BlockState state = Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 2);
+    static void sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(
+            GameTestHelper helper) {
+        BlockState state =
+                Blocks.WATER_CAULDRON.defaultBlockState().setValue(LayeredCauldronBlock.LEVEL, 2);
         helper.setBlock(CAULDRON, state);
-        Player player = playerAbove(helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
+        Player player =
+                playerAbove(
+                        helper, GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
         player.setShiftKeyDown(true);
 
         InteractionResult result = rightClick(helper, player);
 
         GameTestSupport.check(result.consumesAction(), "Sneaking Big Bucket use did not pour");
-        GameTestSupport.check(helper.getBlockState(CAULDRON).equals(state), "Sneaking use changed the cauldron");
+        GameTestSupport.check(
+                helper.getBlockState(CAULDRON).equals(state), "Sneaking use changed the cauldron");
         GameTestSupport.assertBlock(helper, CAULDRON.above(), Blocks.WATER);
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 1000);
         helper.succeed();
     }
 
     private static void assertRegistered(Item item) {
-        GameTestSupport.check(CauldronInteraction.EMPTY.containsKey(item), "Missing empty-cauldron registration for " + item);
-        GameTestSupport.check(CauldronInteraction.WATER.containsKey(item), "Missing water-cauldron registration for " + item);
-        GameTestSupport.check(CauldronInteraction.LAVA.containsKey(item), "Missing lava-cauldron registration for " + item);
-        GameTestSupport.check(CauldronInteraction.POWDER_SNOW.containsKey(item),
+        GameTestSupport.check(
+                CauldronInteraction.EMPTY.containsKey(item),
+                "Missing empty-cauldron registration for " + item);
+        GameTestSupport.check(
+                CauldronInteraction.WATER.containsKey(item),
+                "Missing water-cauldron registration for " + item);
+        GameTestSupport.check(
+                CauldronInteraction.LAVA.containsKey(item),
+                "Missing lava-cauldron registration for " + item);
+        GameTestSupport.check(
+                CauldronInteraction.POWDER_SNOW.containsKey(item),
                 "Missing powder-cauldron registration for " + item);
     }
 
     private static BlockState fullWater() {
-        return Blocks.WATER_CAULDRON.defaultBlockState()
+        return Blocks.WATER_CAULDRON
+                .defaultBlockState()
                 .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL);
     }
 
@@ -330,8 +382,9 @@ final class CauldronScenarios {
     private static InteractionResult rightClick(GameTestHelper helper, Player player) {
         BlockHitResult hit = GameTestSupport.hit(helper, CAULDRON, Direction.UP);
         if (!player.isSecondaryUseActive()) {
-            InteractionResult blockResult = helper.getBlockState(CAULDRON)
-                    .use(helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
+            InteractionResult blockResult =
+                    helper.getBlockState(CAULDRON)
+                            .use(helper.getLevel(), player, InteractionHand.MAIN_HAND, hit);
             if (blockResult.consumesAction()) return blockResult;
         }
         return GameTestSupport.clickBlock(player, InteractionHand.MAIN_HAND, hit);

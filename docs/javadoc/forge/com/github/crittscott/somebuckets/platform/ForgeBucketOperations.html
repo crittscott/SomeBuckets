@@ -151,8 +151,9 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.phys.BlockHitResult&gt;&nbsp;hitSupplier)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Posts <code>FillBucketEvent</code> directly rather than through <code>ForgeEventFactory.onBucketUse</code>,
- whose ALLOW handling swaps one held bucket for the listener's filled bucket.</div>
+<div class="block">Posts <code>FillBucketEvent</code> directly rather than through <code>
+ ForgeEventFactory.onBucketUse</code>, whose ALLOW handling swaps one held bucket for the listener's
+ filled bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.github.crittscott.somebuckets.platform.BucketOperations.BlockFluidStore</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blockFluidStore(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.core.Direction)" class="member-name-link">blockFluidStore</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -223,9 +224,9 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Records the placement with Forge's block-snapshot capture and posts <code>EntityPlaceEvent</code>
- for it as the context's actor, as <code>ForgeHooks.onPlaceItemIntoWorld</code> does around
- <code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
- block placement and neighbor updates that capture deferred.</div>
+ for it as the context's actor, as <code>ForgeHooks.onPlaceItemIntoWorld</code> does around <code>
+ useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+ placement and neighbor updates that capture deferred.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.core.BlockPos</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolveArbitraryPlaceTarget(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">resolveArbitraryPlaceTarget</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -421,11 +422,11 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.world.level.block.state.BlockState&nbsp;placed,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</span></div>
 <div class="block">Records the placement with Forge's block-snapshot capture and posts <code>EntityPlaceEvent</code>
- for it as the context's actor, as <code>ForgeHooks.onPlaceItemIntoWorld</code> does around
- <code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
- block placement and neighbor updates that capture deferred. Capture Forge armed around an
- enclosing <code>useOn</code> is suspended with its snapshots set aside, so that hook sees none of
- this placement.</div>
+ for it as the context's actor, as <code>ForgeHooks.onPlaceItemIntoWorld</code> does around <code>
+ useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+ placement and neighbor updates that capture deferred. Capture Forge armed around an enclosing
+ <code>useOn</code> is suspended with its snapshots set aside, so that hook sees none of this
+ placement.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>placeChecked</code>&nbsp;in interface&nbsp;<code>com.github.crittscott.somebuckets.platform.BucketOperations</code></dd>
@@ -451,9 +452,10 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.phys.BlockHitResult&gt;&nbsp;hitSupplier)</span></div>
-<div class="block">Posts <code>FillBucketEvent</code> directly rather than through <code>ForgeEventFactory.onBucketUse</code>,
- whose ALLOW handling swaps one held bucket for the listener's filled bucket. A multi-unit or
- infinite bucket cannot be exchanged that way, so only cancellation is honored.</div>
+<div class="block">Posts <code>FillBucketEvent</code> directly rather than through <code>
+ ForgeEventFactory.onBucketUse</code>, whose ALLOW handling swaps one held bucket for the listener's
+ filled bucket. A multi-unit or infinite bucket cannot be exchanged that way, so only
+ cancellation is honored.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>beforeWorldBucketUse</code>&nbsp;in interface&nbsp;<code>com.github.crittscott.somebuckets.platform.BucketOperations</code></dd>

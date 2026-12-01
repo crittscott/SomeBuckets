@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.fluid.FabricFluidVariants;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.renderer.v1.Renderer;
 import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
@@ -21,9 +22,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nullable;
 import java.util.Set;
 import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
 
 /**
  * Draws a fluid bucket model's content mask with the stored fluid's live atlas sprite. The vessel
@@ -37,15 +39,15 @@ final class FabricFluidContainerModel extends ForwardingBakedModel {
      * faces to win the depth test.
      */
     private static final float FACE_OFFSET = 0.01F / BucketMouth.ITEM_MODEL_SIZE;
-    private static final Set<String> FLUID_MODEL_PATHS = Set.of(
-            "item/big_bucket_8_fluid",
-            "item/big_bucket_64_fluid",
-            "item/source_bucket_fluid");
+    private static final Set<String> FLUID_MODEL_PATHS =
+            Set.of(
+                    "item/big_bucket_8_fluid",
+                    "item/big_bucket_64_fluid",
+                    "item/source_bucket_fluid");
 
-    private static volatile RenderMaterial fluidMaterial;
+    @Nullable private static volatile RenderMaterial fluidMaterial;
 
-    @Nullable
-    private final TextureAtlasSprite mask;
+    @Nullable private final TextureAtlasSprite mask;
 
     private FabricFluidContainerModel(BakedModel vessel) {
         this.wrapped = vessel;
@@ -53,17 +55,19 @@ final class FabricFluidContainerModel extends ForwardingBakedModel {
     }
 
     @Override
-    public void emitItemQuads(ItemStack stack, Supplier<RandomSource> randomSupplier, RenderContext context) {
-        TextureAtlasSprite fluid = mask == null ? null : fluidSprite(stack);
-        if (fluid == null) {
+    public void emitItemQuads(
+            ItemStack stack, Supplier<RandomSource> randomSupplier, RenderContext context) {
+        TextureAtlasSprite from = mask;
+        TextureAtlasSprite fluid = from == null ? null : fluidSprite(stack);
+        if (from == null || fluid == null) {
             super.emitItemQuads(stack, randomSupplier, context);
             return;
         }
 
         RenderMaterial material = getFluidMaterial();
-        TextureAtlasSprite from = mask;
         context.pushTransform(quad -> {
-            if (quad.colorIndex() == ClientPlatform.CONTENT_TINT_INDEX) retexture(quad, from, fluid, material);
+            if (quad.colorIndex() == ClientPlatform.CONTENT_TINT_INDEX)
+                retexture(quad, from, fluid, material);
             return true;
         });
         try {
@@ -76,7 +80,9 @@ final class FabricFluidContainerModel extends ForwardingBakedModel {
     @Nullable
     private static TextureAtlasSprite fluidSprite(ItemStack stack) {
         StoredFluid stored = BucketState.getStoredFluid(stack);
-        return stored.isEmpty() ? null : FluidVariantRendering.getSprite(FabricFluidVariants.toVariant(stored));
+        return stored.isEmpty()
+                ? null
+                : FluidVariantRendering.getSprite(FabricFluidVariants.toVariant(stored));
     }
 
     private static RenderMaterial getFluidMaterial() {
@@ -107,27 +113,40 @@ final class FabricFluidContainerModel extends ForwardingBakedModel {
     }
 
     static void registerModels() {
-        ModelLoadingPlugin.register(context -> context.modifyModelAfterBake().register((model, modelContext) -> {
-            ResourceLocation id = modelContext.id();
-            if (model == null || !SomeBuckets.MODID.equals(id.getNamespace())
-                    || !FLUID_MODEL_PATHS.contains(id.getPath())) {
-                return model;
-            }
-            return new FabricFluidContainerModel(model);
-        }));
+        ModelLoadingPlugin.register(context ->
+                context.modifyModelAfterBake()
+                        .register((model, modelContext) -> {
+                            ResourceLocation id = modelContext.id();
+                            if (model == null
+                                    || !SomeBuckets.MODID.equals(id.getNamespace())
+                                    || !FLUID_MODEL_PATHS.contains(id.getPath())) {
+                                return model;
+                            }
+                            return new FabricFluidContainerModel(model);
+                        }));
     }
 
-    // Map each vertex's position in the mask sprite's atlas region to the same position in the fluid's.
-    private static void retexture(MutableQuadView quad, TextureAtlasSprite mask, TextureAtlasSprite fluid,
-                                  RenderMaterial material) {
+    // Map each vertex's position in the mask sprite's atlas region to the same position in the
+    // fluid's.
+    private static void retexture(
+            MutableQuadView quad,
+            TextureAtlasSprite mask,
+            TextureAtlasSprite fluid,
+            RenderMaterial material) {
         float uScale = (fluid.getU1() - fluid.getU0()) / (mask.getU1() - mask.getU0());
         float vScale = (fluid.getV1() - fluid.getV0()) / (mask.getV1() - mask.getV0());
         Direction face = quad.nominalFace();
-        float offset = face == Direction.SOUTH ? FACE_OFFSET : face == Direction.NORTH ? -FACE_OFFSET : 0.0F;
+        float offset =
+                face == Direction.SOUTH
+                        ? FACE_OFFSET
+                        : face == Direction.NORTH ? -FACE_OFFSET : 0.0F;
         for (int vertex = 0; vertex < 4; vertex++) {
-            quad.uv(vertex, fluid.getU0() + (quad.u(vertex) - mask.getU0()) * uScale,
+            quad.uv(
+                    vertex,
+                    fluid.getU0() + (quad.u(vertex) - mask.getU0()) * uScale,
                     fluid.getV0() + (quad.v(vertex) - mask.getV0()) * vScale);
-            if (offset != 0.0F) quad.pos(vertex, quad.x(vertex), quad.y(vertex), quad.z(vertex) + offset);
+            if (offset != 0.0F)
+                quad.pos(vertex, quad.x(vertex), quad.y(vertex), quad.z(vertex) + offset);
         }
         quad.material(material);
     }

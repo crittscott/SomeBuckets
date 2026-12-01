@@ -1,9 +1,11 @@
 package com.github.crittscott.somebuckets.mixin.common;
 
 import com.github.crittscott.somebuckets.item.JBItem;
+
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.item.crafting.Ingredient;
+
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -18,10 +20,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(TemptGoal.class)
 abstract class TemptGoalMixin {
-    @Shadow @Final private Ingredient items;
+    // This shadow aliases the ingredient initialized by the vanilla target constructor.
+    @SuppressWarnings("NullAway.Init")
+    @Shadow
+    @Final
+    private Ingredient items;
 
     @Inject(method = "shouldFollow", at = @At("RETURN"), cancellable = true)
-    private void somebuckets$followStoredFood(LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
-        if (!cir.getReturnValueZ() && JBItem.holdsStoredMatch(entity, items)) cir.setReturnValue(true);
+    // Mixin invokes this handler through the declared injection, not an ordinary Java call.
+    @SuppressWarnings({"UnusedMethod", "PMD.UnusedPrivateMethod"})
+    private void somebuckets$followStoredFood(
+            LivingEntity entity, CallbackInfoReturnable<Boolean> cir) {
+        if (!cir.getReturnValueZ() && JBItem.holdsStoredMatch(entity, items))
+            cir.setReturnValue(true);
     }
 }

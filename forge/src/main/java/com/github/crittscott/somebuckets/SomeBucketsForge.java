@@ -11,6 +11,7 @@ import com.github.crittscott.somebuckets.register.ForgeCreativeTabs;
 import com.github.crittscott.somebuckets.register.ForgeItems;
 import com.github.crittscott.somebuckets.register.ForgeLootModifiers;
 import com.github.crittscott.somebuckets.register.ForgeSounds;
+
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -29,6 +30,8 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public class SomeBucketsForge {
     private final String version;
 
+    // Forge 47 bootstrap supplies this mod context and event bus during construction.
+    @SuppressWarnings("removal")
     public SomeBucketsForge() {
         version = ModLoadingContext.get().getActiveContainer().getModInfo().getVersion().toString();
         BucketOperations.install(new ForgeBucketOperations());
@@ -57,10 +60,15 @@ public class SomeBucketsForge {
 
     private static void refreshSourceBucketPolicy(ModConfig config, boolean reload) {
         if (config.getSpec() == ForgeServerConfig.SPEC) {
-            SBPolicy.refresh(ForgeServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(), config.getFileName(), reload);
+            SBPolicy.refresh(
+                    ForgeServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(),
+                    config.getFileName(),
+                    reload);
         }
     }
 
+    // Forge owns execution of enqueued lifecycle work; joining here would block the setup callback.
+    @SuppressWarnings("FutureReturnValueIgnored")
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             ForgeEmptyBucketIngredient.register();

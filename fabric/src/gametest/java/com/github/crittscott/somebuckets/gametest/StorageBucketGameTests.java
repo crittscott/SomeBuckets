@@ -50,13 +50,17 @@ public final class StorageBucketGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
+    public void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
+            GameTestHelper helper) {
+        StorageBucketScenarios
+                .trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(helper);
+    public void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+            GameTestHelper helper) {
+        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)

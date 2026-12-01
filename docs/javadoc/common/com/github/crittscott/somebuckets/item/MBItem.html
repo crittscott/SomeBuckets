@@ -85,11 +85,11 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">MBItem</span>
 <span class="extends-implements">extends <a href="SomeBucketItem.html" title="class in com.github.crittscott.somebuckets.item">SomeBucketItem</a></span></div>
-<div class="block">FIFO storage for full mob snapshots, limited to one exact entity type per bucket.
- Capture appends an eligible live mob only after authorization; release recreates the oldest
- snapshot and removes it from storage only after the entity enters the world. Held use moves one
- mob between this bucket and another Mob Bucket or a mob bucket in the other hand.
- <a href="#FILLED_PROPERTY"><code>FILLED_PROPERTY</code></a> exposes the empty-versus-occupied item-model state.</div>
+<div class="block">FIFO storage for full mob snapshots, limited to one exact entity type per bucket. Capture appends
+ an eligible live mob only after authorization; release recreates the oldest snapshot and removes
+ it from storage only after the entity enters the world. Held use moves one mob between this
+ bucket and another Mob Bucket or a mob bucket in the other hand. <a href="#FILLED_PROPERTY"><code>FILLED_PROPERTY</code></a> exposes
+ the empty-versus-occupied item-model state.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -179,8 +179,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canCapture(net.minecraft.world.entity.Entity)" class="member-name-link">canCapture</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Whether an entity may be stored in a Mob Bucket at all, independent of what the bucket already
- holds.</div>
+<div class="block">Whether an entity may be stored in a Mob Bucket at all, independent of what the bucket
+ already holds.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canStoreType(net.minecraft.world.entity.EntityType)" class="member-name-link">canStoreType</a><wbr>(net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;entityType)</code></div>
@@ -212,8 +212,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Captures the target mob into the bucket with its full state, after the first capture accepting
- only the same entity type.</div>
+<div class="block">Captures the target mob into the bucket with its full state, after the first capture
+ accepting only the same entity type.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBarVisible(net.minecraft.world.item.ItemStack)" class="member-name-link">isBarVisible</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
@@ -303,9 +303,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MAX_SNAPSHOT_BYTES">
 <h3>MAX_SNAPSHOT_BYTES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_SNAPSHOT_BYTES</span></div>
-<div class="block">Largest network encoding of one captured mob, in bytes. Keeps a full bucket, and a shulker box
- of full buckets, below the client's per-item NBT limit, and so also stops a mob carrying a
- filled Mob Bucket from nesting buckets without bound.</div>
+<div class="block">Largest network encoding of one captured mob, in bytes. Keeps a full bucket, and a shulker
+ box of full buckets, below the client's per-item NBT limit, and so also stops a mob carrying
+ a filled Mob Bucket from nesting buckets without bound.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -387,10 +387,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="canCapture(net.minecraft.world.entity.Entity)">
 <h3>canCapture</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canCapture</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
-<div class="block">Whether an entity may be stored in a Mob Bucket at all, independent of what the bucket already
- holds. Excludes players and other non-<code>Mob</code> living entities, types that cannot be
- serialized, uncapturable types, and entities involved in a ride or a leash, since the other
- half of the pair is not part of the snapshot.</div>
+<div class="block">Whether an entity may be stored in a Mob Bucket at all, independent of what the bucket
+ already holds. Excludes players and other non-<code>Mob</code> living entities, types that cannot
+ be serialized, uncapturable types, and entities involved in a ride or a leash, since the
+ other half of the pair is not part of the snapshot.</div>
 </section>
 </li>
 <li>
@@ -429,15 +429,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.Mob&nbsp;mob,
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context,
  net.minecraft.core.Direction&nbsp;face)</span></div>
-<div class="block">Captures one eligible, type-compatible mob after authorizing the supplied interaction face.
- A water-dwelling mob also takes the water source block it occupies, so a release followed by
- a recapture cannot generate a free-standing water block. A mob whose saved data would exceed
+<div class="block">Captures one eligible, type-compatible mob after authorizing the supplied interaction face. A
+ water-dwelling mob also takes the water source block it occupies, so a release followed by a
+ recapture cannot generate a free-standing water block. A mob whose saved data would exceed
  <a href="#MAX_SNAPSHOT_BYTES"><code>MAX_SNAPSHOT_BYTES</code></a> is refused, and an acting player is told on the action bar. A
  successful capture plays the mob's capture sound at its position.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> only after the snapshot is appended and the live mob is discarded;
-         <code>false</code> leaves the mob, bucket, and world unchanged</dd>
+     <code>false</code> leaves the mob, bucket, and world unchanged</dd>
 </dl>
 </section>
 </li>
@@ -465,18 +465,19 @@ loadScripts(document, 'script');</script>
 
  <p>The recreated entity retains its saved UUID unless that UUID belongs to another loaded
  entity in any server level, in which case a fresh UUID is chosen. Collision failure tells an
- acting player on the action bar that there is no room. Collision failure and entity-release or
- required-fluid protection denial preserve the stored entry and destination. The entry is
+ acting player on the action bar that there is no room. Collision failure and entity-release
+ or required-fluid protection denial preserve the stored entry and destination. The entry is
  removed only after <code>ServerLevel.addFreshEntity(Entity)</code> succeeds. Required water is
  committed before that final insertion; if another mod rejects insertion afterward, the
- snapshot remains stored but the water is not rolled back. A released mob is marked as moved by
- the player, as from a vanilla mob bucket, so it does not despawn. A successful release plays
- the empty sound of the mob's own bucket at <code>pos</code>, or a generic release sound for a mob
- without one; a player's release reaches here through <code>useOn</code>, whose success vanilla
- counts as an item use.</div>
+ snapshot remains stored but the water is not rolled back. A released mob is marked as moved
+ by the player, as from a vanilla mob bucket, so it does not despawn. A successful release
+ plays the empty sound of the mob's own bucket at <code>pos</code>, or a generic release sound for
+ a mob without one; a player's release reaches here through <code>useOn</code>, whose success
+ vanilla counts as an item use.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd><code>true</code> only after the entity enters the world and the oldest snapshot is removed</dd>
+<dd><code>true</code> only after the entity enters the world and the oldest snapshot is
+     removed</dd>
 </dl>
 </section>
 </li>
@@ -501,9 +502,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Captures the target mob into the bucket with its full state, after the first capture accepting
- only the same entity type. The client reports predicted success; the server runs the authorized
- capture. A stack of empty buckets fills one.</div>
+<div class="block">Captures the target mob into the bucket with its full state, after the first capture
+ accepting only the same entity type. The client reports predicted success; the server runs
+ the authorized capture. A stack of empty buckets fills one.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>interactLivingEntity</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -536,10 +537,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Moves one mob between this bucket and a mob container in the other hand. With another Mob
  Bucket, this bucket gives its oldest mob when the other accepts it, and otherwise takes the
  other's oldest mob; either receiver applies the type and capacity rules of capture. A held
- water-based <code>MobBucketItem</code> empties its mob into this bucket and becomes a water bucket;
- a water bucket receives this bucket's oldest mob when that mob has a water-based mob bucket.
- Every direction changes only the two held stacks, so no world protection applies. A stack of
- empty Mob Buckets on the receiving side fills one.</div>
+ water-based <code>MobBucketItem</code> empties its mob into this bucket and becomes a water
+ bucket; a water bucket receives this bucket's oldest mob when that mob has a water-based mob
+ bucket. Every direction changes only the two held stacks, so no world protection applies. A
+ stack of empty Mob Buckets on the receiving side fills one.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>use</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -581,8 +582,8 @@ loadScripts(document, 'script');</script>
 <h3>useOn</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useOn</span><wbr><span class="parameters">(net.minecraft.world.item.context.UseOnContext&nbsp;context)</span></div>
 <div class="block">On a sneak-use against a block, releases the oldest stored mob into the space adjacent to the
- clicked face. A non-sneaking use or an empty bucket passes. Client-side play is prediction; the
- server authorizes the release and recreates the entity.</div>
+ clicked face. A non-sneaking use or an empty bucket passes. Client-side play is prediction;
+ the server authorizes the release and recreates the entity.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>useOn</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>

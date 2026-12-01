@@ -8,6 +8,7 @@ import com.github.crittscott.somebuckets.item.MBItem;
 import com.github.crittscott.somebuckets.item.SBItem;
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -19,11 +20,12 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
+
+import javax.annotation.Nullable;
 
 /**
  * The sole reader and writer of every bucket family's persistent state, kept in the stack's NBT.
@@ -76,8 +78,12 @@ public final class BucketState {
     public static final String ENTITY_TYPE = "EntityType";
     public static final String ENTITIES = "Entities";
     public static final String JUNK_ITEMS = "JunkItems";
-    /** Saved Junk and Trash Bucket entries that do not currently load, kept verbatim, oldest first. */
+
+    /**
+     * Saved Junk and Trash Bucket entries that do not currently load, kept verbatim, oldest first.
+     */
     public static final String JUNK_SET_ASIDE = "JunkSetAside";
+
     private static final String JUNK_LAYOUT_SEED = "JunkLayoutSeed";
 
     // Loader-neutral fluid payloads use the same field layout as Forge FluidStack compounds.
@@ -85,15 +91,21 @@ public final class BucketState {
     private static final String FLUID_AMOUNT = "Amount";
     private static final String FLUID_TAG = "Tag";
 
-    /** Most decoded junk lists kept for {@link #storedItemsView}; a few per held or rendered bucket. */
+    /**
+     * Most decoded junk lists kept for {@link #storedItemsView}; a few per held or rendered bucket.
+     */
     private static final int STORED_ITEMS_VIEW_CACHE_SIZE = 256;
+
     // Declared after its size. Weak keys compare by identity and let an entry go with its list.
-    private static final Cache<ListTag, List<ItemStack>> STORED_ITEMS_VIEWS = CacheBuilder.newBuilder()
-            .weakKeys().maximumSize(STORED_ITEMS_VIEW_CACHE_SIZE).build();
+    private static final Cache<ListTag, List<ItemStack>> STORED_ITEMS_VIEWS =
+            CacheBuilder.newBuilder().weakKeys().maximumSize(STORED_ITEMS_VIEW_CACHE_SIZE).build();
 
     private BucketState() {}
 
-    /** Returns the stored payload mode; missing or unrecognized state is treated as {@link Mode#NONE}. */
+    /**
+     * Returns the stored payload mode; missing or unrecognized state is treated as {@link
+     * Mode#NONE}.
+     */
     public static Mode getMode(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag == null ? Mode.NONE : Mode.fromNbt(tag.getString(MODE));
@@ -106,8 +118,9 @@ public final class BucketState {
     public static boolean isEmptyBucket(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return getMode(stack) == Mode.NONE
-                && (tag == null || tag.getList(JUNK_ITEMS, Tag.TAG_COMPOUND).isEmpty()
-                && tag.getList(JUNK_SET_ASIDE, Tag.TAG_COMPOUND).isEmpty());
+                && (tag == null
+                        || (tag.getList(JUNK_ITEMS, Tag.TAG_COMPOUND).isEmpty()
+                                && tag.getList(JUNK_SET_ASIDE, Tag.TAG_COMPOUND).isEmpty()));
     }
 
     private static void setMode(ItemStack stack, Mode mode) {
@@ -139,8 +152,10 @@ public final class BucketState {
         Fluid fluid = BuiltInRegistries.FLUID.get(id);
         int amount = fluidTag.getInt(FLUID_AMOUNT);
         if (fluid == Fluids.EMPTY || amount <= 0) return StoredFluid.EMPTY;
-        CompoundTag variant = fluidTag.contains(FLUID_TAG, Tag.TAG_COMPOUND)
-                ? fluidTag.getCompound(FLUID_TAG) : null;
+        CompoundTag variant =
+                fluidTag.contains(FLUID_TAG, Tag.TAG_COMPOUND)
+                        ? fluidTag.getCompound(FLUID_TAG)
+                        : null;
         return new StoredFluid(fluid, amount, variant);
     }
 
@@ -194,8 +209,8 @@ public final class BucketState {
     /**
      * Removes up to {@code requestedAmount} millibuckets from fluid or milk mode.
      *
-     * <p>Other modes and nonpositive requests return zero without mutation. Removing the final amount
-     * clears the mode-based payload while preserving unrelated and stored-item NBT.
+     * <p>Other modes and nonpositive requests return zero without mutation. Removing the final
+     * amount clears the mode-based payload while preserving unrelated and stored-item NBT.
      *
      * @return the amount actually removed, in millibuckets
      */
@@ -233,7 +248,8 @@ public final class BucketState {
      * Selects entity mode and appends one bucket-format entity snapshot. The supplied compound is
      * stored directly rather than copied. The caller has checked that the Mob Bucket has room.
      */
-    public static void addEntitySnapshot(ItemStack stack, String entityTypeId, CompoundTag bucketTag) {
+    public static void addEntitySnapshot(
+            ItemStack stack, String entityTypeId, CompoundTag bucketTag) {
         ListTag list = stack.getOrCreateTag().getList(ENTITIES, Tag.TAG_COMPOUND);
         clearBucket(stack);
         setMode(stack, Mode.ENTITY);
@@ -256,8 +272,8 @@ public final class BucketState {
     }
 
     /**
-     * Removes the first entity snapshot, if any. Removing the final snapshot also clears entity mode
-     * and its header.
+     * Removes the first entity snapshot, if any. Removing the final snapshot also clears entity
+     * mode and its header.
      */
     public static void removeFirstEntitySnapshot(ItemStack stack) {
         CompoundTag tag = stack.getTag();
@@ -297,10 +313,10 @@ public final class BucketState {
     }
 
     /**
-     * Returns stored junk contents, oldest first, decoded once per content change and shared by every
-     * caller: an immutable list whose stacks must never be modified. Set-aside entries are not
-     * included. Use it to read contents, for example on a tick or render path; use
-     * {@link #getStoredItems} to change them.
+     * Returns stored junk contents, oldest first, decoded once per content change and shared by
+     * every caller: an immutable list whose stacks must never be modified. Set-aside entries are
+     * not included. Use it to read contents, for example on a tick or render path; use {@link
+     * #getStoredItems} to change them.
      *
      * <p>The decoded list is cached by the identity of the stack's {@link #JUNK_ITEMS} list. This
      * is valid because every writer here replaces that list rather than editing it, and a copied or
@@ -343,9 +359,9 @@ public final class BucketState {
 
     /**
      * Replaces stored junk contents with the nonempty entries in {@code items}, keeping set-aside
-     * entries. If no entries remain, the stored-item list and layout seed are removed. Unrelated and
-     * mode-based NBT is preserved. The caller has checked that the entries are storable and fit the
-     * bucket. A new list always replaces the old one, which {@link #storedItemsView} relies on.
+     * entries. If no entries remain, the stored-item list and layout seed are removed. Unrelated
+     * and mode-based NBT is preserved. The caller has checked that the entries are storable and fit
+     * the bucket. A new list always replaces the old one, which {@link #storedItemsView} relies on.
      */
     public static void setStoredItems(ItemStack container, List<ItemStack> items) {
         ListTag out = new ListTag();
@@ -372,8 +388,9 @@ public final class BucketState {
 
     /** Replaces the junk-layout seed without changing stored items. */
     public static void rerollJunkLayout(ItemStack container) {
-        container.getOrCreateTag().putLong(JUNK_LAYOUT_SEED,
-                ThreadLocalRandom.current().nextLong());
+        container
+                .getOrCreateTag()
+                .putLong(JUNK_LAYOUT_SEED, ThreadLocalRandom.current().nextLong());
     }
 
     /**
@@ -391,25 +408,30 @@ public final class BucketState {
 
     /**
      * Admits the NBT of a {@code item} stack as it is loaded from saved data. Junk entries that do
-     * not load move to {@link #JUNK_SET_ASIDE}, logged once as they move; set-aside entries that load
-     * again return, oldest first, while the bucket has room; entries beyond capacity are set aside
-     * rather than lost. Malformed mode-based state is logged with its full payload and removed.
-     * Unresolved fluid and entity ids are left in place, so removing another mod does not destroy
-     * them. Mutates {@code tag} in place.
+     * not load move to {@link #JUNK_SET_ASIDE}, logged once as they move; set-aside entries that
+     * load again return, oldest first, while the bucket has room; entries beyond capacity are set
+     * aside rather than lost. Malformed mode-based state is logged with its full payload and
+     * removed. Unresolved fluid and entity ids are left in place, so removing another mod does not
+     * destroy them. Mutates {@code tag} in place.
      */
     public static void admitLoadedTag(Item item, CompoundTag tag) {
         Optional<String> contentError = contentError(item, tag);
         if (contentError.isPresent()) {
-            SomeBuckets.LOGGER.warn("Removing malformed {} state ({}): {}",
-                    BuiltInRegistries.ITEM.getKey(item), contentError.get(), tag);
+            SomeBuckets.LOGGER.warn(
+                    "Removing malformed {} state ({}): {}",
+                    BuiltInRegistries.ITEM.getKey(item),
+                    contentError.get(),
+                    tag);
             clearContent(tag);
         }
 
         boolean hasJunk = tag.contains(JUNK_ITEMS) || tag.contains(JUNK_SET_ASIDE);
         if (!hasJunk) return;
         if (!(item instanceof JBItem bucket)) {
-            SomeBuckets.LOGGER.warn("Removing stored items from incompatible item {}: {}",
-                    BuiltInRegistries.ITEM.getKey(item), tag);
+            SomeBuckets.LOGGER.warn(
+                    "Removing stored items from incompatible item {}: {}",
+                    BuiltInRegistries.ITEM.getKey(item),
+                    tag);
             tag.remove(JUNK_ITEMS);
             tag.remove(JUNK_SET_ASIDE);
             tag.remove(JUNK_LAYOUT_SEED);
@@ -425,8 +447,10 @@ public final class BucketState {
             if (kept.size() < bucket.getCapacity() && loadsAsStorable(entry)) {
                 kept.add(entry);
             } else {
-                SomeBuckets.LOGGER.warn("Setting aside {} entry that cannot be stored: {}",
-                        BuiltInRegistries.ITEM.getKey(item), entry);
+                SomeBuckets.LOGGER.warn(
+                        "Setting aside {} entry that cannot be stored: {}",
+                        BuiltInRegistries.ITEM.getKey(item),
+                        entry);
                 aside.add(entry);
             }
         }
@@ -441,7 +465,8 @@ public final class BucketState {
             }
         }
         if (restored) {
-            SomeBuckets.LOGGER.info("Restored set-aside {} entries that load again",
+            SomeBuckets.LOGGER.info(
+                    "Restored set-aside {} entries that load again",
                     BuiltInRegistries.ITEM.getKey(item));
         }
 
@@ -472,23 +497,35 @@ public final class BucketState {
     private static Optional<String> contentError(Item item, CompoundTag tag) {
         Mode mode = Mode.fromNbt(tag.getString(MODE));
         if (mode == Mode.NONE) {
-            boolean stray = tag.contains(MODE) || tag.contains(AMOUNT) || tag.contains(FLUID_STACK)
-                    || tag.contains(POWDER_UNITS) || tag.contains(ENTITY_TYPE) || tag.contains(ENTITIES);
+            boolean stray =
+                    tag.contains(MODE)
+                            || tag.contains(AMOUNT)
+                            || tag.contains(FLUID_STACK)
+                            || tag.contains(POWDER_UNITS)
+                            || tag.contains(ENTITY_TYPE)
+                            || tag.contains(ENTITIES);
             return stray ? Optional.of("content without a recognized mode") : Optional.empty();
         }
         return switch (mode) {
             case FLUID -> {
                 CompoundTag fluid = tag.getCompound(FLUID_STACK);
-                yield fluid.getInt(FLUID_AMOUNT) <= 0 ? Optional.of("fluid mode without fluid")
+                yield fluid.getInt(FLUID_AMOUNT) <= 0
+                        ? Optional.of("fluid mode without fluid")
                         : fluidError(item, fluid.getInt(FLUID_AMOUNT));
             }
-            case MILK -> tag.getInt(AMOUNT) <= 0 ? Optional.of("milk mode without milk")
-                    : milkError(item, tag.getInt(AMOUNT));
-            case POWDER_SNOW -> tag.getInt(POWDER_UNITS) <= 0 ? Optional.of("powder-snow mode without powder")
-                    : powderError(item, tag.getInt(POWDER_UNITS));
+            case MILK ->
+                    tag.getInt(AMOUNT) <= 0
+                            ? Optional.of("milk mode without milk")
+                            : milkError(item, tag.getInt(AMOUNT));
+            case POWDER_SNOW ->
+                    tag.getInt(POWDER_UNITS) <= 0
+                            ? Optional.of("powder-snow mode without powder")
+                            : powderError(item, tag.getInt(POWDER_UNITS));
             case ENTITY -> {
                 int count = tag.getList(ENTITIES, Tag.TAG_COMPOUND).size();
-                yield count == 0 ? Optional.of("entity mode without entities") : entitiesError(item, count);
+                yield count == 0
+                        ? Optional.of("entity mode without entities")
+                        : entitiesError(item, count);
             }
             case NONE -> Optional.empty();
         };
@@ -497,11 +534,13 @@ public final class BucketState {
     private static Optional<String> fluidError(Item item, int amount) {
         if (item instanceof BBItem bucket) {
             return amount > bucket.getCapacityMb()
-                    ? Optional.of("fluid amount exceeds the bucket capacity") : Optional.empty();
+                    ? Optional.of("fluid amount exceeds the bucket capacity")
+                    : Optional.empty();
         }
         if (item instanceof SBItem) {
             return amount != FluidBucketItem.BUCKET_VOLUME_MB
-                    ? Optional.of("Source Bucket fluid amount is not exactly one bucket") : Optional.empty();
+                    ? Optional.of("Source Bucket fluid amount is not exactly one bucket")
+                    : Optional.empty();
         }
         return Optional.of("fluid on an incompatible item");
     }
@@ -509,25 +548,30 @@ public final class BucketState {
     private static Optional<String> milkError(Item item, int amount) {
         if (item instanceof BBItem bucket) {
             return amount > bucket.getCapacityMb()
-                    ? Optional.of("milk amount exceeds the bucket capacity") : Optional.empty();
+                    ? Optional.of("milk amount exceeds the bucket capacity")
+                    : Optional.empty();
         }
         if (item instanceof SBItem) {
             return amount != FluidBucketItem.BUCKET_VOLUME_MB
-                    ? Optional.of("Source Bucket milk amount is not exactly one bucket") : Optional.empty();
+                    ? Optional.of("Source Bucket milk amount is not exactly one bucket")
+                    : Optional.empty();
         }
         return Optional.of("milk on an incompatible item");
     }
 
     private static Optional<String> powderError(Item item, int units) {
-        if (!(item instanceof BBItem bucket)) return Optional.of("powder snow on an incompatible item");
+        if (!(item instanceof BBItem bucket))
+            return Optional.of("powder snow on an incompatible item");
         return units > bucket.getCapacityUnits()
-                ? Optional.of("powder-snow amount exceeds the bucket capacity") : Optional.empty();
+                ? Optional.of("powder-snow amount exceeds the bucket capacity")
+                : Optional.empty();
     }
 
     private static Optional<String> entitiesError(Item item, int count) {
         if (!(item instanceof MBItem)) return Optional.of("captured mobs on an incompatible item");
         return count > MBItem.MAX_MOBS
-                ? Optional.of("captured-mob count exceeds the bucket capacity") : Optional.empty();
+                ? Optional.of("captured-mob count exceeds the bucket capacity")
+                : Optional.empty();
     }
 
     private static void clearContent(CompoundTag tag) {

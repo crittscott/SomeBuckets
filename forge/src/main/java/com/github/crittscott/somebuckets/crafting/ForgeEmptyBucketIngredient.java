@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.util.BucketState;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
+
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -16,16 +17,17 @@ import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.common.crafting.IIngredientSerializer;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Stream;
 
+import javax.annotation.Nullable;
+
 /**
  * Matches one of this mod's buckets only while it is empty.
- * <p>
- * A bucket holding content returns itself as a crafting remainder, so a recipe that consumes a bucket as
- * material must reject filled ones or the ingredient would survive the craft.
+ *
+ * <p>A bucket holding content returns itself as a crafting remainder, so a recipe that consumes a
+ * bucket as material must reject filled ones or the ingredient would survive the craft.
  */
 public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
     private final Item item;
@@ -40,7 +42,10 @@ public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
         return input != null && input.is(this.item) && BucketState.isEmptyBucket(input);
     }
 
-    /** NBT-sensitive, so the recipe system must call {@link #test} rather than match by item id alone. */
+    /**
+     * NBT-sensitive, so the recipe system must call {@link #test} rather than match by item id
+     * alone.
+     */
     @Override
     public boolean isSimple() {
         return false;
@@ -56,10 +61,14 @@ public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
         return toJson(this.item);
     }
 
+    // readItem rejects unknown ids, so every ingredient retains its registered item and key.
+    @SuppressWarnings("NullAway")
     private static JsonObject toJson(Item item) {
         JsonObject json = new JsonObject();
         json.addProperty("type", BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID.toString());
-        json.addProperty(BucketDefinitions.INGREDIENT_ITEM_KEY, ForgeRegistries.ITEMS.getKey(item).toString());
+        json.addProperty(
+                BucketDefinitions.INGREDIENT_ITEM_KEY,
+                ForgeRegistries.ITEMS.getKey(item).toString());
         return json;
     }
 
@@ -75,15 +84,22 @@ public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
         }
     }
 
-    public static final class Serializer implements IIngredientSerializer<ForgeEmptyBucketIngredient> {
+    public static final class Serializer
+            implements IIngredientSerializer<ForgeEmptyBucketIngredient> {
         public static final Serializer INSTANCE = new Serializer();
 
         private Serializer() {}
 
         @Override
+        // Forge marks the 1.20.1 ResourceLocation constructor for future porting; this parser
+        // targets 1.20.1.
+        @SuppressWarnings("removal")
         public ForgeEmptyBucketIngredient parse(JsonObject json) {
-            return new ForgeEmptyBucketIngredient(readItem(
-                    new ResourceLocation(GsonHelper.getAsString(json, BucketDefinitions.INGREDIENT_ITEM_KEY))));
+            return new ForgeEmptyBucketIngredient(
+                    readItem(
+                            new ResourceLocation(
+                                    GsonHelper.getAsString(
+                                            json, BucketDefinitions.INGREDIENT_ITEM_KEY))));
         }
 
         @Override

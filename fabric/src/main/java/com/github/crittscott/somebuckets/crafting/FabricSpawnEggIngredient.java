@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.crafting;
 
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.google.gson.JsonObject;
+
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,21 +17,54 @@ import java.util.List;
 public final class FabricSpawnEggIngredient implements CustomIngredient {
     public static final Serializer SERIALIZER = new Serializer();
 
-    @Override public boolean test(ItemStack stack) { return stack.getItem() instanceof SpawnEggItem; }
-    @Override public List<ItemStack> getMatchingStacks() {
-        return BuiltInRegistries.ITEM.stream().filter(SpawnEggItem.class::isInstance)
-                .map(ItemStack::new).toList();
+    @Override
+    public boolean test(ItemStack stack) {
+        return stack.getItem() instanceof SpawnEggItem;
     }
-    @Override public boolean requiresTesting() { return false; }
-    @Override public CustomIngredientSerializer<?> getSerializer() { return SERIALIZER; }
 
-    public static void register() { CustomIngredientSerializer.register(SERIALIZER); }
+    @Override
+    public List<ItemStack> getMatchingStacks() {
+        return BuiltInRegistries.ITEM.stream()
+                .filter(SpawnEggItem.class::isInstance)
+                .map(ItemStack::new)
+                .toList();
+    }
 
-    public static final class Serializer implements CustomIngredientSerializer<FabricSpawnEggIngredient> {
-        @Override public ResourceLocation getIdentifier() { return BucketDefinitions.SPAWN_EGG_INGREDIENT_ID; }
-        @Override public FabricSpawnEggIngredient read(JsonObject json) { return new FabricSpawnEggIngredient(); }
-        @Override public void write(JsonObject json, FabricSpawnEggIngredient ingredient) {}
-        @Override public FabricSpawnEggIngredient read(FriendlyByteBuf buf) { return new FabricSpawnEggIngredient(); }
-        @Override public void write(FriendlyByteBuf buf, FabricSpawnEggIngredient ingredient) {}
+    @Override
+    public boolean requiresTesting() {
+        return false;
+    }
+
+    @Override
+    public CustomIngredientSerializer<?> getSerializer() {
+        return SERIALIZER;
+    }
+
+    public static void register() {
+        CustomIngredientSerializer.register(SERIALIZER);
+    }
+
+    public static final class Serializer
+            implements CustomIngredientSerializer<FabricSpawnEggIngredient> {
+        @Override
+        public ResourceLocation getIdentifier() {
+            return BucketDefinitions.SPAWN_EGG_INGREDIENT_ID;
+        }
+
+        @Override
+        public FabricSpawnEggIngredient read(JsonObject json) {
+            return new FabricSpawnEggIngredient();
+        }
+
+        @Override
+        public void write(JsonObject json, FabricSpawnEggIngredient ingredient) {}
+
+        @Override
+        public FabricSpawnEggIngredient read(FriendlyByteBuf buf) {
+            return new FabricSpawnEggIngredient();
+        }
+
+        @Override
+        public void write(FriendlyByteBuf buf, FabricSpawnEggIngredient ingredient) {}
     }
 }

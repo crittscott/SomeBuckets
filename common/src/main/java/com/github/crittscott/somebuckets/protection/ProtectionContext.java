@@ -9,9 +9,10 @@ import javax.annotation.Nullable;
  * Identity attached to an authorized mutation.
  *
  * <p>The {@link #actor()} is the entity presented to vanilla permission checks, loader events, and
- * native world operations: the real player, or the stable automation player a dispenser acts as. The
- * {@link #player()} is the real user who earns statistics and criteria and receives direct feedback;
- * it is {@code null} for every automation context, so an automation player never collects them.
+ * native world operations: the real player, or the stable automation player a dispenser acts as.
+ * The {@link #player()} is the real user who earns statistics and criteria and receives direct
+ * feedback; it is {@code null} for every automation context, so an automation player never collects
+ * them.
  *
  * <p>A player context has a hand. A dispenser context has the automation player as its actor and no
  * hand. Callers should use the factories rather than constructing contexts directly.

@@ -1,10 +1,11 @@
 package com.github.crittscott.somebuckets.client;
 
-import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
+import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -33,12 +34,13 @@ import net.minecraftforge.client.model.geometry.IGeometryLoader;
 import net.minecraftforge.client.model.geometry.IUnbakedGeometry;
 import net.minecraftforge.fluids.FluidStack;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+
+import javax.annotation.Nullable;
 
 /**
  * A fluid container item model that colors its fluid layer from the held stack rather than from the
@@ -65,10 +67,15 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
     }
 
     @Override
-    public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
-                           Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState,
-                           ItemOverrides overrides, ResourceLocation modelLocation) {
-        BakedModel baked = delegate.bake(context, baker, spriteGetter, modelState, overrides, modelLocation);
+    public BakedModel bake(
+            IGeometryBakingContext context,
+            ModelBaker baker,
+            Function<Material, TextureAtlasSprite> spriteGetter,
+            ModelState modelState,
+            ItemOverrides overrides,
+            ResourceLocation modelLocation) {
+        BakedModel baked =
+                delegate.bake(context, baker, spriteGetter, modelState, overrides, modelLocation);
         return new OverrideSwap(baked, new StackTintOverrides(baked.getOverrides()));
     }
 
@@ -79,7 +86,8 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
         private Loader() {}
 
         @Override
-        public ForgeFluidContainerModel read(JsonObject modelContents, JsonDeserializationContext context) {
+        public ForgeFluidContainerModel read(
+                JsonObject modelContents, JsonDeserializationContext context) {
             JsonObject delegateContents = modelContents.deepCopy();
             // The stack tint is applied per resolved model below, so the stack-independent tint
             // must not also be baked into the quads.
@@ -121,18 +129,25 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
 
         @Nullable
         @Override
-        public BakedModel resolve(BakedModel model, ItemStack stack, @Nullable ClientLevel level,
-                                  @Nullable LivingEntity entity, int seed) {
+        public BakedModel resolve(
+                BakedModel model,
+                ItemStack stack,
+                @Nullable ClientLevel level,
+                @Nullable LivingEntity entity,
+                int seed) {
             BakedModel resolved = nested.resolve(model, stack, level, entity, seed);
             if (resolved == null) return null;
 
             // Read through the item's own drain rule, which is what the fluid capability reports,
             // rather than FluidUtil.getFluidContained, which copies the stack on every resolve.
-            FluidStack contents = ForgeFluidStacks.of(
-                    ((FluidBucketItem) stack.getItem()).extractable(stack, Integer.MAX_VALUE));
+            FluidStack contents =
+                    ForgeFluidStacks.of(
+                            ((FluidBucketItem) stack.getItem())
+                                    .extractable(stack, Integer.MAX_VALUE));
             if (contents.isEmpty()) return resolved;
 
-            IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(contents.getFluid());
+            IClientFluidTypeExtensions extensions =
+                    IClientFluidTypeExtensions.of(contents.getFluid());
             ResourceLocation stillTexture = extensions.getStillTexture(contents);
             if (stillTexture == null) return resolved;
 
@@ -140,7 +155,8 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
             if (tint == 0xFFFFFF) return resolved;
 
             if (models.size() >= CACHE_LIMIT) models.clear();
-            return models.computeIfAbsent(new TintKey(resolved, stillTexture, tint),
+            return models.computeIfAbsent(
+                    new TintKey(resolved, stillTexture, tint),
                     key -> new TintedFluidLayer(key.model(), key.stillTexture(), key.tint()));
         }
     }
@@ -148,7 +164,8 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
     private record TintKey(BakedModel model, ResourceLocation stillTexture, int tint) {}
 
     // Keep nullable render inputs and the two quad overloads distinct in the cache.
-    private record QuadKey(@Nullable Direction side, @Nullable RenderType renderType, boolean withModelData) {}
+    private record QuadKey(
+            @Nullable Direction side, @Nullable RenderType renderType, boolean withModelData) {}
 
     /*
      * Multiply only quads drawn with the still texture. Wrap every render pass and cache its
@@ -160,7 +177,8 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
         private final Map<QuadKey, List<BakedQuad>> quads = new ConcurrentHashMap<>();
         private final Map<Boolean, List<BakedModel>> passes = new ConcurrentHashMap<>();
 
-        private TintedFluidLayer(BakedModel originalModel, ResourceLocation stillTexture, int tint) {
+        private TintedFluidLayer(
+                BakedModel originalModel, ResourceLocation stillTexture, int tint) {
             super(originalModel);
             this.stillTexture = stillTexture;
             this.tint = tint;
@@ -168,8 +186,8 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
 
         // Apply the delegate's transform but retain this wrapper for subsequent passes and quads.
         @Override
-        public BakedModel applyTransform(ItemDisplayContext context, PoseStack poseStack,
-                                         boolean leftHand) {
+        public BakedModel applyTransform(
+                ItemDisplayContext context, PoseStack poseStack, boolean leftHand) {
             originalModel.applyTransform(context, poseStack, leftHand);
             return this;
         }
@@ -177,31 +195,48 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
         // The delegate's pass list depends only on fabulous, so only that keys the cache.
         @Override
         public List<BakedModel> getRenderPasses(ItemStack stack, boolean fabulous) {
-            return passes.computeIfAbsent(fabulous, key -> {
-                List<BakedModel> original = originalModel.getRenderPasses(stack, key);
-                List<BakedModel> wrapped = new ArrayList<>(original.size());
-                for (BakedModel pass : original) {
-                    // A model that reports itself as its only pass becomes this wrapper, which
-                    // already delegates its quads.
-                    wrapped.add(pass == originalModel ? this : new TintedFluidLayer(pass, stillTexture, tint));
-                }
-                return List.copyOf(wrapped);
-            });
+            return passes.computeIfAbsent(
+                    fabulous,
+                    key -> {
+                        List<BakedModel> original = originalModel.getRenderPasses(stack, key);
+                        List<BakedModel> wrapped = new ArrayList<>(original.size());
+                        for (BakedModel pass : original) {
+                            // A model that reports itself as its only pass becomes this wrapper,
+                            // which already delegates its quads.
+                            wrapped.add(
+                                    pass == originalModel
+                                            ? this
+                                            : new TintedFluidLayer(pass, stillTexture, tint));
+                        }
+                        return List.copyOf(wrapped);
+                    });
         }
 
         // Item rendering uses this overload; state and random do not vary item geometry.
         @Override
-        public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side,
-                                        RandomSource rand) {
-            return quads.computeIfAbsent(new QuadKey(side, null, false),
+        // This 1.20.1 BakedModel override delegates the vanilla item-quad path; it is still
+        // required by that model interface.
+        @SuppressWarnings("deprecation")
+        public List<BakedQuad> getQuads(
+                @Nullable BlockState state, @Nullable Direction side, RandomSource rand) {
+            return quads.computeIfAbsent(
+                    new QuadKey(side, null, false),
                     key -> recolor(originalModel.getQuads(state, key.side(), rand)));
         }
 
         @Override
-        public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side,
-                                        RandomSource rand, ModelData data, @Nullable RenderType renderType) {
-            return quads.computeIfAbsent(new QuadKey(side, renderType, true),
-                    key -> recolor(originalModel.getQuads(state, key.side(), rand, data, key.renderType())));
+        public List<BakedQuad> getQuads(
+                @Nullable BlockState state,
+                @Nullable Direction side,
+                RandomSource rand,
+                ModelData data,
+                @Nullable RenderType renderType) {
+            return quads.computeIfAbsent(
+                    new QuadKey(side, renderType, true),
+                    key ->
+                            recolor(
+                                    originalModel.getQuads(
+                                            state, key.side(), rand, data, key.renderType())));
         }
 
         @Override
@@ -221,7 +256,13 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
                     int index = vertex + IQuadTransformer.COLOR;
                     vertices[index] = multiply(vertices[index], tint);
                 }
-                out.add(new BakedQuad(vertices, -1, quad.getDirection(), quad.getSprite(), quad.isShade()));
+                out.add(
+                        new BakedQuad(
+                                vertices,
+                                -1,
+                                quad.getDirection(),
+                                quad.getSprite(),
+                                quad.isShade()));
             }
             return List.copyOf(out);
         }

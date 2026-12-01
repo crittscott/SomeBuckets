@@ -22,4 +22,8 @@ Fabric compiles against optional Architectury API and Common Protection API from
 
 ## Access rules and GameTests
 
-The owner runs all builds and validation. No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+
+## Forge development module
+
+Forge development runs group common's main source set with the loader in the same Loom main mod. common is removed from developmentForge's inherited configurations while remaining on the compile classpath and in the production Shadow transform. Some Buckets shares package names between common and Forge, so loading them as separate development modules fails module resolution. Forge also declares Fabric Loader compile-only for the environment annotations on shared client classes; it bundles no Fabric runtime.

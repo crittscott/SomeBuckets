@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.gametest.SharedGameTestSupport.ProtectionEvent;
 import com.github.crittscott.somebuckets.gametest.SharedGameTestSupport.RefusalScope;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -27,17 +28,20 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void handled_block_interaction_denies_dispenser_cauldron_fill(GameTestHelper helper) {
+    public static void handled_block_interaction_denies_dispenser_cauldron_fill(
+            GameTestHelper helper) {
         ProtectionScenarios.handled_block_interaction_denies_dispenser_cauldron_fill(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void unhandled_block_interaction_lets_dispenser_fill_cauldron(GameTestHelper helper) {
+    public static void unhandled_block_interaction_lets_dispenser_fill_cauldron(
+            GameTestHelper helper) {
         ProtectionScenarios.unhandled_block_interaction_lets_dispenser_fill_cauldron(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void adventure_player_without_placement_permission_cannot_collect(GameTestHelper helper) {
+    public static void adventure_player_without_placement_permission_cannot_collect(
+            GameTestHelper helper) {
         ProtectionScenarios.adventure_player_without_placement_permission_cannot_collect(helper);
     }
 
@@ -75,11 +79,12 @@ public final class ProtectionGameTests {
      * Forge only: Fabric has no placement recording around {@code useOn}. A Source Bucket using a
      * cauldron is block use, which the click event already authorized, not building. In game: in a
      * claim that allows using blocks but forbids building, right-click a full water cauldron with a
-     * stack of empty Source Buckets: one bucket is assigned and the cauldron empties; no extra bucket
-     * appears.
+     * stack of empty Source Buckets: one bucket is assigned and the cauldron empties; no extra
+     * bucket appears.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void source_bucket_stack_on_cauldron_is_block_use_not_placement(GameTestHelper helper) {
+    public static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
+            GameTestHelper helper) {
         useSourceStackOnFullCauldron(helper, ProtectionEvent.PLACE, true);
     }
 
@@ -98,24 +103,36 @@ public final class ProtectionGameTests {
      * Drives a server player's real right-click on a full water cauldron with four empty Source
      * Buckets while the protection listener refuses one event kind at the cauldron.
      */
-    private static void useSourceStackOnFullCauldron(GameTestHelper helper, ProtectionEvent refused,
-                                                     boolean expectAssigned) {
+    private static void useSourceStackOnFullCauldron(
+            GameTestHelper helper, ProtectionEvent refused, boolean expectAssigned) {
         BlockPos cauldron = new BlockPos(4, 2, 4);
-        helper.setBlock(cauldron, Blocks.WATER_CAULDRON.defaultBlockState()
-                .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
+        helper.setBlock(
+                cauldron,
+                Blocks.WATER_CAULDRON
+                        .defaultBlockState()
+                        .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
         ServerPlayer player = GameTestSupport.serverPlayer(helper, cauldron.north(2));
         player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.source().copyWithCount(4));
         BlockPos absolute = helper.absolutePos(cauldron);
 
-        try (RefusalScope ignored = GameTestSupport.refuseProtection((event, actor, pos) ->
-                event == refused && actor == player && absolute.equals(pos))) {
-            player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(),
-                    InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, cauldron, Direction.UP));
+        try (RefusalScope ignored =
+                GameTestSupport.refuseProtection((event, actor, pos) ->
+                        event == refused && actor == player && absolute.equals(pos))) {
+            player.gameMode.useItemOn(
+                    player,
+                    helper.getLevel(),
+                    player.getMainHandItem(),
+                    InteractionHand.MAIN_HAND,
+                    GameTestSupport.hit(helper, cauldron, Direction.UP));
         }
 
         ItemStack held = player.getMainHandItem();
-        GameTestSupport.check(held.getCount() == (expectAssigned ? 3 : 4),
-                "Expected " + (expectAssigned ? 3 : 4) + " empty Source Buckets in hand, got " + held.getCount());
+        GameTestSupport.check(
+                held.getCount() == (expectAssigned ? 3 : 4),
+                "Expected "
+                        + (expectAssigned ? 3 : 4)
+                        + " empty Source Buckets in hand, got "
+                        + held.getCount());
         GameTestSupport.assertEmpty(held);
         int assigned = 0;
         for (ItemStack stack : player.getInventory().items) {
@@ -123,9 +140,14 @@ public final class ProtectionGameTests {
                 assigned += stack.getCount();
             }
         }
-        GameTestSupport.check(assigned == (expectAssigned ? 1 : 0),
-                "Expected " + (expectAssigned ? 1 : 0) + " assigned Source Buckets, found " + assigned);
-        GameTestSupport.assertBlock(helper, cauldron, expectAssigned ? Blocks.CAULDRON : Blocks.WATER_CAULDRON);
+        GameTestSupport.check(
+                assigned == (expectAssigned ? 1 : 0),
+                "Expected "
+                        + (expectAssigned ? 1 : 0)
+                        + " assigned Source Buckets, found "
+                        + assigned);
+        GameTestSupport.assertBlock(
+                helper, cauldron, expectAssigned ? Blocks.CAULDRON : Blocks.WATER_CAULDRON);
         helper.succeed();
     }
 }

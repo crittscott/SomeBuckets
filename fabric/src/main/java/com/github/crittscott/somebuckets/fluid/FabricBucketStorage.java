@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.register.FabricItems;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -12,6 +13,7 @@ import net.fabricmc.fabric.api.transfer.v1.storage.StoragePreconditions;
 import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -28,14 +30,19 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
         this.item = item;
     }
 
-    /** Registers the Big, Huge, and Source Bucket item-storage providers with Fabric Transfer API. */
+    /**
+     * Registers the Big, Huge, and Source Bucket item-storage providers with Fabric Transfer API.
+     */
     public static void register() {
         FluidStorage.ITEM.registerForItems(
-                (stack, context) -> of(context, FabricItems.BIG_BUCKET_8), FabricItems.BIG_BUCKET_8);
+                (stack, context) -> of(context, FabricItems.BIG_BUCKET_8),
+                FabricItems.BIG_BUCKET_8);
         FluidStorage.ITEM.registerForItems(
-                (stack, context) -> of(context, FabricItems.BIG_BUCKET_64), FabricItems.BIG_BUCKET_64);
+                (stack, context) -> of(context, FabricItems.BIG_BUCKET_64),
+                FabricItems.BIG_BUCKET_64);
         FluidStorage.ITEM.registerForItems(
-                (stack, context) -> of(context, FabricItems.SOURCE_BUCKET), FabricItems.SOURCE_BUCKET);
+                (stack, context) -> of(context, FabricItems.SOURCE_BUCKET),
+                FabricItems.SOURCE_BUCKET);
     }
 
     /** A transaction participant over the stack exposed by a context. */
@@ -43,7 +50,9 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
         return new FabricBucketStorage(new ContextBackend(context), item);
     }
 
-    /** A transaction participant over the exact stack used by a block interaction, edited in place. */
+    /**
+     * A transaction participant over the exact stack used by a block interaction, edited in place.
+     */
     public static FabricBucketStorage of(ItemStack stack) {
         return new FabricBucketStorage(new StackBackend(stack), (FluidBucketItem) stack.getItem());
     }
@@ -51,7 +60,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
     private StoredFluid stored() {
         ItemStack stack = backend.stack();
         return BucketState.getMode(stack) == BucketState.Mode.FLUID
-                ? BucketState.getStoredFluid(stack) : StoredFluid.EMPTY;
+                ? BucketState.getStoredFluid(stack)
+                : StoredFluid.EMPTY;
     }
 
     private FluidVariant variant() {
@@ -86,21 +96,40 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
 
         ItemStack updated = current.copy();
         item.extract(updated, yielded.amount());
-        return commit(current, updated, transaction) ? FabricFluidVariants.droplets(yielded.amount()) : 0;
+        return commit(current, updated, transaction)
+                ? FabricFluidVariants.droplets(yielded.amount())
+                : 0;
     }
 
-    @Override public boolean isResourceBlank() { return variant().isBlank(); }
-    @Override public FluidVariant getResource() { return variant(); }
-    @Override public long getAmount() { return FabricFluidVariants.droplets(stored().amount()); }
-    @Override public long getCapacity() { return FabricFluidVariants.droplets(item.getCapacityMb()); }
+    @Override
+    public boolean isResourceBlank() {
+        return variant().isBlank();
+    }
+
+    @Override
+    public FluidVariant getResource() {
+        return variant();
+    }
+
+    @Override
+    public long getAmount() {
+        return FabricFluidVariants.droplets(stored().amount());
+    }
+
+    @Override
+    public long getCapacity() {
+        return FabricFluidVariants.droplets(item.getCapacityMb());
+    }
 
     /* Writes the updated stack back, skipping the write when the rules left the state unchanged. */
     private boolean commit(ItemStack current, ItemStack updated, TransactionContext transaction) {
-        return ItemStack.isSameItemSameTags(current, updated) || backend.replace(updated, transaction);
+        return ItemStack.isSameItemSameTags(current, updated)
+                || backend.replace(updated, transaction);
     }
 
     private interface Backend {
         ItemStack stack();
+
         boolean replace(ItemStack updated, TransactionContext transaction);
     }
 
@@ -117,7 +146,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
     }
 
     /* Snapshots raw stack state so it can participate beside block storage in one transaction. */
-    private static final class StackBackend extends SnapshotParticipant<ItemStack> implements Backend {
+    private static final class StackBackend extends SnapshotParticipant<ItemStack>
+            implements Backend {
         private final ItemStack stack;
 
         private StackBackend(ItemStack stack) {
@@ -148,7 +178,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
 
         private static void copyState(ItemStack source, ItemStack target) {
             target.setCount(source.getCount());
-            target.setTag(source.hasTag() ? source.getTag().copy() : null);
+            CompoundTag tag = source.getTag();
+            target.setTag(tag == null || tag.isEmpty() ? null : tag.copy());
         }
     }
 }

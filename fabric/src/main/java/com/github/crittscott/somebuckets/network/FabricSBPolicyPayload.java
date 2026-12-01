@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.network;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.config.SBPolicy;
+
 import net.fabricmc.fabric.api.networking.v1.FabricPacket;
 import net.fabricmc.fabric.api.networking.v1.PacketByteBufs;
 import net.fabricmc.fabric.api.networking.v1.PacketType;
@@ -20,12 +21,16 @@ import java.util.List;
  * ids and the synthetic milk permission, plus its server-side delivery. Decoding is bounded and
  * rejects an oversized list. The client receiver lives in client code.
  */
-public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean milkAllowed) implements FabricPacket {
+public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean milkAllowed)
+        implements FabricPacket {
     /** Network channel id. */
-    public static final ResourceLocation CHANNEL = new ResourceLocation(SomeBuckets.MODID, "source_bucket_policy");
+    public static final ResourceLocation CHANNEL =
+            new ResourceLocation(SomeBuckets.MODID, "source_bucket_policy");
+
     /** Typed packet registration, decoding through {@link #read}. */
     public static final PacketType<FabricSBPolicyPayload> TYPE =
             PacketType.create(CHANNEL, FabricSBPolicyPayload::read);
+
     private static final int MAX_FLUID_IDS = 4_096;
 
     public FabricSBPolicyPayload {
@@ -77,8 +82,8 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
 
     /** Sends the current policy to each joining player. */
     public static void registerServer() {
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
-                ServerPlayNetworking.send(handler.player, current()));
+        ServerPlayConnectionEvents.JOIN.register(
+                (handler, sender, server) -> ServerPlayNetworking.send(handler.player, current()));
     }
 
     /** Writes this snapshot to {@code buf}. */

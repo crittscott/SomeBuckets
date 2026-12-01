@@ -35,12 +35,15 @@ final class SBScenarios {
         baby.setAge(-24000);
 
         player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.source());
-        InteractionResult adultResult = GameTestSupport.interactWithEntity(player, adult, InteractionHand.MAIN_HAND);
+        InteractionResult adultResult =
+                GameTestSupport.interactWithEntity(player, adult, InteractionHand.MAIN_HAND);
         ItemStack milked = player.getMainHandItem();
         player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.source());
-        InteractionResult babyResult = GameTestSupport.interactWithEntity(player, baby, InteractionHand.MAIN_HAND);
+        InteractionResult babyResult =
+                GameTestSupport.interactWithEntity(player, baby, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(adultResult.consumesAction(), "Adult cow did not assign Source Bucket milk");
+        GameTestSupport.check(
+                adultResult.consumesAction(), "Adult cow did not assign Source Bucket milk");
         GameTestSupport.check(!babyResult.consumesAction(), "Baby cow assigned Source Bucket milk");
         GameTestSupport.assertMilk(milked, 1000);
         GameTestSupport.assertEmpty(player.getMainHandItem());
@@ -48,10 +51,11 @@ final class SBScenarios {
     }
 
     /**
-     * In game: hold a water Source Bucket and right-click the top of a stone block; water appears on
-     * the stone and the bucket stays assigned to water.
+     * In game: hold a water Source Bucket and right-click the top of a stone block; water appears
+     * on the stone and the bucket stays assigned to water.
      */
-    static void assigned_source_normal_right_click_places_without_consumption(GameTestHelper helper) {
+    static void assigned_source_normal_right_click_places_without_consumption(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
         ItemStack before = bucket.copy();
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above(2));
@@ -61,17 +65,20 @@ final class SBScenarios {
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(result.consumesAction(), "Source Bucket placement did not succeed");
-        GameTestSupport.assertSameStack(before, player.getMainHandItem(),
+        GameTestSupport.assertSameStack(
+                before,
+                player.getMainHandItem(),
                 "Normal placement changed Source Bucket assignment");
         GameTestSupport.assertBlock(helper, TARGET.above(), Blocks.WATER);
         helper.succeed();
     }
 
     /**
-     * In game: hold a water Source Bucket, sneak, and right-click a lava source; nothing happens: the
-     * lava stays and the bucket stays assigned to water.
+     * In game: hold a water Source Bucket, sneak, and right-click a lava source; nothing happens:
+     * the lava stays and the bucket stays assigned to water.
      */
-    static void assigned_source_sneak_right_click_ignores_different_world_fluid(GameTestHelper helper) {
+    static void assigned_source_sneak_right_click_ignores_different_world_fluid(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
         ItemStack before = bucket.copy();
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
@@ -81,8 +88,11 @@ final class SBScenarios {
 
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(!result.consumesAction(), "Sneak-use on a different fluid consumed the action");
-        GameTestSupport.assertSameStack(before, player.getMainHandItem(),
+        GameTestSupport.check(
+                !result.consumesAction(), "Sneak-use on a different fluid consumed the action");
+        GameTestSupport.assertSameStack(
+                before,
+                player.getMainHandItem(),
                 "Different-fluid target changed Source Bucket assignment");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.LAVA);
         helper.succeed();
@@ -92,7 +102,8 @@ final class SBScenarios {
      * In game: hold a water Source Bucket, sneak, and right-click a water source; the source
      * disappears and the bucket stays assigned to water.
      */
-    static void assigned_source_sneak_right_click_takes_matching_world_source(GameTestHelper helper) {
+    static void assigned_source_sneak_right_click_takes_matching_world_source(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
         ItemStack before = bucket.copy();
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
@@ -102,60 +113,77 @@ final class SBScenarios {
 
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(result.consumesAction(), "Sneak-use on a matching source did not succeed");
-        GameTestSupport.assertSameStack(before, player.getMainHandItem(),
+        GameTestSupport.check(
+                result.consumesAction(), "Sneak-use on a matching source did not succeed");
+        GameTestSupport.assertSameStack(
+                before,
+                player.getMainHandItem(),
                 "Matching pickup changed Source Bucket assignment");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.AIR);
         helper.succeed();
     }
 
     /**
-     * In game: hold a water Source Bucket, sneak, and right-click a waterlogged oak fence; the fence
-     * stays but is no longer waterlogged, and the bucket stays assigned to water.
+     * In game: hold a water Source Bucket, sneak, and right-click a waterlogged oak fence; the
+     * fence stays but is no longer waterlogged, and the bucket stays assigned to water.
      */
     static void assigned_source_takes_matching_waterlogged_source(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
         ItemStack before = bucket.copy();
-        helper.setBlock(TARGET, Blocks.OAK_FENCE.defaultBlockState()
-                .setValue(BlockStateProperties.WATERLOGGED, true));
+        helper.setBlock(
+                TARGET,
+                Blocks.OAK_FENCE
+                        .defaultBlockState()
+                        .setValue(BlockStateProperties.WATERLOGGED, true));
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         player.setShiftKeyDown(true);
 
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(result.consumesAction(), "Assigned Source Bucket did not take waterlogged source");
-        GameTestSupport.assertSameStack(before, player.getMainHandItem(),
+        GameTestSupport.check(
+                result.consumesAction(), "Assigned Source Bucket did not take waterlogged source");
+        GameTestSupport.assertSameStack(
+                before,
+                player.getMainHandItem(),
                 "Waterlogged pickup changed Source Bucket assignment");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.OAK_FENCE);
-        GameTestSupport.check(helper.getBlockState(TARGET).getFluidState().isEmpty(),
+        GameTestSupport.check(
+                helper.getBlockState(TARGET).getFluidState().isEmpty(),
                 "Matching waterlogged source remained after pickup");
         helper.succeed();
     }
 
     /**
-     * In game: hold an empty Source Bucket and right-click a full water cauldron; the cauldron empties
-     * and the bucket is assigned to water. The cauldron's own block use, which has no Source Bucket
-     * entry, is not run.
+     * In game: hold an empty Source Bucket and right-click a full water cauldron; the cauldron
+     * empties and the bucket is assigned to water. The cauldron's own block use, which has no
+     * Source Bucket entry, is not run.
      */
     static void empty_source_acquires_full_water_cauldron(GameTestHelper helper) {
-        helper.setBlock(TARGET, Blocks.WATER_CAULDRON.defaultBlockState()
-                .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
+        helper.setBlock(
+                TARGET,
+                Blocks.WATER_CAULDRON
+                        .defaultBlockState()
+                        .setValue(LayeredCauldronBlock.LEVEL, LayeredCauldronBlock.MAX_FILL_LEVEL));
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.source());
 
-        InteractionResult result = GameTestSupport.clickBlock(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, TARGET, Direction.UP));
+        InteractionResult result =
+                GameTestSupport.clickBlock(
+                        player,
+                        InteractionHand.MAIN_HAND,
+                        GameTestSupport.hit(helper, TARGET, Direction.UP));
 
-        GameTestSupport.check(result.consumesAction(), "Source Bucket did not acquire full water cauldron");
+        GameTestSupport.check(
+                result.consumesAction(), "Source Bucket did not acquire full water cauldron");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 1000);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.CAULDRON);
         helper.succeed();
     }
 
     /**
-     * In game: hold an empty Source Bucket and right-click a lava source; the lava disappears and the
-     * bucket is assigned to lava.
+     * In game: hold an empty Source Bucket and right-click a lava source; the lava disappears and
+     * the bucket is assigned to lava.
      */
     static void empty_source_acquires_world_fluid(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.LAVA);
@@ -184,7 +212,9 @@ final class SBScenarios {
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(!result.consumesAction(), "Normal air use consumed the action");
-        GameTestSupport.assertSameStack(before, player.getMainHandItem(),
+        GameTestSupport.assertSameStack(
+                before,
+                player.getMainHandItem(),
                 "Normal air use changed Source Bucket assignment");
         helper.succeed();
     }
@@ -194,7 +224,8 @@ final class SBScenarios {
      * bucket, the Source Bucket's "times used" statistic rises by one and vanilla's filled-bucket
      * advancement trigger fires, as it does for a vanilla bucket.
      */
-    static void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper helper) {
+    static void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
+            GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.LAVA);
         ServerPlayer player = GameTestSupport.serverPlayer(helper, TARGET.above());
         player.setXRot(90.0F);
@@ -203,42 +234,53 @@ final class SBScenarios {
         int statBefore = player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()));
 
         InteractionResult[] result = new InteractionResult[1];
-        boolean fired = GameTestSupport.firesFilledBucket(player,
-                () -> result[0] = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND));
+        boolean fired =
+                GameTestSupport.firesFilledBucket(
+                        player,
+                        () ->
+                                result[0] =
+                                        GameTestSupport.useItem(player, InteractionHand.MAIN_HAND));
 
-        GameTestSupport.check(result[0].consumesAction(), "Player Source Bucket world pickup failed");
+        GameTestSupport.check(
+                result[0].consumesAction(), "Player Source Bucket world pickup failed");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.LAVA, 1000);
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()))
-                        == statBefore + 1,
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem())) == statBefore + 1,
                 "Player Source Bucket world pickup did not award exactly one item-use statistic");
-        GameTestSupport.check(fired, "Player Source Bucket world pickup did not fire the filled-bucket criterion");
+        GameTestSupport.check(
+                fired,
+                "Player Source Bucket world pickup did not fire the filled-bucket criterion");
         helper.succeed();
     }
 
     /**
-     * In game: hold a milk Source Bucket, sneak, look at the sky, and right-click; the bucket becomes
-     * an empty Source Bucket instead of being drunk.
+     * In game: hold a milk Source Bucket, sneak, look at the sky, and right-click; the bucket
+     * becomes an empty Source Bucket instead of being drunk.
      */
     static void sneak_use_in_air_clears_milk_source_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
-        player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.milk(GameTestSupport.source(), 1000));
+        player.setItemInHand(
+                InteractionHand.MAIN_HAND, GameTestSupport.milk(GameTestSupport.source(), 1000));
         player.setShiftKeyDown(true);
         player.setXRot(-90.0F);
 
         GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(!player.isUsingItem(), "Sneak-use in air started drinking Source Bucket milk");
+        GameTestSupport.check(
+                !player.isUsingItem(), "Sneak-use in air started drinking Source Bucket milk");
         GameTestSupport.assertEmpty(player.getMainHandItem());
         helper.succeed();
     }
 
     /**
-     * In game: hold a lava Source Bucket, sneak, look at the sky, and right-click; the bucket becomes
-     * an empty Source Bucket.
+     * In game: hold a lava Source Bucket, sneak, look at the sky, and right-click; the bucket
+     * becomes an empty Source Bucket.
      */
     static void sneak_use_in_air_clears_source_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
-        player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000));
+        player.setItemInHand(
+                InteractionHand.MAIN_HAND,
+                GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000));
         player.setShiftKeyDown(true);
         player.setXRot(-90.0F);
 
@@ -258,10 +300,14 @@ final class SBScenarios {
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.source());
 
-        InteractionResult result = GameTestSupport.clickBlock(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, TARGET, Direction.UP));
+        InteractionResult result =
+                GameTestSupport.clickBlock(
+                        player,
+                        InteractionHand.MAIN_HAND,
+                        GameTestSupport.hit(helper, TARGET, Direction.UP));
 
-        GameTestSupport.check(!result.consumesAction(), "Source Bucket use on powder snow consumed the action");
+        GameTestSupport.check(
+                !result.consumesAction(), "Source Bucket use on powder snow consumed the action");
         GameTestSupport.assertEmpty(player.getMainHandItem());
         GameTestSupport.assertBlock(helper, TARGET, Blocks.POWDER_SNOW);
         helper.succeed();
@@ -275,10 +321,15 @@ final class SBScenarios {
     static void source_fills_empty_cauldron_without_consumption(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.CAULDRON);
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
-        player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000));
+        player.setItemInHand(
+                InteractionHand.MAIN_HAND,
+                GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000));
 
-        InteractionResult result = GameTestSupport.clickBlock(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, TARGET, Direction.UP));
+        InteractionResult result =
+                GameTestSupport.clickBlock(
+                        player,
+                        InteractionHand.MAIN_HAND,
+                        GameTestSupport.hit(helper, TARGET, Direction.UP));
 
         GameTestSupport.check(result.consumesAction(), "Lava Source Bucket did not fill cauldron");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.LAVA_CAULDRON);
@@ -287,28 +338,31 @@ final class SBScenarios {
     }
 
     /**
-     * In game: hold a milk Source Bucket, add Poison to yourself, and right-click the air; you start
-     * drinking, and when you finish the Poison is gone and the bucket is still assigned to milk. The
-     * drink is completed directly rather than by waiting out the use duration.
+     * In game: hold a milk Source Bucket, add Poison to yourself, and right-click the air; you
+     * start drinking, and when you finish the Poison is gone and the bucket is still assigned to
+     * milk. The drink is completed directly rather than by waiting out the use duration.
      */
     static void source_milk_is_not_consumed_by_drinking(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
         player.setXRot(-90.0F);
-        player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.milk(GameTestSupport.source(), 1000));
+        player.setItemInHand(
+                InteractionHand.MAIN_HAND, GameTestSupport.milk(GameTestSupport.source(), 1000));
         player.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
 
         GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
-        GameTestSupport.check(player.isUsingItem(), "Using a milk Source Bucket did not start drinking");
+        GameTestSupport.check(
+                player.isUsingItem(), "Using a milk Source Bucket did not start drinking");
         player.getUseItem().finishUsingItem(helper.getLevel(), player);
 
-        GameTestSupport.check(!player.hasEffect(MobEffects.POISON), "Source milk did not remove effect");
+        GameTestSupport.check(
+                !player.hasEffect(MobEffects.POISON), "Source milk did not remove effect");
         GameTestSupport.assertMilk(player.getMainHandItem(), 1000);
         helper.succeed();
     }
 
     /**
-     * In game: hold a water Source Bucket and right-click the tops of two stone blocks in turn; water
-     * appears on both and the bucket stays assigned to water.
+     * In game: hold a water Source Bucket and right-click the tops of two stone blocks in turn;
+     * water appears on both and the bucket stays assigned to water.
      */
     static void source_places_repeatedly_without_consumption(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -319,12 +373,15 @@ final class SBScenarios {
 
         Player firstPlayer = GameTestSupport.survivalPlayerLookingDown(helper, first.above());
         firstPlayer.setItemInHand(InteractionHand.MAIN_HAND, bucket);
-        InteractionResult firstResult = GameTestSupport.useItem(firstPlayer, InteractionHand.MAIN_HAND);
+        InteractionResult firstResult =
+                GameTestSupport.useItem(firstPlayer, InteractionHand.MAIN_HAND);
         Player secondPlayer = GameTestSupport.survivalPlayerLookingDown(helper, second.above());
         secondPlayer.setItemInHand(InteractionHand.MAIN_HAND, firstPlayer.getMainHandItem());
-        InteractionResult secondResult = GameTestSupport.useItem(secondPlayer, InteractionHand.MAIN_HAND);
+        InteractionResult secondResult =
+                GameTestSupport.useItem(secondPlayer, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(firstResult.consumesAction() && secondResult.consumesAction(),
+        GameTestSupport.check(
+                firstResult.consumesAction() && secondResult.consumesAction(),
                 "Source Bucket did not place repeatedly");
         GameTestSupport.assertBlock(helper, first, Blocks.WATER);
         GameTestSupport.assertBlock(helper, second, Blocks.WATER);
@@ -337,17 +394,23 @@ final class SBScenarios {
      * bucket is assigned to water and the fence stays, no longer waterlogged.
      */
     static void waterlogged_block_assigns_source_and_survives(GameTestHelper helper) {
-        helper.setBlock(TARGET, Blocks.OAK_FENCE.defaultBlockState()
-                .setValue(BlockStateProperties.WATERLOGGED, true));
+        helper.setBlock(
+                TARGET,
+                Blocks.OAK_FENCE
+                        .defaultBlockState()
+                        .setValue(BlockStateProperties.WATERLOGGED, true));
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, GameTestSupport.source());
 
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(result.consumesAction(), "Source Bucket did not take water from a waterlogged block");
+        GameTestSupport.check(
+                result.consumesAction(),
+                "Source Bucket did not take water from a waterlogged block");
         GameTestSupport.assertFluid(player.getMainHandItem(), Fluids.WATER, 1000);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.OAK_FENCE);
-        GameTestSupport.check(helper.getBlockState(TARGET).getFluidState().isEmpty(),
+        GameTestSupport.check(
+                helper.getBlockState(TARGET).getFluidState().isEmpty(),
                 "Waterlogged block kept its water after pickup");
         helper.succeed();
     }

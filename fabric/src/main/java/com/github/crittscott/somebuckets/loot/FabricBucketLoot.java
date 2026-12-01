@@ -11,12 +11,16 @@ public final class FabricBucketLoot {
 
     /** Registers the loot-table callback that adds each target table's bucket inject tables. */
     public static void register() {
-        LootTableEvents.MODIFY.register((resourceManager, lootManager, id, tableBuilder, source) -> {
-            for (BucketLootTables.Reward reward : BucketLootTables.rewardsFor(id)) {
-                tableBuilder.withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0F))
-                        .add(LootTableReference.lootTableReference(reward.injectTable())));
-            }
-        });
+        LootTableEvents.MODIFY.register(
+                (resourceManager, lootManager, id, tableBuilder, source) -> {
+                    for (BucketLootTables.Reward reward : BucketLootTables.rewardsFor(id)) {
+                        tableBuilder.withPool(
+                                LootPool.lootPool()
+                                        .setRolls(ConstantValue.exactly(1.0F))
+                                        .add(
+                                                LootTableReference.lootTableReference(
+                                                        reward.injectTable())));
+                    }
+                });
     }
 }

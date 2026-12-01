@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.item;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.resources.ResourceLocation;
 
 /**
@@ -9,16 +10,21 @@ import net.minecraft.resources.ResourceLocation;
  */
 public final class BucketDefinitions {
     public static final ResourceLocation BIG_BUCKET_ID = id("big_bucket_8");
+
     /** Type id of the ingredient matching an empty bucket of a given item. */
     public static final ResourceLocation EMPTY_BUCKET_INGREDIENT_ID = id("empty_bucket");
+
     public static final ResourceLocation HUGE_BUCKET_ID = id("big_bucket_64");
     public static final ResourceLocation JUNK_BUCKET_ID = id("junk_bucket");
     public static final ResourceLocation MOB_BUCKET_ID = id("mob_bucket");
     public static final ResourceLocation SOURCE_BUCKET_ID = id("source_bucket");
+
     /** Type id of the ingredient matching any spawn egg. */
     public static final ResourceLocation SPAWN_EGG_INGREDIENT_ID = id("spawn_egg");
+
     /** Sound event the Trash Bucket plays when it ejects an item. */
     public static final ResourceLocation TRASH_BUCKET_EJECT_SOUND_ID = id("tb_eject");
+
     public static final ResourceLocation TRASH_BUCKET_ID = id("trash_bucket");
 
     /** JSON key naming the item in the empty-bucket ingredient. */

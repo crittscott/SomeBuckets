@@ -50,7 +50,8 @@ public final class CauldronGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(GameTestHelper helper) {
+    public void sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(
+            GameTestHelper helper) {
         CauldronScenarios.sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(helper);
     }
 
@@ -60,12 +61,14 @@ public final class CauldronGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(GameTestHelper helper) {
+    public void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
+            GameTestHelper helper) {
         CauldronScenarios.player_big_bucket_cauldron_round_trip_has_vanilla_accounting(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_source_cauldron_round_trip_assigns_and_remains_infinite(GameTestHelper helper) {
+    public void player_source_cauldron_round_trip_assigns_and_remains_infinite(
+            GameTestHelper helper) {
         CauldronScenarios.player_source_cauldron_round_trip_assigns_and_remains_infinite(helper);
     }
 }

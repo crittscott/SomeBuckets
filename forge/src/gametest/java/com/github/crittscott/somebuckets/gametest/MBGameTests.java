@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -12,17 +13,20 @@ public final class MBGameTests {
     private MBGameTests() {}
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void eligible_mob_capture_stores_snapshot_and_discards_entity(GameTestHelper helper) {
+    public static void eligible_mob_capture_stores_snapshot_and_discards_entity(
+            GameTestHelper helper) {
         MBScenarios.eligible_mob_capture_stores_snapshot_and_discards_entity(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public static void aquatic_capture_uses_native_water_pickup_observability(GameTestHelper helper) {
+    public static void aquatic_capture_uses_native_water_pickup_observability(
+            GameTestHelper helper) {
         MBScenarios.aquatic_capture_uses_native_water_pickup_observability(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper helper) {
+    public static void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
+            GameTestHelper helper) {
         MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(helper);
     }
 
@@ -97,7 +101,8 @@ public final class MBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public static void aquatic_release_into_existing_water_emits_no_fluid_event(GameTestHelper helper) {
+    public static void aquatic_release_into_existing_water_emits_no_fluid_event(
+            GameTestHelper helper) {
         MBScenarios.aquatic_release_into_existing_water_emits_no_fluid_event(helper);
     }
 
@@ -132,7 +137,8 @@ public final class MBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void tropical_fish_bucket_variant_survives_intake_and_release(GameTestHelper helper) {
+    public static void tropical_fish_bucket_variant_survives_intake_and_release(
+            GameTestHelper helper) {
         MBScenarios.tropical_fish_bucket_variant_survives_intake_and_release(helper);
     }
 
@@ -152,7 +158,8 @@ public final class MBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void mob_bucket_gives_into_one_of_stacked_empty_mob_buckets(GameTestHelper helper) {
+    public static void mob_bucket_gives_into_one_of_stacked_empty_mob_buckets(
+            GameTestHelper helper) {
         MBScenarios.mob_bucket_gives_into_one_of_stacked_empty_mob_buckets(helper);
     }
 

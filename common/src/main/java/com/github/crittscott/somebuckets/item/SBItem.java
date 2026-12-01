@@ -6,6 +6,7 @@ import com.github.crittscott.somebuckets.interaction.HeldTransfers;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -24,9 +25,8 @@ import net.minecraft.world.phys.HitResult;
  * vanilla bucket: up to {@value SomeBucketItem#EMPTY_STACK_SIZE} while unassigned, one once
  * assigned. The allowlist is enforced at assignment and every later input or output boundary;
  * disallowed existing assignments retain their state but remain inert until reset by a sneak-use
- * against air.
- * Dynamic names append a content suffix to the registered description ID, and the model uses
- * {@link FluidBucketItem#CONTENT_PROPERTY} for the shared content-state protocol.
+ * against air. Dynamic names append a content suffix to the registered description ID, and the
+ * model uses {@link FluidBucketItem#CONTENT_PROPERTY} for the shared content-state protocol.
  */
 public class SBItem extends FluidBucketItem {
 
@@ -55,12 +55,17 @@ public class SBItem extends FluidBucketItem {
     public int acceptable(ItemStack stack, StoredFluid offered) {
         if (offered.isEmpty() || !SBPolicy.allows(offered.fluid())) return 0;
         BucketState.Mode mode = BucketState.getMode(stack);
-        boolean admits = mode == BucketState.Mode.NONE
-                || (mode == BucketState.Mode.FLUID && BucketState.getStoredFluid(stack).isSameVariant(offered));
+        boolean admits =
+                mode == BucketState.Mode.NONE
+                        || (mode == BucketState.Mode.FLUID
+                                && BucketState.getStoredFluid(stack).isSameVariant(offered));
         return admits ? Math.min(BUCKET_VOLUME_MB, offered.amount()) : 0;
     }
 
-    /** Records the assignment of an unassigned bucket; an assigned bucket keeps its identity unchanged. */
+    /**
+     * Records the assignment of an unassigned bucket; an assigned bucket keeps its identity
+     * unchanged.
+     */
     @Override
     public void insert(ItemStack stack, StoredFluid offered, int amount) {
         if (BucketState.getMode(stack) != BucketState.Mode.NONE) return;
@@ -70,24 +75,25 @@ public class SBItem extends FluidBucketItem {
     /** An assigned, allowed bucket yields up to one bucket volume without depleting. */
     @Override
     public StoredFluid extractable(ItemStack stack, int maxMb) {
-        if (maxMb <= 0 || BucketState.getMode(stack) != BucketState.Mode.FLUID) return StoredFluid.EMPTY;
+        if (maxMb <= 0 || BucketState.getMode(stack) != BucketState.Mode.FLUID)
+            return StoredFluid.EMPTY;
         StoredFluid current = BucketState.getStoredFluid(stack);
         return SBPolicy.allows(current.fluid())
-                ? current.withAmount(Math.min(BUCKET_VOLUME_MB, maxMb)) : StoredFluid.EMPTY;
+                ? current.withAmount(Math.min(BUCKET_VOLUME_MB, maxMb))
+                : StoredFluid.EMPTY;
     }
 
     /** Nothing is removed from an infinite source. */
     @Override
-    public void extract(ItemStack stack, int amount) {
-    }
+    public void extract(ItemStack stack, int amount) {}
 
     /* ------------------------- Use (right-click) ------------------------- */
 
     /**
-     * Handles a use against a clicked vanilla cauldron or loader fluid store, after vanilla dispatch
-     * posted the block-interaction event, with the same gestures {@link #use} applies to world fluid:
-     * an unassigned bucket assigns itself from the block, and an assigned bucket places into it, or
-     * removes one matching unit when sneaking. Every other use passes.
+     * Handles a use against a clicked vanilla cauldron or loader fluid store, after vanilla
+     * dispatch posted the block-interaction event, with the same gestures {@link #use} applies to
+     * world fluid: an unassigned bucket assigns itself from the block, and an assigned bucket
+     * places into it, or removes one matching unit when sneaking. Every other use passes.
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -95,24 +101,54 @@ public class SBItem extends FluidBucketItem {
         if (player == null) return InteractionResult.PASS;
 
         Level level = context.getLevel();
-        BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(),
-                context.getClickedPos(), context.isInside());
+        BlockHitResult hit =
+                new BlockHitResult(
+                        context.getClickLocation(),
+                        context.getClickedFace(),
+                        context.getClickedPos(),
+                        context.isInside());
         if (!FluidBucketItem.isBlockTarget(level, hit, true)) return InteractionResult.PASS;
 
         InteractionHand hand = context.getHand();
         ItemStack stack = context.getItemInHand();
         // Forge's useOn capture would otherwise post this block use as a placement, and its refusal
         // rollback cannot see inventory changes such as an assigned bucket from a stack of empties.
-        boolean acted = BucketOperations.get().asBlockInteraction(level, () -> switch (BucketState.getMode(stack)) {
-            case NONE -> HeldTransfers.fillFromHand(level, player, hand, stack,
-                    bucket -> FluidTransactions.tryTakeSource(level, hit, bucket, player, hand));
-            case FLUID -> player.isShiftKeyDown()
-                    ? FluidTransactions.classifySourceTarget(level, hit, stack)
-                            == FluidTransactions.SourceTarget.MATCHING_FLUID
-                            && FluidTransactions.tryTakeSource(level, hit, stack, player, hand)
-                    : FluidTransactions.tryPlaceSource(level, hit, stack, player, hand);
-            default -> false;
-        });
+        boolean acted =
+                BucketOperations.get()
+                        .asBlockInteraction(
+                                level,
+                                () ->
+                                        switch (BucketState.getMode(stack)) {
+                                            case NONE ->
+                                                    HeldTransfers.fillFromHand(
+                                                            level,
+                                                            player,
+                                                            hand,
+                                                            stack,
+                                                            bucket ->
+                                                                    FluidTransactions.tryTakeSource(
+                                                                            level, hit, bucket,
+                                                                            player, hand));
+                                            case FLUID ->
+                                                    player.isShiftKeyDown()
+                                                            ? FluidTransactions
+                                                                                    .classifySourceTarget(
+                                                                                            level,
+                                                                                            hit,
+                                                                                            stack)
+                                                                            == FluidTransactions
+                                                                                    .SourceTarget
+                                                                                    .MATCHING_FLUID
+                                                                    && FluidTransactions
+                                                                            .tryTakeSource(
+                                                                                    level, hit,
+                                                                                    stack, player,
+                                                                                    hand)
+                                                            : FluidTransactions.tryPlaceSource(
+                                                                    level, hit, stack, player,
+                                                                    hand);
+                                            default -> false;
+                                        });
         return acted ? InteractionResult.sidedSuccess(level.isClientSide) : InteractionResult.PASS;
     }
 
@@ -120,17 +156,19 @@ public class SBItem extends FluidBucketItem {
      * Drives the Source Bucket gesture. A held-container transfer takes priority, then a sneak-use
      * against air resets any assignment, fluid or milk, to empty. An assigned bucket places its
      * fluid on a normal targeted use, removes one matching source unit on a sneak-targeted use, or
-     * drinks assigned milk. An unassigned bucket assigns itself from an allowed targeted source. The
-     * assignment never changes on a take or place. Cauldrons and fluid stores are left to
+     * drinks assigned milk. An unassigned bucket assigns itself from an allowed targeted source.
+     * The assignment never changes on a take or place. Cauldrons and fluid stores are left to
      * {@link #useOn}.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         BlockHitResult targetHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
         if (FluidBucketItem.tryCrossHandTransfer(level, player, hand, stack, targetHit)) {
-            return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+            return InteractionResultHolder.sidedSuccess(
+                    player.getItemInHand(hand), level.isClientSide);
         }
 
         if (FluidBucketItem.tryShiftClear(level, player, stack, targetHit)) {
@@ -141,16 +179,27 @@ public class SBItem extends FluidBucketItem {
         if (mode == BucketState.Mode.MILK) return startMilkDrink(player, hand, stack);
 
         if (mode == BucketState.Mode.NONE) {
-            BlockHitResult takeHit = FluidBucketItem.withoutBlockTarget(level,
-                    getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY), true);
-            if (takeHit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
+            BlockHitResult takeHit =
+                    FluidBucketItem.withoutBlockTarget(
+                            level,
+                            getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY),
+                            true);
+            if (takeHit.getType() != HitResult.Type.BLOCK)
+                return InteractionResultHolder.pass(stack);
 
-            InteractionResult claimed = FluidBucketItem.beforeWorldBucketUse(
-                    player, level, stack, () -> takeHit);
+            InteractionResult claimed =
+                    FluidBucketItem.beforeWorldBucketUse(player, level, stack, () -> takeHit);
             if (claimed != null) return new InteractionResultHolder<>(claimed, stack);
-            if (HeldTransfers.fillFromHand(level, player, hand, stack,
-                    bucket -> FluidTransactions.tryTakeSource(level, takeHit, bucket, player, hand))) {
-                return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide);
+            if (HeldTransfers.fillFromHand(
+                    level,
+                    player,
+                    hand,
+                    stack,
+                    bucket ->
+                            FluidTransactions.tryTakeSource(
+                                    level, takeHit, bucket, player, hand))) {
+                return InteractionResultHolder.sidedSuccess(
+                        player.getItemInHand(hand), level.isClientSide);
             }
             return InteractionResultHolder.pass(stack);
         }
@@ -160,11 +209,11 @@ public class SBItem extends FluidBucketItem {
                 BlockHitResult takeHit = FluidBucketItem.withoutBlockTarget(level, targetHit, true);
                 if (takeHit.getType() != HitResult.Type.BLOCK
                         || FluidTransactions.classifySourceTarget(level, takeHit, stack)
-                        != FluidTransactions.SourceTarget.MATCHING_FLUID) {
+                                != FluidTransactions.SourceTarget.MATCHING_FLUID) {
                     return InteractionResultHolder.pass(stack);
                 }
-                InteractionResult claimed = FluidBucketItem.beforeWorldBucketUse(
-                        player, level, stack, () -> takeHit);
+                InteractionResult claimed =
+                        FluidBucketItem.beforeWorldBucketUse(player, level, stack, () -> takeHit);
                 if (claimed != null) return new InteractionResultHolder<>(claimed, stack);
                 if (FluidTransactions.tryTakeSource(level, takeHit, stack, player, hand)) {
                     return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -172,11 +221,21 @@ public class SBItem extends FluidBucketItem {
                 return InteractionResultHolder.pass(stack);
             }
 
-            BlockHitResult placeHit = FluidBucketItem.withoutBlockTarget(level,
-                    getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE), true);
-            if (placeHit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
-            InteractionResult claimed = FluidBucketItem.beforeWorldBucketUse(player, level, stack,
-                    () -> FluidBucketItem.worldPlaceHit(level, player, hand, stack, placeHit));
+            BlockHitResult placeHit =
+                    FluidBucketItem.withoutBlockTarget(
+                            level,
+                            getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE),
+                            true);
+            if (placeHit.getType() != HitResult.Type.BLOCK)
+                return InteractionResultHolder.pass(stack);
+            InteractionResult claimed =
+                    FluidBucketItem.beforeWorldBucketUse(
+                            player,
+                            level,
+                            stack,
+                            () ->
+                                    FluidBucketItem.worldPlaceHit(
+                                            level, player, hand, stack, placeHit));
             if (claimed != null) return new InteractionResultHolder<>(claimed, stack);
             if (FluidTransactions.tryPlaceSource(level, placeHit, stack, player, hand)) {
                 return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

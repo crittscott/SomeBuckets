@@ -87,11 +87,10 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">SomeBucketItem</span>
 <span class="extends-implements">extends net.minecraft.world.item.Item</span></div>
-<div class="block">Base of every Some Buckets item. Each stacks like a vanilla empty bucket
- (<a href="#EMPTY_STACK_SIZE">16</a>) while empty and like a filled bucket (<a href="#FILLED_STACK_SIZE">1</a>)
- once it holds any content; each loader applies <a href="#variableMaxStackSize(net.minecraft.world.item.ItemStack)"><code>variableMaxStackSize(net.minecraft.world.item.ItemStack)</code></a> through its
- stack-size hook. When a stack is loaded from saved NBT, <a href="../util/BucketState.html#admitLoadedTag(net.minecraft.world.item.Item,net.minecraft.nbt.CompoundTag)"><code>BucketState.admitLoadedTag(net.minecraft.world.item.Item, net.minecraft.nbt.CompoundTag)</code></a> sets
- aside unloadable storage-bucket entries, restores readable ones, and removes malformed state.</div>
+<div class="block">Base of every Some Buckets item. Each stacks like a vanilla empty bucket (<a href="#EMPTY_STACK_SIZE">16</a>) while empty and like a filled bucket (<a href="#FILLED_STACK_SIZE">1</a>) once it
+ holds any content; each loader applies <a href="#variableMaxStackSize(net.minecraft.world.item.ItemStack)"><code>variableMaxStackSize(net.minecraft.world.item.ItemStack)</code></a> through its stack-size hook.
+ When a stack is loaded from saved NBT, <a href="../util/BucketState.html#admitLoadedTag(net.minecraft.world.item.Item,net.minecraft.nbt.CompoundTag)"><code>BucketState.admitLoadedTag(net.minecraft.world.item.Item, net.minecraft.nbt.CompoundTag)</code></a> sets aside unloadable
+ storage-bucket entries, restores readable ones, and removes malformed state.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

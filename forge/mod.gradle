@@ -1,3 +1,15 @@
+// Common and Forge share packages, so development must load them as one module.
+configurations.developmentForge.setExtendsFrom(
+        configurations.developmentForge.extendsFrom.findAll { it != configurations.common })
+loom.mods.named('main') {
+    sourceSet project(':common').sourceSets.main
+}
+
+// Common client classes carry Fabric's environment annotations; no Fabric runtime is bundled.
+dependencies {
+    compileOnly "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+}
+
 // Some Buckets native loot data, access rules, and loader additions.
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

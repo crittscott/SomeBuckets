@@ -1,9 +1,10 @@
 package com.github.crittscott.somebuckets.platform;
 
 import com.github.crittscott.somebuckets.fluid.ForgeFluidPlacement;
-import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
+import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -42,7 +43,6 @@ import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -50,6 +50,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
 
 /** Forge fluid, event, and placement primitives behind the shared bucket interaction flow. */
 public final class ForgeBucketOperations implements BucketOperations {
@@ -65,10 +67,13 @@ public final class ForgeBucketOperations implements BucketOperations {
         IFluidHandlerItem source = heldHandler(from);
         IFluidHandlerItem target = heldHandler(to);
         if (source == null || target == null) return null;
-        FluidStack moved = unlimited ? pumpUnlimited(source, target)
-                : FluidUtil.tryFluidTransfer(target, source, Integer.MAX_VALUE, true);
+        FluidStack moved =
+                unlimited
+                        ? pumpUnlimited(source, target)
+                        : FluidUtil.tryFluidTransfer(target, source, Integer.MAX_VALUE, true);
         if (moved.isEmpty()) return null;
-        return new HeldMove(ForgeFluidStacks.stored(moved), source.getContainer(), target.getContainer());
+        return new HeldMove(
+                ForgeFluidStacks.stored(moved), source.getContainer(), target.getContainer());
     }
 
     @Override
@@ -89,7 +94,8 @@ public final class ForgeBucketOperations implements BucketOperations {
     public BlockFluidStore blockFluidStore(Level level, BlockPos pos, Direction face) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity == null) return null;
-        IFluidHandler handler = blockEntity.getCapability(ForgeCapabilities.FLUID_HANDLER, face).orElse(null);
+        IFluidHandler handler =
+                blockEntity.getCapability(ForgeCapabilities.FLUID_HANDLER, face).orElse(null);
         return handler == null ? null : new HandlerStore(handler);
     }
 
@@ -100,19 +106,21 @@ public final class ForgeBucketOperations implements BucketOperations {
 
     @Override
     public boolean permitsBlockBreak(ServerLevel level, Player actor, BlockPos pos) {
-        return !MinecraftForge.EVENT_BUS.post(new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), actor));
+        return !MinecraftForge.EVENT_BUS.post(
+                new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), actor));
     }
 
     @Override
-    public boolean permitsBlockInteract(ServerLevel level, Player actor, InteractionHand hand,
-                                        BlockHitResult hit) {
-        PlayerInteractEvent.RightClickBlock event = ForgeHooks.onRightClickBlock(actor, hand, hit.getBlockPos(), hit);
+    public boolean permitsBlockInteract(
+            ServerLevel level, Player actor, InteractionHand hand, BlockHitResult hit) {
+        PlayerInteractEvent.RightClickBlock event =
+                ForgeHooks.onRightClickBlock(actor, hand, hit.getBlockPos(), hit);
         return !event.isCanceled() && event.getUseItem() != Event.Result.DENY;
     }
 
     @Override
-    public boolean permitsEntityInteract(ServerLevel level, Player actor, InteractionHand hand,
-                                         Entity target) {
+    public boolean permitsEntityInteract(
+            ServerLevel level, Player actor, InteractionHand hand, Entity target) {
         return ForgeHooks.onInteractEntity(actor, target, hand) == null;
     }
 
@@ -133,17 +141,23 @@ public final class ForgeBucketOperations implements BucketOperations {
 
     /**
      * Records the placement with Forge's block-snapshot capture and posts {@code EntityPlaceEvent}
-     * for it as the context's actor, as {@code ForgeHooks.onPlaceItemIntoWorld} does around
-     * {@code useOn}: a refusal restores the recorded blocks, and an accepted placement then runs the
-     * block placement and neighbor updates that capture deferred. Capture Forge armed around an
-     * enclosing {@code useOn} is suspended with its snapshots set aside, so that hook sees none of
-     * this placement.
+     * for it as the context's actor, as {@code ForgeHooks.onPlaceItemIntoWorld} does around {@code
+     * useOn}: a refusal restores the recorded blocks, and an accepted placement then runs the block
+     * placement and neighbor updates that capture deferred. Capture Forge armed around an enclosing
+     * {@code useOn} is suspended with its snapshots set aside, so that hook sees none of this
+     * placement.
      */
     @Override
-    public boolean placeChecked(Level level, ProtectionContext context, BlockPos pos, Direction face,
-                                BlockState placed, BooleanSupplier place) {
+    public boolean placeChecked(
+            Level level,
+            ProtectionContext context,
+            BlockPos pos,
+            Direction face,
+            BlockState placed,
+            BooleanSupplier place) {
         if (level.isClientSide) return place.getAsBoolean();
-        return withOuterCaptureSuspended(level, () -> placeRecorded(level, context.actor(), face, place));
+        return withOuterCaptureSuspended(
+                level, () -> placeRecorded(level, context.actor(), face, place));
     }
 
     /*
@@ -176,7 +190,8 @@ public final class ForgeBucketOperations implements BucketOperations {
     }
 
     /* Records one placement, posts the place event for it, and restores or completes it. */
-    private static boolean placeRecorded(Level level, Player actor, Direction face, BooleanSupplier place) {
+    private static boolean placeRecorded(
+            Level level, Player actor, Direction face, BooleanSupplier place) {
         boolean placedNow;
         level.captureBlockSnapshots = true;
         try {
@@ -187,9 +202,13 @@ public final class ForgeBucketOperations implements BucketOperations {
         List<BlockSnapshot> snapshots = firstPerPosition(level.capturedBlockSnapshots);
         level.capturedBlockSnapshots.clear();
 
-        boolean refused = !placedNow || (snapshots.size() > 1
-                ? ForgeEventFactory.onMultiBlockPlace(actor, snapshots, face)
-                : snapshots.size() == 1 && ForgeEventFactory.onBlockPlace(actor, snapshots.get(0), face));
+        boolean refused =
+                !placedNow
+                        || (snapshots.size() > 1
+                                ? ForgeEventFactory.onMultiBlockPlace(actor, snapshots, face)
+                                : snapshots.size() == 1
+                                        && ForgeEventFactory.onBlockPlace(
+                                                actor, snapshots.get(0), face));
         if (refused) {
             for (int i = snapshots.size() - 1; i >= 0; i--) {
                 level.restoringBlockSnapshots = true;
@@ -203,8 +222,13 @@ public final class ForgeBucketOperations implements BucketOperations {
             BlockState replaced = snapshot.getReplacedBlock();
             BlockState placedState = level.getBlockState(at);
             placedState.onPlace(level, at, replaced, false);
-            level.markAndNotifyBlock(at, level.getChunkAt(at), replaced, placedState,
-                    snapshot.getFlag(), Block.UPDATE_LIMIT);
+            level.markAndNotifyBlock(
+                    at,
+                    level.getChunkAt(at),
+                    replaced,
+                    placedState,
+                    snapshot.getFlag(),
+                    Block.UPDATE_LIMIT);
         }
         return true;
     }
@@ -217,18 +241,20 @@ public final class ForgeBucketOperations implements BucketOperations {
     }
 
     /**
-     * Posts {@link FillBucketEvent} directly rather than through {@code ForgeEventFactory.onBucketUse},
-     * whose ALLOW handling swaps one held bucket for the listener's filled bucket. A multi-unit or
-     * infinite bucket cannot be exchanged that way, so only cancellation is honored.
+     * Posts {@link FillBucketEvent} directly rather than through {@code
+     * ForgeEventFactory.onBucketUse}, whose ALLOW handling swaps one held bucket for the listener's
+     * filled bucket. A multi-unit or infinite bucket cannot be exchanged that way, so only
+     * cancellation is honored.
      */
     @Nullable
     @Override
-    public InteractionResult beforeWorldBucketUse(Player player, Level level,
-                                                  ItemStack stack, Supplier<BlockHitResult> hitSupplier) {
+    public InteractionResult beforeWorldBucketUse(
+            Player player, Level level, ItemStack stack, Supplier<BlockHitResult> hitSupplier) {
         BlockHitResult hit = hitSupplier.get();
         if (hit == null) return null;
         return MinecraftForge.EVENT_BUS.post(new FillBucketEvent(player, stack, level, hit))
-                ? InteractionResult.FAIL : null;
+                ? InteractionResult.FAIL
+                : null;
     }
 
     @Override
@@ -247,8 +273,10 @@ public final class ForgeBucketOperations implements BucketOperations {
 
     @Override
     public Optional<SoundEvent> fillSound(StoredFluid fluid) {
-        return Optional.ofNullable(fluid.fluid().getFluidType().getSound(ForgeFluidStacks.of(fluid),
-                SoundActions.BUCKET_FILL));
+        return Optional.ofNullable(
+                fluid.fluid()
+                        .getFluidType()
+                        .getSound(ForgeFluidStacks.of(fluid), SoundActions.BUCKET_FILL));
     }
 
     @Override
@@ -258,39 +286,55 @@ public final class ForgeBucketOperations implements BucketOperations {
 
     @Override
     public Optional<SoundEvent> emptySound(StoredFluid fluid) {
-        return Optional.ofNullable(fluid.fluid().getFluidType().getSound(ForgeFluidStacks.of(fluid),
-                SoundActions.BUCKET_EMPTY));
+        return Optional.ofNullable(
+                fluid.fluid()
+                        .getFluidType()
+                        .getSound(ForgeFluidStacks.of(fluid), SoundActions.BUCKET_EMPTY));
     }
 
     @Override
-    public boolean placeArbitraryFluid(Level level, BlockHitResult hit, ItemStack stack,
-                                       ProtectionContext context, StoredFluid stored,
-                                       boolean allowFaceOffset) {
-        IFluidHandlerItem handler = stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).orElseThrow(
-                () -> new IllegalStateException("Some Buckets item is missing its fluid capability"));
-        return ForgeFluidPlacement.place(level, hit, stack, handler, context,
-                ForgeFluidStacks.of(stored), allowFaceOffset);
+    public boolean placeArbitraryFluid(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
+        IFluidHandlerItem handler =
+                stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM)
+                        .orElseThrow(() ->
+                                new IllegalStateException(
+                                        "Some Buckets item is missing its fluid capability"));
+        return ForgeFluidPlacement.place(
+                level, hit, stack, handler, context, ForgeFluidStacks.of(stored), allowFaceOffset);
     }
 
     @Override
-    public BlockPos resolveArbitraryPlaceTarget(Level level, BlockHitResult hit, ItemStack stack,
-                                                Player player, InteractionHand hand,
-                                                StoredFluid stored, boolean allowFaceOffset) {
-        return ForgeFluidPlacement.resolveTarget(level, hit, stack, player, hand,
-                ForgeFluidStacks.of(stored), allowFaceOffset);
+    public BlockPos resolveArbitraryPlaceTarget(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            Player player,
+            InteractionHand hand,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
+        return ForgeFluidPlacement.resolveTarget(
+                level, hit, stack, player, hand, ForgeFluidStacks.of(stored), allowFaceOffset);
     }
 
     /* A sided block fluid handler in common terms. */
     private record HandlerStore(IFluidHandler handler) implements BlockFluidStore {
         @Override
         public List<StoredFluid> offered() {
-            FluidStack first = handler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
+            FluidStack first =
+                    handler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
             return first.isEmpty() ? List.of() : List.of(ForgeFluidStacks.stored(first));
         }
 
         @Override
         public StoredFluid drain(StoredFluid request, boolean simulate) {
-            return ForgeFluidStacks.stored(handler.drain(ForgeFluidStacks.of(request), action(simulate)));
+            return ForgeFluidStacks.stored(
+                    handler.drain(ForgeFluidStacks.of(request), action(simulate)));
         }
 
         @Override
@@ -299,7 +343,9 @@ public final class ForgeBucketOperations implements BucketOperations {
         }
 
         private static IFluidHandler.FluidAction action(boolean simulate) {
-            return simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE;
+            return simulate
+                    ? IFluidHandler.FluidAction.SIMULATE
+                    : IFluidHandler.FluidAction.EXECUTE;
         }
     }
 
@@ -313,7 +359,8 @@ public final class ForgeBucketOperations implements BucketOperations {
      * source. The source's own capability stays at one bucket volume per call for machines; a 1 mB
      * probe still routes through its allowlist check.
      */
-    private static FluidStack pumpUnlimited(IFluidHandlerItem source, IFluidHandlerItem destination) {
+    private static FluidStack pumpUnlimited(
+            IFluidHandlerItem source, IFluidHandlerItem destination) {
         FluidStack probe = source.drain(1, IFluidHandler.FluidAction.SIMULATE);
         if (probe.isEmpty()) return FluidStack.EMPTY;
 
@@ -323,10 +370,14 @@ public final class ForgeBucketOperations implements BucketOperations {
         }
         if (budget <= 0) return FluidStack.EMPTY;
 
-        int room = destination.fill(ForgeFluidStacks.resized(probe, (int) Math.min(budget, Integer.MAX_VALUE)),
-                IFluidHandler.FluidAction.SIMULATE);
+        int room =
+                destination.fill(
+                        ForgeFluidStacks.resized(probe, (int) Math.min(budget, Integer.MAX_VALUE)),
+                        IFluidHandler.FluidAction.SIMULATE);
         if (room <= 0) return FluidStack.EMPTY;
-        int filled = destination.fill(ForgeFluidStacks.resized(probe, room), IFluidHandler.FluidAction.EXECUTE);
+        int filled =
+                destination.fill(
+                        ForgeFluidStacks.resized(probe, room), IFluidHandler.FluidAction.EXECUTE);
         return filled <= 0 ? FluidStack.EMPTY : ForgeFluidStacks.resized(probe, filled);
     }
 }

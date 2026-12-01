@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.fluid;
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.capabilities.Capability;
@@ -33,7 +34,9 @@ public final class ForgeBucketFluidHandler implements IFluidHandlerItem, ICapabi
         this.item = (FluidBucketItem) container.getItem();
     }
 
-    /** @return this handler for the item fluid-handler capability, or empty for any other capability */
+    /**
+     * @return this handler for the item fluid-handler capability, or empty for any other capability
+     */
     @Nonnull
     @Override
     public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
@@ -62,7 +65,8 @@ public final class ForgeBucketFluidHandler implements IFluidHandlerItem, ICapabi
 
     @Override
     public FluidStack getFluidInTank(int tank) {
-        if (tank != 0 || BucketState.getMode(container) != BucketState.Mode.FLUID) return FluidStack.EMPTY;
+        if (tank != 0 || BucketState.getMode(container) != BucketState.Mode.FLUID)
+            return FluidStack.EMPTY;
         return ForgeFluidStacks.of(BucketState.getStoredFluid(container));
     }
 

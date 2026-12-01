@@ -20,7 +20,8 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void adventure_player_without_placement_permission_cannot_collect(GameTestHelper helper) {
+    public void adventure_player_without_placement_permission_cannot_collect(
+            GameTestHelper helper) {
         ProtectionScenarios.adventure_player_without_placement_permission_cannot_collect(helper);
     }
 

@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets;
 import com.github.crittscott.somebuckets.interaction.Cauldrons;
 import com.github.crittscott.somebuckets.interaction.Dispensers;
 import com.mojang.logging.LogUtils;
+
 import org.slf4j.Logger;
 
 /** Shared mod identity and setup used by both loader entrypoints and by common code. */

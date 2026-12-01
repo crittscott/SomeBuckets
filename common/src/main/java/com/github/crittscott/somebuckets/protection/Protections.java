@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.protection;
 
 import com.github.crittscott.somebuckets.platform.BucketOperations;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -23,9 +24,9 @@ import java.util.function.BooleanSupplier;
  * <p>A real player gets vanilla's block-use gates (spawn protection, the world border, and the
  * block-placement ability); automation gets only the world border. On the server, each check then
  * posts the loader event for the action through {@link BucketOperations}: block break for removal,
- * block place for placement, judged against the block actually placed through
- * {@link BucketOperations#placeChecked}, and item pickup for storage intake. Claim and protection
- * mods observe those events.
+ * block place for placement, judged against the block actually placed through {@link
+ * BucketOperations#placeChecked}, and item pickup for storage intake. Claim and protection mods
+ * observe those events.
  *
  * <p>A player's use of a clicked block (tanks, cauldrons, release against a block) or of an entity
  * (capture, milking, feeding) reaches the item through vanilla dispatch, which has already posted
@@ -41,8 +42,8 @@ public final class Protections {
      *
      * @return {@code true} when the actor may modify {@code pos}
      */
-    public static boolean mayModify(Level level, ProtectionContext context, BlockPos pos, Direction face,
-                                    ItemStack stack) {
+    public static boolean mayModify(
+            Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {
         if (!level.getWorldBorder().isWithinBounds(pos)) return false;
         if (context.isAutomation()) return true;
         Player player = context.actor();
@@ -50,37 +51,55 @@ public final class Protections {
     }
 
     /**
-     * Applies {@link #mayModify} and the loader's block-break event to removing the fluid or block at
-     * {@code pos}.
+     * Applies {@link #mayModify} and the loader's block-break event to removing the fluid or block
+     * at {@code pos}.
      */
-    public static boolean mayRemove(Level level, ProtectionContext context, BlockPos pos, Direction face,
-                                    ItemStack stack) {
+    public static boolean mayRemove(
+            Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {
         return mayModify(level, context, pos, face, stack)
-                && permits(level, context, stack, (operations, server, actor, hand) ->
-                operations.permitsBlockBreak(server, actor, pos));
+                && permits(
+                        level,
+                        context,
+                        stack,
+                        (operations, server, actor, hand) ->
+                                operations.permitsBlockBreak(server, actor, pos));
     }
 
     /**
-     * Applies {@link #mayModify} to using the bucket on the block at {@code pos}, or releasing a mob
-     * or item into it, plus the loader's block-interaction event for automation.
+     * Applies {@link #mayModify} to using the bucket on the block at {@code pos}, or releasing a
+     * mob or item into it, plus the loader's block-interaction event for automation.
      */
-    public static boolean mayInteractWithBlock(Level level, ProtectionContext context, BlockPos pos,
-                                               Direction face, ItemStack stack) {
+    public static boolean mayInteractWithBlock(
+            Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {
         if (!mayModify(level, context, pos, face, stack)) return false;
-        return !context.isAutomation() || permits(level, context, stack, (operations, server, actor, hand) ->
-                operations.permitsBlockInteract(server, actor, hand,
-                        new BlockHitResult(Vec3.atCenterOf(pos), face, pos, false)));
+        return !context.isAutomation()
+                || permits(
+                        level,
+                        context,
+                        stack,
+                        (operations, server, actor, hand) ->
+                                operations.permitsBlockInteract(
+                                        server,
+                                        actor,
+                                        hand,
+                                        new BlockHitResult(
+                                                Vec3.atCenterOf(pos), face, pos, false)));
     }
 
     /**
      * Authorizes capturing, milking, or feeding {@code target}: the world border for every actor,
      * plus the loader's entity-interaction event for automation.
      */
-    public static boolean mayInteractWithEntity(Level level, ProtectionContext context, Entity target,
-                                                ItemStack stack) {
+    public static boolean mayInteractWithEntity(
+            Level level, ProtectionContext context, Entity target, ItemStack stack) {
         if (!level.getWorldBorder().isWithinBounds(target.blockPosition())) return false;
-        return !context.isAutomation() || permits(level, context, stack, (operations, server, actor, hand) ->
-                operations.permitsEntityInteract(server, actor, hand, target));
+        return !context.isAutomation()
+                || permits(
+                        level,
+                        context,
+                        stack,
+                        (operations, server, actor, hand) ->
+                                operations.permitsEntityInteract(server, actor, hand, target));
     }
 
     /**
@@ -88,10 +107,14 @@ public final class Protections {
      * event. Pickup listeners may change the item entity, so the caller reads it again after a
      * {@code true} result.
      */
-    public static boolean mayPickUp(Level level, ProtectionContext context, ItemEntity item, ItemStack stack) {
+    public static boolean mayPickUp(
+            Level level, ProtectionContext context, ItemEntity item, ItemStack stack) {
         if (!level.getWorldBorder().isWithinBounds(item.blockPosition())) return false;
-        return permits(level, context, stack, (operations, server, actor, hand) ->
-                operations.allowsItemPickup(item, actor));
+        return permits(
+                level,
+                context,
+                stack,
+                (operations, server, actor, hand) -> operations.allowsItemPickup(item, actor));
     }
 
     /**
@@ -101,22 +124,37 @@ public final class Protections {
      *
      * @return {@code true} when the placement happened and stands
      */
-    public static boolean placeChecked(Level level, ProtectionContext context, BlockPos pos, Direction face,
-                                       ItemStack stack, BlockState placed, BooleanSupplier place) {
+    public static boolean placeChecked(
+            Level level,
+            ProtectionContext context,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            BlockState placed,
+            BooleanSupplier place) {
         if (level.isClientSide || !context.isAutomation()) {
             return BucketOperations.get().placeChecked(level, context, pos, face, placed, place);
         }
-        return holding(context, stack, () ->
-                BucketOperations.get().placeChecked(level, context, pos, face, placed, place));
+        return holding(
+                context,
+                stack,
+                () ->
+                        BucketOperations.get()
+                                .placeChecked(level, context, pos, face, placed, place));
     }
 
-    /** Runs one loader-event check on the server as the context's actor; the client is not checked. */
-    private static boolean permits(Level level, ProtectionContext context, ItemStack stack, Check check) {
+    /**
+     * Runs one loader-event check on the server as the context's actor; the client is not checked.
+     */
+    private static boolean permits(
+            Level level, ProtectionContext context, ItemStack stack, Check check) {
         if (!(level instanceof ServerLevel server)) return true;
         BucketOperations operations = BucketOperations.get();
-        BooleanSupplier permitted = () ->
-                check.permits(operations, server, context.actor(), context.interactionHand());
-        return context.isAutomation() ? holding(context, stack, permitted) : permitted.getAsBoolean();
+        BooleanSupplier permitted =
+                () -> check.permits(operations, server, context.actor(), context.interactionHand());
+        return context.isAutomation()
+                ? holding(context, stack, permitted)
+                : permitted.getAsBoolean();
     }
 
     /**
@@ -130,7 +168,8 @@ public final class Protections {
     }
 
     /* Runs action while the automation actor holds a copy of the bucket in its interaction hand. */
-    private static boolean holding(ProtectionContext context, ItemStack stack, BooleanSupplier action) {
+    private static boolean holding(
+            ProtectionContext context, ItemStack stack, BooleanSupplier action) {
         Player actor = context.actor();
         InteractionHand hand = context.interactionHand();
         ItemStack previous = actor.getItemInHand(hand);
@@ -144,6 +183,7 @@ public final class Protections {
 
     @FunctionalInterface
     private interface Check {
-        boolean permits(BucketOperations operations, ServerLevel level, Player actor, InteractionHand hand);
+        boolean permits(
+                BucketOperations operations, ServerLevel level, Player actor, InteractionHand hand);
     }
 }

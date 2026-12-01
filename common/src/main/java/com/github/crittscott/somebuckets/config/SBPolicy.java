@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.config;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
@@ -11,8 +12,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Immutable, reloadable view of the server allowlist governing every Source Bucket input and
- * output boundary, including the special non-fluid milk mode.
+ * Immutable, reloadable view of the server allowlist governing every Source Bucket input and output
+ * boundary, including the special non-fluid milk mode.
  *
  * <p>This class holds no reference to any loader's config machinery; each loader passes its
  * configured content list to {@link #refresh}, or a client applies the server's resolved policy
@@ -22,8 +23,8 @@ public final class SBPolicy {
     public static final ResourceLocation MILK_ID = new ResourceLocation(SomeBuckets.MODID, "milk");
     public static final String CONFIG_SECTION = "sourceBucket";
     public static final String ALLOWED_CONTENTS_KEY = "allowedContents";
-    public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS = List.of(
-            "minecraft:water", "minecraft:lava", MILK_ID.toString());
+    public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS =
+            List.of("minecraft:water", "minecraft:lava", MILK_ID.toString());
 
     /* Snapshot used before the owning loader's first refresh call: the default allowlist. */
     private static volatile Snapshot snapshot = resolve(DEFAULT_ALLOWED_CONTENT_IDS);
@@ -70,7 +71,8 @@ public final class SBPolicy {
     }
 
     /** Replaces this process's policy with a server-resolved network snapshot. */
-    public static synchronized void replaceFromServer(List<ResourceLocation> fluidIds, boolean milkAllowed) {
+    public static synchronized void replaceFromServer(
+            List<ResourceLocation> fluidIds, boolean milkAllowed) {
         List<String> configuredIds = new ArrayList<>(fluidIds.size() + (milkAllowed ? 1 : 0));
         fluidIds.forEach(id -> configuredIds.add(id.toString()));
         if (milkAllowed) configuredIds.add(MILK_ID.toString());
@@ -78,7 +80,8 @@ public final class SBPolicy {
         Snapshot resolved = resolve(configuredIds);
         snapshot = resolved;
         if (!resolved.sameEffectivePolicy(previous)) {
-            SomeBuckets.LOGGER.info("Source Bucket allowlist synchronized from server: {}",
+            SomeBuckets.LOGGER.info(
+                    "Source Bucket allowlist synchronized from server: {}",
                     describeAllowed(resolved));
         }
     }
@@ -98,8 +101,8 @@ public final class SBPolicy {
      * @param reload whether this refresh came from a config or data-pack reload
      * @return whether the effective fluid or milk policy changed
      */
-    public static synchronized boolean refresh(List<? extends String> configuredIds,
-                                               String source, boolean reload) {
+    public static synchronized boolean refresh(
+            List<? extends String> configuredIds, String source, boolean reload) {
         Snapshot previous = snapshot;
         Snapshot resolved = resolve(configuredIds);
         snapshot = resolved;
@@ -110,11 +113,15 @@ public final class SBPolicy {
                     "Ignoring unknown Source Bucket allowed content '{}' in {}", unknownId, source);
         }
         if (!reload) {
-            SomeBuckets.LOGGER.info("Source Bucket allowlist resolved from {}: {}",
-                    source, describeAllowed(resolved));
+            SomeBuckets.LOGGER.info(
+                    "Source Bucket allowlist resolved from {}: {}",
+                    source,
+                    describeAllowed(resolved));
         } else if (changed) {
-            SomeBuckets.LOGGER.info("Source Bucket allowlist reloaded from {}: {}",
-                    source, describeAllowed(resolved));
+            SomeBuckets.LOGGER.info(
+                    "Source Bucket allowlist reloaded from {}: {}",
+                    source,
+                    describeAllowed(resolved));
         }
         return changed;
     }

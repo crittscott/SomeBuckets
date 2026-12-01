@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -15,12 +16,13 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.SpawnEggItem;
 
-import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+
+import javax.annotation.Nullable;
 
 /**
  * Chooses the two overlay colors of a Mob Bucket from the stored entity type's spawn egg. The
@@ -36,24 +38,30 @@ final class MobBucketColors {
             new ResourceLocation(SomeBuckets.MODID, "mob_bucket_colors.json");
     private static final int MISSING_EGG_COLOR = 0x808080;
 
-    /** An entry's color source: a borrowed spawn egg, or explicit colors when {@code egg} is null. */
+    /**
+     * An entry's color source: a borrowed spawn egg, or explicit colors when {@code egg} is null.
+     */
     private record Source(@Nullable EntityType<?> egg, int base, int spots) {}
 
-    private static volatile Map<EntityType<?>, Source> sources;
+    @Nullable private static volatile Map<EntityType<?>, Source> sources;
 
     private MobBucketColors() {}
 
     /**
      * The color of one Mob Bucket overlay.
      *
-     * @param type  the stored entity type, or {@code null} when the bucket is empty
+     * @param type the stored entity type, or {@code null} when the bucket is empty
      * @param layer 0 for the spawn egg's base color, 1 for its spots
      */
     static int tint(@Nullable EntityType<?> type, int layer) {
         if (type == null) return MISSING_EGG_COLOR;
         Source source = sources().get(type);
-        if (source != null && source.egg() == null) return layer == 0 ? source.base() : source.spots();
-        SpawnEggItem egg = ClientPlatform.spawnEgg(source != null ? source.egg() : type);
+        EntityType<?> eggType = type;
+        if (source != null) {
+            eggType = source.egg();
+            if (eggType == null) return layer == 0 ? source.base() : source.spots();
+        }
+        SpawnEggItem egg = ClientPlatform.spawnEgg(eggType);
         return egg == null ? MISSING_EGG_COLOR : egg.getColor(layer);
     }
 
@@ -61,13 +69,14 @@ final class MobBucketColors {
      * Describes the {@code mob_bucket_colors.json} entry for {@code type}, for {@code /sb eggs}.
      *
      * @return the borrowed type's id, or the two explicit colors, or {@code null} when no entry
-     *         covers the type
+     *     covers the type
      */
     @Nullable
     static String describeOverride(EntityType<?> type) {
         Source source = sources().get(type);
         if (source == null) return null;
-        if (source.egg() != null) return "borrows " + BuiltInRegistries.ENTITY_TYPE.getKey(source.egg());
+        if (source.egg() != null)
+            return "borrows " + BuiltInRegistries.ENTITY_TYPE.getKey(source.egg());
         return String.format("base #%06X · spots #%06X", source.base(), source.spots());
     }
 
@@ -86,7 +95,8 @@ final class MobBucketColors {
 
     private static Map<EntityType<?>, Source> read() {
         Map<EntityType<?>, Source> out = new HashMap<>();
-        for (Resource resource : Minecraft.getInstance().getResourceManager().getResourceStack(FILE)) {
+        for (Resource resource :
+                Minecraft.getInstance().getResourceManager().getResourceStack(FILE)) {
             Map<EntityType<?>, Source> pack = new HashMap<>();
             try (Reader reader = resource.openAsReader()) {
                 JsonObject json = GsonHelper.parse(reader);
@@ -97,8 +107,11 @@ final class MobBucketColors {
                     if (source != null) pack.put(from.get(), source);
                 }
             } catch (IOException | RuntimeException e) {
-                SomeBuckets.LOGGER.warn("Ignoring unreadable {} from pack {}: {}",
-                        FILE, resource.sourcePackId(), e.getMessage());
+                SomeBuckets.LOGGER.warn(
+                        "Ignoring unreadable {} from pack {}: {}",
+                        FILE,
+                        resource.sourcePackId(),
+                        e.getMessage());
                 continue;
             }
             out.putAll(pack);
@@ -111,7 +124,8 @@ final class MobBucketColors {
     private static Source source(String key, JsonElement value) {
         if (value.isJsonArray()) {
             JsonArray colors = value.getAsJsonArray();
-            if (colors.size() != 2) throw new JsonParseException(key + " must list exactly two colors");
+            if (colors.size() != 2)
+                throw new JsonParseException(key + " must list exactly two colors");
             return new Source(null, hexColor(key, colors.get(0)), hexColor(key, colors.get(1)));
         }
         return entityType(GsonHelper.convertToString(value, key))
@@ -125,6 +139,8 @@ final class MobBucketColors {
 
     private static Optional<EntityType<?>> entityType(String id) {
         ResourceLocation location = ResourceLocation.tryParse(id);
-        return location == null ? Optional.empty() : BuiltInRegistries.ENTITY_TYPE.getOptional(location);
+        return location == null
+                ? Optional.empty()
+                : BuiltInRegistries.ENTITY_TYPE.getOptional(location);
     }
 }

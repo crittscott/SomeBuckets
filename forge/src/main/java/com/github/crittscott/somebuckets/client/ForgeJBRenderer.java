@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -12,14 +13,23 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.client.model.BakedModelWrapper;
 
-/** The Junk Bucket's Forge custom item renderer, drawing through the common {@link JunkBucketRenderer}. */
+import javax.annotation.Nullable;
+
+/**
+ * The Junk Bucket's Forge custom item renderer, drawing through the common {@link
+ * JunkBucketRenderer}.
+ */
 @OnlyIn(Dist.CLIENT)
 public final class ForgeJBRenderer extends BlockEntityWithoutLevelRenderer {
-    private static ForgeJBRenderer instance;
+    @Nullable private static ForgeJBRenderer instance;
+
+    // The model-bake callback installs the vessel before its custom renderer is used.
+    @SuppressWarnings("NullAway.Init")
     private static volatile BakedModel vesselModel;
 
     private ForgeJBRenderer() {
-        super(Minecraft.getInstance().getBlockEntityRenderDispatcher(),
+        super(
+                Minecraft.getInstance().getBlockEntityRenderDispatcher(),
                 Minecraft.getInstance().getEntityModels());
     }
 
@@ -31,8 +41,8 @@ public final class ForgeJBRenderer extends BlockEntityWithoutLevelRenderer {
 
         // Return this wrapper so the custom-renderer selection remains active after the transform.
         @Override
-        public BakedModel applyTransform(ItemDisplayContext context, PoseStack poseStack,
-                                         boolean leftHand) {
+        public BakedModel applyTransform(
+                ItemDisplayContext context, PoseStack poseStack, boolean leftHand) {
             originalModel.applyTransform(context, poseStack, leftHand);
             return this;
         }
@@ -60,10 +70,21 @@ public final class ForgeJBRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     @Override
-    public void renderByItem(ItemStack bucket, ItemDisplayContext context, PoseStack poseStack,
-                             MultiBufferSource bufferSource, int combinedLight, int combinedOverlay) {
-        JunkBucketRenderer.render(vesselModel, bucket, context, poseStack, bufferSource,
-                combinedLight, combinedOverlay);
+    public void renderByItem(
+            ItemStack bucket,
+            ItemDisplayContext context,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int combinedLight,
+            int combinedOverlay) {
+        JunkBucketRenderer.render(
+                vesselModel,
+                bucket,
+                context,
+                poseStack,
+                bufferSource,
+                combinedLight,
+                combinedOverlay);
     }
 
     /** Supplies the newly baked vessel on each model bake. */

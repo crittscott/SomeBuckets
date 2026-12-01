@@ -90,9 +90,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">FluidBucketItem</span>
 <span class="extends-implements">extends <a href="SomeBucketItem.html" title="class in com.github.crittscott.somebuckets.item">SomeBucketItem</a></span></div>
 <div class="block">Base of the mod's single-fluid-container buckets (Big, Huge, and Source Bucket): the fluid
- container rules every loader's fluid storage and the shared fluid logic apply, content naming, the
- crafting remainder contract, lava fuel, cow milking, milk drinking, the item-model state protocol,
- and the gesture helpers both item classes share.
+ container rules every loader's fluid storage and the shared fluid logic apply, content naming,
+ the crafting remainder contract, lava fuel, cow milking, milk drinking, the item-model state
+ protocol, and the gesture helpers both item classes share.
 
  <p>The container rules are pure: <a href="#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)"><code>acceptable(net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.util.StoredFluid)</code></a> and <a href="#extractable(net.minecraft.world.item.ItemStack,int)"><code>extractable(net.minecraft.world.item.ItemStack, int)</code></a> preview a transfer
  in <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util"><code>StoredFluid</code></a> terms without changing the stack, and <a href="#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)"><code>insert(net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.util.StoredFluid, int)</code></a> and <a href="#extract(net.minecraft.world.item.ItemStack,int)"><code>extract(net.minecraft.world.item.ItemStack, int)</code></a>
@@ -144,7 +144,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color"><code>static final net.minecraft.tags.TagKey&lt;net.minecraft.world.item.Item&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#HELD_TRANSFER_EXCLUDED" class="member-name-link">HELD_TRANSFER_EXCLUDED</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">Foreign containers that held transfer leaves alone, such as buckets that drain to the wrong empty item.</div>
+<div class="block">Foreign containers that held transfer leaves alone, such as buckets that drain to the wrong
+ empty item.</div>
 </div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#LAVA_BUCKET_BURN_TIME_TICKS" class="member-name-link">LAVA_BUCKET_BURN_TIME_TICKS</a></code></div>
@@ -207,7 +208,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#allowsHeldTransfer(net.minecraft.world.item.ItemStack)" class="member-name-link">allowsHeldTransfer</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;other)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Whether held transfer may use <code>other</code>, the container in the hand opposite a Some Buckets bucket.</div>
+<div class="block">Whether held transfer may use <code>other</code>, the container in the hand opposite a Some
+ Buckets bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,java.util.function.Supplier)" class="member-name-link">beforeWorldBucketUse</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
@@ -327,8 +329,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.HitResult&nbsp;airHit)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryShiftClear(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)" class="member-name-link">tryShiftClear</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -496,7 +499,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="HELD_TRANSFER_EXCLUDED">
 <h3>HELD_TRANSFER_EXCLUDED</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.tags.TagKey&lt;net.minecraft.world.item.Item&gt;</span>&nbsp;<span class="element-name">HELD_TRANSFER_EXCLUDED</span></div>
-<div class="block">Foreign containers that held transfer leaves alone, such as buckets that drain to the wrong empty item.</div>
+<div class="block">Foreign containers that held transfer leaves alone, such as buckets that drain to the wrong
+ empty item.</div>
 </section>
 </li>
 </ul>
@@ -631,15 +635,15 @@ loadScripts(document, 'script');</script>
 <h3>addMilk</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addMilk</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;mb)</span></div>
-<div class="block">Adds <code>mb</code> of milk to an empty or milk-holding bucket. The caller has checked
- <a href="#milkRoomMb(net.minecraft.world.item.ItemStack)"><code>milkRoomMb(net.minecraft.world.item.ItemStack)</code></a>.</div>
+<div class="block">Adds <code>mb</code> of milk to an empty or milk-holding bucket. The caller has checked <a href="#milkRoomMb(net.minecraft.world.item.ItemStack)"><code>milkRoomMb(net.minecraft.world.item.ItemStack)</code></a>.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="allowsHeldTransfer(net.minecraft.world.item.ItemStack)">
 <h3>allowsHeldTransfer</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">allowsHeldTransfer</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;other)</span></div>
-<div class="block">Whether held transfer may use <code>other</code>, the container in the hand opposite a Some Buckets bucket.</div>
+<div class="block">Whether held transfer may use <code>other</code>, the container in the hand opposite a Some
+ Buckets bucket.</div>
 </section>
 </li>
 <li>
@@ -650,8 +654,8 @@ loadScripts(document, 'script');</script>
  models.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>exactly one of <a href="#CONTENT_EMPTY"><code>CONTENT_EMPTY</code></a>, <a href="#CONTENT_FLUID"><code>CONTENT_FLUID</code></a>,
-         <a href="#CONTENT_MILK"><code>CONTENT_MILK</code></a>, or <a href="#CONTENT_POWDER_SNOW"><code>CONTENT_POWDER_SNOW</code></a></dd>
+<dd>exactly one of <a href="#CONTENT_EMPTY"><code>CONTENT_EMPTY</code></a>, <a href="#CONTENT_FLUID"><code>CONTENT_FLUID</code></a>, <a href="#CONTENT_MILK"><code>CONTENT_MILK</code></a>,
+     or <a href="#CONTENT_POWDER_SNOW"><code>CONTENT_POWDER_SNOW</code></a></dd>
 </dl>
 </section>
 </li>
@@ -768,9 +772,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.HitResult&nbsp;airHit)</span></div>
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.
- <code>airHit</code> is the caller's own <code>ClipContext.Fluid.NONE</code> raytrace.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead. <code>airHit</code> is the caller's own <code>ClipContext.Fluid.NONE</code> raytrace.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> iff a transfer occurred</dd>

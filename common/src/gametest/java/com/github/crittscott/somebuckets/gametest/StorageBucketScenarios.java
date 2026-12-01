@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.item.JBItem;
 import com.github.crittscott.somebuckets.item.TBItem;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestAssertException;
@@ -11,11 +12,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.SlotAccess;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.ai.goal.TemptGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.animal.Pig;
@@ -39,8 +40,13 @@ import java.util.UUID;
 
 final class StorageBucketScenarios {
     private StorageBucketScenarios() {}
+
     private static final BlockPos PLAYER_POS = new BlockPos(4, 2, 4);
-    /** Longer than a brain sensor's scan interval, so a goat's tempting sensor has run at least once. */
+
+    /**
+     * Longer than a brain sensor's scan interval, so a goat's tempting sensor has run at least
+     * once.
+     */
     private static final long GOAT_SENSOR_WAIT_TICKS = 45L;
 
     /**
@@ -51,7 +57,8 @@ final class StorageBucketScenarios {
         ItemStack bucket = GameTestSupport.junk();
         BucketState.setStoredItems(bucket, List.of(new ItemStack(Items.APPLE, 20)));
         Player player = playerWith(helper, bucket);
-        ItemEntity entity = GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
 
         ((JBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
@@ -62,37 +69,44 @@ final class StorageBucketScenarios {
 
     /**
      * In game: holding a Junk Bucket that stores 50 apples, stand on two dropped piles of 20 and 10
-     * apples and use the bucket once; both piles are collected, filling the stack to 64 and starting
-     * a second stack of 16.
+     * apples and use the bucket once; both piles are collected, filling the stack to 64 and
+     * starting a second stack of 16.
      */
     static void junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
         BucketState.setStoredItems(bucket, List.of(new ItemStack(Items.APPLE, 50)));
         Player player = playerWith(helper, bucket);
-        ItemEntity first = GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 20), PLAYER_POS);
-        ItemEntity second = GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
+        ItemEntity first =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 20), PLAYER_POS);
+        ItemEntity second =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
 
         ((JBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.assertStored(bucket,
-                new ItemStack(Items.APPLE, 64), new ItemStack(Items.APPLE, 16));
-        GameTestSupport.check(!first.isAlive() && !second.isAlive(),
+        GameTestSupport.assertStored(
+                bucket, new ItemStack(Items.APPLE, 64), new ItemStack(Items.APPLE, 16));
+        GameTestSupport.check(
+                !first.isAlive() && !second.isAlive(),
                 "Junk Bucket did not absorb both item entities");
         helper.succeed();
     }
 
     /**
-     * In game: drop two diamonds with Q and immediately use an empty Junk Bucket on them; nothing is
-     * collected until the dropped item could be picked up by hand.
+     * In game: drop two diamonds with Q and immediately use an empty Junk Bucket on them; nothing
+     * is collected until the dropped item could be picked up by hand.
      */
     static void junk_bucket_skips_pickup_delay(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
         Player player = playerWith(helper, bucket);
-        ItemEntity entity = GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND, 2), PLAYER_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND, 2), PLAYER_POS);
         entity.setDefaultPickUpDelay();
 
-        boolean acted = ((JBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND)
-                .getResult().consumesAction();
+        boolean acted =
+                ((JBItem) bucket.getItem())
+                        .use(helper.getLevel(), player, InteractionHand.MAIN_HAND)
+                        .getResult()
+                        .consumesAction();
 
         GameTestSupport.check(!acted, "Pickup-delay item reported successful absorption");
         GameTestSupport.assertStored(bucket);
@@ -112,14 +126,14 @@ final class StorageBucketScenarios {
 
         ((JBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.assertStored(bucket,
-                new ItemStack(Items.ENDER_PEARL, 16), new ItemStack(Items.ENDER_PEARL, 16));
+        GameTestSupport.assertStored(
+                bucket, new ItemStack(Items.ENDER_PEARL, 16), new ItemStack(Items.ENDER_PEARL, 16));
         helper.succeed();
     }
 
     /**
-     * In game: fill all nine entries of a Junk Bucket, the first with 20 apples, then use it next to
-     * 10 dropped apples; they merge into the apple stack, which becomes 30.
+     * In game: fill all nine entries of a Junk Bucket, the first with 20 apples, then use it next
+     * to 10 dropped apples; they merge into the apple stack, which becomes 30.
      */
     static void full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -135,22 +149,25 @@ final class StorageBucketScenarios {
         stored.add(new ItemStack(Items.QUARTZ));
         BucketState.setStoredItems(bucket, stored);
         Player player = playerWith(helper, bucket);
-        ItemEntity entity = GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
 
         ((JBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
         List<ItemStack> actual = BucketState.getStoredItems(bucket);
-        GameTestSupport.check(actual.size() == ((JBItem) bucket.getItem()).getCapacity(),
+        GameTestSupport.check(
+                actual.size() == ((JBItem) bucket.getItem()).getCapacity(),
                 "Merge changed occupied entry count");
-        GameTestSupport.check(actual.get(0).getCount() == 30,
+        GameTestSupport.check(
+                actual.get(0).getCount() == 30,
                 "Compatible stack did not merge when all entry slots were occupied");
         GameTestSupport.check(!entity.isAlive(), "Merged item entity remained alive");
         helper.succeed();
     }
 
     /**
-     * In game: store two diamonds and then three apples in a Junk Bucket, sneak, and right-click the
-     * top of a block; the two diamonds drop on top of it and the apples stay stored.
+     * In game: store two diamonds and then three apples in a Junk Bucket, sneak, and right-click
+     * the top of a block; the two diamonds drop on top of it and the apples stay stored.
      */
     static void junk_bucket_world_ejection_is_fifo(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -161,22 +178,28 @@ final class StorageBucketScenarios {
         player.setShiftKeyDown(true);
         BlockPos clicked = new BlockPos(4, 1, 4);
         helper.setBlock(clicked, Blocks.STONE);
-        UseOnContext context = new UseOnContext(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, clicked, Direction.UP));
+        UseOnContext context =
+                new UseOnContext(
+                        player,
+                        InteractionHand.MAIN_HAND,
+                        GameTestSupport.hit(helper, clicked, Direction.UP));
 
         InteractionResult result = ((JBItem) bucket.getItem()).useOn(context);
 
         GameTestSupport.check(result.consumesAction(), "Junk Bucket did not eject stored stack");
         GameTestSupport.assertStored(bucket, second);
-        List<ItemEntity> drops = GameTestSupport.entities(helper, ItemEntity.class, clicked.above(), 0.75D);
-        GameTestSupport.check(drops.size() == 1, "Expected one ejected item entity, got " + drops.size());
-        GameTestSupport.assertSameStack(first, drops.get(0).getItem(), "Junk Bucket did not eject oldest stack");
+        List<ItemEntity> drops =
+                GameTestSupport.entities(helper, ItemEntity.class, clicked.above(), 0.75D);
+        GameTestSupport.check(
+                drops.size() == 1, "Expected one ejected item entity, got " + drops.size());
+        GameTestSupport.assertSameStack(
+                first, drops.get(0).getItem(), "Junk Bucket did not eject oldest stack");
         helper.succeed();
     }
 
     /**
-     * In game: right-click an adult pig with a Junk Bucket that stores three carrots; the pig enters
-     * love mode and the bucket keeps two carrots.
+     * In game: right-click an adult pig with a Junk Bucket that stores three carrots; the pig
+     * enters love mode and the bucket keeps two carrots.
      */
     static void junk_bucket_feeds_adult_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -184,7 +207,8 @@ final class StorageBucketScenarios {
         Player player = playerWith(helper, bucket);
         Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(5, 2, 4));
 
-        InteractionResult result = GameTestSupport.interactWithEntity(player, pig, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                GameTestSupport.interactWithEntity(player, pig, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(result.consumesAction(), "Stored carrot did not feed pig");
         GameTestSupport.check(pig.isInLove(), "Fed adult pig did not enter love mode");
@@ -203,7 +227,8 @@ final class StorageBucketScenarios {
         Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(5, 2, 4));
         pig.setAge(-1000);
 
-        InteractionResult result = GameTestSupport.interactWithEntity(player, pig, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                GameTestSupport.interactWithEntity(player, pig, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(result.consumesAction(), "Stored carrot did not feed baby pig");
         GameTestSupport.check(pig.getAge() > -1000, "Baby pig did not age up");
@@ -219,7 +244,8 @@ final class StorageBucketScenarios {
         ItemStack bucket = GameTestSupport.trash();
         BucketState.setStoredItems(bucket, List.of(new ItemStack(Items.DIAMOND, 5)));
         Player player = playerWith(helper, bucket);
-        ItemEntity entity = GameTestSupport.spawnItem(helper, new ItemStack(Items.DIRT, 12), PLAYER_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.DIRT, 12), PLAYER_POS);
 
         ((TBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
@@ -232,7 +258,8 @@ final class StorageBucketScenarios {
      * In game: use a Trash Bucket that stores 60 apples next to 10 dropped apples; the bucket now
      * holds just the 10 new apples rather than topping its stack up to 64.
      */
-    static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper helper) {
+    static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
         BucketState.setStoredItems(bucket, List.of(new ItemStack(Items.APPLE, 60)));
         Player player = playerWith(helper, bucket);
@@ -249,18 +276,22 @@ final class StorageBucketScenarios {
      * right-click an inventory slot of apples with the bucket on the cursor, right-click the bucket
      * with apples on the cursor, or use it next to dropped apples: it then holds just the 10.
      */
-    static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper helper) {
+    static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+            GameTestHelper helper) {
         ItemStack slotBucket = trashWith(new ItemStack(Items.APPLE, 60));
         SimpleContainer slotContainer = new SimpleContainer(new ItemStack(Items.APPLE, 10));
         Slot inputSlot = new Slot(slotContainer, 0, 0, 0);
         Player slotPlayer = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
 
-        boolean slotActed = ((TBItem) slotBucket.getItem()).overrideStackedOnOther(
-                slotBucket, inputSlot, ClickAction.SECONDARY, slotPlayer);
+        boolean slotActed =
+                ((TBItem) slotBucket.getItem())
+                        .overrideStackedOnOther(
+                                slotBucket, inputSlot, ClickAction.SECONDARY, slotPlayer);
 
         GameTestSupport.check(slotActed, "Trash Bucket rejected slot overflow intake");
         GameTestSupport.assertStored(slotBucket, new ItemStack(Items.APPLE, 10));
-        GameTestSupport.check(inputSlot.getItem().isEmpty(), "Slot overflow intake left input behind");
+        GameTestSupport.check(
+                inputSlot.getItem().isEmpty(), "Slot overflow intake left input behind");
 
         ItemStack cursorBucket = trashWith(new ItemStack(Items.APPLE, 60));
         ItemStack cursorInput = new ItemStack(Items.APPLE, 10);
@@ -269,20 +300,28 @@ final class StorageBucketScenarios {
         SimpleContainer cursorContainer = new SimpleContainer(cursorInput);
         SlotAccess cursorAccess = SlotAccess.forContainer(cursorContainer, 0);
 
-        boolean cursorActed = ((TBItem) cursorBucket.getItem()).overrideOtherStackedOnMe(
-                cursorBucket, cursorInput, bucketSlot, ClickAction.SECONDARY, slotPlayer, cursorAccess);
+        boolean cursorActed =
+                ((TBItem) cursorBucket.getItem())
+                        .overrideOtherStackedOnMe(
+                                cursorBucket,
+                                cursorInput,
+                                bucketSlot,
+                                ClickAction.SECONDARY,
+                                slotPlayer,
+                                cursorAccess);
 
         GameTestSupport.check(cursorActed, "Trash Bucket rejected cursor overflow intake");
         GameTestSupport.assertStored(cursorBucket, new ItemStack(Items.APPLE, 10));
-        GameTestSupport.check(cursorContainer.getItem(0).isEmpty(),
-                "Cursor overflow intake left input behind");
+        GameTestSupport.check(
+                cursorContainer.getItem(0).isEmpty(), "Cursor overflow intake left input behind");
 
         ItemStack worldBucket = trashWith(new ItemStack(Items.APPLE, 60));
         Player worldPlayer = playerWith(helper, worldBucket);
-        ItemEntity worldInput = GameTestSupport.spawnItem(
-                helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
+        ItemEntity worldInput =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.APPLE, 10), PLAYER_POS);
 
-        ((TBItem) worldBucket.getItem()).use(helper.getLevel(), worldPlayer, InteractionHand.MAIN_HAND);
+        ((TBItem) worldBucket.getItem())
+                .use(helper.getLevel(), worldPlayer, InteractionHand.MAIN_HAND);
 
         GameTestSupport.assertStored(worldBucket, new ItemStack(Items.APPLE, 10));
         GameTestSupport.check(!worldInput.isAlive(), "World overflow intake left input behind");
@@ -296,36 +335,44 @@ final class StorageBucketScenarios {
     static void trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
         Player player = playerWith(helper, bucket);
-        ItemEntity entity = GameTestSupport.spawnItem(
-                helper, new ItemStack(Items.ENDER_PEARL, 32), PLAYER_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.ENDER_PEARL, 32), PLAYER_POS);
 
         ((TBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
         GameTestSupport.assertStored(bucket, new ItemStack(Items.ENDER_PEARL, 16));
         GameTestSupport.check(entity.isAlive(), "Partially consumed item entity was discarded");
-        GameTestSupport.check(entity.getItem().is(Items.ENDER_PEARL)
-                        && entity.getItem().getCount() == 16,
+        GameTestSupport.check(
+                entity.getItem().is(Items.ENDER_PEARL) && entity.getItem().getCount() == 16,
                 "Partially consumed item entity retained the wrong remainder");
         helper.succeed();
     }
 
     /**
-     * In game: use an empty Trash Bucket next to a dropped diamond and a dropped emerald; only one of
-     * them is collected per use.
+     * In game: use an empty Trash Bucket next to a dropped diamond and a dropped emerald; only one
+     * of them is collected per use.
      */
     static void trash_bucket_processes_only_one_world_entity_per_use(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
         Player player = playerWith(helper, bucket);
-        ItemEntity first = GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND), PLAYER_POS);
-        ItemEntity second = GameTestSupport.spawnItem(helper, new ItemStack(Items.EMERALD), PLAYER_POS);
+        ItemEntity first =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND), PLAYER_POS);
+        ItemEntity second =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.EMERALD), PLAYER_POS);
 
-        boolean acted = ((TBItem) bucket.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND)
-                .getResult().consumesAction();
+        boolean acted =
+                ((TBItem) bucket.getItem())
+                        .use(helper.getLevel(), player, InteractionHand.MAIN_HAND)
+                        .getResult()
+                        .consumesAction();
 
         GameTestSupport.check(acted, "Trash Bucket rejected both nearby item entities");
         int living = (first.isAlive() ? 1 : 0) + (second.isAlive() ? 1 : 0);
-        GameTestSupport.check(living == 1, "Trash Bucket processed " + (2 - living) + " item entities");
-        GameTestSupport.check(BucketState.getStoredItems(bucket).size() == 1, "Trash Bucket did not store one entry");
+        GameTestSupport.check(
+                living == 1, "Trash Bucket processed " + (2 - living) + " item entities");
+        GameTestSupport.check(
+                BucketState.getStoredItems(bucket).size() == 1,
+                "Trash Bucket did not store one entry");
         helper.succeed();
     }
 
@@ -341,7 +388,8 @@ final class StorageBucketScenarios {
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
         helper.getLevel().players().add(player);
         try {
-            player.setItemInHand(InteractionHand.MAIN_HAND, junkWith(new ItemStack(Items.CARROT, 3)));
+            player.setItemInHand(
+                    InteractionHand.MAIN_HAND, junkWith(new ItemStack(Items.CARROT, 3)));
             GameTestSupport.check(goal.canUse(), "Junk Bucket of carrots did not tempt the pig");
             player.setItemInHand(InteractionHand.MAIN_HAND, junkWith(new ItemStack(Items.DIRT)));
             GameTestSupport.check(!goal.canUse(), "Junk Bucket of dirt tempted the pig");
@@ -350,7 +398,8 @@ final class StorageBucketScenarios {
 
             player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             player.setItemInHand(InteractionHand.OFF_HAND, trashWith(new ItemStack(Items.CARROT)));
-            GameTestSupport.check(goal.canUse(), "Offhand Trash Bucket of a carrot did not tempt the pig");
+            GameTestSupport.check(
+                    goal.canUse(), "Offhand Trash Bucket of a carrot did not tempt the pig");
         } finally {
             helper.getLevel().players().remove(player);
         }
@@ -366,14 +415,17 @@ final class StorageBucketScenarios {
         TemptGoal goal = new TemptGoal(pig, 1.0D, Ingredient.of(Items.CARROT), false);
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
         ItemStack bucket = GameTestSupport.junk();
-        BucketState.setStoredItems(bucket, List.of(new ItemStack(Items.CARROT, 3), new ItemStack(Items.DIRT)));
+        BucketState.setStoredItems(
+                bucket, List.of(new ItemStack(Items.CARROT, 3), new ItemStack(Items.DIRT)));
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         helper.getLevel().players().add(player);
         try {
-            GameTestSupport.check(goal.canUse(), "Junk Bucket of carrots and dirt did not tempt the pig");
+            GameTestSupport.check(
+                    goal.canUse(), "Junk Bucket of carrots and dirt did not tempt the pig");
             JBItem.removeOldest(bucket);
             GameTestSupport.assertStored(bucket, new ItemStack(Items.DIRT));
-            GameTestSupport.check(!goal.canUse(), "Junk Bucket kept tempting after its carrots were removed");
+            GameTestSupport.check(
+                    !goal.canUse(), "Junk Bucket kept tempting after its carrots were removed");
         } finally {
             helper.getLevel().players().remove(player);
         }
@@ -389,8 +441,8 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * Control for {@link #storage_bucket_with_stored_wheat_tempts_goat}. In game: hold an empty Junk
-     * Bucket near a goat: the goat ignores you.
+     * Control for {@link #storage_bucket_with_stored_wheat_tempts_goat}. In game: hold an empty
+     * Junk Bucket near a goat: the goat ignores you.
      */
     static void empty_storage_bucket_does_not_tempt_goat(GameTestHelper helper) {
         checkGoatTempting(helper, GameTestSupport.junk(), false);
@@ -401,29 +453,38 @@ final class StorageBucketScenarios {
      * goat remembers this test's player as tempting it. Another test's player may tempt the goat, so
      * only this player's memory entry counts.
      */
-    private static void checkGoatTempting(GameTestHelper helper, ItemStack bucket, boolean expected) {
+    private static void checkGoatTempting(
+            GameTestHelper helper, ItemStack bucket, boolean expected) {
         Goat goat = GameTestSupport.spawn(helper, EntityType.GOAT, new BlockPos(2, 2, 2));
-        // The tempting sensor finds players through the level's player list; joining it alone avoids a login.
+        // The tempting sensor finds players through the level's player list; joining it alone
+        // avoids a login.
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         helper.getLevel().players().add(player);
-        helper.runAfterDelay(GOAT_SENSOR_WAIT_TICKS, () -> {
-            try {
-                boolean tempted = goat.getBrain().getMemory(MemoryModuleType.TEMPTING_PLAYER)
-                        .filter(tempting -> tempting == player).isPresent();
-                GameTestSupport.check(tempted == expected, expected
-                        ? "Junk Bucket of wheat did not tempt the goat"
-                        : "Empty Junk Bucket tempted the goat");
-            } finally {
-                helper.getLevel().players().remove(player);
-            }
-            helper.succeed();
-        });
+        helper.runAfterDelay(
+                GOAT_SENSOR_WAIT_TICKS,
+                () -> {
+                    try {
+                        boolean tempted =
+                                goat.getBrain()
+                                        .getMemory(MemoryModuleType.TEMPTING_PLAYER)
+                                        .filter(tempting -> tempting == player)
+                                        .isPresent();
+                        GameTestSupport.check(
+                                tempted == expected,
+                                expected
+                                        ? "Junk Bucket of wheat did not tempt the goat"
+                                        : "Empty Junk Bucket tempted the goat");
+                    } finally {
+                        helper.getLevel().players().remove(player);
+                    }
+                    helper.succeed();
+                });
     }
 
     /**
-     * In game: hold a stack of three empty Junk Buckets near a dropped item and use them; one bucket
-     * collects the item and goes to your inventory, and two empties stay in your hand.
+     * In game: hold a stack of three empty Junk Buckets near a dropped item and use them; one
+     * bucket collects the item and goes to your inventory, and two empties stay in your hand.
      */
     static void stack_of_empty_junk_buckets_fills_one(GameTestHelper helper) {
         ItemStack empties = GameTestSupport.junk();
@@ -434,17 +495,19 @@ final class StorageBucketScenarios {
         ((JBItem) empties.getItem()).use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
 
         ItemStack held = player.getItemInHand(InteractionHand.MAIN_HAND);
-        GameTestSupport.check(held.getCount() == 2 && BucketState.isEmptyBucket(held),
+        GameTestSupport.check(
+                held.getCount() == 2 && BucketState.isEmptyBucket(held),
                 "Expected two empty Junk Buckets in hand, got " + held + " " + held.getTag());
         ItemStack filled = findFilled(player, held.getItem());
-        GameTestSupport.check(filled.getCount() == 1, "Filled Junk Bucket did not reach the inventory");
+        GameTestSupport.check(
+                filled.getCount() == 1, "Filled Junk Bucket did not reach the inventory");
         GameTestSupport.assertStored(filled, new ItemStack(Items.DIAMOND, 2));
         helper.succeed();
     }
 
     /**
-     * In game: with a stack of empty Junk Buckets on the cursor, right-click a slot of items; nothing
-     * moves until the stack is split down to one bucket.
+     * In game: with a stack of empty Junk Buckets on the cursor, right-click a slot of items;
+     * nothing moves until the stack is split down to one bucket.
      */
     static void stack_of_empty_junk_buckets_refuses_inventory_insertion(GameTestHelper helper) {
         ItemStack empties = GameTestSupport.junk();
@@ -452,12 +515,15 @@ final class StorageBucketScenarios {
         Slot inputSlot = new Slot(new SimpleContainer(new ItemStack(Items.APPLE, 10)), 0, 0, 0);
         Player player = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
 
-        boolean acted = ((JBItem) empties.getItem()).overrideStackedOnOther(
-                empties, inputSlot, ClickAction.SECONDARY, player);
+        boolean acted =
+                ((JBItem) empties.getItem())
+                        .overrideStackedOnOther(empties, inputSlot, ClickAction.SECONDARY, player);
 
         GameTestSupport.check(!acted, "A stack of empty Junk Buckets accepted inventory items");
-        GameTestSupport.check(inputSlot.getItem().getCount() == 10, "Refused insertion changed the slot");
-        GameTestSupport.check(BucketState.isEmptyBucket(empties), "Refused insertion filled the stack");
+        GameTestSupport.check(
+                inputSlot.getItem().getCount() == 10, "Refused insertion changed the slot");
+        GameTestSupport.check(
+                BucketState.isEmptyBucket(empties), "Refused insertion filled the stack");
         helper.succeed();
     }
 
@@ -467,21 +533,25 @@ final class StorageBucketScenarios {
      */
     static void junk_bucket_leaves_items_dropped_for_another_player(GameTestHelper helper) {
         Player player = playerWith(helper, GameTestSupport.junk());
-        ItemEntity entity = GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND, 2), PLAYER_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND, 2), PLAYER_POS);
         entity.setTarget(UUID.randomUUID());
 
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(!result.consumesAction(), "Junk Bucket collected an item dropped for another player");
-        GameTestSupport.check(entity.isAlive() && entity.getItem().getCount() == 2,
+        GameTestSupport.check(
+                !result.consumesAction(),
+                "Junk Bucket collected an item dropped for another player");
+        GameTestSupport.check(
+                entity.isAlive() && entity.getItem().getCount() == 2,
                 "Refused collection changed the item entity");
         GameTestSupport.assertStored(player.getMainHandItem());
         helper.succeed();
     }
 
     /**
-     * In game: a chest picked up with its contents (creative pick-block with Ctrl) cannot be put in a
-     * Junk Bucket, nor can a shulker box, so storage never nests; an ordinary chest can.
+     * In game: a chest picked up with its contents (creative pick-block with Ctrl) cannot be put in
+     * a Junk Bucket, nor can a shulker box, so storage never nests; an ordinary chest can.
      */
     static void junk_bucket_refuses_items_carrying_an_inventory(GameTestHelper helper) {
         ItemStack chest = new ItemStack(Items.CHEST);
@@ -494,44 +564,58 @@ final class StorageBucketScenarios {
         chest.getOrCreateTag().put("BlockEntityTag", blockEntity);
         Player player = playerWith(helper, GameTestSupport.junk());
         ItemEntity loadedChest = GameTestSupport.spawnItem(helper, chest, PLAYER_POS);
-        ItemEntity shulkerBox = GameTestSupport.spawnItem(helper, new ItemStack(Items.SHULKER_BOX), PLAYER_POS);
+        ItemEntity shulkerBox =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.SHULKER_BOX), PLAYER_POS);
 
         InteractionResult refused = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(!refused.consumesAction(), "Junk Bucket took an item carrying an inventory");
-        GameTestSupport.check(loadedChest.isAlive(), "Junk Bucket collected a chest carrying items");
+        GameTestSupport.check(
+                !refused.consumesAction(), "Junk Bucket took an item carrying an inventory");
+        GameTestSupport.check(
+                loadedChest.isAlive(), "Junk Bucket collected a chest carrying items");
         GameTestSupport.check(shulkerBox.isAlive(), "Junk Bucket collected a shulker box");
         GameTestSupport.assertStored(player.getMainHandItem());
 
         loadedChest.discard();
         shulkerBox.discard();
-        ItemEntity emptyChest = GameTestSupport.spawnItem(helper, new ItemStack(Items.CHEST), PLAYER_POS);
+        ItemEntity emptyChest =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.CHEST), PLAYER_POS);
         InteractionResult allowed = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(allowed.consumesAction() && !emptyChest.isAlive(), "Junk Bucket refused an empty chest");
+        GameTestSupport.check(
+                allowed.consumesAction() && !emptyChest.isAlive(),
+                "Junk Bucket refused an empty chest");
         GameTestSupport.assertStored(player.getMainHandItem(), new ItemStack(Items.CHEST));
         helper.succeed();
     }
 
     /**
-     * In game: store two diamonds and then three apples in a Junk Bucket, sneak, look at the sky, and
-     * right-click; the two diamonds are thrown from you as if dropped with Q, and the apples stay.
+     * In game: store two diamonds and then three apples in a Junk Bucket, sneak, look at the sky,
+     * and right-click; the two diamonds are thrown from you as if dropped with Q, and the apples
+     * stay.
      */
     static void sneak_use_in_air_throws_oldest_stack(GameTestHelper helper) {
-        // A server player: only ServerPlayer adds the item entities Player#drop creates to the level.
+        // A server player: only ServerPlayer adds the item entities Player#drop creates to the
+        // level.
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
-        player.setItemInHand(InteractionHand.MAIN_HAND,
+        player.setItemInHand(
+                InteractionHand.MAIN_HAND,
                 junkWith(new ItemStack(Items.DIAMOND, 2), new ItemStack(Items.APPLE, 3)));
         player.setShiftKeyDown(true);
         player.setXRot(-90.0F);
 
         InteractionResult result = GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(result.consumesAction(), "Sneak-use in air did not throw a stored stack");
+        GameTestSupport.check(
+                result.consumesAction(), "Sneak-use in air did not throw a stored stack");
         GameTestSupport.assertStored(player.getMainHandItem(), new ItemStack(Items.APPLE, 3));
-        List<ItemEntity> thrown = GameTestSupport.entities(helper, ItemEntity.class, PLAYER_POS, 3.0D);
-        GameTestSupport.check(thrown.size() == 1, "Expected one thrown item entity, got " + thrown.size());
-        GameTestSupport.assertSameStack(new ItemStack(Items.DIAMOND, 2), thrown.get(0).getItem(),
+        List<ItemEntity> thrown =
+                GameTestSupport.entities(helper, ItemEntity.class, PLAYER_POS, 3.0D);
+        GameTestSupport.check(
+                thrown.size() == 1, "Expected one thrown item entity, got " + thrown.size());
+        GameTestSupport.assertSameStack(
+                new ItemStack(Items.DIAMOND, 2),
+                thrown.get(0).getItem(),
                 "Sneak-use did not throw the oldest stack");
         helper.succeed();
     }
@@ -539,8 +623,8 @@ final class StorageBucketScenarios {
     /**
      * In game: in your inventory, right-click a slot of 10 apples with an empty Junk Bucket on the
      * cursor and the apples go into the bucket; right-click a Junk Bucket in a slot with 5 bread on
-     * the cursor and the bread goes in; right-click a Junk Bucket holding items with an empty cursor
-     * and the oldest stored stack comes out on the cursor.
+     * the cursor and the bread goes in; right-click a Junk Bucket holding items with an empty
+     * cursor and the oldest stored stack comes out on the cursor.
      */
     static void junk_bucket_inventory_right_click_inserts_and_extracts(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
@@ -552,26 +636,32 @@ final class StorageBucketScenarios {
         menu.setCarried(GameTestSupport.junk());
         menu.clicked(first, 1, ClickType.PICKUP, player);
         GameTestSupport.assertStored(menu.getCarried(), new ItemStack(Items.APPLE, 10));
-        GameTestSupport.check(menu.getSlot(first).getItem().isEmpty(), "Cursor-bucket insertion left apples in the slot");
+        GameTestSupport.check(
+                menu.getSlot(first).getItem().isEmpty(),
+                "Cursor-bucket insertion left apples in the slot");
 
         menu.setCarried(ItemStack.EMPTY);
         menu.getSlot(second).set(GameTestSupport.junk());
         menu.setCarried(new ItemStack(Items.BREAD, 5));
         menu.clicked(second, 1, ClickType.PICKUP, player);
         GameTestSupport.assertStored(menu.getSlot(second).getItem(), new ItemStack(Items.BREAD, 5));
-        GameTestSupport.check(menu.getCarried().isEmpty(), "Slot-bucket insertion left bread on the cursor");
+        GameTestSupport.check(
+                menu.getCarried().isEmpty(), "Slot-bucket insertion left bread on the cursor");
 
-        menu.getSlot(second).set(junkWith(new ItemStack(Items.DIAMOND, 2), new ItemStack(Items.APPLE, 3)));
+        menu.getSlot(second)
+                .set(junkWith(new ItemStack(Items.DIAMOND, 2), new ItemStack(Items.APPLE, 3)));
         menu.clicked(second, 1, ClickType.PICKUP, player);
-        GameTestSupport.assertSameStack(new ItemStack(Items.DIAMOND, 2), menu.getCarried(),
+        GameTestSupport.assertSameStack(
+                new ItemStack(Items.DIAMOND, 2),
+                menu.getCarried(),
                 "Extraction did not put the oldest stack on the cursor");
         GameTestSupport.assertStored(menu.getSlot(second).getItem(), new ItemStack(Items.APPLE, 3));
         helper.succeed();
     }
 
     /**
-     * In game: with statistics open, use a Junk Bucket next to 5 dropped apples; the apples' "Picked
-     * Up" count rises by 5, as if you had walked over them.
+     * In game: with statistics open, use a Junk Bucket next to 5 dropped apples; the apples'
+     * "Picked Up" count rises by 5, as if you had walked over them.
      */
     static void junk_bucket_intake_awards_picked_up_statistic(GameTestHelper helper) {
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
@@ -582,7 +672,8 @@ final class StorageBucketScenarios {
         GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
 
         GameTestSupport.assertStored(player.getMainHandItem(), new ItemStack(Items.APPLE, 5));
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_PICKED_UP.get(Items.APPLE)) == before + 5,
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_PICKED_UP.get(Items.APPLE)) == before + 5,
                 "Junk Bucket intake did not award five picked-up apples");
         helper.succeed();
     }
@@ -606,12 +697,14 @@ final class StorageBucketScenarios {
         return bucket;
     }
 
-    /* The inventory menu index of the player's inventory slot {@code inventorySlot}. */
+    /** The inventory menu index of the player's inventory slot {@code inventorySlot}. */
     private static int menuSlot(Player player, int inventorySlot) {
         for (Slot slot : player.inventoryMenu.slots) {
-            if (slot.container == player.getInventory() && slot.getContainerSlot() == inventorySlot) return slot.index;
+            if (slot.container == player.getInventory() && slot.getContainerSlot() == inventorySlot)
+                return slot.index;
         }
-        throw new GameTestAssertException("Inventory menu has no slot for inventory slot " + inventorySlot);
+        throw new GameTestAssertException(
+                "Inventory menu has no slot for inventory slot " + inventorySlot);
     }
 
     private static ItemStack trashWith(ItemStack stored) {

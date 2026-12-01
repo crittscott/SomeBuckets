@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -17,7 +18,8 @@ public final class PresentationGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void dynamic_bucket_names_match_registered_identity_and_language(GameTestHelper helper) {
+    public static void dynamic_bucket_names_match_registered_identity_and_language(
+            GameTestHelper helper) {
         PresentationScenarios.dynamic_bucket_names_match_registered_identity_and_language(helper);
     }
 

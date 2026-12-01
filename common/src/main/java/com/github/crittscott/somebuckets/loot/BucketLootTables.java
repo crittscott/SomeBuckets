@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
 import net.minecraft.resources.ResourceLocation;
 
 import java.io.InputStream;
@@ -22,8 +23,8 @@ import java.util.Set;
 
 /**
  * Maps each bucket inject loot table to the vanilla structure loot tables it is added to on both
- * loaders. The item, chance, and contents of each roll live in its data-pack inject table,
- * {@code somebuckets:inject/<reward>}.
+ * loaders. The item, chance, and contents of each roll live in its data-pack inject table, {@code
+ * somebuckets:inject/<reward>}.
  */
 public final class BucketLootTables {
     /** One independent structure-loot roll; the shipped manifest supplies its target-table set. */
@@ -54,17 +55,22 @@ public final class BucketLootTables {
         }
 
         /** Returns every loot table to which this independent roll applies. */
+        // loadTargets verifies that every Reward has an entry before publishing TARGETS.
+        @SuppressWarnings("NullAway")
         public Set<ResourceLocation> targets() {
             return TARGETS.get(this);
         }
     }
 
     private static final Map<Reward, Set<ResourceLocation>> TARGETS = loadTargets();
-    private static final Map<ResourceLocation, List<Reward>> REWARDS_BY_TABLE = buildRewardsByTable();
+    private static final Map<ResourceLocation, List<Reward>> REWARDS_BY_TABLE =
+            buildRewardsByTable();
 
     private BucketLootTables() {}
 
-    /** Returns the independent bucket rolls applicable to {@code lootTableId}, in declaration order. */
+    /**
+     * Returns the independent bucket rolls applicable to {@code lootTableId}, in declaration order.
+     */
     public static List<Reward> rewardsFor(ResourceLocation lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());
     }
@@ -82,7 +88,8 @@ public final class BucketLootTables {
 
     /* The manifest ships in the mod jar, so any defect is a packaging error and fails class loading. */
     private static Map<Reward, Set<ResourceLocation>> loadTargets() {
-        InputStream input = BucketLootTables.class.getResourceAsStream("/somebuckets/bucket_loot.json");
+        InputStream input =
+                BucketLootTables.class.getResourceAsStream("/somebuckets/bucket_loot.json");
         if (input == null) throw new IllegalStateException("Missing bucket loot manifest");
 
         JsonArray rewards;

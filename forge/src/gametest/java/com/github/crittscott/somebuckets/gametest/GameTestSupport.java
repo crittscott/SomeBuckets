@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.register.ForgeItems;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -32,16 +33,24 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 final class GameTestSupport extends SharedGameTestSupport {
-    /** Whether this loader's Big, Huge and Source Bucket item models list a model override for stored fluid. */
+    /**
+     * Whether this loader's Big, Huge and Source Bucket item models list a model override for
+     * stored fluid.
+     */
     static final boolean EXPLICIT_FLUID_MODEL_OVERRIDES = false;
+
     static final String TEMPLATE = "empty_9x6x9";
 
     private static boolean protectionListenersInstalled;
 
     private GameTestSupport() {}
 
-    /** Dispatches a player's right-click on an entity as the server does: Forge's event, then vanilla. */
-    static InteractionResult interactWithEntity(Player player, Entity entity, InteractionHand hand) {
+    /**
+     * Dispatches a player's right-click on an entity as the server does: Forge's event, then
+     * vanilla.
+     */
+    static InteractionResult interactWithEntity(
+            Player player, Entity entity, InteractionHand hand) {
         InteractionResult cancelled = ForgeHooks.onInteractEntity(player, entity, hand);
         return cancelled != null ? cancelled : player.interactOn(entity, hand);
     }
@@ -51,7 +60,9 @@ final class GameTestSupport extends SharedGameTestSupport {
         return stack.getCraftingRemainingItem();
     }
 
-    /** Dispatches a player's right-click in air as the server does: Forge's event, then the item. */
+    /**
+     * Dispatches a player's right-click in air as the server does: Forge's event, then the item.
+     */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         InteractionResult cancelled = ForgeHooks.onItemRightClick(player, hand);
         if (cancelled != null) return cancelled;
@@ -66,34 +77,65 @@ final class GameTestSupport extends SharedGameTestSupport {
         if (protectionListenersInstalled) return;
         protectionListenersInstalled = true;
         IEventBus bus = MinecraftForge.EVENT_BUS;
-        bus.addListener(EventPriority.NORMAL, false, BlockEvent.BreakEvent.class, event -> {
-            if (refuses(ProtectionEvent.BREAK, event.getPlayer(), event.getPos())) event.setCanceled(true);
-        });
-        bus.addListener(EventPriority.NORMAL, false, BlockEvent.EntityPlaceEvent.class, event -> {
-            if (event.getEntity() instanceof Player player
-                    && refuses(ProtectionEvent.PLACE, player, event.getPos())) {
-                event.setCanceled(true);
-            }
-        });
-        bus.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.RightClickBlock.class, event -> {
-            if (refuses(ProtectionEvent.BLOCK_INTERACT, event.getEntity(), event.getPos())) {
-                event.setCanceled(true);
-            } else if (refuses(ProtectionEvent.BLOCK_INTERACT_HANDLED, event.getEntity(), event.getPos())) {
-                // Another mod acting on the click itself cancels it with a success result.
-                event.setCancellationResult(InteractionResult.SUCCESS);
-                event.setCanceled(true);
-            }
-        });
-        bus.addListener(EventPriority.NORMAL, false, PlayerInteractEvent.EntityInteract.class, event -> {
-            if (refuses(ProtectionEvent.ENTITY_INTERACT, event.getEntity(), event.getTarget().blockPosition())) {
-                event.setCanceled(true);
-            }
-        });
-        bus.addListener(EventPriority.NORMAL, false, EntityItemPickupEvent.class, event -> {
-            if (refuses(ProtectionEvent.PICKUP, event.getEntity(), event.getItem().blockPosition())) {
-                event.setCanceled(true);
-            }
-        });
+        bus.addListener(
+                EventPriority.NORMAL,
+                false,
+                BlockEvent.BreakEvent.class,
+                event -> {
+                    if (refuses(ProtectionEvent.BREAK, event.getPlayer(), event.getPos()))
+                        event.setCanceled(true);
+                });
+        bus.addListener(
+                EventPriority.NORMAL,
+                false,
+                BlockEvent.EntityPlaceEvent.class,
+                event -> {
+                    if (event.getEntity() instanceof Player player
+                            && refuses(ProtectionEvent.PLACE, player, event.getPos())) {
+                        event.setCanceled(true);
+                    }
+                });
+        bus.addListener(
+                EventPriority.NORMAL,
+                false,
+                PlayerInteractEvent.RightClickBlock.class,
+                event -> {
+                    if (refuses(
+                            ProtectionEvent.BLOCK_INTERACT, event.getEntity(), event.getPos())) {
+                        event.setCanceled(true);
+                    } else if (refuses(
+                            ProtectionEvent.BLOCK_INTERACT_HANDLED,
+                            event.getEntity(),
+                            event.getPos())) {
+                        // Another mod acting on the click itself cancels it with a success result.
+                        event.setCancellationResult(InteractionResult.SUCCESS);
+                        event.setCanceled(true);
+                    }
+                });
+        bus.addListener(
+                EventPriority.NORMAL,
+                false,
+                PlayerInteractEvent.EntityInteract.class,
+                event -> {
+                    if (refuses(
+                            ProtectionEvent.ENTITY_INTERACT,
+                            event.getEntity(),
+                            event.getTarget().blockPosition())) {
+                        event.setCanceled(true);
+                    }
+                });
+        bus.addListener(
+                EventPriority.NORMAL,
+                false,
+                EntityItemPickupEvent.class,
+                event -> {
+                    if (refuses(
+                            ProtectionEvent.PICKUP,
+                            event.getEntity(),
+                            event.getItem().blockPosition())) {
+                        event.setCanceled(true);
+                    }
+                });
     }
 
     static ItemStack big8() {
@@ -120,14 +162,20 @@ final class GameTestSupport extends SharedGameTestSupport {
         return new ItemStack(ForgeItems.MOB_BUCKET.get());
     }
 
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative,
-                                           Direction exposedFace, int capacity, FluidStack contents) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacity,
+            FluidStack contents) {
         helper.setBlock(relative, Blocks.STRUCTURE_BLOCK);
         BlockPos absolute = helper.absolutePos(relative);
-        SidedFluidBlockEntity blockEntity = new SidedFluidBlockEntity(
-                absolute, helper.getBlockState(relative), exposedFace, capacity, contents);
+        SidedFluidBlockEntity blockEntity =
+                new SidedFluidBlockEntity(
+                        absolute, helper.getBlockState(relative), exposedFace, capacity, contents);
         helper.getLevel().setBlockEntity(blockEntity);
-        check(helper.getLevel().getBlockEntity(absolute) == blockEntity,
+        check(
+                helper.getLevel().getBlockEntity(absolute) == blockEntity,
                 "Test fluid block entity was not installed");
         return blockEntity;
     }
@@ -137,8 +185,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         private final FluidTank tank;
         private final LazyOptional<IFluidHandler> capability;
 
-        private SidedFluidBlockEntity(BlockPos pos, BlockState state, Direction exposedFace,
-                                      int capacity, FluidStack contents) {
+        private SidedFluidBlockEntity(
+                BlockPos pos,
+                BlockState state,
+                Direction exposedFace,
+                int capacity,
+                FluidStack contents) {
             super(BlockEntityType.STRUCTURE_BLOCK, pos, state);
             this.exposedFace = exposedFace;
             this.tank = new FluidTank(capacity);
@@ -152,8 +204,8 @@ final class GameTestSupport extends SharedGameTestSupport {
 
         @Nonnull
         @Override
-        public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> requested,
-                                                 @Nullable Direction side) {
+        public <T> LazyOptional<T> getCapability(
+                @Nonnull Capability<T> requested, @Nullable Direction side) {
             if (requested == ForgeCapabilities.FLUID_HANDLER && side == exposedFace) {
                 return capability.cast();
             }

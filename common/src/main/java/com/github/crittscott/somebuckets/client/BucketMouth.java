@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.client;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.mojang.blaze3d.platform.NativeImage;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -15,10 +16,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import javax.annotation.Nullable;
+
 /**
- * Supplies the Junk Bucket opening as bottom-first horizontal spans in item-model space. The
- * active resource-pack mask defines the opening; a missing or unreadable mask is logged once per
- * resource reload and yields no spans.
+ * Supplies the Junk Bucket opening as bottom-first horizontal spans in item-model space. The active
+ * resource-pack mask defines the opening; a missing or unreadable mask is logged once per resource
+ * reload and yields no spans.
  */
 @Environment(EnvType.CLIENT)
 final class BucketMouth {
@@ -27,7 +30,7 @@ final class BucketMouth {
     private static final ResourceLocation MASK =
             new ResourceLocation(SomeBuckets.MODID, "textures/item/junk_bucket_opening.png");
 
-    private static volatile List<Span> spans;
+    @Nullable private static volatile List<Span> spans;
 
     private BucketMouth() {}
 
@@ -49,13 +52,16 @@ final class BucketMouth {
     }
 
     private static List<Span> read() {
-        Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(MASK);
+        Optional<Resource> resource =
+                Minecraft.getInstance().getResourceManager().getResource(MASK);
         if (resource.isEmpty()) {
-            SomeBuckets.LOGGER.warn("Junk Bucket opening mask {} is missing; stored items will not be drawn", MASK);
+            SomeBuckets.LOGGER.warn(
+                    "Junk Bucket opening mask {} is missing; stored items will not be drawn", MASK);
             return List.of();
         }
 
-        try (InputStream input = resource.get().open(); NativeImage image = NativeImage.read(input)) {
+        try (InputStream input = resource.get().open();
+                NativeImage image = NativeImage.read(input)) {
             float scaleX = ITEM_MODEL_SIZE / image.getWidth();
             float scaleY = ITEM_MODEL_SIZE / image.getHeight();
             List<Span> out = new ArrayList<>();
@@ -76,7 +82,9 @@ final class BucketMouth {
                 float top = ITEM_MODEL_SIZE - row * scaleY;
 
                 Span previous = out.isEmpty() ? null : out.get(out.size() - 1);
-                if (previous != null && previous.minX() == left && previous.maxX() == right
+                if (previous != null
+                        && previous.minX() == left
+                        && previous.maxX() == right
                         && previous.maxY() == bottom) {
                     out.set(out.size() - 1, new Span(left, right, previous.minY(), top));
                 } else {
@@ -85,8 +93,11 @@ final class BucketMouth {
             }
             return List.copyOf(out);
         } catch (IOException exception) {
-            SomeBuckets.LOGGER.warn("Could not read Junk Bucket opening mask {} from pack {}; stored items will not be drawn: {}",
-                    MASK, resource.get().sourcePackId(), exception.getMessage());
+            SomeBuckets.LOGGER.warn(
+                    "Could not read Junk Bucket opening mask {} from pack {}; stored items will not be drawn: {}",
+                    MASK,
+                    resource.get().sourcePackId(),
+                    exception.getMessage());
             return List.of();
         }
     }

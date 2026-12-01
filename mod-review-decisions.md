@@ -26,6 +26,3 @@ These decisions apply across release checkouts where the relevant behavior exist
 - Architectury API and Common Protection API are optional Fabric protection integrations. The production mod can load without them, and its ordinary loader protection path still applies.
 - Keep loader-native storage and protection adapters at their respective boundaries. Common owns transaction rules, authorization orchestration, and bucket state.
 
-## Validation ownership
-
-The owner runs Gradle and the staged validation runner, as specified in mod-notes.md.

@@ -88,11 +88,11 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">BBItem</span>
 <span class="extends-implements">extends <a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></span></div>
 <div class="block">Finite, single-content container shared by the Big and Huge Bucket tiers. Stacks like a vanilla
- bucket: up to <a href="SomeBucketItem.html#EMPTY_STACK_SIZE">16</a> while empty, one once filled.
- Capacity is expressed in whole bucket units, while loader fluid transfers retain mB
- precision; fluid, milk, and powder-snow modes remain mutually exclusive.
- Dynamic names append a content suffix to the registered description ID, and
- <a href="FluidBucketItem.html#CONTENT_PROPERTY"><code>FluidBucketItem.CONTENT_PROPERTY</code></a> exposes the shared item-model state protocol.</div>
+ bucket: up to <a href="SomeBucketItem.html#EMPTY_STACK_SIZE">16</a> while empty, one once filled. Capacity is
+ expressed in whole bucket units, while loader fluid transfers retain mB precision; fluid, milk,
+ and powder-snow modes remain mutually exclusive. Dynamic names append a content suffix to the
+ registered description ID, and <a href="FluidBucketItem.html#CONTENT_PROPERTY"><code>FluidBucketItem.CONTENT_PROPERTY</code></a> exposes the shared
+ item-model state protocol.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -163,7 +163,8 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">acceptable</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;offered)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">An empty bucket takes any fluid; a fluid-mode bucket takes more of the same variant up to capacity.</div>
+<div class="block">An empty bucket takes any fluid; a fluid-mode bucket takes more of the same variant up to
+ capacity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acceptsFluid(net.minecraft.world.level.material.Fluid)" class="member-name-link">acceptsFluid</a><wbr>(net.minecraft.world.level.material.Fluid&nbsp;fluid)</code></div>
@@ -195,7 +196,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTakePowderUnit(net.minecraft.world.item.ItemStack)" class="member-name-link">canTakePowderUnit</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below capacity.</div>
+<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
+ capacity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drainsOnDrink()" class="member-name-link">drainsOnDrink</a>()</code></div>
@@ -375,7 +377,8 @@ loadScripts(document, 'script');</script>
 <h3>acceptable</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">acceptable</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;offered)</span></div>
-<div class="block">An empty bucket takes any fluid; a fluid-mode bucket takes more of the same variant up to capacity.</div>
+<div class="block">An empty bucket takes any fluid; a fluid-mode bucket takes more of the same variant up to
+ capacity.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
@@ -432,7 +435,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="canTakePowderUnit(net.minecraft.world.item.ItemStack)">
 <h3>canTakePowderUnit</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canTakePowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below capacity.</div>
+<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
+ capacity.</div>
 </section>
 </li>
 <li>
@@ -501,10 +505,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useOn</span><wbr><span class="parameters">(net.minecraft.world.item.context.UseOnContext&nbsp;context)</span></div>
 <div class="block">Handles a use against a block. A clicked loader fluid store is served here, after vanilla
  dispatch posted the block-interaction event: an empty bucket takes, a full one places, and a
- partial one takes when it can and places otherwise. For a powder-snow-filled bucket, sneaking,
- or a target that cannot be collected, places one block, unless the target is a fluid store or
- a vanilla cauldron the cauldron interaction map already handled. Every other use passes so
- <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand)</code></a> can run the take-then-place order.</div>
+ partial one takes when it can and places otherwise. For a powder-snow-filled bucket,
+ sneaking, or a target that cannot be collected, places one block, unless the target is a
+ fluid store or a vanilla cauldron the cauldron interaction map already handled. Every other
+ use passes so <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand)</code></a> can run the take-then-place order.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>useOn</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -517,11 +521,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResultHolder&lt;net.minecraft.world.item.ItemStack&gt;</span>&nbsp;<span class="element-name">use</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority; then
- a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible and
- places one unit when not, resolving take and place targets with separate traces for vanilla
- parity and posting the fill-bucket event at the position dispatch will act on. A stack of empty
- buckets fills one.</div>
+<div class="block">Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority;
+ then a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible
+ and places one unit when not, resolving take and place targets with separate traces for
+ vanilla parity and posting the fill-bucket event at the position dispatch will act on. A
+ stack of empty buckets fills one.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>use</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>

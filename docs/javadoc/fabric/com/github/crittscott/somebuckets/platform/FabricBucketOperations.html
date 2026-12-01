@@ -85,14 +85,14 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <div class="block">Fabric Transfer API, callback, protection, and placement primitives behind the shared bucket
  interaction flow.
 
- <p>Protection checks post the events a Fabric player's own action would reach, before Some Buckets
- changes the world. Fabric API covers block breaking and block and entity use, but has no
+ <p>Protection checks post the events a Fabric player's own action would reach, before Some
+ Buckets changes the world. Fabric API covers block breaking and block and entity use, but has no
  block-place or item-pickup event. Claim mods built on Architectury (such as FTB Chunks) watch
  Architectury's own events, so breaking, placement, and pickup also post those. Patbox's Common
- Protection API is consulted for breaking, placing, and block and entity use. Both integrations are optional: each is
- called only when its mod is installed, from a nested class that loads only then. A use callback
- that answers anything but <code>PASS</code> refuses: another mod took the click, which vanilla dispatch
- would not pass on to the item.</div>
+ Protection API is consulted for breaking, placing, and block and entity use. Both integrations
+ are optional: each is called only when its mod is installed, from a nested class that loads only
+ then. A use callback that answers anything but <code>PASS</code> refuses: another mod took the click,
+ which vanilla dispatch would not pass on to the item.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

@@ -10,6 +10,7 @@ import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -35,14 +36,15 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import javax.annotation.Nullable;
 import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
 
 /**
  * Base of the mod's single-fluid-container buckets (Big, Huge, and Source Bucket): the fluid
- * container rules every loader's fluid storage and the shared fluid logic apply, content naming, the
- * crafting remainder contract, lava fuel, cow milking, milk drinking, the item-model state protocol,
- * and the gesture helpers both item classes share.
+ * container rules every loader's fluid storage and the shared fluid logic apply, content naming,
+ * the crafting remainder contract, lava fuel, cow milking, milk drinking, the item-model state
+ * protocol, and the gesture helpers both item classes share.
  *
  * <p>The container rules are pure: {@link #acceptable} and {@link #extractable} preview a transfer
  * in {@link StoredFluid} terms without changing the stack, and {@link #insert} and {@link #extract}
@@ -55,15 +57,21 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     public static final int DRINK_DURATION_TICKS = 32;
     public static final int LAVA_BUCKET_BURN_TIME_TICKS = 20_000;
 
-    public static final ResourceLocation CONTENT_PROPERTY = new ResourceLocation(SomeBuckets.MODID, "bb_content");
+    public static final ResourceLocation CONTENT_PROPERTY =
+            new ResourceLocation(SomeBuckets.MODID, "bb_content");
     public static final float CONTENT_EMPTY = 0.0F;
     public static final float CONTENT_FLUID = 0.1F;
     public static final float CONTENT_MILK = 0.2F;
     public static final float CONTENT_POWDER_SNOW = 0.3F;
 
-    /** Foreign containers that held transfer leaves alone, such as buckets that drain to the wrong empty item. */
+    /**
+     * Foreign containers that held transfer leaves alone, such as buckets that drain to the wrong
+     * empty item.
+     */
     public static final TagKey<Item> HELD_TRANSFER_EXCLUDED =
-            TagKey.create(Registries.ITEM, new ResourceLocation(SomeBuckets.MODID, "held_transfer_excluded"));
+            TagKey.create(
+                    Registries.ITEM,
+                    new ResourceLocation(SomeBuckets.MODID, "held_transfer_excluded"));
 
     protected FluidBucketItem(Properties properties) {
         super(properties);
@@ -136,15 +144,21 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     }
 
     /**
-     * Adds {@code mb} of milk to an empty or milk-holding bucket. The caller has checked
-     * {@link #milkRoomMb}.
+     * Adds {@code mb} of milk to an empty or milk-holding bucket. The caller has checked {@link
+     * #milkRoomMb}.
      */
     public void addMilk(ItemStack stack, int mb) {
-        int held = BucketState.getMode(stack) == BucketState.Mode.MILK ? BucketState.getAmount(stack) : 0;
+        int held =
+                BucketState.getMode(stack) == BucketState.Mode.MILK
+                        ? BucketState.getAmount(stack)
+                        : 0;
         BucketState.setMilkAmount(stack, held + mb);
     }
 
-    /** Whether held transfer may use {@code other}, the container in the hand opposite a Some Buckets bucket. */
+    /**
+     * Whether held transfer may use {@code other}, the container in the hand opposite a Some
+     * Buckets bucket.
+     */
     public static boolean allowsHeldTransfer(ItemStack other) {
         return !other.is(HELD_TRANSFER_EXCLUDED);
     }
@@ -153,12 +167,13 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Evaluates the {@link #CONTENT_PROPERTY} protocol shared by Big, Huge, and Source Bucket
      * models.
      *
-     * @return exactly one of {@link #CONTENT_EMPTY}, {@link #CONTENT_FLUID},
-     *         {@link #CONTENT_MILK}, or {@link #CONTENT_POWDER_SNOW}
+     * @return exactly one of {@link #CONTENT_EMPTY}, {@link #CONTENT_FLUID}, {@link #CONTENT_MILK},
+     *     or {@link #CONTENT_POWDER_SNOW}
      */
     public static float getContentProperty(ItemStack stack) {
         return switch (BucketState.getMode(stack)) {
-            case FLUID -> BucketState.getStoredFluid(stack).isEmpty() ? CONTENT_EMPTY : CONTENT_FLUID;
+            case FLUID ->
+                    BucketState.getStoredFluid(stack).isEmpty() ? CONTENT_EMPTY : CONTENT_FLUID;
             case MILK -> CONTENT_MILK;
             case POWDER_SNOW -> CONTENT_POWDER_SNOW;
             default -> CONTENT_EMPTY;
@@ -172,7 +187,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
         return switch (BucketState.getMode(stack)) {
             case FLUID -> {
                 StoredFluid fluid = BucketState.getStoredFluid(stack);
-                yield fluid.isEmpty() ? Component.translatable(baseKey) : resolveFluidName(baseKey, fluid);
+                yield fluid.isEmpty()
+                        ? Component.translatable(baseKey)
+                        : resolveFluidName(baseKey, fluid);
             }
             case MILK -> Component.translatable(baseKey + ".milk");
             case POWDER_SNOW -> Component.translatable(baseKey + ".powder_snow");
@@ -190,15 +207,15 @@ public abstract class FluidBucketItem extends SomeBucketItem {
 
         StoredFluid fluid = BucketState.getStoredFluid(stack);
         if (stack.getItem() instanceof SBItem && !SBPolicy.allows(fluid.fluid())) return false;
-        return fluid.fluid() == Fluids.LAVA
-                && fluid.amount() >= BUCKET_VOLUME_MB;
+        return fluid.fluid() == Fluids.LAVA && fluid.amount() >= BUCKET_VOLUME_MB;
     }
 
     /** Milks an adult cow into the bucket when {@link #canMilkInto} admits it. */
     @Override
-    public final InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,
-                                                        InteractionHand hand) {
-        if (!(target instanceof Cow cow) || cow.isBaby() || !canMilkInto(stack)) return InteractionResult.PASS;
+    public final InteractionResult interactLivingEntity(
+            ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+        if (!(target instanceof Cow cow) || cow.isBaby() || !canMilkInto(stack))
+            return InteractionResult.PASS;
         return milkInto(stack, player, cow, hand);
     }
 
@@ -208,22 +225,29 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * interaction; the client predicts the vanilla feedback and the server records the unit only
      * after an authorized interaction consumes the action. A stack of empty buckets fills one.
      */
-    private InteractionResult milkInto(ItemStack stack, Player player, Cow cow, InteractionHand hand) {
+    private InteractionResult milkInto(
+            ItemStack stack, Player player, Cow cow, InteractionHand hand) {
         Level level = player.level();
         if (level.isClientSide) {
             // Predict vanilla's client-side milking feedback without touching the bucket.
             HeldTransfers.milkCow(cow, player, hand);
             return InteractionResult.SUCCESS;
         }
-        if (!Protections.mayInteractWithEntity(level, ProtectionContext.player(player, hand), cow, stack)) {
+        if (!Protections.mayInteractWithEntity(
+                level, ProtectionContext.player(player, hand), cow, stack)) {
             return InteractionResult.PASS;
         }
         if (!HeldTransfers.milkCow(cow, player, hand)) return InteractionResult.PASS;
 
-        HeldTransfers.fillFromHand(level, player, hand, stack, bucket -> {
-            addMilk(bucket, Math.min(BUCKET_VOLUME_MB, milkRoomMb(bucket)));
-            return true;
-        });
+        HeldTransfers.fillFromHand(
+                level,
+                player,
+                hand,
+                stack,
+                bucket -> {
+                    addMilk(bucket, Math.min(BUCKET_VOLUME_MB, milkRoomMb(bucket)));
+                    return true;
+                });
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.CONSUME;
     }
@@ -233,15 +257,31 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * would write, for announcing a placement before it happens. {@code placeHit} has already had
      * block targets removed ({@link #withoutBlockTarget}), so only world placement can serve it.
      */
-    protected static BlockHitResult worldPlaceHit(Level level, Player player, InteractionHand hand, ItemStack stack,
-                                                  BlockHitResult placeHit) {
-        return withPos(placeHit, BucketOperations.get().resolveArbitraryPlaceTarget(level, placeHit, stack, player,
-                hand, BucketState.getStoredFluid(stack), true));
+    protected static BlockHitResult worldPlaceHit(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack,
+            BlockHitResult placeHit) {
+        return withPos(
+                placeHit,
+                BucketOperations.get()
+                        .resolveArbitraryPlaceTarget(
+                                level,
+                                placeHit,
+                                stack,
+                                player,
+                                hand,
+                                BucketState.getStoredFluid(stack),
+                                true));
     }
 
-    /** {@code base} re-targeted at {@code pos}, or {@code base} unchanged if {@code pos} matches it. */
+    /**
+     * {@code base} re-targeted at {@code pos}, or {@code base} unchanged if {@code pos} matches it.
+     */
     protected static BlockHitResult withPos(BlockHitResult base, BlockPos pos) {
-        return pos.equals(base.getBlockPos()) ? base
+        return pos.equals(base.getBlockPos())
+                ? base
                 : new BlockHitResult(base.getLocation(), base.getDirection(), pos, base.isInside());
     }
 
@@ -253,7 +293,8 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * either, which is where claim mods decide whether a player may use a block.
      */
     protected static boolean isBlockTarget(Level level, HitResult hit, boolean includeCauldrons) {
-        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return false;
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK)
+            return false;
         BlockPos pos = blockHit.getBlockPos();
         return FluidTransactions.hasBlockStore(level, pos, blockHit.getDirection())
                 || (includeCauldrons && Cauldrons.isVanillaCauldron(level.getBlockState(pos)));
@@ -263,9 +304,11 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Converts a hit on a block target (see {@link #isBlockTarget}) into a miss, so {@code use}
      * leaves that block to block-side handling.
      */
-    protected static BlockHitResult withoutBlockTarget(Level level, BlockHitResult hit, boolean includeCauldrons) {
+    protected static BlockHitResult withoutBlockTarget(
+            Level level, BlockHitResult hit, boolean includeCauldrons) {
         return isBlockTarget(level, hit, includeCauldrons)
-                ? BlockHitResult.miss(hit.getLocation(), hit.getDirection(), hit.getBlockPos()) : hit;
+                ? BlockHitResult.miss(hit.getLocation(), hit.getDirection(), hit.getBlockPos())
+                : hit;
     }
 
     /**
@@ -274,12 +317,19 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Forge-only target selection.
      */
     @Nullable
-    protected static InteractionResult beforeWorldBucketUse(Player player, Level level, ItemStack stack,
-                                                            Supplier<BlockHitResult> hitSupplier) {
-        return BucketOperations.get().beforeWorldBucketUse(player, level, stack, () -> {
-            BlockHitResult hit = hitSupplier.get();
-            return hit != null && hit.getType() == HitResult.Type.BLOCK ? hit : null;
-        });
+    protected static InteractionResult beforeWorldBucketUse(
+            Player player, Level level, ItemStack stack, Supplier<BlockHitResult> hitSupplier) {
+        return BucketOperations.get()
+                .beforeWorldBucketUse(
+                        player,
+                        level,
+                        stack,
+                        () -> {
+                            BlockHitResult hit = hitSupplier.get();
+                            return hit != null && hit.getType() == HitResult.Type.BLOCK
+                                    ? hit
+                                    : null;
+                        });
     }
 
     /** The water/lava/generic-fluid dynamic-name suffix shared by every fluid-mode bucket. */
@@ -289,7 +339,8 @@ public abstract class FluidBucketItem extends SomeBucketItem {
         } else if (fluid.fluid() == Fluids.LAVA) {
             return Component.translatable(baseKey + ".lava");
         } else {
-            return Component.translatable(baseKey + ".fluid", BucketOperations.get().fluidDisplayName(fluid));
+            return Component.translatable(
+                    baseKey + ".fluid", BucketOperations.get().fluidDisplayName(fluid));
         }
     }
 
@@ -299,39 +350,45 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      *
      * @return {@code true} iff the interaction was handled (the bucket had content to clear)
      */
-    protected static boolean tryShiftClear(Level level, Player player, ItemStack stack, HitResult airHit) {
+    protected static boolean tryShiftClear(
+            Level level, Player player, ItemStack stack, HitResult airHit) {
         if (!player.isShiftKeyDown()) return false;
         if (airHit.getType() != HitResult.Type.MISS) return false;
         if (BucketState.getMode(stack) == BucketState.Mode.NONE) return false;
 
         if (!level.isClientSide) BucketState.clearBucket(stack);
-        level.playSound(player, player.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS,
-                1.0f, 1.0f);
+        level.playSound(
+                player,
+                player.blockPosition(),
+                SoundEvents.BUCKET_EMPTY,
+                SoundSource.PLAYERS,
+                1.0f,
+                1.0f);
         return true;
     }
 
     /**
-     * Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
-     * air: a targeted block means the player expects the bucket to act on that block instead.
-     * {@code airHit} is the caller's own {@code ClipContext.Fluid.NONE} raytrace.
+     * Transfers content with whatever the other hand holds, deliberately restricted to
+     * right-clicking air: a targeted block means the player expects the bucket to act on that block
+     * instead. {@code airHit} is the caller's own {@code ClipContext.Fluid.NONE} raytrace.
      *
      * @return {@code true} iff a transfer occurred
      */
-    protected static boolean tryCrossHandTransfer(Level level, Player player, InteractionHand hand, ItemStack stack,
-                                                  HitResult airHit) {
+    protected static boolean tryCrossHandTransfer(
+            Level level, Player player, InteractionHand hand, ItemStack stack, HitResult airHit) {
         if (airHit.getType() != HitResult.Type.MISS) return false;
-        InteractionHand otherHand = hand == InteractionHand.MAIN_HAND
-                ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        InteractionHand otherHand =
+                hand == InteractionHand.MAIN_HAND
+                        ? InteractionHand.OFF_HAND
+                        : InteractionHand.MAIN_HAND;
         ItemStack otherStack = player.getItemInHand(otherHand);
         if (otherStack.isEmpty() || !allowsHeldTransfer(otherStack)) return false;
         return HeldTransfers.tryTransfer(level, player, hand, stack, otherHand, otherStack);
     }
 
-    /**
-     * Starts drinking held milk, or passes when the stack holds none the player can drink.
-     */
-    protected final InteractionResultHolder<ItemStack> startMilkDrink(Player player, InteractionHand hand,
-                                                                      ItemStack stack) {
+    /** Starts drinking held milk, or passes when the stack holds none the player can drink. */
+    protected final InteractionResultHolder<ItemStack> startMilkDrink(
+            Player player, InteractionHand hand, ItemStack stack) {
         if (!holdsDrinkableMilk(stack)) return InteractionResultHolder.pass(stack);
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
