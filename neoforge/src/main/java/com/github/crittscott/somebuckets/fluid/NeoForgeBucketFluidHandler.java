@@ -2,9 +2,10 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
@@ -48,7 +49,8 @@ public final class NeoForgeBucketFluidHandler implements ResourceHandler<FluidRe
     public boolean isValid(int index, FluidResource resource) {
         Objects.checkIndex(index, size());
         ItemStack stack = stack();
-        return !resource.isEmpty() && stack.getItem() instanceof FluidBucketItem item
+        return !resource.isEmpty()
+                && stack.getItem() instanceof FluidBucketItem item
                 && item.acceptsFluid(resource.toStack(1).getFluid());
     }
 
@@ -63,7 +65,8 @@ public final class NeoForgeBucketFluidHandler implements ResourceHandler<FluidRe
     }
 
     @Override
-    public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+    public int insert(
+            int index, FluidResource resource, int amount, TransactionContext transaction) {
         checkTransfer(index, resource, amount);
         if (amount == 0 || access.getAmount() != 1) return 0;
         ItemStack stack = stack();
@@ -76,13 +79,15 @@ public final class NeoForgeBucketFluidHandler implements ResourceHandler<FluidRe
     }
 
     @Override
-    public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+    public int extract(
+            int index, FluidResource resource, int amount, TransactionContext transaction) {
         checkTransfer(index, resource, amount);
         if (amount == 0 || access.getAmount() != 1) return 0;
         ItemStack stack = stack();
         if (!(stack.getItem() instanceof FluidBucketItem item)) return 0;
         StoredFluid yielded = item.extractable(stack, amount);
-        if (yielded.isEmpty() || !FluidResource.of(NeoForgeFluidStacks.of(yielded)).equals(resource)) return 0;
+        if (yielded.isEmpty()
+                || !FluidResource.of(NeoForgeFluidStacks.of(yielded)).equals(resource)) return 0;
         item.extract(stack, yielded.amount());
         return replace(stack, transaction) ? yielded.amount() : 0;
     }
@@ -99,6 +104,7 @@ public final class NeoForgeBucketFluidHandler implements ResourceHandler<FluidRe
 
     private void checkTransfer(int index, FluidResource resource, int amount) {
         Objects.checkIndex(index, size());
-        if (resource.isEmpty() || amount < 0) throw new IllegalArgumentException("Invalid fluid transfer");
+        if (resource.isEmpty() || amount < 0)
+            throw new IllegalArgumentException("Invalid fluid transfer");
     }
 }

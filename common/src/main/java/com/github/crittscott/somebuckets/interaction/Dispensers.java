@@ -10,6 +10,7 @@ import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
@@ -36,15 +37,18 @@ import java.util.List;
  * Dispenser behavior for all six Some Buckets items. Each activation operates one item on the block
  * or entities directly in front of the dispenser, acting as the level's stable automation player.
  * Big, Huge, and Source Buckets run the shared bucket fluid logic, with vanilla water, lava, and
- * powder-snow cauldrons going through {@link Cauldrons}; Mob, Junk, and Trash Buckets run their item
- * logic.
+ * powder-snow cauldrons going through {@link Cauldrons}; Mob, Junk, and Trash Buckets run their
+ * item logic.
  */
 public final class Dispensers {
     private static final int STORAGE_EJECTION_SPEED = 6;
 
     private Dispensers() {}
 
-    /** Registers every bucket's dispenser behavior. Called once during mod setup, after item registration. */
+    /**
+     * Registers every bucket's dispenser behavior. Called once during mod setup, after item
+     * registration.
+     */
     public static void register() {
         BucketBehavior finite = new FiniteBehavior();
         BucketBehavior storage = new StorageBehavior();
@@ -61,15 +65,20 @@ public final class Dispensers {
     }
 
     /** Positions and action context derived from one dispenser activation. */
-    record Target(ServerLevel level, Direction outward, BlockPos front, Direction face,
-                  BlockHitResult hit, ProtectionContext context) {
+    record Target(
+            ServerLevel level,
+            Direction outward,
+            BlockPos front,
+            Direction face,
+            BlockHitResult hit,
+            ProtectionContext context) {
         /**
          * Derives the target geometry for a dispenser activation: the block directly in front along
-         * the dispenser's facing, the face pointing back at the dispenser, a centered
-         * {@link BlockHitResult} on that face, and a {@link ProtectionContext} acting as the level's
-         * stable automation player. The automation player is moved to the dispenser's center, facing
-         * outward, so interactions it performs, and the sounds they play from the player's position,
-         * originate at the dispenser.
+         * the dispenser's facing, the face pointing back at the dispenser, a centered {@link
+         * BlockHitResult} on that face, and a {@link ProtectionContext} acting as the level's
+         * stable automation player. The automation player is moved to the dispenser's center,
+         * facing outward, so interactions it performs, and the sounds they play from the player's
+         * position, originate at the dispenser.
          */
         static Target from(BlockSource source) {
             ServerLevel level = source.level();
@@ -79,9 +88,14 @@ public final class Dispensers {
             Direction face = outward.getOpposite();
             ServerPlayer actor = BucketOperations.get().automationPlayer(level);
             Vec3 center = Vec3.atCenterOf(sourcePos);
-            float pitch = outward == Direction.UP ? -90.0F : outward == Direction.DOWN ? 90.0F : 0.0F;
+            float pitch =
+                    outward == Direction.UP ? -90.0F : outward == Direction.DOWN ? 90.0F : 0.0F;
             actor.snapTo(center.x, center.y, center.z, outward.toYRot(), pitch);
-            return new Target(level, outward, front, face,
+            return new Target(
+                    level,
+                    outward,
+                    front,
+                    face,
                     new BlockHitResult(Vec3.atCenterOf(front), face, front, false),
                     ProtectionContext.dispenser(actor));
         }
@@ -109,51 +123,69 @@ public final class Dispensers {
         }
 
         /** Mutates {@code stack} only when the corresponding world operation succeeds. */
-        protected abstract boolean executeBucket(BlockSource source, Target target, ItemStack stack);
+        protected abstract boolean executeBucket(
+                BlockSource source, Target target, ItemStack stack);
     }
 
     /**
-     * A Big or Huge Bucket tries, in order: powder-snow output; fluid output into an empty cauldron;
-     * when empty or holding fluid, taking from a full cauldron; taking powder snow from a cauldron;
-     * when empty or holding fluid, taking world fluid, then world powder snow; placing one unit of
-     * fluid.
+     * A Big or Huge Bucket tries, in order: powder-snow output; fluid output into an empty
+     * cauldron; when empty or holding fluid, taking from a full cauldron; taking powder snow from a
+     * cauldron; when empty or holding fluid, taking world fluid, then world powder snow; placing
+     * one unit of fluid.
      */
     private static final class FiniteBehavior extends BucketBehavior {
         @Override
         protected boolean executeBucket(BlockSource source, Target target, ItemStack stack) {
             BucketState.Mode mode = BucketState.getMode(stack);
 
-            if (mode == BucketState.Mode.POWDER_SNOW && FluidTransactions.tryPlacePowder(
-                    target.level(), target.hit(), stack, target.context(), false)) {
+            if (mode == BucketState.Mode.POWDER_SNOW
+                    && FluidTransactions.tryPlacePowder(
+                            target.level(), target.hit(), stack, target.context(), false)) {
                 return true;
             }
 
             if (mode == BucketState.Mode.FLUID) {
-                CauldronFluid cauldronFluid = CauldronFluid.of(BucketState.getStoredFluid(stack).fluid());
-                if (cauldronFluid != null && Cauldrons.place(target.level(), target.front(), target.face(),
-                        stack, cauldronFluid, target.context())) {
+                CauldronFluid cauldronFluid =
+                        CauldronFluid.of(BucketState.getStoredFluid(stack).fluid());
+                if (cauldronFluid != null
+                        && Cauldrons.place(
+                                target.level(),
+                                target.front(),
+                                target.face(),
+                                stack,
+                                cauldronFluid,
+                                target.context())) {
                     return true;
                 }
             }
 
             if (mode == BucketState.Mode.NONE || mode == BucketState.Mode.FLUID) {
-                CauldronFluid full = Cauldrons.fullFluidAt(target.level().getBlockState(target.front()));
-                if (full != null && Cauldrons.take(target.level(), target.front(), target.face(), stack,
-                        full, target.context())) {
+                CauldronFluid full =
+                        Cauldrons.fullFluidAt(target.level().getBlockState(target.front()));
+                if (full != null
+                        && Cauldrons.take(
+                                target.level(),
+                                target.front(),
+                                target.face(),
+                                stack,
+                                full,
+                                target.context())) {
                     return true;
                 }
             }
-            if (Cauldrons.takePowder(target.level(), target.front(), target.face(), stack, target.context())) {
+            if (Cauldrons.takePowder(
+                    target.level(), target.front(), target.face(), stack, target.context())) {
                 return true;
             }
 
             if (mode == BucketState.Mode.NONE || mode == BucketState.Mode.FLUID) {
-                if (FluidTransactions.tryTakeFinite(target.level(), target.hit(), stack,
-                        target.context())) return true;
-                if (FluidTransactions.tryTakePowder(target.level(), target.hit(), stack,
-                        target.context())) return true;
+                if (FluidTransactions.tryTakeFinite(
+                        target.level(), target.hit(), stack, target.context())) return true;
+                if (FluidTransactions.tryTakePowder(
+                        target.level(), target.hit(), stack, target.context())) return true;
             }
-            return FluidTransactions.tryPlaceFinite(target.level(), target.hit(), stack, target.context(), false);
+            return FluidTransactions.tryPlaceFinite(
+                    target.level(), target.hit(), stack, target.context(), false);
         }
     }
 
@@ -166,18 +198,21 @@ public final class Dispensers {
         protected boolean executeBucket(BlockSource source, Target target, ItemStack stack) {
             BucketState.Mode mode = BucketState.getMode(stack);
             if (mode == BucketState.Mode.FLUID) {
-                FluidTransactions.SourceTarget sourceTarget = FluidTransactions.classifySourceTarget(
-                        target.level(), target.hit(), stack);
+                FluidTransactions.SourceTarget sourceTarget =
+                        FluidTransactions.classifySourceTarget(target.level(), target.hit(), stack);
                 if (sourceTarget == FluidTransactions.SourceTarget.MATCHING_FLUID) {
-                    return FluidTransactions.tryTakeSource(target.level(), target.hit(), stack, target.context());
+                    return FluidTransactions.tryTakeSource(
+                            target.level(), target.hit(), stack, target.context());
                 }
-                return FluidTransactions.tryPlaceSource(target.level(), target.hit(), stack, target.context(), false);
+                return FluidTransactions.tryPlaceSource(
+                        target.level(), target.hit(), stack, target.context(), false);
             }
             if (mode == BucketState.Mode.NONE) {
                 if (tryMilkSource(target.level(), target.front(), stack, target.context())) {
                     return true;
                 }
-                return FluidTransactions.tryTakeSource(target.level(), target.hit(), stack, target.context());
+                return FluidTransactions.tryTakeSource(
+                        target.level(), target.hit(), stack, target.context());
             }
             return false;
         }
@@ -185,14 +220,15 @@ public final class Dispensers {
 
     /**
      * Assigns an empty Source Bucket to allowed milk from the first adult cow in the dispenser's
-     * front block. Server-only; checks entity-interaction protection, then milks the cow through its
-     * own interaction as the context's automation player, which plays the milking sound.
+     * front block. Server-only; checks entity-interaction protection, then milks the cow through
+     * its own interaction as the context's automation player, which plays the milking sound.
      *
-     * @param context dispenser context; its actor is the automation player positioned at the dispenser
+     * @param context dispenser context; its actor is the automation player positioned at the
+     *     dispenser
      * @return {@code true} only when the bucket was assigned
      */
-    public static boolean tryMilkSource(ServerLevel level, BlockPos front, ItemStack stack,
-                                        ProtectionContext context) {
+    public static boolean tryMilkSource(
+            ServerLevel level, BlockPos front, ItemStack stack, ProtectionContext context) {
         FluidBucketItem bucket = (FluidBucketItem) stack.getItem();
         if (!bucket.canMilkInto(stack)) return false;
         List<Cow> cows = level.getEntitiesOfClass(Cow.class, new AABB(front), cow -> !cow.isBaby());
@@ -212,14 +248,18 @@ public final class Dispensers {
     private static final class MobBehavior extends BucketBehavior {
         @Override
         protected boolean executeBucket(BlockSource source, Target target, ItemStack stack) {
-            List<Mob> occupyingMobs = target.level().getEntitiesOfClass(Mob.class, target.frontBounds());
-            List<Mob> captureCandidates = occupyingMobs.stream()
-                    .filter(mob -> MBItem.canCapture(mob) && MBItem.mayCaptureAs(mob, null))
-                    .filter(mob -> MBItem.canAccept(stack, mob.getType()))
-                    .toList();
+            List<Mob> occupyingMobs =
+                    target.level().getEntitiesOfClass(Mob.class, target.frontBounds());
+            List<Mob> captureCandidates =
+                    occupyingMobs.stream()
+                            .filter(mob -> MBItem.canCapture(mob) && MBItem.mayCaptureAs(mob, null))
+                            .filter(mob -> MBItem.canAccept(stack, mob.getType()))
+                            .toList();
 
             if (!captureCandidates.isEmpty()) {
-                Mob selected = captureCandidates.get(target.level().getRandom().nextInt(captureCandidates.size()));
+                Mob selected =
+                        captureCandidates.get(
+                                target.level().getRandom().nextInt(captureCandidates.size()));
                 if (MBItem.capture(stack, selected, target.context(), target.face())) {
                     return true;
                 }
@@ -227,8 +267,8 @@ public final class Dispensers {
             }
 
             if (!occupyingMobs.isEmpty()) return false;
-            return MBItem.releaseOldest(target.level(), target.front(), stack,
-                    target.context(), target.face());
+            return MBItem.releaseOldest(
+                    target.level(), target.front(), stack, target.context(), target.face());
         }
     }
 
@@ -242,22 +282,34 @@ public final class Dispensers {
         protected boolean executeBucket(BlockSource source, Target target, ItemStack stack) {
             JBItem bucketItem = (JBItem) stack.getItem();
 
-            List<Animal> animals = target.level().getEntitiesOfClass(Animal.class, target.frontBounds());
-            List<Animal> feedCandidates = animals.stream()
-                    .filter(animal -> JBItem.automationMayFeed(animal) && bucketItem.canFeed(stack, animal))
-                    .toList();
+            List<Animal> animals =
+                    target.level().getEntitiesOfClass(Animal.class, target.frontBounds());
+            List<Animal> feedCandidates =
+                    animals.stream()
+                            .filter(animal ->
+                                    JBItem.automationMayFeed(animal)
+                                            && bucketItem.canFeed(stack, animal))
+                            .toList();
             // Each animal's own interaction decides; one that refuses leaves the pulse to the next.
-            int start = feedCandidates.isEmpty() ? 0 : target.level().getRandom().nextInt(feedCandidates.size());
+            int start =
+                    feedCandidates.isEmpty()
+                            ? 0
+                            : target.level().getRandom().nextInt(feedCandidates.size());
             for (int i = 0; i < feedCandidates.size(); i++) {
                 Animal candidate = feedCandidates.get((start + i) % feedCandidates.size());
-                if (bucketItem.feedAnimal(stack, candidate, target.context().actor(),
-                        target.context().interactionHand(), target.context())) return true;
+                if (bucketItem.feedAnimal(
+                        stack,
+                        candidate,
+                        target.context().actor(),
+                        target.context().interactionHand(),
+                        target.context())) return true;
             }
 
-            List<ItemEntity> itemEntities = bucketItem.findIntakeCandidates(target.level(), target.frontBounds());
+            List<ItemEntity> itemEntities =
+                    bucketItem.findIntakeCandidates(target.level(), target.frontBounds());
             if (!itemEntities.isEmpty()) {
-                return bucketItem.absorbItemEntities(target.level(), stack, itemEntities,
-                        target.context());
+                return bucketItem.absorbItemEntities(
+                        target.level(), stack, itemEntities, target.context());
             }
 
             if (!animals.isEmpty()) return false;
@@ -265,14 +317,23 @@ public final class Dispensers {
             if (stored.isEmpty()) return false;
 
             Position dispensePosition = DispenserBlock.getDispensePosition(source);
-            if (!Protections.mayModify(target.level(), target.context(), target.front(), target.face(), stack)) {
+            if (!Protections.mayModify(
+                    target.level(), target.context(), target.front(), target.face(), stack)) {
                 return false;
             }
 
             ItemStack popped = JBItem.removeOldest(stack);
-            spawnItem(target.level(), popped, STORAGE_EJECTION_SPEED, target.outward(), dispensePosition);
-            target.level().gameEvent(target.context().player(), GameEvent.ITEM_INTERACT_FINISH,
-                    target.front());
+            spawnItem(
+                    target.level(),
+                    popped,
+                    STORAGE_EJECTION_SPEED,
+                    target.outward(),
+                    dispensePosition);
+            target.level()
+                    .gameEvent(
+                            target.context().player(),
+                            GameEvent.ITEM_INTERACT_FINISH,
+                            target.front());
             return true;
         }
     }

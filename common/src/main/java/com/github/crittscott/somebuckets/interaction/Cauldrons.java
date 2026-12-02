@@ -11,6 +11,7 @@ import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteractions;
@@ -34,6 +35,7 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
 import java.util.List;
+
 import javax.annotation.Nullable;
 
 /**
@@ -44,8 +46,8 @@ import javax.annotation.Nullable;
  * empty one is assigned by {@code FluidTransactions}).
  *
  * <p>Every loader routes vanilla cauldrons here rather than through native block fluid storage: the
- * cauldron dispatchers are wired by {@link #register}, and the shared fluid logic and dispensers call
- * {@link #take} and {@link #place}.
+ * cauldron dispatchers are wired by {@link #register}, and the shared fluid logic and dispensers
+ * call {@link #take} and {@link #place}.
  *
  * <p>Each method simulates before checking protection and mutating, and returns whether the
  * transition happened. Mutation and side effects are skipped on the client. The item-use statistic
@@ -54,6 +56,9 @@ import javax.annotation.Nullable;
  */
 public final class Cauldrons {
     /** A fluid that a vanilla cauldron holds as one bucket-volume. */
+    // These final references select registered singleton fluids; the enum owns no mutable fluid
+    // state.
+    @SuppressWarnings("ImmutableEnumChecker")
     public enum CauldronFluid {
         /** A full water cauldron. */
         WATER(Fluids.WATER),
@@ -74,13 +79,15 @@ public final class Cauldrons {
         /** The cauldron state that holds one bucket-volume of this content. */
         public BlockState fullState() {
             return this == WATER
-                    ? fullLayeredState(Blocks.WATER_CAULDRON) : Blocks.LAVA_CAULDRON.defaultBlockState();
+                    ? fullLayeredState(Blocks.WATER_CAULDRON)
+                    : Blocks.LAVA_CAULDRON.defaultBlockState();
         }
 
         /**
          * Maps a fluid to its cauldron content.
          *
-         * @return the cauldron content, or {@code null} when no vanilla cauldron holds {@code fluid}
+         * @return the cauldron content, or {@code null} when no vanilla cauldron holds {@code
+         *     fluid}
          */
         @Nullable
         public static CauldronFluid of(Fluid fluid) {
@@ -95,8 +102,8 @@ public final class Cauldrons {
     /**
      * Reports which fluid a vanilla cauldron holds as one full bucket-volume.
      *
-     * @return the content of a full water cauldron or a lava cauldron, or {@code null} for any other
-     *         state, including a partly filled water cauldron
+     * @return the content of a full water cauldron or a lava cauldron, or {@code null} for any
+     *     other state, including a partly filled water cauldron
      */
     @Nullable
     public static CauldronFluid fullFluidAt(BlockState state) {
@@ -113,8 +120,10 @@ public final class Cauldrons {
 
     /** Whether {@code state} is one of the four vanilla cauldron blocks handled by this class. */
     public static boolean isVanillaCauldron(BlockState state) {
-        return state.is(Blocks.CAULDRON) || state.is(Blocks.WATER_CAULDRON)
-                || state.is(Blocks.LAVA_CAULDRON) || state.is(Blocks.POWDER_SNOW_CAULDRON);
+        return state.is(Blocks.CAULDRON)
+                || state.is(Blocks.WATER_CAULDRON)
+                || state.is(Blocks.LAVA_CAULDRON)
+                || state.is(Blocks.POWDER_SNOW_CAULDRON);
     }
 
     /**
@@ -122,7 +131,8 @@ public final class Cauldrons {
      * cauldron dispatchers. Called once during mod setup by every loader, after item registration.
      */
     public static void register() {
-        for (Identifier id : List.of(BucketDefinitions.BIG_BUCKET_ID, BucketDefinitions.HUGE_BUCKET_ID)) {
+        for (Identifier id :
+                List.of(BucketDefinitions.BIG_BUCKET_ID, BucketDefinitions.HUGE_BUCKET_ID)) {
             Item item = BuiltInRegistries.ITEM.getValue(id);
             CauldronInteractions.EMPTY.put(item, Cauldrons::onEmptyCauldron);
             CauldronInteractions.WATER.put(item, Cauldrons::onWaterCauldron);
@@ -132,14 +142,19 @@ public final class Cauldrons {
     }
 
     /**
-     * Drains one bucket-volume of {@code fluid} from a full cauldron at {@code pos} into the bucket,
-     * emptying the cauldron. Checks {@link Protections#mayModify}, plays the fill sound, and on
-     * server success credits a finite bucket while leaving a Source Bucket unchanged.
+     * Drains one bucket-volume of {@code fluid} from a full cauldron at {@code pos} into the
+     * bucket, emptying the cauldron. Checks {@link Protections#mayModify}, plays the fill sound,
+     * and on server success credits a finite bucket while leaving a Source Bucket unchanged.
      *
      * @return {@code true} when the transition happened
      */
-    public static boolean take(Level level, BlockPos pos, Direction face, ItemStack stack, CauldronFluid fluid,
-                               ProtectionContext context) {
+    public static boolean take(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            CauldronFluid fluid,
+            ProtectionContext context) {
         return takeFluid(level, pos, face, stack, context, fluid.fluid(), fluid.fullState());
     }
 
@@ -151,8 +166,13 @@ public final class Cauldrons {
      *
      * @return {@code true} when the transition happened
      */
-    public static boolean place(Level level, BlockPos pos, Direction face, ItemStack stack, CauldronFluid fluid,
-                                ProtectionContext context) {
+    public static boolean place(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            CauldronFluid fluid,
+            ProtectionContext context) {
         if (isEmptyCauldron(level.getBlockState(pos))) {
             return placeFluid(level, pos, face, stack, context, fluid.fluid(), fluid.fullState());
         }
@@ -161,15 +181,22 @@ public final class Cauldrons {
 
     /**
      * Source Bucket only: a full cauldron of the assigned fluid accepts nothing, but a normal place
-     * gesture still reports success with the empty sound, matching placement onto an existing source
-     * block.
+     * gesture still reports success with the empty sound, matching placement onto an existing
+     * source block.
      */
-    private static boolean placeOntoFullCauldron(Level level, BlockPos pos, Direction face, ItemStack stack,
-                                                 CauldronFluid fluid, ProtectionContext context) {
-        if (!(stack.getItem() instanceof SBItem) || fullFluidAt(level.getBlockState(pos)) != fluid) return false;
+    private static boolean placeOntoFullCauldron(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            CauldronFluid fluid,
+            ProtectionContext context) {
+        if (!(stack.getItem() instanceof SBItem) || fullFluidAt(level.getBlockState(pos)) != fluid)
+            return false;
         if (!Protections.mayModify(level, context, pos, face, stack)) return false;
         if (!level.isClientSide()) {
-            BucketOperations.get().emptySound(BucketState.getStoredFluid(stack))
+            BucketOperations.get()
+                    .emptySound(BucketState.getStoredFluid(stack))
                     .ifPresent(sound -> FluidTransactions.playBucketSound(level, pos, sound));
             level.gameEvent(context.player(), GameEvent.FLUID_PLACE, pos);
         }
@@ -177,34 +204,40 @@ public final class Cauldrons {
     }
 
     /**
-     * Moves one powder-snow block from a full powder-snow cauldron at {@code pos} into {@code stack},
-     * leaving an empty cauldron.
+     * Moves one powder-snow block from a full powder-snow cauldron at {@code pos} into {@code
+     * stack}, leaving an empty cauldron.
      *
-     * <p>On the server it debits the cauldron, credits the bucket, awards the cauldron-use stat for a
-     * player, and emits
-     * {@link GameEvent#FLUID_PICKUP}; the fill sound plays on both sides.
+     * <p>On the server it debits the cauldron, credits the bucket, awards the cauldron-use stat for
+     * a player, and emits {@link GameEvent#FLUID_PICKUP}; the fill sound plays on both sides.
      *
      * @param level acting level
      * @param pos cauldron position
      * @param face face to authorize against
      * @param stack bucket stack, credited one unit on success
      * @param context authorization identity
-     * @return {@code true} when the transfer ran; {@code false} without mutation unless the cauldron
-     *         is full, the bucket can take a powder-snow unit ({@link BBItem#canTakePowderUnit}), and
-     *         protection allows the interaction
+     * @return {@code true} when the transfer ran; {@code false} without mutation unless the
+     *     cauldron is full, the bucket can take a powder-snow unit ({@link
+     *     BBItem#canTakePowderUnit}), and protection allows the interaction
      */
-    public static boolean takePowder(Level level, BlockPos pos, Direction face, ItemStack stack,
-                                     ProtectionContext context) {
-        if (!level.getBlockState(pos).equals(fullLayeredState(Blocks.POWDER_SNOW_CAULDRON))) return false;
-        if (!(stack.getItem() instanceof BBItem bucket) || !bucket.canTakePowderUnit(stack)) return false;
+    public static boolean takePowder(
+            Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
+        if (!level.getBlockState(pos).equals(fullLayeredState(Blocks.POWDER_SNOW_CAULDRON)))
+            return false;
+        if (!(stack.getItem() instanceof BBItem bucket) || !bucket.canTakePowderUnit(stack))
+            return false;
         if (!Protections.mayModify(level, context, pos, face, stack)) return false;
 
         if (!level.isClientSide()) {
             bucket.addPowderUnit(stack);
             complete(level, pos, context, Blocks.CAULDRON.defaultBlockState(), true);
         }
-        level.playSound(context.player(), pos, SoundEvents.BUCKET_FILL_POWDER_SNOW,
-                SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(
+                context.player(),
+                pos,
+                SoundEvents.BUCKET_FILL_POWDER_SNOW,
+                SoundSource.BLOCKS,
+                1.0F,
+                1.0F);
         return true;
     }
 
@@ -220,12 +253,12 @@ public final class Cauldrons {
      * @param face face to authorize against
      * @param stack bucket stack, debited one unit on success
      * @param context authorization identity
-     * @return {@code true} when the transfer ran; {@code false} without mutation unless the target is
-     *         an empty cauldron, the bucket is in powder-snow mode, and
-     *         protection allows the interaction
+     * @return {@code true} when the transfer ran; {@code false} without mutation unless the target
+     *     is an empty cauldron, the bucket is in powder-snow mode, and protection allows the
+     *     interaction
      */
-    public static boolean placePowder(Level level, BlockPos pos, Direction face, ItemStack stack,
-                                      ProtectionContext context) {
+    public static boolean placePowder(
+            Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
         if (!level.getBlockState(pos).is(Blocks.CAULDRON)) return false;
         if (BucketState.getMode(stack) != BucketState.Mode.POWDER_SNOW) return false;
         if (!Protections.mayModify(level, context, pos, face, stack)) return false;
@@ -234,13 +267,23 @@ public final class Cauldrons {
             BucketState.setPowderUnits(stack, BucketState.getPowderUnits(stack) - 1);
             complete(level, pos, context, fullLayeredState(Blocks.POWDER_SNOW_CAULDRON), false);
         }
-        level.playSound(context.player(), pos, SoundEvents.BUCKET_EMPTY_POWDER_SNOW,
-                SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(
+                context.player(),
+                pos,
+                SoundEvents.BUCKET_EMPTY_POWDER_SNOW,
+                SoundSource.BLOCKS,
+                1.0F,
+                1.0F);
         return true;
     }
 
-    private static InteractionResult onEmptyCauldron(BlockState state, Level level, BlockPos pos, Player player,
-                                                      InteractionHand hand, ItemStack stack) {
+    private static InteractionResult onEmptyCauldron(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack) {
         ProtectionContext context = ProtectionContext.player(player, hand);
         BucketState.Mode mode = BucketState.getMode(stack);
         boolean acted;
@@ -248,58 +291,127 @@ public final class Cauldrons {
             CauldronFluid fluid = CauldronFluid.of(BucketState.getStoredFluid(stack).fluid());
             acted = fluid != null && place(level, pos, Direction.UP, stack, fluid, context);
         } else {
-            acted = mode == BucketState.Mode.POWDER_SNOW
-                    && placePowder(level, pos, Direction.UP, stack, context);
+            acted =
+                    mode == BucketState.Mode.POWDER_SNOW
+                            && placePowder(level, pos, Direction.UP, stack, context);
         }
         return result(level, player, stack, acted);
     }
 
-    private static InteractionResult onWaterCauldron(BlockState state, Level level, BlockPos pos, Player player,
-                                                      InteractionHand hand, ItemStack stack) {
+    private static InteractionResult onWaterCauldron(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack) {
         ProtectionContext context = ProtectionContext.player(player, hand);
-        return result(level, player, stack, HeldTransfers.fillFromHand(level, player, hand, stack,
-                bucket -> take(level, pos, Direction.UP, bucket, CauldronFluid.WATER, context)));
+        return result(
+                level,
+                player,
+                stack,
+                HeldTransfers.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        stack,
+                        bucket ->
+                                take(
+                                        level,
+                                        pos,
+                                        Direction.UP,
+                                        bucket,
+                                        CauldronFluid.WATER,
+                                        context)));
     }
 
-    private static InteractionResult onLavaCauldron(BlockState state, Level level, BlockPos pos, Player player,
-                                                     InteractionHand hand, ItemStack stack) {
+    private static InteractionResult onLavaCauldron(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack) {
         ProtectionContext context = ProtectionContext.player(player, hand);
-        return result(level, player, stack, HeldTransfers.fillFromHand(level, player, hand, stack,
-                bucket -> take(level, pos, Direction.UP, bucket, CauldronFluid.LAVA, context)));
+        return result(
+                level,
+                player,
+                stack,
+                HeldTransfers.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        stack,
+                        bucket ->
+                                take(
+                                        level,
+                                        pos,
+                                        Direction.UP,
+                                        bucket,
+                                        CauldronFluid.LAVA,
+                                        context)));
     }
 
-    private static InteractionResult onPowderSnowCauldron(BlockState state, Level level, BlockPos pos,
-                                                           Player player, InteractionHand hand, ItemStack stack) {
+    private static InteractionResult onPowderSnowCauldron(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack) {
         ProtectionContext context = ProtectionContext.player(player, hand);
-        return result(level, player, stack, HeldTransfers.fillFromHand(level, player, hand, stack,
-                bucket -> takePowder(level, pos, Direction.UP, bucket, context)));
+        return result(
+                level,
+                player,
+                stack,
+                HeldTransfers.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        stack,
+                        bucket -> takePowder(level, pos, Direction.UP, bucket, context)));
     }
 
     /* Block interactions bypass the item's useOn, so the handler awards the item-use statistic itself. */
-    private static InteractionResult result(Level level, Player player, ItemStack stack, boolean acted) {
+    private static InteractionResult result(
+            Level level, Player player, ItemStack stack, boolean acted) {
         if (!acted) return InteractionResult.PASS;
         if (!level.isClientSide()) player.awardStat(Stats.ITEM_USED.get(stack.getItem()));
         return SomeBucketItem.success(level);
     }
 
-    private static boolean takeFluid(Level level, BlockPos pos, Direction face, ItemStack stack,
-                                     ProtectionContext context, Fluid fluid, BlockState fullState) {
+    private static boolean takeFluid(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            ProtectionContext context,
+            Fluid fluid,
+            BlockState fullState) {
         if (!level.getBlockState(pos).equals(fullState)) return false;
-        if (stack.getItem() instanceof BBItem
-                && !BBItem.canAcceptFluidUnit(stack, unit(fluid))) return false;
+        if (stack.getItem() instanceof BBItem && !BBItem.canAcceptFluidUnit(stack, unit(fluid)))
+            return false;
         if (!Protections.mayModify(level, context, pos, face, stack)) return false;
 
         if (!level.isClientSide()) {
-            if (stack.getItem() instanceof BBItem big) big.insert(stack, unit(fluid), FluidBucketItem.BUCKET_VOLUME_MB);
+            if (stack.getItem() instanceof BBItem big)
+                big.insert(stack, unit(fluid), FluidBucketItem.BUCKET_VOLUME_MB);
             complete(level, pos, context, Blocks.CAULDRON.defaultBlockState(), true);
-            BucketOperations.get().fillSound(unit(fluid))
+            BucketOperations.get()
+                    .fillSound(unit(fluid))
                     .ifPresent(sound -> FluidTransactions.playBucketSound(level, pos, sound));
         }
         return true;
     }
 
-    private static boolean placeFluid(Level level, BlockPos pos, Direction face, ItemStack stack,
-                                      ProtectionContext context, Fluid fluid, BlockState fullState) {
+    private static boolean placeFluid(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            ProtectionContext context,
+            Fluid fluid,
+            BlockState fullState) {
         if (!level.getBlockState(pos).is(Blocks.CAULDRON)) return false;
         if (stack.getItem() instanceof BBItem && !holdsPlaceableUnit(stack, fluid)) return false;
         if (stack.getItem() instanceof SBItem
@@ -307,16 +419,19 @@ public final class Cauldrons {
         if (!Protections.mayModify(level, context, pos, face, stack)) return false;
 
         if (!level.isClientSide()) {
-            if (stack.getItem() instanceof BBItem big) big.extract(stack, FluidBucketItem.BUCKET_VOLUME_MB);
+            if (stack.getItem() instanceof BBItem big)
+                big.extract(stack, FluidBucketItem.BUCKET_VOLUME_MB);
             complete(level, pos, context, fullState, false);
-            BucketOperations.get().emptySound(unit(fluid))
+            BucketOperations.get()
+                    .emptySound(unit(fluid))
                     .ifPresent(sound -> FluidTransactions.playBucketSound(level, pos, sound));
         }
         return true;
     }
 
     private static boolean holdsPlaceableUnit(ItemStack stack, Fluid fluid) {
-        StoredFluid unit = ((BBItem) stack.getItem()).extractable(stack, FluidBucketItem.BUCKET_VOLUME_MB);
+        StoredFluid unit =
+                ((BBItem) stack.getItem()).extractable(stack, FluidBucketItem.BUCKET_VOLUME_MB);
         return unit.amount() == FluidBucketItem.BUCKET_VOLUME_MB && unit.fluid().isSame(fluid);
     }
 
@@ -324,8 +439,12 @@ public final class Cauldrons {
         return new StoredFluid(fluid, FluidBucketItem.BUCKET_VOLUME_MB);
     }
 
-    private static void complete(Level level, BlockPos pos, ProtectionContext context,
-                                 BlockState resultState, boolean pickup) {
+    private static void complete(
+            Level level,
+            BlockPos pos,
+            ProtectionContext context,
+            BlockState resultState,
+            boolean pickup) {
         level.setBlock(pos, resultState, Block.UPDATE_ALL);
         Player player = context.player();
         if (player != null) {

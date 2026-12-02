@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.item;
 
 import com.github.crittscott.somebuckets.fluid.FluidTransactions;
+
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
@@ -13,9 +14,9 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * One-entry storage bucket whose intake merges only when the complete incoming stack fits.
- * Every other accepted input destroys the old entry and replaces it with one legal stack, leaving
- * any oversized incoming remainder at its source. A use processes one nearby item entity.
+ * One-entry storage bucket whose intake merges only when the complete incoming stack fits. Every
+ * other accepted input destroys the old entry and replaces it with one legal stack, leaving any
+ * oversized incoming remainder at its source. A use processes one nearby item entity.
  */
 public class TBItem extends JBItem {
     private static final int ENTITIES_PER_USE = 1;
@@ -27,18 +28,22 @@ public class TBItem extends JBItem {
      * @param properties base item properties
      */
     public TBItem(Item.Properties properties) {
-        super(properties.rarity(Rarity.RARE), BucketDefinitions.TRASH_BUCKET_CAPACITY_STACKS, PICKUP_RADIUS,
+        super(
+                properties.rarity(Rarity.RARE),
+                BucketDefinitions.TRASH_BUCKET_CAPACITY_STACKS,
+                PICKUP_RADIUS,
                 ENTITIES_PER_USE);
     }
 
     /**
-     * Merges only when the complete incoming stack fits the stored entry; otherwise destroys the old
-     * entry and replaces it with one legal stack of the incoming item, leaving any excess.
+     * Merges only when the complete incoming stack fits the stored entry; otherwise destroys the
+     * old entry and replaces it with one legal stack of the incoming item, leaving any excess.
      */
     @Override
     protected int intake(List<ItemStack> stored, ItemStack incoming) {
         ItemStack current = stored.isEmpty() ? ItemStack.EMPTY : stored.get(0);
-        if (!current.isEmpty() && ItemStack.isSameItemSameComponents(current, incoming)
+        if (!current.isEmpty()
+                && ItemStack.isSameItemSameComponents(current, incoming)
                 && current.getCount() + incoming.getCount() <= current.getMaxStackSize()) {
             current.grow(incoming.getCount());
             return incoming.getCount();
@@ -65,16 +70,30 @@ public class TBItem extends JBItem {
     /** The vanilla water-evaporating-in-the-nether sound, reused for Trash Bucket intake. */
     @Override
     protected void playIntakeSound(Level level, Player player) {
-        level.playSound(player, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, FluidTransactions.HISS_VOLUME,
+        level.playSound(
+                player,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.FIRE_EXTINGUISH,
+                SoundSource.BLOCKS,
+                FluidTransactions.HISS_VOLUME,
                 FluidTransactions.hissPitch(level.getRandom()));
     }
 
-    /** That same evaporation sound, reversed, for the destructive-replacement ejection it mirrors. */
+    /**
+     * That same evaporation sound, reversed, for the destructive-replacement ejection it mirrors.
+     */
     @Override
     protected void playEjectSound(Level level, Player player, Vec3 pos) {
-        level.playSound(player, pos.x, pos.y, pos.z,
+        level.playSound(
+                player,
+                pos.x,
+                pos.y,
+                pos.z,
                 BucketDefinitions.TB_EJECT_SOUND,
-                SoundSource.BLOCKS, FluidTransactions.HISS_VOLUME, FluidTransactions.hissPitch(level.getRandom()));
+                SoundSource.BLOCKS,
+                FluidTransactions.HISS_VOLUME,
+                FluidTransactions.hissPitch(level.getRandom()));
     }
 }

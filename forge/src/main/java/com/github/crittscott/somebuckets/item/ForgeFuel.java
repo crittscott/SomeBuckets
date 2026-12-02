@@ -2,7 +2,10 @@ package com.github.crittscott.somebuckets.item;
 
 import net.minecraft.world.item.ItemStack;
 
-/** Forge-only fuel policy for fluid buckets; Forge's item hook provides no current fuel-values context. */
+/**
+ * Forge-only fuel policy for fluid buckets; Forge's item hook provides no current fuel-values
+ * context.
+ */
 public final class ForgeFuel {
     public static final int LAVA_BUCKET_BURN_TIME_TICKS = 20_000;
 

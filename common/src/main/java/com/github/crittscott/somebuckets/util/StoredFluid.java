@@ -37,8 +37,8 @@ public record StoredFluid(Fluid fluid, int amount, DataComponentPatch components
     }
 
     /**
-     * Compares fluid identity and variant components while ignoring amount. Fluid aliases recognized
-     * by {@link Fluid#isSame} compare as the same fluid.
+     * Compares fluid identity and variant components while ignoring amount. Fluid aliases
+     * recognized by {@link Fluid#isSame} compare as the same fluid.
      *
      * @param other value to compare against
      * @return {@code true} when both fluids are the same and their components are equal
@@ -52,7 +52,7 @@ public record StoredFluid(Fluid fluid, int amount, DataComponentPatch components
      *
      * @param newAmount replacement amount in millibuckets
      * @return {@link #EMPTY} for zero or negative amounts; otherwise a new value with the same
-     *         components
+     *     components
      */
     public StoredFluid withAmount(int newAmount) {
         return newAmount <= 0 ? EMPTY : new StoredFluid(fluid, newAmount, components);
