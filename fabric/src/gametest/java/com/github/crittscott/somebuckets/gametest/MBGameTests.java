@@ -17,9 +17,12 @@ public final class MBGameTests {
         MBScenarios.aquatic_capture_uses_native_water_pickup_observability(helper);
     }
 
-    /** See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}. */
+    /**
+     * See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper helper) {
+    public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
+            GameTestHelper helper) {
         MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(helper);
     }
 

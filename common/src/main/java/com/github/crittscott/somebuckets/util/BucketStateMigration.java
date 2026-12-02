@@ -8,6 +8,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.SharedConstants;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.util.datafix.fixes.References;
@@ -31,25 +32,32 @@ import java.util.function.UnaryOperator;
 public final class BucketStateMigration {
     /** Field recording the Some Buckets component format. */
     public static final String SCHEMA = "schema";
+
     /** Field recording the Minecraft data version of embedded vanilla data. */
     public static final String DATA_VERSION = "data_version";
 
     /* Current-schema fields shared with the codecs; the released schema uses the same names. */
     /** Current stored-fluid field containing loader-neutral variant components. */
     public static final String CURRENT_VARIANT_FIELD = "variant";
+
     /** Current captured-mob field identifying the shared entity type. */
     public static final String CURRENT_ENTITY_TYPE_FIELD = "entity_type";
+
     /** Current captured-mob field containing entity snapshots. */
     public static final String CURRENT_ENTITIES_FIELD = "entities";
+
     /** Current junk-content field containing readable item stacks. */
     public static final String CURRENT_ITEMS_FIELD = "items";
+
     /** Current junk-content field containing unreadable saved entries. */
     public static final String CURRENT_SET_ASIDE_FIELD = "set_aside";
 
     /** Current Some Buckets component format. */
     private static final int CURRENT_SCHEMA = 1;
+
     /** Format of the 1.21.1 release, which wrote no schema field. */
     private static final int RELEASED_SCHEMA = 0;
+
     /** Minecraft 1.21.1, whose release wrote embedded vanilla data without a data version. */
     private static final int RELEASED_DATA_VERSION = 3955;
 
@@ -71,7 +79,8 @@ public final class BucketStateMigration {
     }
 
     /**
-     * Wraps the current captured-mob codec, data-fixing each entity snapshot to the current version.
+     * Wraps the current captured-mob codec, data-fixing each entity snapshot to the current
+     * version.
      *
      * @param current codec for the current format
      * @return a codec that upgrades older data before decoding and writes the current format
@@ -81,8 +90,8 @@ public final class BucketStateMigration {
     }
 
     /**
-     * Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to the
-     * current version.
+     * Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to
+     * the current version.
      *
      * @param current codec for the current format
      * @return a codec that upgrades older data before decoding and writes the current format
@@ -92,13 +101,18 @@ public final class BucketStateMigration {
     }
 
     /**
-     * The {@value #SCHEMA} field of a current-format record codec: written as the current schema and
-     * required to equal it when read.
+     * The {@value #SCHEMA} field of a current-format record codec: written as the current schema
+     * and required to equal it when read.
      */
     public static <A> RecordCodecBuilder<A, Integer> schemaField() {
-        return Codec.INT.validate(schema -> schema == CURRENT_SCHEMA ? DataResult.success(schema)
-                        : DataResult.error(() -> "Unsupported Some Buckets component schema: " + schema))
-                .fieldOf(SCHEMA).forGetter(value -> CURRENT_SCHEMA);
+        return Codec.INT
+                .validate(schema ->
+                        schema == CURRENT_SCHEMA
+                                ? DataResult.success(schema)
+                                : DataResult.error(() ->
+                                        "Unsupported Some Buckets component schema: " + schema))
+                .fieldOf(SCHEMA)
+                .forGetter(value -> CURRENT_SCHEMA);
     }
 
     /**
@@ -106,16 +120,23 @@ public final class BucketStateMigration {
      * Minecraft data version and required to equal it when read.
      */
     public static <A> RecordCodecBuilder<A, Integer> dataVersionField() {
-        return Codec.INT.validate(version -> version == currentDataVersion() ? DataResult.success(version)
-                        : DataResult.error(() -> "Unsupported embedded data version: " + version))
-                .fieldOf(DATA_VERSION).forGetter(value -> currentDataVersion());
+        return Codec.INT
+                .validate(version ->
+                        version == currentDataVersion()
+                                ? DataResult.success(version)
+                                : DataResult.error(
+                                        () -> "Unsupported embedded data version: " + version))
+                .fieldOf(DATA_VERSION)
+                .forGetter(value -> currentDataVersion());
     }
 
     private static int currentDataVersion() {
         return SharedConstants.getCurrentVersion().getDataVersion().getVersion();
     }
 
-    /** Upgrades one component's raw data to the current format; implemented by method references. */
+    /**
+     * Upgrades one component's raw data to the current format; implemented by method references.
+     */
     @FunctionalInterface
     private interface Upgrade {
         <T> Dynamic<T> apply(Dynamic<T> data);
@@ -139,8 +160,8 @@ public final class BucketStateMigration {
         if (schemaOf(data) != RELEASED_SCHEMA) return data;
         Dynamic<T> upgraded = data.set(SCHEMA, data.createInt(CURRENT_SCHEMA));
         if (!BucketOperations.get().releasedFluidVariantIsRawTag()) return upgraded;
-        return upgraded.update(CURRENT_VARIANT_FIELD,
-                variant -> variant.emptyMap().set(CUSTOM_DATA, variant));
+        return upgraded.update(
+                CURRENT_VARIANT_FIELD, variant -> variant.emptyMap().set(CUSTOM_DATA, variant));
     }
 
     private static <T> Dynamic<T> upgradeCapturedMobs(Dynamic<T> data) {
@@ -149,8 +170,8 @@ public final class BucketStateMigration {
         int from = data.get(DATA_VERSION).asInt(RELEASED_DATA_VERSION);
         if (schema == CURRENT_SCHEMA && from == currentDataVersion()) return data;
         Optional<String> entityType = data.get(CURRENT_ENTITY_TYPE_FIELD).asString().result();
-        return updateList(stamp(data), CURRENT_ENTITIES_FIELD,
-                entity -> fixEntity(entity, entityType, from));
+        return updateList(
+                stamp(data), CURRENT_ENTITIES_FIELD, entity -> fixEntity(entity, entityType, from));
     }
 
     private static <T> Dynamic<T> upgradeJunkContents(Dynamic<T> data) {
@@ -159,13 +180,17 @@ public final class BucketStateMigration {
         int from = data.get(DATA_VERSION).asInt(RELEASED_DATA_VERSION);
         if (schema == CURRENT_SCHEMA && from == currentDataVersion()) return data;
         UnaryOperator<Dynamic<T>> fixItem = item -> fix(References.ITEM_STACK, item, from);
-        return updateList(updateList(stamp(data), CURRENT_ITEMS_FIELD, fixItem),
-                CURRENT_SET_ASIDE_FIELD, fixItem);
+        return updateList(
+                updateList(stamp(data), CURRENT_ITEMS_FIELD, fixItem),
+                CURRENT_SET_ASIDE_FIELD,
+                fixItem);
     }
 
     /* Snapshots are saved without an id, which vanilla's entity fixes use to select type-specific rules. */
-    private static <T> Dynamic<T> fixEntity(Dynamic<T> entity, Optional<String> entityType, int from) {
-        Dynamic<T> identified = entityType.map(id -> entity.set(ENTITY_ID, entity.createString(id))).orElse(entity);
+    private static <T> Dynamic<T> fixEntity(
+            Dynamic<T> entity, Optional<String> entityType, int from) {
+        Dynamic<T> identified =
+                entityType.map(id -> entity.set(ENTITY_ID, entity.createString(id))).orElse(entity);
         return fix(References.ENTITY, identified, from).remove(ENTITY_ID);
     }
 
@@ -182,10 +207,15 @@ public final class BucketStateMigration {
                 .set(DATA_VERSION, data.createInt(currentDataVersion()));
     }
 
-    private static <T> Dynamic<T> updateList(Dynamic<T> data, String key, UnaryOperator<Dynamic<T>> element) {
-        return data.get(key).result()
-                .map(list -> data.set(key, data.createList(
-                        list.asList(Function.identity()).stream().map(element))))
+    private static <T> Dynamic<T> updateList(
+            Dynamic<T> data, String key, UnaryOperator<Dynamic<T>> element) {
+        return data.get(key)
+                .result()
+                .map(list ->
+                        data.set(
+                                key,
+                                data.createList(
+                                        list.asList(Function.identity()).stream().map(element))))
                 .orElse(data);
     }
 }

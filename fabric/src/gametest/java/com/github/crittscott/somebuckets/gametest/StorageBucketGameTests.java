@@ -11,7 +11,9 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_absorbs_and_merges_nearby_items(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_absorbs_multiple_entities_in_one_activation(helper);
@@ -41,7 +43,9 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_splits_large_input_across_entries(helper);
     }
 
-    /** See {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry}. */
+    /**
+     * See {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper helper) {
         StorageBucketScenarios.full_junk_bucket_still_merges_compatible_partial_entry(helper);
@@ -83,19 +87,31 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.trash_bucket_replaces_incompatible_world_stack(helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
+    public void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
+            GameTestHelper helper) {
+        StorageBucketScenarios
+                .trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(helper);
+    public void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+            GameTestHelper helper) {
+        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+                helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items}. */
+    /**
+     * See {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_world_intake_preserves_excess_entity_items(helper);
@@ -107,7 +123,9 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.trash_bucket_processes_only_one_world_entity_per_use(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void junk_bucket_inventory_right_click_inserts_and_extracts(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_inventory_right_click_inserts_and_extracts(helper);
@@ -119,10 +137,15 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_inventory_prediction_is_deterministic(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_eligibility_rule_accepts_buckets_and_refuses_containers}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#storage_eligibility_rule_accepts_buckets_and_refuses_containers}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void storage_eligibility_rule_accepts_buckets_and_refuses_containers(GameTestHelper helper) {
-        StorageBucketScenarios.storage_eligibility_rule_accepts_buckets_and_refuses_containers(helper);
+    public void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
+            GameTestHelper helper) {
+        StorageBucketScenarios.storage_eligibility_rule_accepts_buckets_and_refuses_containers(
+                helper);
     }
 
     /** See {@link StorageBucketScenarios#stacked_storage_buckets_refuse_inventory_gestures}. */
@@ -137,10 +160,15 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.storage_buckets_honor_slot_take_rules(helper);
     }
 
-    /** See {@link StorageBucketScenarios#stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(GameTestHelper helper) {
-        StorageBucketScenarios.stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(helper);
+    public void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
+            GameTestHelper helper) {
+        StorageBucketScenarios.stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
+                helper);
     }
 
     /** See {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal}. */

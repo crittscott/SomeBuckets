@@ -8,6 +8,7 @@ import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -27,14 +28,15 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import javax.annotation.Nullable;
 import java.util.function.Supplier;
+
+import javax.annotation.Nullable;
 
 /**
  * Base of the mod's single-fluid-container buckets (Big, Huge, and Source Bucket): the fluid
- * container rules every loader's fluid storage and the shared fluid logic apply, content naming, the
- * crafting remainder contract, lava fuel, cow milking, milk drinking, and the gesture helpers both
- * item classes share.
+ * container rules every loader's fluid storage and the shared fluid logic apply, content naming,
+ * the crafting remainder contract, lava fuel, cow milking, milk drinking, and the gesture helpers
+ * both item classes share.
  *
  * <p>The container rules are pure: {@link #acceptable} and {@link #extractable} preview a transfer
  * in {@link StoredFluid} terms without changing the stack, and {@link #insert} and {@link #extract}
@@ -50,6 +52,7 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Each has a matching {@code item.somebuckets.<bucket><suffix>} entry in {@code en_us.json}.
      */
     public static final String NAME_SUFFIX_WATER = ".water";
+
     public static final String NAME_SUFFIX_LAVA = ".lava";
     public static final String NAME_SUFFIX_FLUID = ".fluid";
     public static final String NAME_SUFFIX_MILK = ".milk";
@@ -128,11 +131,14 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     }
 
     /**
-     * Adds {@code mb} of milk to an empty or milk-holding bucket. The caller has checked
-     * {@link #milkRoomMb}.
+     * Adds {@code mb} of milk to an empty or milk-holding bucket. The caller has checked {@link
+     * #milkRoomMb}.
      */
     public void addMilk(ItemStack stack, int mb) {
-        int held = BucketState.getMode(stack) == BucketState.Mode.MILK ? BucketState.getAmount(stack) : 0;
+        int held =
+                BucketState.getMode(stack) == BucketState.Mode.MILK
+                        ? BucketState.getAmount(stack)
+                        : 0;
         BucketState.setMilkAmount(stack, held + mb);
     }
 
@@ -154,7 +160,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
         return milk != null && !fluid.isEmpty() && fluid.fluid().isSame(milk);
     }
 
-    /** {@code amount} millibuckets of the loader milk fluid, or empty when no mod has enabled it. */
+    /**
+     * {@code amount} millibuckets of the loader milk fluid, or empty when no mod has enabled it.
+     */
     protected static StoredFluid milkAsFluid(int amount) {
         Fluid milk = BucketOperations.get().milkFluid();
         return milk == null || amount <= 0 ? StoredFluid.EMPTY : new StoredFluid(milk, amount);
@@ -182,15 +190,15 @@ public abstract class FluidBucketItem extends SomeBucketItem {
 
         StoredFluid fluid = BucketState.getStoredFluid(stack);
         if (stack.getItem() instanceof SBItem && !SBPolicy.allows(fluid.fluid())) return false;
-        return fluid.fluid() == Fluids.LAVA
-                && fluid.amount() >= BUCKET_VOLUME_MB;
+        return fluid.fluid() == Fluids.LAVA && fluid.amount() >= BUCKET_VOLUME_MB;
     }
 
     /** Milks an adult cow into the bucket when {@link #canMilkInto} admits it. */
     @Override
-    public final InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,
-                                                        InteractionHand hand) {
-        if (!(target instanceof Cow cow) || cow.isBaby() || !canMilkInto(stack)) return InteractionResult.PASS;
+    public final InteractionResult interactLivingEntity(
+            ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+        if (!(target instanceof Cow cow) || cow.isBaby() || !canMilkInto(stack))
+            return InteractionResult.PASS;
         return milkInto(stack, player, cow, hand);
     }
 
@@ -200,20 +208,27 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * interaction; the client predicts the vanilla feedback and the server records the unit only
      * after an authorized interaction consumes the action. A stack of empty buckets fills one.
      */
-    private InteractionResult milkInto(ItemStack stack, Player player, Cow cow, InteractionHand hand) {
+    private InteractionResult milkInto(
+            ItemStack stack, Player player, Cow cow, InteractionHand hand) {
         Level level = player.level();
         if (level.isClientSide) {
             // Predict vanilla's client-side milking feedback without touching the bucket.
             HeldTransfers.milkCow(cow, player, hand);
             return InteractionResult.SUCCESS;
         }
-        if (!Protections.mayInteractWithEntity(level, cow.blockPosition())) return InteractionResult.PASS;
+        if (!Protections.mayInteractWithEntity(level, cow.blockPosition()))
+            return InteractionResult.PASS;
         if (!HeldTransfers.milkCow(cow, player, hand)) return InteractionResult.PASS;
 
-        HeldTransfers.fillFromHand(level, player, hand, stack, bucket -> {
-            addMilk(bucket, Math.min(BUCKET_VOLUME_MB, milkRoomMb(bucket)));
-            return true;
-        });
+        HeldTransfers.fillFromHand(
+                level,
+                player,
+                hand,
+                stack,
+                bucket -> {
+                    addMilk(bucket, Math.min(BUCKET_VOLUME_MB, milkRoomMb(bucket)));
+                    return true;
+                });
         player.awardStat(Stats.ITEM_USED.get(this));
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -223,10 +238,23 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * would write, for announcing a placement before it happens. {@code placeHit} has already had
      * block targets removed ({@link #withoutBlockTarget}), so only world placement can serve it.
      */
-    protected static BlockHitResult worldPlaceHit(Level level, Player player, InteractionHand hand, ItemStack stack,
-                                                  BlockHitResult placeHit) {
-        return withPos(placeHit, BucketOperations.get().resolveArbitraryPlaceTarget(level, placeHit, stack, player,
-                hand, BucketState.getStoredFluid(stack), true));
+    protected static BlockHitResult worldPlaceHit(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack,
+            BlockHitResult placeHit) {
+        return withPos(
+                placeHit,
+                BucketOperations.get()
+                        .resolveArbitraryPlaceTarget(
+                                level,
+                                placeHit,
+                                stack,
+                                player,
+                                hand,
+                                BucketState.getStoredFluid(stack),
+                                true));
     }
 
     /**
@@ -235,26 +263,28 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * @param base the original hit
      * @param pos the position to re-target at
      * @return {@code base} re-targeted at {@code pos}, or {@code base} unchanged when {@code pos}
-     *         already matches it
+     *     already matches it
      */
     protected static BlockHitResult withPos(BlockHitResult base, BlockPos pos) {
-        return pos.equals(base.getBlockPos()) ? base
+        return pos.equals(base.getBlockPos())
+                ? base
                 : new BlockHitResult(base.getLocation(), base.getDirection(), pos, base.isInside());
     }
 
     /**
-     * Reports whether a hit targets a block the item leaves to block-side handling: an exposed loader
-     * fluid store, served from {@code useOn}, or, when {@code includeCauldrons}, a vanilla cauldron,
-     * served by the Source Bucket's own {@code useOn} or by the cauldron interaction map for Big and
-     * Huge Buckets. Vanilla dispatch posts the loader's block-interaction event before either, which
-     * is where claim mods decide whether a player may use a block.
+     * Reports whether a hit targets a block the item leaves to block-side handling: an exposed
+     * loader fluid store, served from {@code useOn}, or, when {@code includeCauldrons}, a vanilla
+     * cauldron, served by the Source Bucket's own {@code useOn} or by the cauldron interaction map
+     * for Big and Huge Buckets. Vanilla dispatch posts the loader's block-interaction event before
+     * either, which is where claim mods decide whether a player may use a block.
      *
      * @param hit candidate hit; a miss is never a block target
      * @param includeCauldrons whether vanilla cauldrons count as block targets
      * @return {@code true} when the hit's block is left to block-side handling
      */
     protected static boolean isBlockTarget(Level level, HitResult hit, boolean includeCauldrons) {
-        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK) return false;
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() != HitResult.Type.BLOCK)
+            return false;
         BlockPos pos = blockHit.getBlockPos();
         return FluidTransactions.hasBlockStore(level, pos, blockHit.getDirection())
                 || (includeCauldrons && Cauldrons.isVanillaCauldron(level.getBlockState(pos)));
@@ -266,9 +296,11 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      *
      * @return {@code hit} unchanged, or a miss at the same location
      */
-    protected static BlockHitResult withoutBlockTarget(Level level, BlockHitResult hit, boolean includeCauldrons) {
+    protected static BlockHitResult withoutBlockTarget(
+            Level level, BlockHitResult hit, boolean includeCauldrons) {
         return isBlockTarget(level, hit, includeCauldrons)
-                ? BlockHitResult.miss(hit.getLocation(), hit.getDirection(), hit.getBlockPos()) : hit;
+                ? BlockHitResult.miss(hit.getLocation(), hit.getDirection(), hit.getBlockPos())
+                : hit;
     }
 
     /**
@@ -277,12 +309,19 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * for Forge-only target selection.
      */
     @Nullable
-    protected static InteractionResult beforeWorldBucketUse(Player player, Level level, ItemStack stack,
-                                                            Supplier<BlockHitResult> hitSupplier) {
-        return BucketOperations.get().beforeWorldBucketUse(player, level, stack, () -> {
-            BlockHitResult hit = hitSupplier.get();
-            return hit != null && hit.getType() == HitResult.Type.BLOCK ? hit : null;
-        });
+    protected static InteractionResult beforeWorldBucketUse(
+            Player player, Level level, ItemStack stack, Supplier<BlockHitResult> hitSupplier) {
+        return BucketOperations.get()
+                .beforeWorldBucketUse(
+                        player,
+                        level,
+                        stack,
+                        () -> {
+                            BlockHitResult hit = hitSupplier.get();
+                            return hit != null && hit.getType() == HitResult.Type.BLOCK
+                                    ? hit
+                                    : null;
+                        });
     }
 
     /**
@@ -298,8 +337,8 @@ public abstract class FluidBucketItem extends SomeBucketItem {
         } else if (fluid.fluid() == Fluids.LAVA) {
             return Component.translatable(baseKey + NAME_SUFFIX_LAVA);
         } else {
-            return Component.translatable(baseKey + NAME_SUFFIX_FLUID,
-                    BucketOperations.get().fluidDisplayName(fluid));
+            return Component.translatable(
+                    baseKey + NAME_SUFFIX_FLUID, BucketOperations.get().fluidDisplayName(fluid));
         }
     }
 
@@ -309,24 +348,31 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * @param level acting level; the mutation runs on the server only
      * @param player acting player
      * @param stack the bucket stack
-     * @param airHit the caller's own {@code ClipContext.Fluid.NONE} raytrace, shared with
-     *               {@link #tryCrossHandTransfer}
+     * @param airHit the caller's own {@code ClipContext.Fluid.NONE} raytrace, shared with {@link
+     *     #tryCrossHandTransfer}
      * @return {@code true} iff the interaction was handled (the bucket had content to clear)
      */
-    protected static boolean tryShiftClear(Level level, Player player, ItemStack stack, HitResult airHit) {
+    protected static boolean tryShiftClear(
+            Level level, Player player, ItemStack stack, HitResult airHit) {
         if (!player.isShiftKeyDown()) return false;
         if (airHit.getType() != HitResult.Type.MISS) return false;
         if (BucketState.getMode(stack) == BucketState.Mode.NONE) return false;
 
         if (!level.isClientSide) BucketState.clearBucket(stack);
-        level.playSound(player, player.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS,
-                1.0f, 1.0f);
+        level.playSound(
+                player,
+                player.blockPosition(),
+                SoundEvents.BUCKET_EMPTY,
+                SoundSource.PLAYERS,
+                1.0f,
+                1.0f);
         return true;
     }
 
     /**
-     * Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
-     * air: a targeted block means the player expects the bucket to act on that block instead.
+     * Transfers content with whatever the other hand holds, deliberately restricted to
+     * right-clicking air: a targeted block means the player expects the bucket to act on that block
+     * instead.
      *
      * @param level acting level
      * @param player acting player
@@ -335,21 +381,24 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * @param airHit the caller's own {@code ClipContext.Fluid.NONE} raytrace
      * @return {@code true} iff a transfer occurred
      */
-    protected static boolean tryCrossHandTransfer(Level level, Player player, InteractionHand hand, ItemStack stack,
-                                                  HitResult airHit) {
+    protected static boolean tryCrossHandTransfer(
+            Level level, Player player, InteractionHand hand, ItemStack stack, HitResult airHit) {
         if (airHit.getType() != HitResult.Type.MISS) return false;
-        InteractionHand otherHand = hand == InteractionHand.MAIN_HAND
-                ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        InteractionHand otherHand =
+                hand == InteractionHand.MAIN_HAND
+                        ? InteractionHand.OFF_HAND
+                        : InteractionHand.MAIN_HAND;
         ItemStack otherStack = player.getItemInHand(otherHand);
         if (otherStack.isEmpty()) return false;
         return HeldTransfers.tryTransfer(level, player, hand, stack, otherHand, otherStack);
     }
 
     /**
-     * Starts drinking held milk through vanilla's use, which starts the stack's
-     * {@link DataComponents#CONSUMABLE}, or passes when the stack holds no milk the player can drink.
+     * Starts drinking held milk through vanilla's use, which starts the stack's {@link
+     * DataComponents#CONSUMABLE}, or passes when the stack holds no milk the player can drink.
      */
-    protected final InteractionResult startMilkDrink(Level level, Player player, InteractionHand hand) {
+    protected final InteractionResult startMilkDrink(
+            Level level, Player player, InteractionHand hand) {
         if (!holdsDrinkableMilk(player.getItemInHand(hand))) return InteractionResult.PASS;
         return super.use(level, player, hand);
     }

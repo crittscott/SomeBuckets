@@ -254,9 +254,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/client/NeoForgeClientSetup.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.client">NeoForgeClientSetup</a> - Class in <a href="com/github/crittscott/somebuckets/client/package-summary.html">com.github.crittscott.somebuckets.client</a></dt>
 <dd>
-<div class="block">Single client lifecycle bootstrap: registers the item-definition types from
- <code>ClientModelTypes</code>, installs the <code>ClientPlatform</code> seam and the client <code>/sb</code> tree,
- and reloads client colors on resource reload.</div>
+<div class="block">Single client lifecycle bootstrap: registers the item-definition types from <code>ClientModelTypes</code>, installs the <code>ClientPlatform</code> seam and the client <code>/sb</code> tree, and
+ reloads client colors on resource reload.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/register/NeoForgeCreativeTabs.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.register">NeoForgeCreativeTabs</a> - Class in <a href="com/github/crittscott/somebuckets/register/package-summary.html">com.github.crittscott.somebuckets.register</a></dt>
 <dd>
@@ -280,8 +279,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/NeoForgeFluidProvider.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.fluid">NeoForgeFluidProvider</a> - Class in <a href="com/github/crittscott/somebuckets/fluid/package-summary.html">com.github.crittscott.somebuckets.fluid</a></dt>
 <dd>
-<div class="block">Attaches each fluid-capable Some Buckets item its stack-bound
- <code>IFluidHandlerItem</code>.</div>
+<div class="block">Attaches each fluid-capable Some Buckets item its stack-bound <code>IFluidHandlerItem</code>.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/NeoForgeFluidStacks.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.fluid">NeoForgeFluidStacks</a> - Class in <a href="com/github/crittscott/somebuckets/fluid/package-summary.html">com.github.crittscott.somebuckets.fluid</a></dt>
 <dd>
@@ -368,16 +366,17 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somebuckets/fluid/NeoForgeFluidPlacement.html#place(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.neoforged.neoforge.fluids.capability.IFluidHandlerItem,com.github.crittscott.somebuckets.protection.ProtectionContext,net.neoforged.neoforge.fluids.FluidStack,boolean)" class="member-name-link">place(Level, BlockHitResult, ItemStack, IFluidHandlerItem, ProtectionContext, FluidStack, boolean)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/NeoForgeFluidPlacement.html" title="class in com.github.crittscott.somebuckets.fluid">NeoForgeFluidPlacement</a></dt>
 <dd>
 <div class="block">Places exactly one bucket-volume through NeoForge's fluid type and placement helper, under
- <code>FluidTransactions.placeFluidChecked(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.level.material.Fluid, java.util.function.BooleanSupplier)</code> unless it vaporizes, then drains it from the bucket.</div>
+ <code>FluidTransactions.placeFluidChecked(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.level.material.Fluid, java.util.function.BooleanSupplier)</code> unless it vaporizes, then drains it from the
+ bucket.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/NeoForgeBucketOperations.html#placeArbitraryFluid(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">placeArbitraryFluid(Level, BlockHitResult, ItemStack, ProtectionContext, StoredFluid, boolean)</a> - Method in class com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/NeoForgeBucketOperations.html" title="class in com.github.crittscott.somebuckets.platform">NeoForgeBucketOperations</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/NeoForgeBucketOperations.html#placeChecked(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,java.util.function.BooleanSupplier)" class="member-name-link">placeChecked(Level, ProtectionContext, BlockPos, Direction, BooleanSupplier)</a> - Method in class com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/NeoForgeBucketOperations.html" title="class in com.github.crittscott.somebuckets.platform">NeoForgeBucketOperations</a></dt>
 <dd>
-<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts
- <code>EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around
- <code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
- block placement and neighbor updates that capture deferred.</div>
+<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts <code>
+ EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around <code>
+ useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+ placement and neighbor updates that capture deferred.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>

@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.core.component.DataComponentPatch;
@@ -12,7 +13,8 @@ import net.minecraft.core.component.DataComponentPatch;
  * {@link DataComponentPatch}, so the variant conversion is lossless.
  */
 public final class FabricFluidVariants {
-    public static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
+    public static final long DROPLETS_PER_MB =
+            FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 
     private FabricFluidVariants() {}
 
@@ -28,12 +30,15 @@ public final class FabricFluidVariants {
      * @return the matching {@link FluidVariant}, or {@link FluidVariant#blank()} when empty
      */
     public static FluidVariant toVariant(StoredFluid stored) {
-        return stored.isEmpty() ? FluidVariant.blank() : FluidVariant.of(stored.fluid(), stored.components());
+        return stored.isEmpty()
+                ? FluidVariant.blank()
+                : FluidVariant.of(stored.fluid(), stored.components());
     }
 
     /** Converts a nonblank Fabric variant and millibucket amount to the common value. */
     public static StoredFluid stored(FluidVariant variant, int amountMb) {
-        return variant.isBlank() || amountMb <= 0 ? StoredFluid.EMPTY
+        return variant.isBlank() || amountMb <= 0
+                ? StoredFluid.EMPTY
                 : new StoredFluid(variant.getFluid(), amountMb, variant.getComponents());
     }
 

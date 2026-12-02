@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -9,15 +10,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraftforge.fluids.FluidStack;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
+
+import javax.annotation.Nullable;
 
 /**
  * Boundary conversions between Forge's fluid value and the loader-neutral persisted representation.
  *
  * <p>Forge's {@link FluidStack} carries its variant payload as a {@link CompoundTag}; the
- * loader-neutral value carries a {@link DataComponentPatch}. The tag travels as the patch's
- * {@link DataComponents#CUSTOM_DATA} component, the same place vanilla keeps free-form item NBT.
+ * loader-neutral value carries a {@link DataComponentPatch}. The tag travels as the patch's {@link
+ * DataComponents#CUSTOM_DATA} component, the same place vanilla keeps free-form item NBT.
  */
 public final class ForgeFluidStacks {
     private ForgeFluidStacks() {}
@@ -39,16 +41,18 @@ public final class ForgeFluidStacks {
      * @return the stored fluid value, or {@link StoredFluid#EMPTY} when {@code fluidStack} is empty
      */
     public static StoredFluid stored(FluidStack fluidStack) {
-        return fluidStack.isEmpty() ? StoredFluid.EMPTY
-                : new StoredFluid(fluidStack.getFluid(), fluidStack.getAmount(), components(fluidStack));
+        return fluidStack.isEmpty()
+                ? StoredFluid.EMPTY
+                : new StoredFluid(
+                        fluidStack.getFluid(), fluidStack.getAmount(), components(fluidStack));
     }
 
     /**
      * Builds the Forge stack for a stored fluid value.
      *
      * @param stored the loader-neutral fluid value
-     * @return the assembled fluid stack carrying the stored custom data as its tag, or
-     *         {@link FluidStack#EMPTY} when {@code stored} is empty
+     * @return the assembled fluid stack carrying the stored custom data as its tag, or {@link
+     *     FluidStack#EMPTY} when {@code stored} is empty
      */
     public static FluidStack of(StoredFluid stored) {
         if (stored.isEmpty()) return FluidStack.EMPTY;
@@ -74,12 +78,14 @@ public final class ForgeFluidStacks {
      *
      * @param fluidStack the stack to read
      * @return a patch holding the stack's tag as custom data, or {@link DataComponentPatch#EMPTY}
-     *         when it has none
+     *     when it has none
      */
     public static DataComponentPatch components(FluidStack fluidStack) {
         CompoundTag tag = fluidStack.getTag();
         if (tag == null || tag.isEmpty()) return DataComponentPatch.EMPTY;
-        return DataComponentPatch.builder().set(DataComponents.CUSTOM_DATA, CustomData.of(tag)).build();
+        return DataComponentPatch.builder()
+                .set(DataComponents.CUSTOM_DATA, CustomData.of(tag))
+                .build();
     }
 
     /* A Forge fluid stack has only its tag, so any other component cannot be represented. */

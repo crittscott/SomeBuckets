@@ -5,7 +5,9 @@ import com.github.crittscott.somebuckets.interaction.HeldTransfers;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import io.netty.buffer.Unpooled;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -41,20 +43,21 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.UUID;
 
+import javax.annotation.Nullable;
+
 /**
- * FIFO storage for full mob snapshots, limited to one exact entity type per bucket.
- * Capture appends an eligible live mob only after authorization; release recreates the oldest
- * snapshot and removes it from storage only after the entity enters the world.
+ * FIFO storage for full mob snapshots, limited to one exact entity type per bucket. Capture appends
+ * an eligible live mob only after authorization; release recreates the oldest snapshot and removes
+ * it from storage only after the entity enters the world.
  */
 public class MBItem extends SomeBucketItem {
     /**
-     * Largest network encoding of one captured mob, in bytes. Keeps a full bucket, and a shulker box
-     * of full buckets, well below the client's per-tag NBT limit, and so also stops a mob carrying a
-     * filled Mob Bucket from nesting buckets without bound.
+     * Largest network encoding of one captured mob, in bytes. Keeps a full bucket, and a shulker
+     * box of full buckets, well below the client's per-tag NBT limit, and so also stops a mob
+     * carrying a filled Mob Bucket from nesting buckets without bound.
      */
     public static final int MAX_SNAPSHOT_BYTES = 8 * 1024;
 
@@ -68,13 +71,13 @@ public class MBItem extends SomeBucketItem {
     }
 
     /**
-     * Reports whether an entity may be stored in a Mob Bucket at all, independent of what the bucket
-     * already holds.
+     * Reports whether an entity may be stored in a Mob Bucket at all, independent of what the
+     * bucket already holds.
      *
      * @param entity candidate entity
-     * @return {@code false} for players and other non-{@link Mob} living entities, types that cannot
-     *         be serialized, blacklisted types, and entities involved in a ride or a leash (the other
-     *         half of the pair is not part of the snapshot); {@code true} otherwise
+     * @return {@code false} for players and other non-{@link Mob} living entities, types that
+     *     cannot be serialized, blacklisted types, and entities involved in a ride or a leash (the
+     *     other half of the pair is not part of the snapshot); {@code true} otherwise
      */
     public static boolean canCapture(Entity entity) {
         if (!(entity instanceof Mob mob)) return false;
@@ -85,8 +88,8 @@ public class MBItem extends SomeBucketItem {
     }
 
     /**
-     * Reports whether {@code actor} may take {@code mob} away from its owner. An owned mob, such as a
-     * tamed pet or horse, may be captured only by its owning player; automation captures no owned
+     * Reports whether {@code actor} may take {@code mob} away from its owner. An owned mob, such as
+     * a tamed pet or horse, may be captured only by its owning player; automation captures no owned
      * mob.
      *
      * @param mob candidate mob
@@ -104,8 +107,9 @@ public class MBItem extends SomeBucketItem {
      *
      * @param stack bucket stack to inspect
      * @param entityType type the caller wants to add
-     * @return {@code true} when the bucket is below {@link BucketDefinitions#MOB_BUCKET_CAPACITY_MOBS}
-     *         and either empty or already holding {@code entityType}
+     * @return {@code true} when the bucket is below {@link
+     *     BucketDefinitions#MOB_BUCKET_CAPACITY_MOBS} and either empty or already holding {@code
+     *     entityType}
      */
     public static boolean canAccept(ItemStack stack, EntityType<?> entityType) {
         int count = BucketState.getEntityCount(stack);
@@ -116,18 +120,20 @@ public class MBItem extends SomeBucketItem {
     /**
      * Captures one eligible, type-compatible mob after authorizing the supplied interaction face.
      *
-     * <p>A water-dwelling mob also takes the water source block it occupies, so a release followed by
-     * a recapture cannot generate a free-standing water block. A mob whose saved data would exceed
-     * {@link #MAX_SNAPSHOT_BYTES} is refused, and an acting player is told on the action bar.
+     * <p>A water-dwelling mob also takes the water source block it occupies, so a release followed
+     * by a recapture cannot generate a free-standing water block. A mob whose saved data would
+     * exceed {@link #MAX_SNAPSHOT_BYTES} is refused, and an acting player is told on the action
+     * bar.
      *
      * @param stack bucket stack to mutate in place
      * @param mob live mob to capture; discarded on success
      * @param context authorization identity
      * @param face interaction face to authorize against
      * @return {@code true} only after the snapshot is appended and the live mob is discarded;
-     *         {@code false} leaves the mob, bucket, and world unchanged
+     *     {@code false} leaves the mob, bucket, and world unchanged
      */
-    public static boolean capture(ItemStack stack, Mob mob, ProtectionContext context, Direction face) {
+    public static boolean capture(
+            ItemStack stack, Mob mob, ProtectionContext context, Direction face) {
         if (!canCapture(mob) || !canAccept(stack, mob.getType())) return false;
         if (!mayCaptureAs(mob, context.player())) return false;
         Level level = mob.level();
@@ -140,8 +146,10 @@ public class MBItem extends SomeBucketItem {
         mob.saveWithoutId(entityTag);
         if (encodedSize(entityTag) > MAX_SNAPSHOT_BYTES) {
             if (context.player() != null) {
-                context.player().displayClientMessage(
-                        Component.translatable("message.somebuckets.mob_bucket.too_large"), true);
+                context.player()
+                        .displayClientMessage(
+                                Component.translatable("message.somebuckets.mob_bucket.too_large"),
+                                true);
             }
             return false;
         }
@@ -178,7 +186,9 @@ public class MBItem extends SomeBucketItem {
      * @return the sound to play on a successful capture
      */
     private static SoundEvent pickupSound(Mob mob) {
-        return mob instanceof Bucketable bucketable ? bucketable.getPickupSound() : SoundEvents.SLIME_ATTACK;
+        return mob instanceof Bucketable bucketable
+                ? bucketable.getPickupSound()
+                : SoundEvents.SLIME_ATTACK;
     }
 
     /**
@@ -186,7 +196,7 @@ public class MBItem extends SomeBucketItem {
      *
      * @param entity entity to test
      * @return {@code true} when the entity is {@link Bucketable} or in the aquatic entity-type
-     *         category
+     *     category
      */
     public static boolean needsWater(Entity entity) {
         if (entity instanceof Bucketable) return true;
@@ -194,11 +204,11 @@ public class MBItem extends SomeBucketItem {
     }
 
     /* Gives a water-dwelling mob the exact-target water placement used by a vanilla bucket of fish. */
-    private static boolean placeWaterFor(Level level, BlockPos pos, ItemStack stack,
-                                         ProtectionContext context, Direction face) {
+    private static boolean placeWaterFor(
+            Level level, BlockPos pos, ItemStack stack, ProtectionContext context, Direction face) {
         if (level.getFluidState(pos).is(FluidTags.WATER)) return true;
-        return FluidTransactions.emptyFluid(level, context, stack, pos, face, false,
-                FluidTransactions.WATER_UNIT, () -> true);
+        return FluidTransactions.emptyFluid(
+                level, context, stack, pos, face, false, FluidTransactions.WATER_UNIT, () -> true);
     }
 
     /*
@@ -207,11 +217,13 @@ public class MBItem extends SomeBucketItem {
      * non-water block at pos is left alone. Returns true when there was nothing to remove or removal
      * was authorized and applied; false only when removal was required but denied.
      */
-    private static boolean removeSourceWaterAt(Level level, BlockPos pos, ItemStack stack,
-                                               ProtectionContext context, Direction face) {
-        if (!level.getFluidState(pos).is(FluidTags.WATER) || !level.getFluidState(pos).isSource()) return true;
+    private static boolean removeSourceWaterAt(
+            Level level, BlockPos pos, ItemStack stack, ProtectionContext context, Direction face) {
+        if (!level.getFluidState(pos).is(FluidTags.WATER) || !level.getFluidState(pos).isSource())
+            return true;
         if (!Protections.mayRemove(level, context, pos, face, stack)) return false;
-        return FluidTransactions.takeWorldFluid(level, pos, FluidTransactions.WATER_UNIT, context.player());
+        return FluidTransactions.takeWorldFluid(
+                level, pos, FluidTransactions.WATER_UNIT, context.player());
     }
 
     /*
@@ -239,29 +251,34 @@ public class MBItem extends SomeBucketItem {
      * Attempts to recreate and release the oldest stored mob at {@code pos}.
      *
      * <p>A stored entity-type header that no longer resolves to a registered {@link EntityType}
-     * (for example after the mob's mod is removed) is a no-op that preserves the entry.
-     * A recreated entity that no longer passes {@link #canCapture(Entity)}, for example because its
-     * type was added to the blacklist after capture, is likewise refused and preserved.
+     * (for example after the mob's mod is removed) is a no-op that preserves the entry. A recreated
+     * entity that no longer passes {@link #canCapture(Entity)}, for example because its type was
+     * added to the blacklist after capture, is likewise refused and preserved.
      *
      * <p>The recreated entity retains its saved UUID unless that UUID belongs to another loaded
      * entity in any server level, in which case a fresh UUID is chosen. Collision failure and
      * entity-release or required-fluid protection denial preserve the stored entry and destination.
      * The entry is removed only after {@link ServerLevel#addFreshEntity(Entity)} succeeds. Required
      * water is committed before that final insertion; if another mod rejects insertion afterward,
-     * the snapshot remains stored but the water is not rolled back. A released mob is marked as moved
-     * by the player, as from a vanilla mob bucket, so it does not despawn. A successful release plays
-     * the empty sound of the mob's own mob bucket at {@code pos}, or a generic release sound for a mob
-     * that has none.
+     * the snapshot remains stored but the water is not rolled back. A released mob is marked as
+     * moved by the player, as from a vanilla mob bucket, so it does not despawn. A successful
+     * release plays the empty sound of the mob's own mob bucket at {@code pos}, or a generic
+     * release sound for a mob that has none.
      *
      * @param level server level to release into
      * @param pos destination block
      * @param stack bucket stack to mutate in place
      * @param context authorization identity
      * @param face release direction to authorize against
-     * @return {@code true} only after the entity enters the world and the oldest snapshot is removed
+     * @return {@code true} only after the entity enters the world and the oldest snapshot is
+     *     removed
      */
-    public static boolean releaseOldest(ServerLevel level, BlockPos pos, ItemStack stack,
-                                        ProtectionContext context, Direction face) {
+    public static boolean releaseOldest(
+            ServerLevel level,
+            BlockPos pos,
+            ItemStack stack,
+            ProtectionContext context,
+            Direction face) {
         CompoundTag storedTag = BucketState.copyFirstEntitySnapshot(stack);
         if (storedTag.isEmpty()) return false;
 
@@ -273,8 +290,8 @@ public class MBItem extends SomeBucketItem {
         CompoundTag loadTag = storedTag.copy();
         entity.load(loadTag);
         if (!canCapture(entity)) return false;
-        // Mark the mob as moved by the player, as vanilla marks one emptied from a mob bucket, so it
-        // does not despawn: a Bucketable mob as from a bucket, any other mob as persistent.
+        // Mark the mob as moved by the player, as vanilla marks one emptied from a mob bucket, so
+        // it does not despawn: a Bucketable mob as from a bucket, any other mob as persistent.
         if (entity instanceof Bucketable bucketable) {
             bucketable.setFromBucket(true);
         } else {
@@ -300,26 +317,33 @@ public class MBItem extends SomeBucketItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(
+            ItemStack stack,
+            Item.TooltipContext context,
+            List<Component> tooltip,
+            TooltipFlag flag) {
         int count = BucketState.getEntityCount(stack);
         if (count > 0) {
             EntityType<?> type = BucketState.getCurrentEntityType(stack);
             if (type != null) {
-                tooltip.add(Component.translatable(
-                        "tooltip.somebuckets.mob_bucket.contents",
-                        Component.translatable(type.getDescriptionId()), count, BucketDefinitions.MOB_BUCKET_CAPACITY_MOBS));
+                tooltip.add(
+                        Component.translatable(
+                                "tooltip.somebuckets.mob_bucket.contents",
+                                Component.translatable(type.getDescriptionId()),
+                                count,
+                                BucketDefinitions.MOB_BUCKET_CAPACITY_MOBS));
             }
         }
     }
 
     /**
-     * Captures the target mob into the bucket with its full state, after the first capture accepting
-     * only the same entity type. The client reports predicted success; the server runs the authorized
-     * capture and writes the updated stack back to the hand.
+     * Captures the target mob into the bucket with its full state, after the first capture
+     * accepting only the same entity type. The client reports predicted success; the server runs
+     * the authorized capture and writes the updated stack back to the hand.
      */
     @Override
-    public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
+    public InteractionResult interactLivingEntity(
+            ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof Mob mob) || !canCapture(mob) || !mayCaptureAs(mob, player)) {
             return InteractionResult.PASS;
         }
@@ -334,7 +358,11 @@ public class MBItem extends SomeBucketItem {
         }
 
         ProtectionContext context = ProtectionContext.player(player, hand);
-        if (!HeldTransfers.fillFromHand(level, player, hand, stack,
+        if (!HeldTransfers.fillFromHand(
+                level,
+                player,
+                hand,
+                stack,
                 bucket -> capture(bucket, mob, context, Direction.UP))) {
             return InteractionResult.PASS;
         }
@@ -354,9 +382,11 @@ public class MBItem extends SomeBucketItem {
      * @param target the clicked entity
      * @return the capture result when it consumed the action, otherwise {@code PASS}
      */
-    public static InteractionResult preemptInteraction(Player player, InteractionHand hand, Entity target) {
+    public static InteractionResult preemptInteraction(
+            Player player, InteractionHand hand, Entity target) {
         ItemStack stack = player.getItemInHand(hand);
-        if (player.isSpectator() || !(stack.getItem() instanceof MBItem bucket)
+        if (player.isSpectator()
+                || !(stack.getItem() instanceof MBItem bucket)
                 || !(target instanceof LivingEntity living)) {
             return InteractionResult.PASS;
         }
@@ -373,7 +403,8 @@ public class MBItem extends SomeBucketItem {
 
     @Override
     public int getBarWidth(ItemStack stack) {
-        return barWidth(BucketState.getEntityCount(stack), BucketDefinitions.MOB_BUCKET_CAPACITY_MOBS);
+        return barWidth(
+                BucketState.getEntityCount(stack), BucketDefinitions.MOB_BUCKET_CAPACITY_MOBS);
     }
 
     @Override
@@ -383,8 +414,8 @@ public class MBItem extends SomeBucketItem {
 
     /**
      * On a sneak-use against a block, releases the oldest stored mob into the space adjacent to the
-     * clicked face. A non-sneaking use or an empty bucket passes. Client-side play is prediction; the
-     * server authorizes the release and recreates the entity.
+     * clicked face. A non-sneaking use or an empty bucket passes. Client-side play is prediction;
+     * the server authorizes the release and recreates the entity.
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -406,7 +437,12 @@ public class MBItem extends SomeBucketItem {
 
         BlockPos spawnPos = context.getClickedPos().relative(context.getClickedFace());
         ProtectionContext protectionContext = ProtectionContext.player(player, context.getHand());
-        if (!releaseOldest((ServerLevel) level, spawnPos, stack, protectionContext, context.getClickedFace())) {
+        if (!releaseOldest(
+                (ServerLevel) level,
+                spawnPos,
+                stack,
+                protectionContext,
+                context.getClickedFace())) {
             return InteractionResult.PASS;
         }
         return InteractionResult.SUCCESS_SERVER;

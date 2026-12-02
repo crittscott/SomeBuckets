@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -37,35 +38,45 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     private GameTestSupport() {}
 
-    /** The stack a recipe that consumes {@code stack} leaves in the crafting grid, as Forge reports it. */
+    /**
+     * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as Forge reports
+     * it.
+     */
     static ItemStack craftingRemainder(ItemStack stack) {
         return stack.getCraftingRemainder();
     }
 
     /**
-     * Dispatches a player's right-click in air as the server does: Forge's
-     * {@link PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then
-     * the held item's own {@code use}.
+     * Dispatches a player's right-click in air as the server does: Forge's {@link
+     * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
+     * held item's own {@code use}.
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
-        PlayerInteractEvent.RightClickItem event = new PlayerInteractEvent.RightClickItem(player, hand);
+        PlayerInteractEvent.RightClickItem event =
+                new PlayerInteractEvent.RightClickItem(player, hand);
         MinecraftForge.EVENT_BUS.post(event);
         return event.isCanceled() ? event.getCancellationResult() : useHeldItem(player, hand);
     }
 
     /**
-     * Dispatches a player's right-click on an entity as the server does: Forge's
-     * {@link PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
+     * Dispatches a player's right-click on an entity as the server does: Forge's {@link
+     * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn}.
      */
-    static InteractionResult interactWithEntity(Player player, Entity entity, InteractionHand hand) {
-        PlayerInteractEvent.EntityInteract event = new PlayerInteractEvent.EntityInteract(player, hand, entity);
+    static InteractionResult interactWithEntity(
+            Player player, Entity entity, InteractionHand hand) {
+        PlayerInteractEvent.EntityInteract event =
+                new PlayerInteractEvent.EntityInteract(player, hand, entity);
         MinecraftForge.EVENT_BUS.post(event);
         return event.isCanceled() ? event.getCancellationResult() : player.interactOn(entity, hand);
     }
 
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative,
-                                           Direction exposedFace, int capacity, StoredFluid contents) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacity,
+            StoredFluid contents) {
         return fluidTank(helper, relative, exposedFace, capacity, contents, Integer.MAX_VALUE);
     }
 
@@ -73,14 +84,26 @@ final class GameTestSupport extends SharedGameTestSupport {
      * A sided tank whose executed fills and drains move at most {@code executeLimitMb}, while its
      * simulations promise the full amount.
      */
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative, Direction exposedFace,
-                                           int capacity, StoredFluid contents, int executeLimitMb) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacity,
+            StoredFluid contents,
+            int executeLimitMb) {
         helper.setBlock(relative, Blocks.STRUCTURE_BLOCK);
         BlockPos absolute = helper.absolutePos(relative);
-        SidedFluidBlockEntity blockEntity = new SidedFluidBlockEntity(
-                absolute, helper.getBlockState(relative), exposedFace, capacity, contents, executeLimitMb);
+        SidedFluidBlockEntity blockEntity =
+                new SidedFluidBlockEntity(
+                        absolute,
+                        helper.getBlockState(relative),
+                        exposedFace,
+                        capacity,
+                        contents,
+                        executeLimitMb);
         helper.getLevel().setBlockEntity(blockEntity);
-        check(helper.getLevel().getBlockEntity(absolute) == blockEntity,
+        check(
+                helper.getLevel().getBlockEntity(absolute) == blockEntity,
                 "Test fluid block entity was not installed");
         return blockEntity;
     }
@@ -91,22 +114,35 @@ final class GameTestSupport extends SharedGameTestSupport {
         private final FluidTank tank;
         private final LazyOptional<IFluidHandler> capability;
 
-        private SidedFluidBlockEntity(BlockPos pos, BlockState state, Direction exposedFace,
-                                      int capacity, StoredFluid contents, int executeLimitMb) {
+        private SidedFluidBlockEntity(
+                BlockPos pos,
+                BlockState state,
+                Direction exposedFace,
+                int capacity,
+                StoredFluid contents,
+                int executeLimitMb) {
             super(BlockEntityType.STRUCTURE_BLOCK, pos, state);
             this.exposedFace = exposedFace;
-            this.tank = new FluidTank(capacity) {
-                @Override
-                public int fill(FluidStack resource, FluidAction action) {
-                    return super.fill(action.execute() && resource.getAmount() > executeLimitMb
-                            ? ForgeFluidStacks.resized(resource, executeLimitMb) : resource, action);
-                }
+            this.tank =
+                    new FluidTank(capacity) {
+                        @Override
+                        public int fill(FluidStack resource, FluidAction action) {
+                            return super.fill(
+                                    action.execute() && resource.getAmount() > executeLimitMb
+                                            ? ForgeFluidStacks.resized(resource, executeLimitMb)
+                                            : resource,
+                                    action);
+                        }
 
-                @Override
-                public FluidStack drain(int maxDrain, FluidAction action) {
-                    return super.drain(action.execute() ? Math.min(maxDrain, executeLimitMb) : maxDrain, action);
-                }
-            };
+                        @Override
+                        public FluidStack drain(int maxDrain, FluidAction action) {
+                            return super.drain(
+                                    action.execute()
+                                            ? Math.min(maxDrain, executeLimitMb)
+                                            : maxDrain,
+                                    action);
+                        }
+                    };
             this.tank.setFluid(ForgeFluidStacks.of(contents));
             this.capability = LazyOptional.of(() -> tank);
         }
@@ -117,8 +153,8 @@ final class GameTestSupport extends SharedGameTestSupport {
 
         @Nonnull
         @Override
-        public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> requested,
-                                                 @Nullable Direction side) {
+        public <T> LazyOptional<T> getCapability(
+                @Nonnull Capability<T> requested, @Nullable Direction side) {
             if (requested == ForgeCapabilities.FLUID_HANDLER && side == exposedFace) {
                 return capability.cast();
             }

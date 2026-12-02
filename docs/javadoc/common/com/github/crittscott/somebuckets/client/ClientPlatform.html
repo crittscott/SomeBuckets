@@ -92,10 +92,10 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="annotations">@Environment(CLIENT)
 </span><span class="modifiers">public final class </span><span class="element-name type-name-label">ClientPlatform</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The client's loader seam: the loader's fluid rendering facts, plus the config directory and loader
- name the diagnostic reports need. Every client fluid appearance is derived from those facts: the
- <a href="FluidBucketModel.html" title="class in com.github.crittscott.somebuckets.client"><code>FluidBucketModel</code></a> fluid layer and the Big and Huge Bucket bar color here, and the
- <code>/sb fluids</code> report in <a href="ClientDiagnostics.html" title="class in com.github.crittscott.somebuckets.client"><code>ClientDiagnostics</code></a>.</div>
+<div class="block">The client's loader seam: the loader's fluid rendering facts, plus the config directory and
+ loader name the diagnostic reports need. Every client fluid appearance is derived from those
+ facts: the <a href="FluidBucketModel.html" title="class in com.github.crittscott.somebuckets.client"><code>FluidBucketModel</code></a> fluid layer and the Big and Huge Bucket bar color here, and
+ the <code>/sb fluids</code> report in <a href="ClientDiagnostics.html" title="class in com.github.crittscott.somebuckets.client"><code>ClientDiagnostics</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -191,7 +191,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>factsSource</code> - the loader's fluid rendering facts</dd>
-<dd><code>loaderConfigDir</code> - the loader config directory; reports go under <code>&lt;dir&gt;/somebuckets/</code></dd>
+<dd><code>loaderConfigDir</code> - the loader config directory; reports go under <code>
+     &lt;dir&gt;/somebuckets/</code></dd>
 <dd><code>loader</code> - short loader name for report headers ("Forge", "NeoForge", "Fabric")</dd>
 </dl>
 </section>

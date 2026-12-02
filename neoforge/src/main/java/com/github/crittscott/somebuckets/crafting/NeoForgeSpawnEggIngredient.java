@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.crafting;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -25,9 +26,10 @@ public final class NeoForgeSpawnEggIngredient implements ICustomIngredient {
 
     /** Unit map codec for the stateless ingredient. */
     public static final MapCodec<NeoForgeSpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
+
     /** Network codec for the stateless ingredient. */
-    public static final StreamCodec<RegistryFriendlyByteBuf, NeoForgeSpawnEggIngredient> STREAM_CODEC =
-            StreamCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, NeoForgeSpawnEggIngredient>
+            STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
     /** Registered NeoForge ingredient type. */
     public static final IngredientType<NeoForgeSpawnEggIngredient> TYPE =
@@ -53,6 +55,9 @@ public final class NeoForgeSpawnEggIngredient implements ICustomIngredient {
     }
 
     @Override
+    // This 1.21.4 ingredient uses the registered item holder and native ingredient
+    // stream/serialization contract.
+    @SuppressWarnings("deprecation")
     public Stream<Holder<Item>> items() {
         return BuiltInRegistries.ITEM.stream()
                 .filter(SpawnEggItem.class::isInstance)

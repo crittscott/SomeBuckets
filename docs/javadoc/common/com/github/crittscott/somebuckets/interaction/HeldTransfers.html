@@ -96,11 +96,11 @@ loadScripts(document, 'script');</script>
 
  <p>Any item exposing its loader's fluid storage is a valid transfer partner; the loader moves the
  fluid through <a href="../platform/BucketOperations.html#moveHeldFluid(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,boolean)"><code>BucketOperations.moveHeldFluid(net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemStack, boolean)</code></a>. Milk moves as <a href="../util/BucketState.html" title="class in com.github.crittscott.somebuckets.util"><code>BucketState</code></a> amounts
- between Some Buckets containers and vanilla milk buckets, and as the loader milk fluid, when a mod
- has enabled one, with any other container. A held stack is worked through one item at a
- time, moving as much as each pair allows. The hand keeps one stack, preferring one that still
- holds something, and the remainder goes back into the inventory, dropping only what does not fit:
- a filled container and the empties it left behind cannot occupy the same slot. The same transfer
+ between Some Buckets containers and vanilla milk buckets, and as the loader milk fluid, when a
+ mod has enabled one, with any other container. A held stack is worked through one item at a time,
+ moving as much as each pair allows. The hand keeps one stack, preferring one that still holds
+ something, and the remainder goes back into the inventory, dropping only what does not fit: a
+ filled container and the empties it left behind cannot occupy the same slot. The same transfer
  and settlement run client-side for prediction; the server remains authoritative.</div>
 </section>
 <section class="summary">
@@ -155,9 +155,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Milks <code>cow</code> through its own <code>interaction</code>,
- so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any cooldown, a
- replaced drop — decides the outcome.</div>
+<div class="block">Milks <code>cow</code> through its own <code>interaction</code>, so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any
+ cooldown, a replaced drop — decides the outcome.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryOffHandPriority(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">tryOffHandPriority</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
@@ -174,8 +173,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;otherHand,
  net.minecraft.world.item.ItemStack&nbsp;other)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Attempts <code>bucket</code> to <code>other</code> first, then <code>other</code> to <code>bucket</code> only when
- the first direction accepts no transfer.</div>
+<div class="block">Attempts <code>bucket</code> to <code>other</code> first, then <code>other</code> to <code>bucket</code> only
+ when the first direction accepts no transfer.</div>
 </div>
 </div>
 </div>
@@ -219,8 +218,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;bucket,
  net.minecraft.world.InteractionHand&nbsp;otherHand,
  net.minecraft.world.item.ItemStack&nbsp;other)</span></div>
-<div class="block">Attempts <code>bucket</code> to <code>other</code> first, then <code>other</code> to <code>bucket</code> only when
- the first direction accepts no transfer.</div>
+<div class="block">Attempts <code>bucket</code> to <code>other</code> first, then <code>other</code> to <code>bucket</code> only
+ when the first direction accepts no transfer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>bucketHand</code> - hand holding the Some Buckets container</dd>
@@ -238,17 +237,17 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">milkCow</span><wbr><span class="parameters">(net.minecraft.world.entity.animal.Cow&nbsp;cow,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Milks <code>cow</code> through its own <code>interaction</code>,
- so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any cooldown, a
- replaced drop — decides the outcome. A one-count vanilla bucket stands in for the caller's
- bucket for the duration of the call and is swapped back afterward; the caller records the milk
- unit on its own stack. A milk bucket that <code>Cow.mobInteract</code> hands a creative player via
- <code>ItemUtils.createFilledResult</code> is removed again, since this helper only reports the
- milking.</div>
+<div class="block">Milks <code>cow</code> through its own <code>interaction</code>, so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any
+ cooldown, a replaced drop — decides the outcome. A one-count vanilla bucket stands in for the
+ caller's bucket for the duration of the call and is swapped back afterward; the caller
+ records the milk unit on its own stack. A milk bucket that <code>Cow.mobInteract</code> hands a
+ creative player via <code>ItemUtils.createFilledResult</code> is removed again, since this helper
+ only reports the milking.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>cow</code> - cow to milk</dd>
-<dd><code>player</code> - acting player; a one-count vanilla bucket is swapped into <code>hand</code> for the call</dd>
+<dd><code>player</code> - acting player; a one-count vanilla bucket is swapped into <code>hand</code> for the
+     call</dd>
 <dd><code>hand</code> - hand holding the caller's bucket</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff the cow interaction consumed the action</dd>
@@ -274,14 +273,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;held,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;fill)</span></div>
 <div class="block">Runs a player intake against the held bucket. A bucket with content, or a lone empty bucket
- of a player without infinite materials, is operated on in place; that is the result
- <code>ItemUtils.createFilledResult(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, boolean)</code> would produce, and it keeps the held stack from emptying,
- which <code>Player.interactOn</code> would treat as a used-up item. Otherwise the empty bucket is
- operated on as a one-count copy; on success the server settles it through
- <code>createFilledResult</code>, which consumes one empty and places the filled copy in the
- inventory, dropping it when nothing fits, or in creative keeps the empties and adds the filled
- copy unless an identical one is already held. The client only predicts, since intake never
- mutates there.</div>
+ of a player without infinite materials, is operated on in place; that is the result <code>ItemUtils.createFilledResult(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, boolean)</code> would produce, and it keeps the held stack from emptying, which
+ <code>Player.interactOn</code> would treat as a used-up item. Otherwise the empty bucket is
+ operated on as a one-count copy; on success the server settles it through <code>
+ createFilledResult</code>, which consumes one empty and places the filled copy in the inventory,
+ dropping it when nothing fits, or in creative keeps the empties and adds the filled copy
+ unless an identical one is already held. The client only predicts, since intake never mutates
+ there.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level; settlement happens on the server only</dd>

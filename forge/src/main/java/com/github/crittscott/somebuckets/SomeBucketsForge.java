@@ -1,7 +1,7 @@
 package com.github.crittscott.somebuckets;
 
-import com.github.crittscott.somebuckets.config.SBPolicy;
 import com.github.crittscott.somebuckets.config.ForgeServerConfig;
+import com.github.crittscott.somebuckets.config.SBPolicy;
 import com.github.crittscott.somebuckets.crafting.ForgeEmptyBucketIngredient;
 import com.github.crittscott.somebuckets.crafting.ForgeSpawnEggIngredient;
 import com.github.crittscott.somebuckets.data.ForgeBucketLootModifierProvider;
@@ -14,10 +14,11 @@ import com.github.crittscott.somebuckets.register.ForgeDataComponents;
 import com.github.crittscott.somebuckets.register.ForgeItems;
 import com.github.crittscott.somebuckets.register.ForgeLootModifiers;
 import com.github.crittscott.somebuckets.register.ForgeSounds;
+
 import net.minecraft.data.DataProvider;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.data.event.GatherDataEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
@@ -26,9 +27,9 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 /**
  * Forge mod entry point. The constructor installs shared runtime services, registers the server
- * config and mod content on the mod event bus, and listens for config (re)load. {@link #commonSetup}
- * then registers dispenser behaviors and cauldron interactions, and logs the startup milestone,
- * once the mod bus reaches the common-setup phase.
+ * config and mod content on the mod event bus, and listens for config (re)load. {@link
+ * #commonSetup} then registers dispenser behaviors and cauldron interactions, and logs the startup
+ * milestone, once the mod bus reaches the common-setup phase.
  */
 @Mod(SomeBuckets.MODID)
 public final class SomeBucketsForge {
@@ -73,22 +74,26 @@ public final class SomeBucketsForge {
 
     private static void refreshSourceBucketPolicy(ModConfig config, boolean reload) {
         if (config.getSpec() == ForgeServerConfig.SPEC) {
-            SBPolicy.refresh(ForgeServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(),
-                    config.getFileName(), reload);
+            SBPolicy.refresh(
+                    ForgeServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(),
+                    config.getFileName(),
+                    reload);
         }
     }
 
     private void gatherData(GatherDataEvent event) {
-        DataProvider.Factory<ForgeBucketLootModifierProvider> provider = output ->
-                new ForgeBucketLootModifierProvider(output, event.getLookupProvider());
+        DataProvider.Factory<ForgeBucketLootModifierProvider> provider =
+                output -> new ForgeBucketLootModifierProvider(output, event.getLookupProvider());
         event.getGenerator().addProvider(event.includeServer(), provider);
     }
 
+    // The loader owns execution of enqueued lifecycle work; joining inside the callback would block
+    // setup.
+    @SuppressWarnings("FutureReturnValueIgnored")
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             SomeBuckets.registerBehaviors();
             SomeBuckets.logStarted("Forge", version);
         });
     }
-
 }

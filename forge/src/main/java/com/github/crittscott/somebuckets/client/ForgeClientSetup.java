@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.client;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.renderer.item.ItemModels;
@@ -24,26 +25,29 @@ import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
- * Single client lifecycle bootstrap: registers the item-definition types from
- * {@link ClientModelTypes}, installs the {@link ClientPlatform} seam and the client {@code /sb} tree,
- * and clears client color caches on resource reload.
+ * Single client lifecycle bootstrap: registers the item-definition types from {@link
+ * ClientModelTypes}, installs the {@link ClientPlatform} seam and the client {@code /sb} tree, and
+ * clears client color caches on resource reload.
  */
-@Mod.EventBusSubscriber(modid = SomeBuckets.MODID, value = Dist.CLIENT,
+@Mod.EventBusSubscriber(
+        modid = SomeBuckets.MODID,
+        value = Dist.CLIENT,
         bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ForgeClientSetup {
     private ForgeClientSetup() {}
 
     /**
-     * Registers the item-definition types directly with vanilla's id mappers, which
-     * {@code META-INF/accesstransformer.cfg} makes public. Item registration dispatches mod by mod
-     * after construction and before the first resource load, so these unsynchronized maps are not
-     * written concurrently with other mods and the codecs are known when item definitions load.
+     * Registers the item-definition types directly with vanilla's id mappers, which {@code
+     * META-INF/accesstransformer.cfg} makes public. Item registration dispatches mod by mod after
+     * construction and before the first resource load, so these unsynchronized maps are not written
+     * concurrently with other mods and the codecs are known when item definitions load.
      */
     @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
         if (!event.getRegistryKey().equals(Registries.ITEM)) return;
         ItemModels.ID_MAPPER.put(ClientModelTypes.FLUID_BUCKET, FluidBucketModel.Unbaked.MAP_CODEC);
-        SpecialModelRenderers.ID_MAPPER.put(ClientModelTypes.JUNK_CONTENTS, JunkContentsRenderer.Unbaked.MAP_CODEC);
+        SpecialModelRenderers.ID_MAPPER.put(
+                ClientModelTypes.JUNK_CONTENTS, JunkContentsRenderer.Unbaked.MAP_CODEC);
         ItemTintSources.ID_MAPPER.put(ClientModelTypes.MOB_EGG, MobEggColors.Tint.MAP_CODEC);
     }
 
@@ -52,8 +56,10 @@ public final class ForgeClientSetup {
     public static void onClientSetup(FMLClientSetupEvent event) {
         ClientPlatform.install(ForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "Forge");
         MinecraftForge.EVENT_BUS.addListener((RegisterClientCommandsEvent commands) ->
-                commands.getDispatcher().register(ClientDiagnostics.commandTree(
-                        source -> line -> source.sendSuccess(() -> line, false))));
+                commands.getDispatcher()
+                        .register(
+                                ClientDiagnostics.commandTree(
+                                        source -> line -> source.sendSuccess(() -> line, false))));
     }
 
     /** Reloads fluid and spawn-egg colors whenever client resources reload. */
@@ -63,13 +69,22 @@ public final class ForgeClientSetup {
     }
 
     /* Forge's client fluid-type extensions supply the still texture and stack-aware tint. */
+    // This 1.21.4 renderer resolves its block/item atlas through the target version atlas constant.
+    @SuppressWarnings("deprecation")
     private static ClientPlatform.FluidFacts fluidFacts(StoredFluid stored) {
         FluidStack stack = ForgeFluidStacks.of(stored);
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(stack.getFluid());
         ResourceLocation stillTexture = extensions.getStillTexture(stack);
-        TextureAtlasSprite sprite = stillTexture == null ? null : Minecraft.getInstance()
-                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(stillTexture);
-        return new ClientPlatform.FluidFacts(sprite, stillTexture, extensions.getTintColor(stack),
+        TextureAtlasSprite sprite =
+                stillTexture == null
+                        ? null
+                        : Minecraft.getInstance()
+                                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                                .apply(stillTexture);
+        return new ClientPlatform.FluidFacts(
+                sprite,
+                stillTexture,
+                extensions.getTintColor(stack),
                 stack.getFluid().getFluidType().getLightLevel() > 0);
     }
 }

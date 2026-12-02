@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.network;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.config.SBPolicy;
+
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -27,10 +28,13 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
             StreamCodec.composite(
                     ResourceLocation.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_FLUID_IDS)),
                     FabricSBPolicyPayload::fluidIds,
-                    ByteBufCodecs.BOOL, FabricSBPolicyPayload::milkAllowed,
+                    ByteBufCodecs.BOOL,
+                    FabricSBPolicyPayload::milkAllowed,
                     FabricSBPolicyPayload::new);
+
     /** Network payload id. */
-    public static final Type<FabricSBPolicyPayload> TYPE = new Type<>(SomeBuckets.id("source_bucket_policy"));
+    public static final Type<FabricSBPolicyPayload> TYPE =
+            new Type<>(SomeBuckets.id("source_bucket_policy"));
 
     public FabricSBPolicyPayload {
         fluidIds = List.copyOf(fluidIds);

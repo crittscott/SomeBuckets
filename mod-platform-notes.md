@@ -27,3 +27,7 @@ Additional platform and integration evidence retained by this mod; the owner may
 - 1.21.4: with `loom.mixin.useLegacyMixinAp = false` in common and Fabric, common Mixins need no refmap: Loom remaps their targets in the Fabric production JAR, and Forge and NeoForge run on Mojang names. Forge registers a common Mixin config through `loom.forge.mixinConfig` and the production JAR's `MixinConfigs` manifest attribute; NeoForge through a `[[mixins]]` entry in `neoforge.mods.toml`. [setup copied from this project's 1.21.11, same Loom version; not yet run on 1.21.4]
 
 - 1.21.4: Loom cannot convert the widener into a Forge jar that already contains an `accesstransformer.cfg`, so a Forge module that needs its own access-transformer entries must mirror the common widener's entries there instead. [tested]
+
+### Loom build DSL
+
+- Loom 1.17 exposes the native-loader extension through its forge configuration closure; the Groovy property expression loom.forge can resolve the platform boolean instead. extraAccessWideners is a Gradle SetProperty and is emptied with set([]), not clear(). The mod-owned Forge AT mirrors the common widener, so this target disables the managed default conversion and empties remapJar atAccessWideners while preserving its development widener. [source: published Architectury Loom ForgeExtensionAPI; observed configuration failures for the property and collection method]

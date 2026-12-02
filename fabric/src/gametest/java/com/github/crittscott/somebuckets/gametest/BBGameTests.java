@@ -11,9 +11,12 @@ public final class BBGameTests {
         BBScenarios.empty_bucket_collects_source(helper);
     }
 
-    /** See {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion}. */
+    /**
+     * See {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper helper) {
+    public void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(
+            GameTestHelper helper) {
         BBScenarios.player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
 
@@ -133,7 +136,8 @@ public final class BBGameTests {
 
     /** See {@link BBScenarios#stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full}. */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full(GameTestHelper helper) {
+    public void stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full(
+            GameTestHelper helper) {
         BBScenarios.stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full(helper);
     }
 

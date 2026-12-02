@@ -101,11 +101,10 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">SomeBucketItem</span>
 <span class="extends-implements">extends net.minecraft.world.item.Item</span></div>
-<div class="block">Base of every Some Buckets item. Each stacks like a vanilla empty bucket
- (<a href="#EMPTY_STACK_SIZE">16</a>) while empty and like a filled bucket (<a href="#FILLED_STACK_SIZE">1</a>)
- once it holds any content; <code>BucketState</code> writes the matching <code>MAX_STACK_SIZE</code>
- component whenever content changes. When a stack is decoded, storage-bucket entries that are
- readable again are restored and malformed state is discarded.</div>
+<div class="block">Base of every Some Buckets item. Each stacks like a vanilla empty bucket (<a href="#EMPTY_STACK_SIZE">16</a>) while empty and like a filled bucket (<a href="#FILLED_STACK_SIZE">1</a>) once it
+ holds any content; <code>BucketState</code> writes the matching <code>MAX_STACK_SIZE</code> component
+ whenever content changes. When a stack is decoded, storage-bucket entries that are readable again
+ are restored and malformed state is discarded.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -192,8 +191,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#verifyComponentsAfterLoad(net.minecraft.world.item.ItemStack)" class="member-name-link">verifyComponentsAfterLoad</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets state,
- when the stack is decoded from storage or the network.</div>
+<div class="block">Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets
+ state, when the stack is decoded from storage or the network.</div>
 </div>
 </div>
 </div>
@@ -302,8 +301,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="verifyComponentsAfterLoad(net.minecraft.world.item.ItemStack)">
 <h3>verifyComponentsAfterLoad</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">verifyComponentsAfterLoad</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets state,
- when the stack is decoded from storage or the network.</div>
+<div class="block">Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets
+ state, when the stack is decoded from storage or the network.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>verifyComponentsAfterLoad</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>

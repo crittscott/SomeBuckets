@@ -7,6 +7,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.color.item.Constant;
@@ -28,7 +29,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 
-import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.Collections;
@@ -38,14 +38,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import javax.annotation.Nullable;
+
 /**
- * The sole source of Mob Bucket overlay colors. An override table
- * ({@code assets/somebuckets/mob_egg_colors.json}, merged across resource packs) supplies colors for
- * entities whose spawn eggs have no usable ones; every other type uses the two
- * {@code minecraft:constant} tints of its spawn egg's client item definition. Both are read from the
+ * The sole source of Mob Bucket overlay colors. An override table ({@code
+ * assets/somebuckets/mob_egg_colors.json}, merged across resource packs) supplies colors for
+ * entities whose spawn eggs have no usable ones; every other type uses the two {@code
+ * minecraft:constant} tints of its spawn egg's client item definition. Both are read from the
  * active resource packs by {@link #load} in a client reload listener's background preparation and
- * installed by {@link #install}, so rendering only looks them up.
- * {@link Tint} applies them to the Mob Bucket model; {@code /sb eggs} reports them.
+ * installed by {@link #install}, so rendering only looks them up. {@link Tint} applies them to the
+ * Mob Bucket model; {@code /sb eggs} reports them.
  */
 @Environment(EnvType.CLIENT)
 public final class MobEggColors {
@@ -54,10 +56,12 @@ public final class MobEggColors {
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Codec<Integer> RGB_CODEC =
             TextColor.CODEC.xmap(TextColor::getValue, TextColor::fromRgb);
-    private static final Codec<Colors> COLORS_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            RGB_CODEC.fieldOf("primary").forGetter(Colors::primary),
-            RGB_CODEC.fieldOf("secondary").forGetter(Colors::secondary)
-    ).apply(instance, Colors::new));
+    private static final Codec<Colors> COLORS_CODEC =
+            RecordCodecBuilder.create(instance ->
+                    instance.group(
+                                    RGB_CODEC.fieldOf("primary").forGetter(Colors::primary),
+                                    RGB_CODEC.fieldOf("secondary").forGetter(Colors::secondary))
+                            .apply(instance, Colors::new));
     private static final Codec<Map<ResourceLocation, Colors>> OVERRIDES_CODEC =
             Codec.unboundedMap(ResourceLocation.CODEC, COLORS_CODEC).fieldOf("overrides").codec();
 
@@ -68,9 +72,9 @@ public final class MobEggColors {
     /**
      * Resolves the primary and secondary overlay colors for a captured entity type.
      *
-     * @return {@code {primaryARGB, secondaryARGB}} from the override table if present, otherwise from
-     *         the spawn egg's item definition, otherwise {@code null}; the cached array itself, which
-     *         must not be modified
+     * @return {@code {primaryARGB, secondaryARGB}} from the override table if present, otherwise
+     *     from the spawn egg's item definition, otherwise {@code null}; the cached array itself,
+     *     which must not be modified
      */
     @Nullable
     private static int[] resolve(EntityType<?> type) {
@@ -96,7 +100,7 @@ public final class MobEggColors {
      * The two constant tints of {@code egg}'s client item definition.
      *
      * @return {@code {primaryARGB, secondaryARGB}}, or {@code null} when the definition is missing,
-     *         unreadable, or does not tint a single model with two constants
+     *     unreadable, or does not tint a single model with two constants
      */
     @Nullable
     static int[] eggColors(Item egg) {
@@ -135,8 +139,11 @@ public final class MobEggColors {
 
         ClientItem item;
         try (Reader reader = resource.get().openAsReader()) {
-            item = ClientItem.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
-                    .result().orElse(null);
+            item =
+                    ClientItem.CODEC
+                            .parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
+                            .result()
+                            .orElse(null);
         } catch (IOException | RuntimeException exception) {
             return Optional.empty();
         }
@@ -144,25 +151,36 @@ public final class MobEggColors {
             return Optional.empty();
         }
         List<ItemTintSource> tints = wrapper.tints();
-        if (tints.size() < 2 || !(tints.get(0) instanceof Constant primary)
+        if (tints.size() < 2
+                || !(tints.get(0) instanceof Constant primary)
                 || !(tints.get(1) instanceof Constant secondary)) {
             return Optional.empty();
         }
-        return Optional.of(new int[] {ARGB.opaque(primary.value()), ARGB.opaque(secondary.value())});
+        return Optional.of(
+                new int[] {ARGB.opaque(primary.value()), ARGB.opaque(secondary.value())});
     }
 
     private static void readOverrides(Resource resource, Map<ResourceLocation, int[]> parsed) {
         Map<ResourceLocation, Colors> table;
         try (Reader reader = resource.openAsReader()) {
-            table = OVERRIDES_CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
-                    .getOrThrow(IllegalArgumentException::new);
+            table =
+                    OVERRIDES_CODEC
+                            .parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
+                            .getOrThrow(IllegalArgumentException::new);
         } catch (IOException | RuntimeException exception) {
-            SomeBuckets.LOGGER.warn("Ignoring unreadable {} from pack {}", OVERRIDES_FILE,
-                    resource.sourcePackId(), exception);
+            SomeBuckets.LOGGER.warn(
+                    "Ignoring unreadable {} from pack {}",
+                    OVERRIDES_FILE,
+                    resource.sourcePackId(),
+                    exception);
             return;
         }
-        table.forEach((id, colors) -> parsed.put(id,
-                new int[] {ARGB.opaque(colors.primary()), ARGB.opaque(colors.secondary())}));
+        table.forEach((id, colors) ->
+                parsed.put(
+                        id,
+                        new int[] {
+                            ARGB.opaque(colors.primary()), ARGB.opaque(colors.secondary())
+                        }));
     }
 
     private record Colors(int primary, int secondary) {}
@@ -171,17 +189,19 @@ public final class MobEggColors {
     record Loaded(Map<ResourceLocation, int[]> overrides, Map<Item, int[]> eggColors) {}
 
     /**
-     * Mob Bucket overlay tint, registered as {@code somebuckets:mob_egg}:
-     * {@code {"type": "somebuckets:mob_egg", "index": 0|1}} selects the primary or secondary color of
-     * the captured type. Gray when the bucket is empty or the type has no resolvable colors.
+     * Mob Bucket overlay tint, registered as {@code somebuckets:mob_egg}: {@code {"type":
+     * "somebuckets:mob_egg", "index": 0|1}} selects the primary or secondary color of the captured
+     * type. Gray when the bucket is empty or the type has no resolvable colors.
      */
     public record Tint(int index) implements ItemTintSource {
-        public static final MapCodec<Tint> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.intRange(0, 1).fieldOf("index").forGetter(Tint::index)
-        ).apply(instance, Tint::new));
+        public static final MapCodec<Tint> MAP_CODEC =
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(Codec.intRange(0, 1).fieldOf("index").forGetter(Tint::index))
+                                .apply(instance, Tint::new));
 
         @Override
-        public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {
+        public int calculate(
+                ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {
             EntityType<?> type = BucketState.getCurrentEntityType(stack);
             int[] colors = type == null ? null : resolve(type);
             return colors == null ? MISSING_COLOR : colors[index];

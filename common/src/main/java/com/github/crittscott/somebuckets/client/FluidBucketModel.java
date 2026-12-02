@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -25,17 +26,18 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import javax.annotation.Nullable;
+
 /**
  * Item model for Big, Huge, and Source Buckets, registered as {@code somebuckets:fluid_bucket}. It
- * renders the vessel model, then, when the bucket holds a fluid, a second, opaque layer: the quads of
- * the generated content mask model {@code somebuckets:item/fluid_mask}, retextured with the fluid's
- * still sprite and tinted per stack. Fluid layers are built once per sprite and discarded with the
- * model on resource reload.
+ * renders the vessel model, then, when the bucket holds a fluid, a second, opaque layer: the quads
+ * of the generated content mask model {@code somebuckets:item/fluid_mask}, retextured with the
+ * fluid's still sprite and tinted per stack. Fluid layers are built once per sprite and discarded
+ * with the model on resource reload.
  */
 @Environment(EnvType.CLIENT)
 public final class FluidBucketModel implements ItemModel {
@@ -57,9 +59,14 @@ public final class FluidBucketModel implements ItemModel {
     public record Look(TextureAtlasSprite sprite, int tint, boolean emissive) {}
 
     @Override
-    public void update(ItemStackRenderState renderState, ItemStack stack, ItemModelResolver resolver,
-                       ItemDisplayContext displayContext, @Nullable ClientLevel level,
-                       @Nullable LivingEntity entity, int seed) {
+    public void update(
+            ItemStackRenderState renderState,
+            ItemStack stack,
+            ItemModelResolver resolver,
+            ItemDisplayContext displayContext,
+            @Nullable ClientLevel level,
+            @Nullable LivingEntity entity,
+            int seed) {
         ItemStackRenderState.LayerRenderState vesselLayer = renderState.newLayer();
         if (stack.hasFoil()) vesselLayer.setFoilType(ItemStackRenderState.FoilType.STANDARD);
         vesselLayer.setupBlockModel(vessel, Sheets.translucentItemSheet());
@@ -70,8 +77,9 @@ public final class FluidBucketModel implements ItemModel {
         if (look == null) return;
 
         if (fluidLayers.size() >= CACHE_LIMIT) fluidLayers.clear();
-        BakedModel fluid = fluidLayers.computeIfAbsent(new LayerKey(look.sprite(), look.emissive()),
-                this::bakeFluidLayer);
+        BakedModel fluid =
+                fluidLayers.computeIfAbsent(
+                        new LayerKey(look.sprite(), look.emissive()), this::bakeFluidLayer);
         // Cutout draws the fluid opaque over the vessel, as vanilla's filled-bucket art does. A
         // translucent fluid layer would be depth-sorted against the vessel and, when drawn first,
         // would hide the vessel behind it and leave the bucket see-through.
@@ -82,9 +90,12 @@ public final class FluidBucketModel implements ItemModel {
 
     private BakedModel bakeFluidLayer(LayerKey key) {
         int emission = key.emissive() ? EMISSIVE_LIGHT : 0;
-        List<BakedQuad> quads = mask.stream()
-                .map(quad -> FluidMaskGeometry.retexture(quad, key.sprite(), FLUID_TINT_INDEX, emission))
-                .toList();
+        List<BakedQuad> quads =
+                mask.stream()
+                        .map(quad ->
+                                FluidMaskGeometry.retexture(
+                                        quad, key.sprite(), FLUID_TINT_INDEX, emission))
+                        .toList();
         return new FluidLayer(quads, vessel);
     }
 
@@ -102,8 +113,8 @@ public final class FluidBucketModel implements ItemModel {
         }
 
         @Override
-        public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side,
-                                        RandomSource random) {
+        public List<BakedQuad> getQuads(
+                @Nullable BlockState state, @Nullable Direction side, RandomSource random) {
             return side == null ? quads : List.of();
         }
 
@@ -133,11 +144,17 @@ public final class FluidBucketModel implements ItemModel {
         }
     }
 
-    /** Item-definition form: {@code {"type": "somebuckets:fluid_bucket", "model": <vessel model>}}. */
+    /**
+     * Item-definition form: {@code {"type": "somebuckets:fluid_bucket", "model": <vessel model>}}.
+     */
     public record Unbaked(ResourceLocation model) implements ItemModel.Unbaked {
-        public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                ResourceLocation.CODEC.fieldOf("model").forGetter(Unbaked::model)
-        ).apply(instance, Unbaked::new));
+        public static final MapCodec<Unbaked> MAP_CODEC =
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(
+                                        ResourceLocation.CODEC
+                                                .fieldOf("model")
+                                                .forGetter(Unbaked::model))
+                                .apply(instance, Unbaked::new));
 
         @Override
         public MapCodec<Unbaked> type() {
@@ -152,7 +169,8 @@ public final class FluidBucketModel implements ItemModel {
 
         @Override
         public ItemModel bake(ItemModel.BakingContext context) {
-            List<BakedQuad> mask = context.bake(MASK_MODEL).getQuads(null, null, RandomSource.create());
+            List<BakedQuad> mask =
+                    context.bake(MASK_MODEL).getQuads(null, null, RandomSource.create());
             return new FluidBucketModel(context.bake(model), List.copyOf(mask));
         }
     }

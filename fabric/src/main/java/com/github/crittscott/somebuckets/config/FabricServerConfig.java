@@ -7,6 +7,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -25,9 +26,9 @@ public final class FabricServerConfig {
     private FabricServerConfig() {}
 
     /**
-     * Reads the global allowlist, creating a default file when absent, and refreshes {@link SBPolicy}.
-     * When the file cannot supply a list, the default allowlist is used and the logged source says
-     * so.
+     * Reads the global allowlist, creating a default file when absent, and refreshes {@link
+     * SBPolicy}. When the file cannot supply a list, the default allowlist is used and the logged
+     * source says so.
      *
      * @param reload whether this read was triggered by a data-pack reload
      * @return whether the effective policy changed
@@ -45,22 +46,34 @@ public final class FabricServerConfig {
                 if (list != null && list.isJsonArray()) {
                     configured.clear();
                     for (JsonElement value : list.getAsJsonArray()) {
-                        if (value.isJsonPrimitive() && value.getAsJsonPrimitive().isString()
+                        if (value.isJsonPrimitive()
+                                && value.getAsJsonPrimitive().isString()
                                 && SBPolicy.isValidContentId(value.getAsString())) {
                             configured.add(value.getAsString());
                         } else {
                             SomeBuckets.LOGGER.warn(
-                                    "Ignoring invalid Source Bucket config entry {} in {}", value, path);
+                                    "Ignoring invalid Source Bucket config entry {} in {}",
+                                    value,
+                                    path);
                         }
                     }
                 } else {
-                    SomeBuckets.LOGGER.warn("{} has no {} list; using the default Source Bucket allowlist",
-                            path, SBPolicy.ALLOWED_CONTENTS_KEY);
-                    source = "defaults (" + FILE_NAME + " has no " + SBPolicy.ALLOWED_CONTENTS_KEY + ")";
+                    SomeBuckets.LOGGER.warn(
+                            "{} has no {} list; using the default Source Bucket allowlist",
+                            path,
+                            SBPolicy.ALLOWED_CONTENTS_KEY);
+                    source =
+                            "defaults ("
+                                    + FILE_NAME
+                                    + " has no "
+                                    + SBPolicy.ALLOWED_CONTENTS_KEY
+                                    + ")";
                 }
             } catch (IOException | JsonParseException exception) {
-                SomeBuckets.LOGGER.error("Could not read {}; using the default Source Bucket allowlist",
-                        path, exception);
+                SomeBuckets.LOGGER.error(
+                        "Could not read {}; using the default Source Bucket allowlist",
+                        path,
+                        exception);
                 configured = new ArrayList<>(SBPolicy.DEFAULT_ALLOWED_CONTENT_IDS);
                 source = "defaults (" + FILE_NAME + " unreadable)";
             }
@@ -84,7 +97,8 @@ public final class FabricServerConfig {
         } catch (IOException exception) {
             SomeBuckets.LOGGER.error(
                     "Could not create default config {}; using the default Source Bucket allowlist",
-                    path, exception);
+                    path,
+                    exception);
             return false;
         }
     }

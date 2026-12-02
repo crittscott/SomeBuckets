@@ -7,6 +7,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -24,21 +25,23 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import javax.annotation.Nullable;
+
 /**
- * Special item renderer for the Junk Bucket's stored stacks, registered as
- * {@code somebuckets:junk_contents}. The item definition draws the vessel as its own layer; this
- * renderer draws each stored stack inside the opening, then repaints the vessel outside the opening
- * in front of them so the stacks appear to sit inside. Layouts and cover quads belong to the baked
- * instance and are discarded with it on resource reload.
+ * Special item renderer for the Junk Bucket's stored stacks, registered as {@code
+ * somebuckets:junk_contents}. The item definition draws the vessel as its own layer; this renderer
+ * draws each stored stack inside the opening, then repaints the vessel outside the opening in front
+ * of them so the stacks appear to sit inside. Layouts and cover quads belong to the baked instance
+ * and are discarded with it on resource reload.
  */
 @Environment(EnvType.CLIENT)
-public final class JunkContentsRenderer implements SpecialModelRenderer<JunkContentsRenderer.Frame> {
+public final class JunkContentsRenderer
+        implements SpecialModelRenderer<JunkContentsRenderer.Frame> {
     // Compress child-model thickness so every item remains between the vessel and the cover.
     private static final float CHILD_DEPTH_SCALE = 1.0F / 256.0F;
     // Depth of the cover, in item-model units, placing it just in front of the stored icons.
@@ -52,7 +55,7 @@ public final class JunkContentsRenderer implements SpecialModelRenderer<JunkCont
      */
     private final Map<JunkContents, Frame> frames = new WeakHashMap<>();
     private final List<ItemStackRenderState> childStates = new ArrayList<>();
-    private TextureAtlasSprite coverSprite;
+    @Nullable private TextureAtlasSprite coverSprite;
     private List<BakedQuad> frontCover = List.of();
     private List<BakedQuad> backCover = List.of();
 
@@ -78,23 +81,32 @@ public final class JunkContentsRenderer implements SpecialModelRenderer<JunkCont
     }
 
     @Override
-    public void render(@Nullable Frame frame, ItemDisplayContext displayContext, PoseStack pose,
-                       MultiBufferSource buffers, int light, int overlay, boolean hasFoil) {
+    public void render(
+            @Nullable Frame frame,
+            ItemDisplayContext displayContext,
+            PoseStack pose,
+            MultiBufferSource buffers,
+            int light,
+            int overlay,
+            boolean hasFoil) {
         if (frame == null) return;
         Minecraft minecraft = Minecraft.getInstance();
         ItemModelResolver resolver = minecraft.getItemModelResolver();
-        boolean leftHand = displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
-                || displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        boolean leftHand =
+                displayContext == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
+                        || displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
 
         List<ItemStack> contents = frame.contents();
         List<JunkBucketIcons.Placement> placements = frame.placements();
         for (int slot = 0; slot < placements.size(); slot++) {
             JunkBucketIcons.Placement placement = placements.get(slot);
-            float depth = leftHand
-                    ? JunkBucketIcons.ITEM_MODEL_SIZE - placement.depth()
-                    : placement.depth();
+            float depth =
+                    leftHand
+                            ? JunkBucketIcons.ITEM_MODEL_SIZE - placement.depth()
+                            : placement.depth();
             pose.pushPose();
-            pose.translate(placement.centerX() / JunkBucketIcons.ITEM_MODEL_SIZE,
+            pose.translate(
+                    placement.centerX() / JunkBucketIcons.ITEM_MODEL_SIZE,
                     placement.centerY() / JunkBucketIcons.ITEM_MODEL_SIZE,
                     depth / JunkBucketIcons.ITEM_MODEL_SIZE);
             if (leftHand) pose.mulPose(Axis.YP.rotationDegrees(180.0F));
@@ -102,8 +114,14 @@ public final class JunkContentsRenderer implements SpecialModelRenderer<JunkCont
             float scale = placement.size() / JunkBucketIcons.ITEM_MODEL_SIZE;
             pose.scale(scale, scale, CHILD_DEPTH_SCALE);
             ItemStackRenderState child = childState(slot);
-            resolver.updateForTopItem(child, contents.get(placement.index()), ItemDisplayContext.GUI,
-                    false, minecraft.level, null, placement.index());
+            resolver.updateForTopItem(
+                    child,
+                    contents.get(placement.index()),
+                    ItemDisplayContext.GUI,
+                    false,
+                    minecraft.level,
+                    null,
+                    placement.index());
             child.render(pose, buffers, light, overlay);
             pose.popPose();
         }
@@ -120,9 +138,13 @@ public final class JunkContentsRenderer implements SpecialModelRenderer<JunkCont
         return childStates.get(slot);
     }
 
+    // This 1.21.4 renderer resolves its block/item atlas through the target version atlas constant.
+    @SuppressWarnings("deprecation")
     private List<BakedQuad> cover(boolean leftHand) {
-        TextureAtlasSprite sprite = Minecraft.getInstance()
-                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(texture);
+        TextureAtlasSprite sprite =
+                Minecraft.getInstance()
+                        .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                        .apply(texture);
         if (sprite != coverSprite) {
             coverSprite = sprite;
             frontCover = buildCover(sprite, true);
@@ -145,26 +167,37 @@ public final class JunkContentsRenderer implements SpecialModelRenderer<JunkCont
             float maxX = rect.maxX() / size;
             float minY = rect.minY() / size;
             float maxY = rect.maxY() / size;
-            FluidMaskGeometry.Face face = front
-                    ? new FluidMaskGeometry.Face(Direction.SOUTH,
-                            new FluidMaskGeometry.Vertex(minX, maxY, z), new FluidMaskGeometry.Vertex(minX, minY, z),
-                            new FluidMaskGeometry.Vertex(maxX, minY, z), new FluidMaskGeometry.Vertex(maxX, maxY, z))
-                    : new FluidMaskGeometry.Face(Direction.NORTH,
-                            new FluidMaskGeometry.Vertex(maxX, maxY, z), new FluidMaskGeometry.Vertex(maxX, minY, z),
-                            new FluidMaskGeometry.Vertex(minX, minY, z), new FluidMaskGeometry.Vertex(minX, maxY, z));
+            FluidMaskGeometry.Face face =
+                    front
+                            ? new FluidMaskGeometry.Face(
+                                    Direction.SOUTH,
+                                    new FluidMaskGeometry.Vertex(minX, maxY, z),
+                                    new FluidMaskGeometry.Vertex(minX, minY, z),
+                                    new FluidMaskGeometry.Vertex(maxX, minY, z),
+                                    new FluidMaskGeometry.Vertex(maxX, maxY, z))
+                            : new FluidMaskGeometry.Face(
+                                    Direction.NORTH,
+                                    new FluidMaskGeometry.Vertex(maxX, maxY, z),
+                                    new FluidMaskGeometry.Vertex(maxX, minY, z),
+                                    new FluidMaskGeometry.Vertex(minX, minY, z),
+                                    new FluidMaskGeometry.Vertex(minX, maxY, z));
             quads.add(FluidMaskGeometry.quad(face, sprite, -1, 0));
         }
         return List.copyOf(quads);
     }
 
     /**
-     * Item-definition form:
-     * {@code {"type": "somebuckets:junk_contents", "texture": <vessel sprite for the cover>}}.
+     * Item-definition form: {@code {"type": "somebuckets:junk_contents", "texture": <vessel sprite
+     * for the cover>}}.
      */
     public record Unbaked(ResourceLocation texture) implements SpecialModelRenderer.Unbaked {
-        public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                ResourceLocation.CODEC.fieldOf("texture").forGetter(Unbaked::texture)
-        ).apply(instance, Unbaked::new));
+        public static final MapCodec<Unbaked> MAP_CODEC =
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(
+                                        ResourceLocation.CODEC
+                                                .fieldOf("texture")
+                                                .forGetter(Unbaked::texture))
+                                .apply(instance, Unbaked::new));
 
         @Override
         public MapCodec<Unbaked> type() {

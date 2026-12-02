@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.JBItem;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -34,15 +35,19 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_absorbs_and_merges_nearby_items(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper helper) {
+    public static void junk_bucket_absorbs_multiple_entities_in_one_activation(
+            GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_absorbs_multiple_entities_in_one_activation(helper);
     }
 
     /** See {@link StorageBucketScenarios#junk_bucket_world_collect_is_bounded_by_pickup_radius}. */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void junk_bucket_world_collect_is_bounded_by_pickup_radius(GameTestHelper helper) {
+    public static void junk_bucket_world_collect_is_bounded_by_pickup_radius(
+            GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_world_collect_is_bounded_by_pickup_radius(helper);
     }
 
@@ -64,9 +69,12 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_splits_large_input_across_entries(helper);
     }
 
-    /** See {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry}. */
+    /**
+     * See {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper helper) {
+    public static void full_junk_bucket_still_merges_compatible_partial_entry(
+            GameTestHelper helper) {
         StorageBucketScenarios.full_junk_bucket_still_merges_compatible_partial_entry(helper);
     }
 
@@ -106,21 +114,34 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.trash_bucket_replaces_incompatible_world_stack(helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
+    public static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
+            GameTestHelper helper) {
+        StorageBucketScenarios
+                .trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(helper);
+    public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+            GameTestHelper helper) {
+        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+                helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items}. */
+    /**
+     * See {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper helper) {
+    public static void trash_bucket_world_intake_preserves_excess_entity_items(
+            GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_world_intake_preserves_excess_entity_items(helper);
     }
 
@@ -130,9 +151,12 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.trash_bucket_processes_only_one_world_entity_per_use(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void junk_bucket_inventory_right_click_inserts_and_extracts(GameTestHelper helper) {
+    public static void junk_bucket_inventory_right_click_inserts_and_extracts(
+            GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_inventory_right_click_inserts_and_extracts(helper);
     }
 
@@ -142,10 +166,15 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_inventory_prediction_is_deterministic(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_eligibility_rule_accepts_buckets_and_refuses_containers}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#storage_eligibility_rule_accepts_buckets_and_refuses_containers}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(GameTestHelper helper) {
-        StorageBucketScenarios.storage_eligibility_rule_accepts_buckets_and_refuses_containers(helper);
+    public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
+            GameTestHelper helper) {
+        StorageBucketScenarios.storage_eligibility_rule_accepts_buckets_and_refuses_containers(
+                helper);
     }
 
     /** See {@link StorageBucketScenarios#stacked_storage_buckets_refuse_inventory_gestures}. */
@@ -160,10 +189,15 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.storage_buckets_honor_slot_take_rules(helper);
     }
 
-    /** See {@link StorageBucketScenarios#stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory}. */
+    /**
+     * See {@link
+     * StorageBucketScenarios#stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(GameTestHelper helper) {
-        StorageBucketScenarios.stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(helper);
+    public static void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
+            GameTestHelper helper) {
+        StorageBucketScenarios.stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
+                helper);
     }
 
     /** See {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal}. */
@@ -191,15 +225,16 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * No in-game form: vetoes {@code ItemEntityPickupEvent.Pre} and verifies a Junk Bucket leaves the item in
-     * the world, then collects it once the veto is removed.
+     * No in-game form: vetoes {@code ItemEntityPickupEvent.Pre} and verifies a Junk Bucket leaves
+     * the item in the world, then collects it once the veto is removed.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void junk_bucket_honors_item_pickup_veto(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
         Player player = GameTestSupport.survivalPlayer(helper, PICKUP_POS);
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
-        ItemEntity entity = GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND, 2), PICKUP_POS);
+        ItemEntity entity =
+                GameTestSupport.spawnItem(helper, new ItemStack(Items.DIAMOND, 2), PICKUP_POS);
         ProtectionContext context = ProtectionContext.player(player, InteractionHand.MAIN_HAND);
         JBItem item = (JBItem) bucket.getItem();
 
@@ -213,10 +248,12 @@ public final class StorageBucketGameTests {
         }
 
         GameTestSupport.check(!vetoed, "Junk Bucket collected an item whose pickup was vetoed");
-        GameTestSupport.check(entity.isAlive() && entity.getItem().getCount() == 2,
+        GameTestSupport.check(
+                entity.isAlive() && entity.getItem().getCount() == 2,
                 "Vetoed pickup changed the item entity");
         GameTestSupport.assertStored(helper, bucket);
-        GameTestSupport.check(item.absorbItemEntities(helper.getLevel(), bucket, List.of(entity), context),
+        GameTestSupport.check(
+                item.absorbItemEntities(helper.getLevel(), bucket, List.of(entity), context),
                 "Junk Bucket could not collect the item once the veto was removed");
         helper.succeed();
     }

@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -53,9 +54,12 @@ public final class ProtectionGameTests {
         ProtectionScenarios.dispenser_acts_as_stable_automation_player(helper);
     }
 
-    /** See {@link ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect}. */
+    /**
+     * See {@link ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void adventure_player_without_placement_permission_cannot_collect(GameTestHelper helper) {
+    public static void adventure_player_without_placement_permission_cannot_collect(
+            GameTestHelper helper) {
         ProtectionScenarios.adventure_player_without_placement_permission_cannot_collect(helper);
     }
 
@@ -114,12 +118,13 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * In game: configure a protection mod to deny a player access to source water; the player's empty
-     * Big Bucket cannot collect it, while a dispenser can. Automation: cancels Forge's block-break
-     * event and verifies it names only the player's exact target.
+     * In game: configure a protection mod to deny a player access to source water; the player's
+     * empty Big Bucket cannot collect it, while a dispenser can. Automation: cancels Forge's
+     * block-break event and verifies it names only the player's exact target.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void cancelled_break_check_denies_player_but_not_automation(GameTestHelper helper) {
+    public static void cancelled_break_check_denies_player_but_not_automation(
+            GameTestHelper helper) {
         ProtectionScenarios.cancelled_break_check_denies_player_but_not_automation(
                 helper, (denied, action) -> denyingBreaks(helper, denied, action));
     }
@@ -136,32 +141,41 @@ public final class ProtectionGameTests {
                 helper, (denied, action) -> denyingPlacements(helper, denied, action));
     }
 
-    /** See {@link ProtectionScenarios#cancelled_place_check_restores_replaced_plant_without_drops}. */
+    /**
+     * See {@link ProtectionScenarios#cancelled_place_check_restores_replaced_plant_without_drops}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void cancelled_place_check_restores_replaced_plant_without_drops(GameTestHelper helper) {
+    public static void cancelled_place_check_restores_replaced_plant_without_drops(
+            GameTestHelper helper) {
         ProtectionScenarios.cancelled_place_check_restores_replaced_plant_without_drops(
                 helper, (denied, action) -> denyingPlacements(helper, denied, action));
     }
 
-    /** See {@link ProtectionScenarios#source_bucket_stack_on_cauldron_is_block_use_not_placement}. */
+    /**
+     * See {@link ProtectionScenarios#source_bucket_stack_on_cauldron_is_block_use_not_placement}.
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void source_bucket_stack_on_cauldron_is_block_use_not_placement(GameTestHelper helper) {
+    public static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
+            GameTestHelper helper) {
         ProtectionScenarios.source_bucket_stack_on_cauldron_is_block_use_not_placement(
                 helper, (denied, action) -> denyingPlacements(helper, denied, action));
     }
 
     /**
-     * Cancels Forge block-break events inside this test's structure, recording each position,
-     * while {@code action} runs.
+     * Cancels Forge block-break events inside this test's structure, recording each position, while
+     * {@code action} runs.
      */
-    private static void denyingBreaks(GameTestHelper helper, List<BlockPos> denied, Runnable action) {
-        Consumer<BlockEvent.BreakEvent> listener = new Consumer<BlockEvent.BreakEvent>() {
-            @Override public void accept(BlockEvent.BreakEvent event) {
-                if (!helper.getBounds().contains(Vec3.atCenterOf(event.getPos()))) return;
-                denied.add(event.getPos().immutable());
-                event.setCanceled(true);
-            }
-        };
+    private static void denyingBreaks(
+            GameTestHelper helper, List<BlockPos> denied, Runnable action) {
+        Consumer<BlockEvent.BreakEvent> listener =
+                new Consumer<BlockEvent.BreakEvent>() {
+                    @Override
+                    public void accept(BlockEvent.BreakEvent event) {
+                        if (!helper.getBounds().contains(Vec3.atCenterOf(event.getPos()))) return;
+                        denied.add(event.getPos().immutable());
+                        event.setCanceled(true);
+                    }
+                };
         MinecraftForge.EVENT_BUS.addListener(listener);
         try {
             action.run();
@@ -174,16 +188,21 @@ public final class ProtectionGameTests {
      * Cancels Forge entity block-place events inside this test's structure, recording each position
      * and reported placed block, while {@code action} runs.
      */
-    static void denyingPlacements(GameTestHelper helper, List<ProtectionScenarios.DeniedPlacement> denied,
-                                  Runnable action) {
-        Consumer<BlockEvent.EntityPlaceEvent> listener = new Consumer<BlockEvent.EntityPlaceEvent>() {
-            @Override public void accept(BlockEvent.EntityPlaceEvent event) {
-                if (!helper.getBounds().contains(Vec3.atCenterOf(event.getPos()))) return;
-                denied.add(new ProtectionScenarios.DeniedPlacement(
-                        event.getPos().immutable(), event.getPlacedBlock()));
-                event.setCanceled(true);
-            }
-        };
+    static void denyingPlacements(
+            GameTestHelper helper,
+            List<ProtectionScenarios.DeniedPlacement> denied,
+            Runnable action) {
+        Consumer<BlockEvent.EntityPlaceEvent> listener =
+                new Consumer<BlockEvent.EntityPlaceEvent>() {
+                    @Override
+                    public void accept(BlockEvent.EntityPlaceEvent event) {
+                        if (!helper.getBounds().contains(Vec3.atCenterOf(event.getPos()))) return;
+                        denied.add(
+                                new ProtectionScenarios.DeniedPlacement(
+                                        event.getPos().immutable(), event.getPlacedBlock()));
+                        event.setCanceled(true);
+                    }
+                };
         MinecraftForge.EVENT_BUS.addListener(listener);
         try {
             action.run();
