@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.network;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.config.SBPolicy;
+
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -27,10 +28,13 @@ public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllow
             StreamCodec.composite(
                     Identifier.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_FLUID_IDS)),
                     FabricSBPolicyPayload::fluidIds,
-                    ByteBufCodecs.BOOL, FabricSBPolicyPayload::milkAllowed,
+                    ByteBufCodecs.BOOL,
+                    FabricSBPolicyPayload::milkAllowed,
                     FabricSBPolicyPayload::new);
+
     /** Network payload id. */
-    public static final Type<FabricSBPolicyPayload> TYPE = new Type<>(SomeBuckets.id("source_bucket_policy"));
+    public static final Type<FabricSBPolicyPayload> TYPE =
+            new Type<>(SomeBuckets.id("source_bucket_policy"));
 
     public FabricSBPolicyPayload {
         fluidIds = List.copyOf(fluidIds);
@@ -46,7 +50,8 @@ public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllow
      * player has the mod, since registry sync rejects a client without its items.
      */
     public static void broadcast(MinecraftServer server) {
-        server.getPlayerList().broadcastAll(ServerPlayNetworking.createClientboundPacket(current()));
+        server.getPlayerList()
+                .broadcastAll(ServerPlayNetworking.createClientboundPacket(current()));
     }
 
     /** Captures the current authoritative policy for one send or broadcast. */

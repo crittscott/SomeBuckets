@@ -2,15 +2,17 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 
 /**
  * Single-tank item fluid capability for both Some Buckets fluid items. Exposes fluid-mode content,
- * and milk as the loader milk fluid when a mod has enabled it, and converts between Forge fluid stacks and the item's own {@link FluidBucketItem} container
- * rules, which decide capacity, admission, and whether a transfer depletes the bucket. Simulated
- * actions never mutate the stack, and only a one-count stack accepts a fill.
+ * and milk as the loader milk fluid when a mod has enabled it, and converts between Forge fluid
+ * stacks and the item's own {@link FluidBucketItem} container rules, which decide capacity,
+ * admission, and whether a transfer depletes the bucket. Simulated actions never mutate the stack,
+ * and only a one-count stack accepts a fill.
  */
 public final class ForgeBucketFluidHandler implements IFluidHandlerItem {
     private final ItemStack container;

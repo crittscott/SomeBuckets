@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.protection;
 
 import com.github.crittscott.somebuckets.platform.BucketOperations;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
@@ -22,7 +23,11 @@ public final class ForgeAutomationPlayer extends ServerPlayer {
     private static final Map<ServerLevel, ServerPlayer> PLAYERS = new HashMap<>();
 
     private ForgeAutomationPlayer(ServerLevel level) {
-        super(level.getServer(), level, BucketOperations.DISPENSER_PROFILE, ClientInformation.createDefault());
+        super(
+                level.getServer(),
+                level,
+                BucketOperations.DISPENSER_PROFILE,
+                ClientInformation.createDefault());
         GameType.SURVIVAL.updatePlayerAbilities(getAbilities());
     }
 
@@ -31,16 +36,16 @@ public final class ForgeAutomationPlayer extends ServerPlayer {
         return PLAYERS.computeIfAbsent(level, ForgeAutomationPlayer::new);
     }
 
-    /** Drops the unloading level's cached player, which would otherwise keep that level reachable. */
+    /**
+     * Drops the unloading level's cached player, which would otherwise keep that level reachable.
+     */
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) PLAYERS.remove(level);
     }
 
     @Override
-    public void sendSystemMessage(Component message, boolean overlay) {
-    }
+    public void sendSystemMessage(Component message, boolean overlay) {}
 
     @Override
-    public void awardStat(Stat<?> stat, int amount) {
-    }
+    public void awardStat(Stat<?> stat, int amount) {}
 }

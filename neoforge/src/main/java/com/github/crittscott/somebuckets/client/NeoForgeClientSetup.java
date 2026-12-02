@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.client;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
@@ -20,9 +21,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * Single client lifecycle bootstrap: registers the item-definition types from
- * {@link ClientModelTypes}, installs the {@link ClientPlatform} seam and the client {@code /sb} tree,
- * and reloads client colors on resource reload.
+ * Single client lifecycle bootstrap: registers the item-definition types from {@link
+ * ClientModelTypes}, installs the {@link ClientPlatform} seam and the client {@code /sb} tree, and
+ * reloads client colors on resource reload.
  */
 @EventBusSubscriber(modid = SomeBuckets.MODID, value = Dist.CLIENT)
 public final class NeoForgeClientSetup {
@@ -33,10 +34,13 @@ public final class NeoForgeClientSetup {
     /** Installs the client platform seam and the client {@code /sb} tree. */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        ClientPlatform.install(NeoForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "NeoForge");
+        ClientPlatform.install(
+                NeoForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "NeoForge");
         NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent commands) ->
-                commands.getDispatcher().register(ClientDiagnostics.commandTree(
-                        source -> line -> source.sendSuccess(() -> line, false))));
+                commands.getDispatcher()
+                        .register(
+                                ClientDiagnostics.commandTree(
+                                        source -> line -> source.sendSuccess(() -> line, false))));
     }
 
     /** Registers the fluid bucket and Junk Bucket item models. */
@@ -65,7 +69,10 @@ public final class NeoForgeClientSetup {
         TextureAtlasSprite sprite = model.stillMaterial().sprite();
         FluidTintSource tintSource = model.fluidTintSource();
         int tint = tintSource == null ? 0xFFFFFFFF : tintSource.colorAsStack(stack);
-        return new ClientPlatform.FluidFacts(sprite, sprite.contents().name(), tint,
+        return new ClientPlatform.FluidFacts(
+                sprite,
+                sprite.contents().name(),
+                tint,
                 stack.getFluid().getFluidType().getLightLevel() > 0);
     }
 }
