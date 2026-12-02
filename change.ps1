@@ -1,3 +1,4 @@
+#requires -Version 7.0
 [CmdletBinding()]
 param(
     [ValidateSet('Begin', 'Format', 'Ready', 'Analyze', 'Assess', 'Finish', 'Status')]

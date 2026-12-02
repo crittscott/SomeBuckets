@@ -11,7 +11,7 @@ This guide explains how a change moves through the 26.1.2 workflow: how to start
 | Reviewer agent | A separate subagent that reads the change and writes `review-Change.md`. It edits nothing else and runs nothing. |
 | Runner (`change.ps1`) | Records the change, enforces the order of steps, runs Gradle and the formatter, and keeps logs and receipts. |
 
-Git and GitHub stay with the owner. The runner never commits.
+Git and GitHub stay with the owner. The runner never commits. Run the runner and its PowerShell test suites in PowerShell 7 (`pwsh.exe`). The runner and test entry points require PowerShell 7; fake-wrapper child processes reuse the running PowerShell 7 executable, including 7.7 when that is the host.
 
 `gradlews.ps1` is a separate tool: the owner's plain build, the same script every release checkout has. It runs `clean build`, `runGameTestServer`, `generateDocs` and `collectJars` and prints a PASS/FAIL summary, which the project root's batch build reads. It records nothing and enforces nothing, so it never stands in for the workflow; agents use `change.ps1`.
 
@@ -179,3 +179,11 @@ To see where things stand at any time, run `./change.ps1 Status`.
 ## Changing the runner
 
 The runner's own fixture suite is `./tests/validation-runner.tests.ps1`. It copies the runner into isolated folders with a fake Gradle and a fake reflow script, and checks gating, sequencing, logs, retries, Format and the baseline. A change to `change.ps1`, `tools/` or `tests/` runs that suite before Format, since Format itself uses the changed runner. The same change updates this guide.
+
+## Structured diagnostic evidence
+
+Each executed stage also writes `<stage>-findings.json` and `<stage>-brief.txt` under its attempt directory. The brief is the first place to inspect a failure: it includes failed tasks, relevant exception evidence, bounded compiler context, new legacy diagnostics and analyzer findings. Full logs and XML remain available by evidence path. The runner stores the findings/brief paths in each stage receipt. `<stage>-collector.log` records the standard-library Python collector itself.
+
+The analysis stage passes its attempt ID to Gradle's lightweight `analysisReportPlan` task. That task declares required PMD/CPD XML reports and source sets with no sources in `build/reports/analysis-manifest.json`. Missing, stale, malformed or incomplete required reports fail the stage even after a zero Gradle exit. Individual PMD violations and CPD groups are recorded; finding counts alone are not the evidence. Test-report absence and compiler-unit coverage remain explicitly unknown where no contract establishes them.
+
+This adds evidence collection, not new baseline or acceptance policy: existing diagnostic indexes and comparisons remain. PMD/CPD findings in the new artifact have not been baseline-compared and still need assessment. Report errors also appear in the legacy index. The precise schema, limits, coverage semantics and isolated test commands are in `tools/diagnostics-schema.md`.

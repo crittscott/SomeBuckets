@@ -272,6 +272,41 @@ function Invoke-ValidationFormat {
     Write-Host ("Formatted: {0}; {1}. Logs: {2}" -f $fingerprint, $outcome, $directory)
 }
 
+function Save-ValidationFindings {
+    param([string]$Root, [string]$Stage, [string]$Run, [string]$Log,
+          [datetime]$Started, [int]$ExitCode, [string]$Directory, [string]$NewIndex)
+    $path = Join-Path $Directory ($Stage + '-findings.json')
+    $brief = Join-Path $Directory ($Stage + '-brief.txt')
+    $collectorLog = Join-Path $Directory ($Stage + '-collector.log')
+    $arguments = @((Join-Path $Root 'tools/diagnostics.py'), '--root', $Root,
+        '--stage', $Stage, '--run', $Run, '--log', $Log,
+        '--started', $Started.ToUniversalTime().ToString('o'),
+        '--exit-code', [string]$ExitCode, '--output', $path)
+    if (![string]::IsNullOrWhiteSpace($NewIndex)) { $arguments += @('--new-index', $NewIndex) }
+    try {
+        $code = Invoke-ValidationTool $Root 'python' $arguments $collectorLog
+        if ($code -ne 0) { throw "Diagnostic collection failed; see $collectorLog" }
+        $data = Get-Content -LiteralPath $path -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($data.schema -ne 1 -or $data.run -ne $Run -or $data.stage -ne $Stage -or
+                $data.failed -isnot [bool] -or $data.findings -isnot [array] -or
+                $data.coverage -isnot [array] -or !(Test-Path -LiteralPath $brief)) { throw 'Diagnostic collector returned incomplete evidence.' }
+        return [pscustomobject]@{ path = $path; brief = $brief; failed = $data.failed
+            errors = @($data.findings | Where-Object { $_.kind -eq 'report-error' }) }
+    } catch {
+        # Preserve an explicit failure artifact even if Python or the collector itself cannot run.
+        $finding = [pscustomobject]@{ id = 'collector-error'; tool = 'collector'; kind = 'report-error'; severity = 'error'
+            rule = $null; module = $null; sourceSet = $null; task = $null; file = $null; line = $null; column = $null
+            message = $_.Exception.Message; evidence = [pscustomobject]@{ path = $collectorLog } }
+        $data = [pscustomobject]@{ schema = 1; run = $Run; stage = $Stage; nativeExitCode = $ExitCode
+            failed = $true; compilerCoverage = 'unknown'; coverage = @(); findings = @($finding)
+            legacyNewDiagnostics = $null; analyzerBaselineComparison = 'not-performed' }
+        ConvertTo-Json -InputObject $data -Depth 8 | Set-Content -LiteralPath $path -Encoding UTF8
+        @("$Stage`: FAILED; diagnostic collection is incomplete.", $finding.message,
+            "Full stage log: $Log", "Collector log: $collectorLog") | Set-Content -LiteralPath $brief -Encoding UTF8
+        return [pscustomobject]@{ path = $path; brief = $brief; failed = $true; errors = @($finding) }
+    }
+}
+
 function Invoke-ValidationStages {
     param([string]$Root, $Record, [string]$Phase, [string]$Fingerprint, [string]$Reason, [switch]$Clean)
     $previous = @($Record.attempts | Where-Object { $_.phase -eq $Phase })
@@ -310,17 +345,34 @@ function Invoke-ValidationStages {
             Write-Host ('REUSE ' + $stage.name)
             continue
         }
-        $arguments = @($stage.tasks) + @('-Pquality=nullaway', '--continue', '--console=plain')
+        $arguments = @($stage.tasks)
+        if ($stage.name -eq 'analysis') { $arguments += '-PmodkitAnalysisRun=' + $id }
+        $arguments += @('-Pquality=nullaway', '--continue', '--console=plain')
         $log = Join-Path $directory ($stage.name + '.log')
         $started = [datetime]::UtcNow
         Write-Host ('=== gradlew ' + ($arguments -join ' ') + ' ===') -ForegroundColor Cyan
         $code = Invoke-ValidationTool $Root (Join-Path $Root 'gradlew.bat') $arguments $log
+        $nativeExitCode = $code
         $diagnostics = @(Get-ValidationDiagnostics $Root $log $started)
         if (@($diagnostics | Where-Object { $_.kind -in @('test-failure', 'report-error') }).Count -gt 0) { $code = 1 }
         $indexPath = Join-Path $directory ($stage.name + '-diagnostics.json')
         ConvertTo-Json -InputObject $diagnostics -Depth 5 | Set-Content -LiteralPath $indexPath -Encoding UTF8
         $comparison = if ($Phase -eq 'Analyze') { Compare-ValidationBaseline $Root $Record $stage.name $diagnostics $directory } else { $null }
+        $newIndex = if ($null -ne $comparison) { $comparison.path } else { $null }
+        $findings = Save-ValidationFindings $Root $stage.name $id $log $started $nativeExitCode $directory $newIndex
+        if ($findings.failed) { $code = 1 }
+        # New structured analyzer findings do not participate in the legacy baseline yet.
+        # Report errors do: they must remain visible in the existing diagnostic index too.
+        foreach ($errorFinding in $findings.errors) {
+            $diagnostics += [pscustomobject]@{ kind = 'report-error'; line = 0
+                message = $errorFinding.message; source = $findings.path }
+        }
+        ConvertTo-Json -InputObject $diagnostics -Depth 5 | Set-Content -LiteralPath $indexPath -Encoding UTF8
+        if ($findings.errors.Count -gt 0 -and $Phase -eq 'Analyze') {
+            $comparison = Compare-ValidationBaseline $Root $Record $stage.name $diagnostics $directory
+        }
         $result = [pscustomobject]@{
+            findings = $findings.path; brief = $findings.brief
             name = $stage.name; arguments = $arguments; exitCode = $code
             seconds = [math]::Round(([datetime]::UtcNow - $started).TotalSeconds, 3)
             log = $log; diagnostics = $indexPath; diagnosticCount = $diagnostics.Count
@@ -342,6 +394,7 @@ function Invoke-ValidationStages {
                 $comparison.entries | Select-Object -First 6 | ForEach-Object { Write-Host ('  NEW ' + $_.message) }
             }
         }
+        Write-Host ("Brief: {0} ; findings: {1}" -f $findings.brief, $findings.path)
         Write-Host ("Details: {0} ; {1}" -f $log, $indexPath)
         if ($code -ne 0) {
             $attempt.status = 'failed'
