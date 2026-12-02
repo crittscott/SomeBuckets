@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -31,8 +32,12 @@ public final class NeoForgeFluidStacks {
      * @return the stored fluid value, or {@link StoredFluid#EMPTY} when {@code fluidStack} is empty
      */
     public static StoredFluid stored(FluidStack fluidStack) {
-        return fluidStack.isEmpty() ? StoredFluid.EMPTY
-                : new StoredFluid(fluidStack.getFluid(), fluidStack.getAmount(), fluidStack.getComponentsPatch());
+        return fluidStack.isEmpty()
+                ? StoredFluid.EMPTY
+                : new StoredFluid(
+                        fluidStack.getFluid(),
+                        fluidStack.getAmount(),
+                        fluidStack.getComponentsPatch());
     }
 
     /**

@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.client;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -22,9 +23,9 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * Single client lifecycle bootstrap: registers the item-definition types from
- * {@link ClientModelTypes}, installs the {@link ClientPlatform} seam and the client {@code /sb} tree,
- * and reloads client colors on resource reload.
+ * Single client lifecycle bootstrap: registers the item-definition types from {@link
+ * ClientModelTypes}, installs the {@link ClientPlatform} seam and the client {@code /sb} tree, and
+ * reloads client colors on resource reload.
  */
 @EventBusSubscriber(modid = SomeBuckets.MODID, value = Dist.CLIENT)
 public final class NeoForgeClientSetup {
@@ -35,10 +36,13 @@ public final class NeoForgeClientSetup {
     /** Installs the client platform seam and the client {@code /sb} tree. */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        ClientPlatform.install(NeoForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "NeoForge");
+        ClientPlatform.install(
+                NeoForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "NeoForge");
         NeoForge.EVENT_BUS.addListener((RegisterClientCommandsEvent commands) ->
-                commands.getDispatcher().register(ClientDiagnostics.commandTree(
-                        source -> line -> source.sendSuccess(() -> line, false))));
+                commands.getDispatcher()
+                        .register(
+                                ClientDiagnostics.commandTree(
+                                        source -> line -> source.sendSuccess(() -> line, false))));
     }
 
     /** Registers the Big, Huge, and Source Bucket item model. */
@@ -67,13 +71,22 @@ public final class NeoForgeClientSetup {
     }
 
     /* NeoForge's client fluid-type extensions supply the still texture and stack-aware tint. */
+    // The 1.21.8 renderer resolves the shared block/item atlas through the target atlas constant.
+    @SuppressWarnings("deprecation")
     private static ClientPlatform.FluidFacts fluidFacts(StoredFluid stored) {
         FluidStack stack = NeoForgeFluidStacks.of(stored);
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(stack.getFluid());
         ResourceLocation stillTexture = extensions.getStillTexture(stack);
-        TextureAtlasSprite sprite = stillTexture == null ? null : Minecraft.getInstance()
-                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(stillTexture);
-        return new ClientPlatform.FluidFacts(sprite, stillTexture, extensions.getTintColor(stack),
+        TextureAtlasSprite sprite =
+                stillTexture == null
+                        ? null
+                        : Minecraft.getInstance()
+                                .getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
+                                .apply(stillTexture);
+        return new ClientPlatform.FluidFacts(
+                sprite,
+                stillTexture,
+                extensions.getTintColor(stack),
                 stack.getFluid().getFluidType().getLightLevel() > 0);
     }
 }

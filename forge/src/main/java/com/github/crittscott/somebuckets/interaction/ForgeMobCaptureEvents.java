@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.MBItem;
+
 import net.minecraft.world.InteractionResult;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.listener.Priority;
@@ -22,7 +23,8 @@ public final class ForgeMobCaptureEvents {
      */
     @SubscribeEvent(priority = Priority.LOWEST)
     public static boolean onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-        InteractionResult result = MBItem.preemptInteraction(event.getEntity(), event.getHand(), event.getTarget());
+        InteractionResult result =
+                MBItem.preemptInteraction(event.getEntity(), event.getHand(), event.getTarget());
         if (!result.consumesAction()) return false;
         event.setCancellationResult(result);
         return true;

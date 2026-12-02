@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.client;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -32,24 +33,25 @@ public final class FluidMaskGeometry {
     private FluidMaskGeometry() {}
 
     /** One outward-facing quad. */
-    public record Face(Direction direction, Vertex first, Vertex second, Vertex third,
-                       Vertex fourth) {}
+    public record Face(
+            Direction direction, Vertex first, Vertex second, Vertex third, Vertex fourth) {}
 
     /** One vertex with normalized item-model coordinates. */
     public record Vertex(float x, float y, float z) {}
 
     /**
-     * Packs {@code face} as a white-vertex quad whose texture coordinates map x and y linearly
-     * onto {@code sprite}.
+     * Packs {@code face} as a white-vertex quad whose texture coordinates map x and y linearly onto
+     * {@code sprite}.
      *
      * @param tintIndex the layer tint index, or {@code -1} for none
      * @param lightEmission block light the quad emits, {@code 0} for none
      */
     static BakedQuad quad(Face face, TextureAtlasSprite sprite, int tintIndex, int lightEmission) {
         Direction direction = face.direction();
-        int normal = (direction.getStepX() * NORMAL_COMPONENT_SCALE & 0xFF)
-                | (direction.getStepY() * NORMAL_COMPONENT_SCALE & 0xFF) << 8
-                | (direction.getStepZ() * NORMAL_COMPONENT_SCALE & 0xFF) << 16;
+        int normal =
+                (direction.getStepX() * NORMAL_COMPONENT_SCALE & 0xFF)
+                        | (direction.getStepY() * NORMAL_COMPONENT_SCALE & 0xFF) << 8
+                        | (direction.getStepZ() * NORMAL_COMPONENT_SCALE & 0xFF) << 16;
         Vertex[] corners = {face.first(), face.second(), face.third(), face.fourth()};
         int[] vertices = new int[INTS_PER_VERTEX * VERTICES_PER_QUAD];
         for (int index = 0; index < VERTICES_PER_QUAD; index++) {
@@ -60,40 +62,54 @@ public final class FluidMaskGeometry {
             vertices[cursor++] = Float.floatToRawIntBits(point.y());
             vertices[cursor++] = Float.floatToRawIntBits(point.z());
             vertices[cursor++] = WHITE;
-            vertices[cursor++] = Float.floatToRawIntBits(Mth.lerp(point.x(), sprite.getU0(), sprite.getU1()));
-            vertices[cursor++] = Float.floatToRawIntBits(Mth.lerp(point.y(), sprite.getV1(), sprite.getV0()));
+            vertices[cursor++] =
+                    Float.floatToRawIntBits(Mth.lerp(point.x(), sprite.getU0(), sprite.getU1()));
+            vertices[cursor++] =
+                    Float.floatToRawIntBits(Mth.lerp(point.y(), sprite.getV1(), sprite.getV0()));
             vertices[cursor++] = NO_LIGHTMAP;
             vertices[cursor++] = normal;
             if (cursor - base != INTS_PER_VERTEX) {
-                throw new IllegalStateException("Unexpected block vertex format size: " + INTS_PER_VERTEX);
+                throw new IllegalStateException(
+                        "Unexpected block vertex format size: " + INTS_PER_VERTEX);
             }
         }
         return new BakedQuad(vertices, tintIndex, direction, sprite, true, lightEmission);
     }
 
     /**
-     * Copies one quad of the generated mask model onto {@code sprite}: each texture coordinate keeps
-     * its relative place within the sprite, and front and back faces move just outside the vessel's.
+     * Copies one quad of the generated mask model onto {@code sprite}: each texture coordinate
+     * keeps its relative place within the sprite, and front and back faces move just outside the
+     * vessel's.
      *
      * @param tintIndex the layer tint index, or {@code -1} for none
      * @param lightEmission block light the quad emits, {@code 0} for none
      */
-    static BakedQuad retexture(BakedQuad maskQuad, TextureAtlasSprite sprite, int tintIndex, int lightEmission) {
+    static BakedQuad retexture(
+            BakedQuad maskQuad, TextureAtlasSprite sprite, int tintIndex, int lightEmission) {
         TextureAtlasSprite mask = maskQuad.sprite();
         Direction direction = maskQuad.direction();
-        float zOffset = direction == Direction.SOUTH ? FACE_OFFSET
-                : direction == Direction.NORTH ? -FACE_OFFSET : 0.0F;
+        float zOffset =
+                direction == Direction.SOUTH
+                        ? FACE_OFFSET
+                        : direction == Direction.NORTH ? -FACE_OFFSET : 0.0F;
         int[] vertices = maskQuad.vertices().clone();
         for (int base = 0; base < vertices.length; base += INTS_PER_VERTEX) {
             int z = base + POSITION_INDEX + 2; // x, y, z
             int u = base + UV_INDEX;
             int v = u + 1;
             vertices[z] = Float.floatToRawIntBits(Float.intBitsToFloat(vertices[z]) + zOffset);
-            float uFraction = (Float.intBitsToFloat(vertices[u]) - mask.getU0()) / (mask.getU1() - mask.getU0());
-            float vFraction = (Float.intBitsToFloat(vertices[v]) - mask.getV0()) / (mask.getV1() - mask.getV0());
-            vertices[u] = Float.floatToRawIntBits(Mth.lerp(uFraction, sprite.getU0(), sprite.getU1()));
-            vertices[v] = Float.floatToRawIntBits(Mth.lerp(vFraction, sprite.getV0(), sprite.getV1()));
+            float uFraction =
+                    (Float.intBitsToFloat(vertices[u]) - mask.getU0())
+                            / (mask.getU1() - mask.getU0());
+            float vFraction =
+                    (Float.intBitsToFloat(vertices[v]) - mask.getV0())
+                            / (mask.getV1() - mask.getV0());
+            vertices[u] =
+                    Float.floatToRawIntBits(Mth.lerp(uFraction, sprite.getU0(), sprite.getU1()));
+            vertices[v] =
+                    Float.floatToRawIntBits(Mth.lerp(vFraction, sprite.getV0(), sprite.getV1()));
         }
-        return new BakedQuad(vertices, tintIndex, direction, sprite, maskQuad.shade(), lightEmission);
+        return new BakedQuad(
+                vertices, tintIndex, direction, sprite, maskQuad.shade(), lightEmission);
     }
 }

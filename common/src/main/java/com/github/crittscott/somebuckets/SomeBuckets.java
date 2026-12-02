@@ -3,13 +3,16 @@ package com.github.crittscott.somebuckets;
 import com.github.crittscott.somebuckets.interaction.Cauldrons;
 import com.github.crittscott.somebuckets.interaction.Dispensers;
 import com.mojang.logging.LogUtils;
+
 import net.minecraft.resources.ResourceLocation;
+
 import org.slf4j.Logger;
 
 /** Shared mod identity and setup used by all three loader entrypoints and by common code. */
 public final class SomeBuckets {
     /** Mod namespace used for every registered id. */
     public static final String MODID = "somebuckets";
+
     /** Shared logger for lifecycle state and runtime anomalies. */
     public static final Logger LOGGER = LogUtils.getLogger();
 

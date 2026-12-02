@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.client;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.mojang.blaze3d.platform.NativeImage;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -19,16 +20,17 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Lays out the stored-item icons drawn inside the Junk Bucket opening. The active resource-pack mask
- * defines the opening as bottom-first horizontal {@link Span}s; from those this derives both the
- * vessel {@link Rectangle}s that cover icons outside the opening and the per-item {@link Placement}s
- * drawn within it.
+ * Lays out the stored-item icons drawn inside the Junk Bucket opening. The active resource-pack
+ * mask defines the opening as bottom-first horizontal {@link Span}s; from those this derives both
+ * the vessel {@link Rectangle}s that cover icons outside the opening and the per-item {@link
+ * Placement}s drawn within it.
  */
 @Environment(EnvType.CLIENT)
 final class JunkBucketIcons {
     static final float ITEM_MODEL_SIZE = 16.0F;
 
-    private static final ResourceLocation MASK = SomeBuckets.id("textures/item/junk_bucket_opening.png");
+    private static final ResourceLocation MASK =
+            SomeBuckets.id("textures/item/junk_bucket_opening.png");
 
     // The deepest icon, CONTENT_Z + (capacity - 1) * DEPTH_STEP, must stay below
     // JunkContentsRenderer.COVER_DEPTH so the cover hides every icon outside the opening.
@@ -50,7 +52,8 @@ final class JunkBucketIcons {
     record Rectangle(float minX, float maxX, float minY, float maxY) {}
 
     /** One child item's transform in the bucket's item-model coordinate system. */
-    record Placement(int index, float centerX, float centerY, float size, float angle, float depth) {}
+    record Placement(
+            int index, float centerX, float centerY, float size, float angle, float depth) {}
 
     /** The vessel rectangles that cover stored icons outside the opening {@code mouth}. */
     static List<Rectangle> cover(List<Span> mouth) {
@@ -96,17 +99,22 @@ final class JunkBucketIcons {
 
         List<Placement> placements = new ArrayList<>(contents.size());
         for (int index = contents.size() - 1; index >= 0; index--) {
-            RandomSource random = RandomSource.create(seedFor(contents.get(index), index) ^ layoutSeed);
+            RandomSource random =
+                    RandomSource.create(seedFor(contents.get(index), index) ^ layoutSeed);
             float size = MIN_SIZE + random.nextFloat() * (MAX_SIZE - MIN_SIZE);
             float angle = (random.nextFloat() * 2.0F - 1.0F) * MAX_TILT_RADIANS;
-            float rise = size * 0.5F * (Math.abs((float) Math.sin(angle))
-                    + Math.abs((float) Math.cos(angle)));
+            float rise =
+                    size
+                            * 0.5F
+                            * (Math.abs((float) Math.sin(angle))
+                                    + Math.abs((float) Math.cos(angle)));
             float minCenterX = Math.max(left + EDGE_INSET, SILHOUETTE_INSET + rise);
-            float maxCenterX = Math.min(right - EDGE_INSET,
-                    ITEM_MODEL_SIZE - SILHOUETTE_INSET - rise);
-            float centerX = minCenterX <= maxCenterX
-                    ? minCenterX + random.nextFloat() * (maxCenterX - minCenterX)
-                    : (left + right) * 0.5F;
+            float maxCenterX =
+                    Math.min(right - EDGE_INSET, ITEM_MODEL_SIZE - SILHOUETTE_INSET - rise);
+            float centerX =
+                    minCenterX <= maxCenterX
+                            ? minCenterX + random.nextFloat() * (maxCenterX - minCenterX)
+                            : (left + right) * 0.5F;
             float centerY = rim - rise - random.nextFloat() * MAX_SINK;
             float depth = CONTENT_Z + (contents.size() - 1 - index) * DEPTH_STEP;
             placements.add(new Placement(index, centerX, centerY, size, angle, depth));
@@ -120,18 +128,21 @@ final class JunkBucketIcons {
     }
 
     /**
-     * Reads the active resource pack's opening mask as slices, bottom row first. Empty when the mask
-     * cannot be read.
+     * Reads the active resource pack's opening mask as slices, bottom row first. Empty when the
+     * mask cannot be read.
      */
     static List<Span> read() {
-        Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(MASK);
+        Optional<Resource> resource =
+                Minecraft.getInstance().getResourceManager().getResource(MASK);
         if (resource.isEmpty()) {
             SomeBuckets.LOGGER.warn(
-                    "Junk Bucket opening mask {} is missing; stored-item icons will not render", MASK);
+                    "Junk Bucket opening mask {} is missing; stored-item icons will not render",
+                    MASK);
             return List.of();
         }
 
-        try (InputStream input = resource.get().open(); NativeImage image = NativeImage.read(input)) {
+        try (InputStream input = resource.get().open();
+                NativeImage image = NativeImage.read(input)) {
             float scaleX = ITEM_MODEL_SIZE / image.getWidth();
             float scaleY = ITEM_MODEL_SIZE / image.getHeight();
             List<Span> out = new ArrayList<>();
@@ -152,7 +163,9 @@ final class JunkBucketIcons {
                 float top = ITEM_MODEL_SIZE - row * scaleY;
 
                 Span previous = out.isEmpty() ? null : out.get(out.size() - 1);
-                if (previous != null && previous.minX() == left && previous.maxX() == right
+                if (previous != null
+                        && previous.minX() == left
+                        && previous.maxX() == right
                         && previous.maxY() == bottom) {
                     out.set(out.size() - 1, new Span(left, right, previous.minY(), top));
                 } else {
@@ -163,7 +176,8 @@ final class JunkBucketIcons {
         } catch (IOException exception) {
             SomeBuckets.LOGGER.warn(
                     "Could not read Junk Bucket opening mask {}; stored-item icons will not render",
-                    MASK, exception);
+                    MASK,
+                    exception);
             return List.of();
         }
     }

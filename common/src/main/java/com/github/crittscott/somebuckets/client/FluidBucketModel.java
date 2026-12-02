@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -26,19 +27,21 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+
 import org.joml.Vector3f;
 
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
 import javax.annotation.Nullable;
 
 /**
  * Item model for Big, Huge, and Source Buckets, registered as {@code somebuckets:fluid_bucket}. It
- * renders the vessel model, then, when the bucket holds a fluid, a second, opaque layer: the quads of
- * the generated content mask model {@code somebuckets:item/fluid_mask}, retextured with the fluid's
- * still sprite and tinted per stack. Fluid layers are built once per sprite and discarded with the
- * model on resource reload.
+ * renders the vessel model, then, when the bucket holds a fluid, a second, opaque layer: the quads
+ * of the generated content mask model {@code somebuckets:item/fluid_mask}, retextured with the
+ * fluid's still sprite and tinted per stack. Fluid layers are built once per sprite and discarded
+ * with the model on resource reload.
  */
 @Environment(EnvType.CLIENT)
 public final class FluidBucketModel implements ItemModel {
@@ -52,8 +55,8 @@ public final class FluidBucketModel implements ItemModel {
     private final List<BakedQuad> mask;
     private final Map<LayerKey, Geometry> fluidLayers = new ConcurrentHashMap<>();
 
-    private FluidBucketModel(List<BakedQuad> vessel, ModelRenderProperties properties,
-                             List<BakedQuad> mask) {
+    private FluidBucketModel(
+            List<BakedQuad> vessel, ModelRenderProperties properties, List<BakedQuad> mask) {
         this.vessel = new Geometry(vessel);
         this.properties = properties;
         this.mask = mask;
@@ -63,9 +66,14 @@ public final class FluidBucketModel implements ItemModel {
     public record Look(TextureAtlasSprite sprite, int tint, boolean emissive) {}
 
     @Override
-    public void update(ItemStackRenderState renderState, ItemStack stack, ItemModelResolver resolver,
-                       ItemDisplayContext displayContext, @Nullable ClientLevel level,
-                       @Nullable LivingEntity entity, int seed) {
+    public void update(
+            ItemStackRenderState renderState,
+            ItemStack stack,
+            ItemModelResolver resolver,
+            ItemDisplayContext displayContext,
+            @Nullable ClientLevel level,
+            @Nullable LivingEntity entity,
+            int seed) {
         renderState.appendModelIdentityElement(this);
         renderState.appendModelIdentityElement(stack.hasFoil());
         if (vessel.animated() || stack.hasFoil()) renderState.setAnimated();
@@ -81,8 +89,9 @@ public final class FluidBucketModel implements ItemModel {
         if (look.sprite().isAnimated()) renderState.setAnimated();
 
         if (fluidLayers.size() >= CACHE_LIMIT) fluidLayers.clear();
-        Geometry fluid = fluidLayers.computeIfAbsent(new LayerKey(look.sprite(), look.emissive()),
-                this::bakeFluidLayer);
+        Geometry fluid =
+                fluidLayers.computeIfAbsent(
+                        new LayerKey(look.sprite(), look.emissive()), this::bakeFluidLayer);
         // Cutout draws the fluid opaque over the vessel, as vanilla's filled-bucket art does. A
         // translucent fluid layer would be depth-sorted against the vessel and, when drawn first,
         // would hide the vessel behind it and leave the bucket see-through.
@@ -93,35 +102,51 @@ public final class FluidBucketModel implements ItemModel {
 
     private Geometry bakeFluidLayer(LayerKey key) {
         int emission = key.emissive() ? EMISSIVE_LIGHT : 0;
-        List<BakedQuad> quads = mask.stream()
-                .map(quad -> FluidMaskGeometry.retexture(quad, key.sprite(), FLUID_TINT_INDEX, emission))
-                .toList();
+        List<BakedQuad> quads =
+                mask.stream()
+                        .map(quad ->
+                                FluidMaskGeometry.retexture(
+                                        quad, key.sprite(), FLUID_TINT_INDEX, emission))
+                        .toList();
         return new Geometry(quads);
     }
 
     /* Sprites compare by identity, which is stable until the atlas is rebuilt with this model. */
     private record LayerKey(TextureAtlasSprite sprite, boolean emissive) {}
 
-    private void applyGeometry(ItemStackRenderState.LayerRenderState layer, Geometry geometry,
-                               RenderType renderType, ItemDisplayContext displayContext) {
+    private void applyGeometry(
+            ItemStackRenderState.LayerRenderState layer,
+            Geometry geometry,
+            RenderType renderType,
+            ItemDisplayContext displayContext) {
         layer.setExtents(geometry::extents);
         layer.setRenderType(renderType);
         properties.applyToLayer(layer, displayContext);
         layer.prepareQuadList().addAll(geometry.quads());
     }
 
+    // Extents are read-only geometry passed directly to the renderer; record equality is unused.
+    @SuppressWarnings("ArrayRecordComponent")
     private record Geometry(List<BakedQuad> quads, Vector3f[] extents, boolean animated) {
         private Geometry(List<BakedQuad> quads) {
-            this(quads, BlockModelWrapper.computeExtents(quads),
+            this(
+                    quads,
+                    BlockModelWrapper.computeExtents(quads),
                     quads.stream().anyMatch(quad -> quad.sprite().isAnimated()));
         }
     }
 
-    /** Item-definition form: {@code {"type": "somebuckets:fluid_bucket", "model": <vessel model>}}. */
+    /**
+     * Item-definition form: {@code {"type": "somebuckets:fluid_bucket", "model": <vessel model>}}.
+     */
     public record Unbaked(ResourceLocation model) implements ItemModel.Unbaked {
-        public static final MapCodec<Unbaked> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                ResourceLocation.CODEC.fieldOf("model").forGetter(Unbaked::model)
-        ).apply(instance, Unbaked::new));
+        public static final MapCodec<Unbaked> MAP_CODEC =
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(
+                                        ResourceLocation.CODEC
+                                                .fieldOf("model")
+                                                .forGetter(Unbaked::model))
+                                .apply(instance, Unbaked::new));
 
         @Override
         public MapCodec<Unbaked> type() {
@@ -139,11 +164,15 @@ public final class FluidBucketModel implements ItemModel {
             ModelBaker baker = context.blockModelBaker();
             ResolvedModel resolved = baker.getModel(model);
             TextureSlots textures = resolved.getTopTextureSlots();
-            List<BakedQuad> quads = resolved.bakeTopGeometry(textures, baker, BlockModelRotation.X0_Y0).getAll();
+            List<BakedQuad> quads =
+                    resolved.bakeTopGeometry(textures, baker, BlockModelRotation.X0_Y0).getAll();
             ResolvedModel mask = baker.getModel(MASK_MODEL);
-            List<BakedQuad> maskQuads = mask.bakeTopGeometry(mask.getTopTextureSlots(), baker,
-                    BlockModelRotation.X0_Y0).getAll();
-            return new FluidBucketModel(quads, ModelRenderProperties.fromResolvedModel(baker, resolved, textures),
+            List<BakedQuad> maskQuads =
+                    mask.bakeTopGeometry(mask.getTopTextureSlots(), baker, BlockModelRotation.X0_Y0)
+                            .getAll();
+            return new FluidBucketModel(
+                    quads,
+                    ModelRenderProperties.fromResolvedModel(baker, resolved, textures),
                     List.copyOf(maskQuads));
         }
     }

@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.interaction.Cauldrons;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -42,9 +43,11 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+
 import javax.annotation.Nullable;
 
 /** NeoForge fluid primitives behind the shared bucket interaction flow. */
@@ -64,10 +67,13 @@ public final class NeoForgeBucketOperations implements BucketOperations {
         IFluidHandlerItem source = heldHandler(from);
         IFluidHandlerItem target = heldHandler(to);
         if (source == null || target == null) return null;
-        FluidStack moved = unlimited ? pumpUnlimited(source, target)
-                : FluidUtil.tryFluidTransfer(target, source, Integer.MAX_VALUE, true);
+        FluidStack moved =
+                unlimited
+                        ? pumpUnlimited(source, target)
+                        : FluidUtil.tryFluidTransfer(target, source, Integer.MAX_VALUE, true);
         if (moved.isEmpty()) return null;
-        return new HeldMove(NeoForgeFluidStacks.stored(moved), source.getContainer(), target.getContainer());
+        return new HeldMove(
+                NeoForgeFluidStacks.stored(moved), source.getContainer(), target.getContainer());
     }
 
     @Override
@@ -103,7 +109,10 @@ public final class NeoForgeBucketOperations implements BucketOperations {
 
     @Override
     public boolean allowsItemPickup(ItemEntity entity, Player player) {
-        return !NeoForge.EVENT_BUS.post(new ItemEntityPickupEvent.Pre(player, entity)).canPickup().isFalse();
+        return !NeoForge.EVENT_BUS
+                .post(new ItemEntityPickupEvent.Pre(player, entity))
+                .canPickup()
+                .isFalse();
     }
 
     @Override
@@ -118,22 +127,28 @@ public final class NeoForgeBucketOperations implements BucketOperations {
 
     @Override
     public boolean permitsBlockBreak(ServerLevel level, ServerPlayer player, BlockPos pos) {
-        return !NeoForge.EVENT_BUS.post(
-                new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player)).isCanceled();
+        return !NeoForge.EVENT_BUS
+                .post(new BlockEvent.BreakEvent(level, pos, level.getBlockState(pos), player))
+                .isCanceled();
     }
 
     /**
-     * Records a real player's placement with NeoForge's block-snapshot capture and posts
-     * {@code EntityPlaceEvent} for it, as {@code CommonHooks.onPlaceItemIntoWorld} does around
-     * {@code useOn}: a refusal restores the recorded blocks, and an accepted placement then runs the
-     * block placement and neighbor updates that capture deferred. Capture the loader armed around an
+     * Records a real player's placement with NeoForge's block-snapshot capture and posts {@code
+     * EntityPlaceEvent} for it, as {@code CommonHooks.onPlaceItemIntoWorld} does around {@code
+     * useOn}: a refusal restores the recorded blocks, and an accepted placement then runs the block
+     * placement and neighbor updates that capture deferred. Capture the loader armed around an
      * enclosing {@code useOn} is suspended with its snapshots set aside, so that hook sees none of
      * this placement.
      */
     @Override
-    public boolean placeChecked(Level level, ProtectionContext context, BlockPos pos, Direction face,
-                                BooleanSupplier place) {
-        if (level.isClientSide || !(context.player() instanceof ServerPlayer player)) return place.getAsBoolean();
+    public boolean placeChecked(
+            Level level,
+            ProtectionContext context,
+            BlockPos pos,
+            Direction face,
+            BooleanSupplier place) {
+        if (level.isClientSide || !(context.player() instanceof ServerPlayer player))
+            return place.getAsBoolean();
         return withOuterCaptureSuspended(level, () -> placeRecorded(level, player, face, place));
     }
 
@@ -167,7 +182,8 @@ public final class NeoForgeBucketOperations implements BucketOperations {
     }
 
     /* Records one placement, posts the place event for it, and restores or completes it. */
-    private static boolean placeRecorded(Level level, ServerPlayer player, Direction face, BooleanSupplier place) {
+    private static boolean placeRecorded(
+            Level level, ServerPlayer player, Direction face, BooleanSupplier place) {
         boolean placed;
         level.captureBlockSnapshots = true;
         try {
@@ -178,9 +194,13 @@ public final class NeoForgeBucketOperations implements BucketOperations {
         List<BlockSnapshot> snapshots = firstPerPosition(level.capturedBlockSnapshots);
         level.capturedBlockSnapshots.clear();
 
-        boolean refused = !placed || (snapshots.size() > 1
-                ? EventHooks.onMultiBlockPlace(player, snapshots, face)
-                : snapshots.size() == 1 && EventHooks.onBlockPlace(player, snapshots.getFirst(), face));
+        boolean refused =
+                !placed
+                        || (snapshots.size() > 1
+                                ? EventHooks.onMultiBlockPlace(player, snapshots, face)
+                                : snapshots.size() == 1
+                                        && EventHooks.onBlockPlace(
+                                                player, snapshots.getFirst(), face));
         if (refused) {
             for (BlockSnapshot snapshot : snapshots.reversed()) {
                 level.restoringBlockSnapshots = true;
@@ -193,8 +213,13 @@ public final class NeoForgeBucketOperations implements BucketOperations {
             BlockPos at = snapshot.getPos();
             BlockState placedState = level.getBlockState(at);
             placedState.onPlace(level, at, snapshot.getState(), false);
-            level.markAndNotifyBlock(at, level.getChunkAt(at), snapshot.getState(), placedState,
-                    snapshot.getFlags(), Block.UPDATE_LIMIT);
+            level.markAndNotifyBlock(
+                    at,
+                    level.getChunkAt(at),
+                    snapshot.getState(),
+                    placedState,
+                    snapshot.getFlags(),
+                    Block.UPDATE_LIMIT);
         }
         return true;
     }
@@ -207,10 +232,11 @@ public final class NeoForgeBucketOperations implements BucketOperations {
     }
 
     @Override
-    public InteractionResult beforeWorldBucketUse(Player player, Level level,
-                                                  ItemStack stack, Supplier<BlockHitResult> hit) {
-        // NeoForge exposes no pre-dispatch bucket-use event (Forge's FillBucketEvent has no successor
-        // here); nothing claims the interaction ahead of common processing, as on Fabric.
+    @Nullable
+    public InteractionResult beforeWorldBucketUse(
+            Player player, Level level, ItemStack stack, Supplier<BlockHitResult> hit) {
+        // NeoForge exposes no pre-dispatch bucket-use event (Forge's FillBucketEvent has no
+        // successor here); nothing claims the interaction ahead of common processing, as on Fabric.
         return null;
     }
 
@@ -226,8 +252,10 @@ public final class NeoForgeBucketOperations implements BucketOperations {
 
     @Override
     public Optional<SoundEvent> fillSound(StoredFluid fluid) {
-        return Optional.ofNullable(fluid.fluid().getFluidType().getSound(NeoForgeFluidStacks.of(fluid),
-                SoundActions.BUCKET_FILL));
+        return Optional.ofNullable(
+                fluid.fluid()
+                        .getFluidType()
+                        .getSound(NeoForgeFluidStacks.of(fluid), SoundActions.BUCKET_FILL));
     }
 
     @Override
@@ -237,38 +265,60 @@ public final class NeoForgeBucketOperations implements BucketOperations {
 
     @Override
     public Optional<SoundEvent> emptySound(StoredFluid fluid) {
-        return Optional.ofNullable(fluid.fluid().getFluidType().getSound(NeoForgeFluidStacks.of(fluid),
-                SoundActions.BUCKET_EMPTY));
+        return Optional.ofNullable(
+                fluid.fluid()
+                        .getFluidType()
+                        .getSound(NeoForgeFluidStacks.of(fluid), SoundActions.BUCKET_EMPTY));
     }
 
     @Override
-    public boolean placeArbitraryFluid(Level level, BlockHitResult hit, ItemStack stack,
-                                       ProtectionContext context, StoredFluid stored,
-                                       boolean allowFaceOffset) {
-        IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
-        return NeoForgeFluidPlacement.place(level, hit, stack, handler, context,
-                NeoForgeFluidStacks.of(stored), allowFaceOffset);
+    public boolean placeArbitraryFluid(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
+        IFluidHandlerItem handler =
+                Objects.requireNonNull(
+                        stack.getCapability(Capabilities.FluidHandler.ITEM),
+                        "Own fluid bucket has no registered handler");
+        return NeoForgeFluidPlacement.place(
+                level,
+                hit,
+                stack,
+                handler,
+                context,
+                NeoForgeFluidStacks.of(stored),
+                allowFaceOffset);
     }
 
     @Override
-    public BlockPos resolveArbitraryPlaceTarget(Level level, BlockHitResult hit, ItemStack stack,
-                                                Player player, InteractionHand hand,
-                                                StoredFluid stored, boolean allowFaceOffset) {
-        return NeoForgeFluidPlacement.resolveTarget(level, hit, stack, player, hand,
-                NeoForgeFluidStacks.of(stored), allowFaceOffset);
+    public BlockPos resolveArbitraryPlaceTarget(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            Player player,
+            InteractionHand hand,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
+        return NeoForgeFluidPlacement.resolveTarget(
+                level, hit, stack, player, hand, NeoForgeFluidStacks.of(stored), allowFaceOffset);
     }
 
     /* A sided block fluid handler in common terms. */
     private record HandlerStore(IFluidHandler handler) implements BlockFluidStore {
         @Override
         public List<StoredFluid> offered() {
-            FluidStack first = handler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
+            FluidStack first =
+                    handler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
             return first.isEmpty() ? List.of() : List.of(NeoForgeFluidStacks.stored(first));
         }
 
         @Override
         public StoredFluid drain(StoredFluid request, boolean simulate) {
-            return NeoForgeFluidStacks.stored(handler.drain(NeoForgeFluidStacks.of(request), action(simulate)));
+            return NeoForgeFluidStacks.stored(
+                    handler.drain(NeoForgeFluidStacks.of(request), action(simulate)));
         }
 
         @Override
@@ -277,7 +327,9 @@ public final class NeoForgeBucketOperations implements BucketOperations {
         }
 
         private static IFluidHandler.FluidAction action(boolean simulate) {
-            return simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE;
+            return simulate
+                    ? IFluidHandler.FluidAction.SIMULATE
+                    : IFluidHandler.FluidAction.EXECUTE;
         }
     }
 
@@ -291,7 +343,8 @@ public final class NeoForgeBucketOperations implements BucketOperations {
      * source. The source's own capability stays at one bucket volume per call for machines; a 1 mB
      * probe still routes through its allowlist check.
      */
-    private static FluidStack pumpUnlimited(IFluidHandlerItem source, IFluidHandlerItem destination) {
+    private static FluidStack pumpUnlimited(
+            IFluidHandlerItem source, IFluidHandlerItem destination) {
         FluidStack probe = source.drain(1, IFluidHandler.FluidAction.SIMULATE);
         if (probe.isEmpty()) return FluidStack.EMPTY;
 
@@ -301,10 +354,13 @@ public final class NeoForgeBucketOperations implements BucketOperations {
         }
         if (budget <= 0) return FluidStack.EMPTY;
 
-        int room = destination.fill(probe.copyWithAmount((int) Math.min(budget, Integer.MAX_VALUE)),
-                IFluidHandler.FluidAction.SIMULATE);
+        int room =
+                destination.fill(
+                        probe.copyWithAmount((int) Math.min(budget, Integer.MAX_VALUE)),
+                        IFluidHandler.FluidAction.SIMULATE);
         if (room <= 0) return FluidStack.EMPTY;
-        int filled = destination.fill(probe.copyWithAmount(room), IFluidHandler.FluidAction.EXECUTE);
+        int filled =
+                destination.fill(probe.copyWithAmount(room), IFluidHandler.FluidAction.EXECUTE);
         return filled <= 0 ? FluidStack.EMPTY : probe.copyWithAmount(filled);
     }
 }
