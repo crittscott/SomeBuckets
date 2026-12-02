@@ -17,9 +17,12 @@ public final class MBGameTests {
         MBScenarios.aquatic_capture_uses_native_water_pickup_observability(helper);
     }
 
-    /** See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}. */
+    /**
+     * See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper helper) {
+    public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
+            GameTestHelper helper) {
         MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(helper);
     }
 
@@ -138,13 +141,19 @@ public final class MBGameTests {
     }
 
     /** See {@link MBScenarios#happy_ghast_survives_bucket_persistence_and_release}. */
-    @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.WORLD_TIMEOUT, skyAccess = true)
+    @GameTest(
+            structure = GameTestSupport.TEMPLATE,
+            maxTicks = GameTestSupport.WORLD_TIMEOUT,
+            skyAccess = true)
     public void happy_ghast_survives_bucket_persistence_and_release(GameTestHelper helper) {
         MBScenarios.happy_ghast_survives_bucket_persistence_and_release(helper);
     }
 
     /** See {@link MBScenarios#ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket}. */
-    @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.WORLD_TIMEOUT, skyAccess = true)
+    @GameTest(
+            structure = GameTestSupport.TEMPLATE,
+            maxTicks = GameTestSupport.WORLD_TIMEOUT,
+            skyAccess = true)
     public void ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(GameTestHelper helper) {
         MBScenarios.ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(helper);
     }
@@ -154,6 +163,7 @@ public final class MBGameTests {
     public void entity_load_error_preserves_snapshot_and_destination(GameTestHelper helper) {
         MBScenarios.entity_load_error_preserves_snapshot_and_destination(helper);
     }
+
     /** See {@link MBScenarios#mob_bucket_palette_preserves_visible_colors_and_opacity}. */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void mob_bucket_palette_preserves_visible_colors_and_opacity(GameTestHelper helper) {
@@ -162,7 +172,8 @@ public final class MBGameTests {
 
     /** See {@link MBScenarios#mob_bucket_palette_accepts_neutrals_and_rejects_empty_images}. */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(GameTestHelper helper) {
+    public void mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(
+            GameTestHelper helper) {
         MBScenarios.mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(helper);
     }
 

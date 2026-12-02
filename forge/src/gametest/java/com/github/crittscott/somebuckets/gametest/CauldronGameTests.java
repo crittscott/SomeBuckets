@@ -17,7 +17,8 @@ public final class CauldronGameTests {
     }
 
     /** See {@link CauldronScenarios#partial_big_bucket_takes_from_full_water_cauldron_first}. */
-    public static void partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper helper) {
+    public static void partial_big_bucket_takes_from_full_water_cauldron_first(
+            GameTestHelper helper) {
         CauldronScenarios.partial_big_bucket_takes_from_full_water_cauldron_first(helper);
     }
 
@@ -27,12 +28,16 @@ public final class CauldronGameTests {
     }
 
     /** See {@link CauldronScenarios#big_bucket_use_on_partial_water_cauldron_places_nothing}. */
-    public static void big_bucket_use_on_partial_water_cauldron_places_nothing(GameTestHelper helper) {
+    public static void big_bucket_use_on_partial_water_cauldron_places_nothing(
+            GameTestHelper helper) {
         CauldronScenarios.big_bucket_use_on_partial_water_cauldron_places_nothing(helper);
     }
 
-    /** See {@link CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_places_above}. */
-    public static void sneaking_big_bucket_use_on_partial_water_cauldron_places_above(GameTestHelper helper) {
+    /**
+     * See {@link CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_places_above}.
+     */
+    public static void sneaking_big_bucket_use_on_partial_water_cauldron_places_above(
+            GameTestHelper helper) {
         CauldronScenarios.sneaking_big_bucket_use_on_partial_water_cauldron_places_above(helper);
     }
 
@@ -41,8 +46,11 @@ public final class CauldronGameTests {
         CauldronScenarios.powder_big_bucket_on_water_cauldron_places_nothing(helper);
     }
 
-    /** See {@link CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit}. */
-    public static void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper helper) {
+    /**
+     * See {@link CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit}.
+     */
+    public static void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(
+            GameTestHelper helper) {
         CauldronScenarios.big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(helper);
     }
 
@@ -61,13 +69,19 @@ public final class CauldronGameTests {
         CauldronScenarios.milk_does_not_fill_empty_cauldron(helper);
     }
 
-    /** See {@link CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting}. */
-    public static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(GameTestHelper helper) {
+    /**
+     * See {@link CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting}.
+     */
+    public static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
+            GameTestHelper helper) {
         CauldronScenarios.player_big_bucket_cauldron_round_trip_has_vanilla_accounting(helper);
     }
 
-    /** See {@link CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite}. */
-    public static void player_source_cauldron_round_trip_assigns_and_remains_infinite(GameTestHelper helper) {
+    /**
+     * See {@link CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite}.
+     */
+    public static void player_source_cauldron_round_trip_assigns_and_remains_infinite(
+            GameTestHelper helper) {
         CauldronScenarios.player_source_cauldron_round_trip_assigns_and_remains_infinite(helper);
     }
 }

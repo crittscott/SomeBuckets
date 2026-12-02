@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -31,8 +32,8 @@ import java.util.Objects;
 
 /**
  * NeoForge counterpart of the Forge {@code GameTestSupport}. The vanilla and loader-neutral helpers
- * come from {@link SharedGameTestSupport}; this class adds a NeoForge
- * {@link Capabilities.Fluid#BLOCK}-backed sided tank fixture.
+ * come from {@link SharedGameTestSupport}; this class adds a NeoForge {@link
+ * Capabilities.Fluid#BLOCK}-backed sided tank fixture.
  */
 final class GameTestSupport extends SharedGameTestSupport {
 
@@ -40,48 +41,63 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     /**
      * Attaches the sided-tank fixture's fluid handler to every {@link Blocks#STRUCTURE_BLOCK}
-     * position; the provider returns {@code null} unless a {@link SidedFluidBlockEntity} is installed
-     * there and the queried side matches its exposed face. Wired from {@link SomeBucketsGameTestMod}.
+     * position; the provider returns {@code null} unless a {@link SidedFluidBlockEntity} is
+     * installed there and the queried side matches its exposed face. Wired from {@link
+     * SomeBucketsGameTestMod}.
      */
     static void registerTestCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlock(Capabilities.Fluid.BLOCK,
+        event.registerBlock(
+                Capabilities.Fluid.BLOCK,
                 (level, pos, state, blockEntity, side) ->
-                        blockEntity instanceof SidedFluidBlockEntity sided && side == sided.exposedFace
+                        blockEntity instanceof SidedFluidBlockEntity sided
+                                        && side == sided.exposedFace
                                 ? sided.handler
                                 : null,
                 Blocks.STRUCTURE_BLOCK);
     }
 
-    /** The stack a recipe that consumes {@code stack} leaves in the crafting grid, as NeoForge reports it. */
+    /**
+     * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as NeoForge
+     * reports it.
+     */
     static ItemStack craftingRemainder(ItemStack stack) {
         ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
         return remainder == null ? ItemStack.EMPTY : remainder.create();
     }
 
     /**
-     * Dispatches a player's right-click in air as the server does: NeoForge's
-     * {@link PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then
-     * the held item's own {@code use}.
+     * Dispatches a player's right-click in air as the server does: NeoForge's {@link
+     * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
+     * held item's own {@code use}.
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
-        PlayerInteractEvent.RightClickItem event = new PlayerInteractEvent.RightClickItem(player, hand);
+        PlayerInteractEvent.RightClickItem event =
+                new PlayerInteractEvent.RightClickItem(player, hand);
         NeoForge.EVENT_BUS.post(event);
         return event.isCanceled() ? event.getCancellationResult() : useHeldItem(player, hand);
     }
 
     /**
-     * Dispatches a player's right-click on an entity as the server does: NeoForge's
-     * {@link PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
+     * Dispatches a player's right-click on an entity as the server does: NeoForge's {@link
+     * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn} with no hit offset.
      */
-    static InteractionResult interactWithEntity(Player player, Entity entity, InteractionHand hand) {
-        PlayerInteractEvent.EntityInteract event = new PlayerInteractEvent.EntityInteract(player, hand, entity);
+    static InteractionResult interactWithEntity(
+            Player player, Entity entity, InteractionHand hand) {
+        PlayerInteractEvent.EntityInteract event =
+                new PlayerInteractEvent.EntityInteract(player, hand, entity);
         NeoForge.EVENT_BUS.post(event);
-        return event.isCanceled() ? event.getCancellationResult() : player.interactOn(entity, hand, Vec3.ZERO);
+        return event.isCanceled()
+                ? event.getCancellationResult()
+                : player.interactOn(entity, hand, Vec3.ZERO);
     }
 
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative,
-                                           Direction exposedFace, int capacity, StoredFluid contents) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacity,
+            StoredFluid contents) {
         return fluidTank(helper, relative, exposedFace, capacity, contents, Integer.MAX_VALUE);
     }
 
@@ -89,28 +105,45 @@ final class GameTestSupport extends SharedGameTestSupport {
      * A sided tank whose executed fills and drains move at most {@code executeLimitMb}, while its
      * simulations promise the full amount.
      */
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative, Direction exposedFace,
-                                           int capacity, StoredFluid contents, int executeLimitMb) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacity,
+            StoredFluid contents,
+            int executeLimitMb) {
         helper.setBlock(relative, Blocks.STRUCTURE_BLOCK);
         BlockPos absolute = helper.absolutePos(relative);
-        SidedFluidBlockEntity blockEntity = new SidedFluidBlockEntity(
-                absolute, helper.getBlockState(relative), exposedFace, capacity, contents, executeLimitMb);
+        SidedFluidBlockEntity blockEntity =
+                new SidedFluidBlockEntity(
+                        absolute,
+                        helper.getBlockState(relative),
+                        exposedFace,
+                        capacity,
+                        contents,
+                        executeLimitMb);
         helper.getLevel().setBlockEntity(blockEntity);
-        check(helper.getLevel().getBlockEntity(absolute) == blockEntity,
+        check(
+                helper.getLevel().getBlockEntity(absolute) == blockEntity,
                 "Test fluid block entity was not installed");
         return blockEntity;
     }
 
     static ResourceHandler<FluidResource> fluidHandler(ItemStack stack) {
-        ResourceHandler<FluidResource> handler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
+        ResourceHandler<FluidResource> handler =
+                ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
         if (handler == null) throw new IllegalStateException("Bucket exposed no fluid capability");
         return handler;
     }
 
     static int fill(ItemStack stack, StoredFluid offered, boolean execute) {
         try (Transaction transaction = Transaction.open(null)) {
-            int moved = fluidHandler(stack).insert(FluidResource.of(NeoForgeFluidStacks.of(offered)),
-                    offered.amount(), transaction);
+            int moved =
+                    fluidHandler(stack)
+                            .insert(
+                                    FluidResource.of(NeoForgeFluidStacks.of(offered)),
+                                    offered.amount(),
+                                    transaction);
             if (execute) transaction.commit();
             return moved;
         }
@@ -135,8 +168,13 @@ final class GameTestSupport extends SharedGameTestSupport {
         final Direction exposedFace;
         final Tank handler;
 
-        private SidedFluidBlockEntity(BlockPos pos, BlockState state, Direction exposedFace,
-                                      int capacity, StoredFluid contents, int executeLimitMb) {
+        private SidedFluidBlockEntity(
+                BlockPos pos,
+                BlockState state,
+                Direction exposedFace,
+                int capacity,
+                StoredFluid contents,
+                int executeLimitMb) {
             super(BlockEntityType.STRUCTURE_BLOCK, pos, state);
             this.exposedFace = exposedFace;
             this.handler = new Tank(capacity, contents, executeLimitMb);
@@ -148,7 +186,8 @@ final class GameTestSupport extends SharedGameTestSupport {
     }
 
     /* The first operation promises full throughput; subsequent calls model a short transfer. */
-    private static final class Tank extends SnapshotJournal<StoredFluid> implements ResourceHandler<FluidResource> {
+    private static final class Tank extends SnapshotJournal<StoredFluid>
+            implements ResourceHandler<FluidResource> {
         private final int capacity;
         private final int limit;
         private StoredFluid contents;
@@ -190,10 +229,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
 
         @Override
-        public int insert(int index, FluidResource resource, int amount, TransactionContext transaction) {
+        public int insert(
+                int index, FluidResource resource, int amount, TransactionContext transaction) {
             Objects.checkIndex(index, size());
             StoredFluid offered = NeoForgeFluidStacks.stored(resource.toStack(amount));
-            if (offered.isEmpty() || !contents.isEmpty() && !contents.isSameVariant(offered)) return 0;
+            if (offered.isEmpty() || (!contents.isEmpty() && !contents.isSameVariant(offered)))
+                return 0;
             int moved = Math.min(limited(amount), capacity - contents.amount());
             if (moved > 0) {
                 updateSnapshots(transaction);
@@ -203,7 +244,8 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
 
         @Override
-        public int extract(int index, FluidResource resource, int amount, TransactionContext transaction) {
+        public int extract(
+                int index, FluidResource resource, int amount, TransactionContext transaction) {
             Objects.checkIndex(index, size());
             if (contents.isEmpty() || !getResource(index).equals(resource)) return 0;
             int moved = Math.min(limited(amount), contents.amount());

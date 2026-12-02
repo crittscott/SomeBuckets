@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.fluid;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.ForgeBBItem;
 import com.github.crittscott.somebuckets.item.ForgeSBItem;
+
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -18,9 +19,9 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 /**
- * Capability provider handing Forge a bucket's {@link IFluidHandlerItem}. The wrapped
- * {@link LazyOptional} defers construction: {@code handlerFactory} is not invoked until the
- * capability is first requested.
+ * Capability provider handing Forge a bucket's {@link IFluidHandlerItem}. The wrapped {@link
+ * LazyOptional} defers construction: {@code handlerFactory} is not invoked until the capability is
+ * first requested.
  */
 public final class ForgeFluidProvider implements ICapabilityProvider {
     private static final Identifier ID = SomeBuckets.id("fluid_handler");
@@ -40,7 +41,8 @@ public final class ForgeFluidProvider implements ICapabilityProvider {
     /** Attaches one stack-bound handler to each fluid-capable Some Buckets item stack. */
     private static void attach(AttachCapabilitiesEvent.ItemStacks event) {
         ItemStack stack = event.getObject();
-        if (!(stack.getItem() instanceof ForgeBBItem) && !(stack.getItem() instanceof ForgeSBItem)) {
+        if (!(stack.getItem() instanceof ForgeBBItem)
+                && !(stack.getItem() instanceof ForgeSBItem)) {
             return;
         }
         NonNullSupplier<IFluidHandlerItem> factory = () -> new ForgeBucketFluidHandler(stack);
@@ -54,8 +56,11 @@ public final class ForgeFluidProvider implements ICapabilityProvider {
         opt.invalidate();
     }
 
-    /** @return the fluid handler capability cast to {@code T}, or empty for any other capability */
-    @Nonnull @Override
+    /**
+     * @return the fluid handler capability cast to {@code T}, or empty for any other capability
+     */
+    @Nonnull
+    @Override
     public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> cap, @Nullable Direction side) {
         if (cap == ForgeCapabilities.FLUID_HANDLER_ITEM) return opt.cast();
         return LazyOptional.empty();

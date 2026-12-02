@@ -35,9 +35,12 @@ public final class CauldronGameTests {
         CauldronScenarios.big_bucket_use_on_partial_water_cauldron_places_nothing(helper);
     }
 
-    /** See {@link CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_places_above}. */
+    /**
+     * See {@link CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_places_above}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void sneaking_big_bucket_use_on_partial_water_cauldron_places_above(GameTestHelper helper) {
+    public void sneaking_big_bucket_use_on_partial_water_cauldron_places_above(
+            GameTestHelper helper) {
         CauldronScenarios.sneaking_big_bucket_use_on_partial_water_cauldron_places_above(helper);
     }
 
@@ -47,7 +50,9 @@ public final class CauldronGameTests {
         CauldronScenarios.powder_big_bucket_on_water_cauldron_places_nothing(helper);
     }
 
-    /** See {@link CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit}. */
+    /**
+     * See {@link CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper helper) {
         CauldronScenarios.big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(helper);
@@ -71,15 +76,21 @@ public final class CauldronGameTests {
         CauldronScenarios.milk_does_not_fill_empty_cauldron(helper);
     }
 
-    /** See {@link CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting}. */
+    /**
+     * See {@link CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(GameTestHelper helper) {
+    public void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
+            GameTestHelper helper) {
         CauldronScenarios.player_big_bucket_cauldron_round_trip_has_vanilla_accounting(helper);
     }
 
-    /** See {@link CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite}. */
+    /**
+     * See {@link CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_source_cauldron_round_trip_assigns_and_remains_infinite(GameTestHelper helper) {
+    public void player_source_cauldron_round_trip_assigns_and_remains_infinite(
+            GameTestHelper helper) {
         CauldronScenarios.player_source_cauldron_round_trip_assigns_and_remains_infinite(helper);
     }
 }

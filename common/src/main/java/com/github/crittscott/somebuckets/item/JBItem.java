@@ -6,6 +6,7 @@ import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.register.ModDataComponentTypes.JunkContents;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -37,6 +38,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
+
 import javax.annotation.Nullable;
 
 /**
@@ -78,7 +80,9 @@ public class JBItem extends SomeBucketItem {
     }
 
     /** Returns the maximum number of stored stack entries. */
-    public int getCapacity() { return capacity; }
+    public int getCapacity() {
+        return capacity;
+    }
 
     /** Keeps these buckets out of bundles, shulker boxes, and each other. */
     @Override
@@ -89,24 +93,23 @@ public class JBItem extends SomeBucketItem {
     /**
      * The single gate on what these buckets accept.
      *
-     * <p>Content is not inspected: a container item is refused whether it is empty or full. Junk and
-     * Trash Buckets opt out of container nesting (see {@link #canFitInsideContainerItems()}) so
+     * <p>Content is not inspected: a container item is refused whether it is empty or full. Junk
+     * and Trash Buckets opt out of container nesting (see {@link #canFitInsideContainerItems()}) so
      * storage never recurses, and portable containers from other mods stay out even when they leave
      * the vanilla flag set.
      *
      * @param stack candidate stack
-     * @return {@code false} when the stack is empty, opts out of container nesting via
-     *         {@link Item#canFitInsideContainerItems()} (as shulker boxes do), carries a
-     *         vanilla inventory component, or exposes a loader item-inventory handler; {@code true}
-     *         otherwise
+     * @return {@code false} when the stack is empty, opts out of container nesting via {@link
+     *     Item#canFitInsideContainerItems()} (as shulker boxes do), carries a vanilla inventory
+     *     component, or exposes a loader item-inventory handler; {@code true} otherwise
      */
     public static boolean canStore(ItemStack stack) {
         return canStoreByVanillaRules(stack) && !BucketOperations.get().carriesItemContainer(stack);
     }
 
     /**
-     * {@link #canStore} without the loader item-inventory lookup: only emptiness, the vanilla nesting
-     * opt-out, and vanilla inventory components are checked.
+     * {@link #canStore} without the loader item-inventory lookup: only emptiness, the vanilla
+     * nesting opt-out, and vanilla inventory components are checked.
      *
      * @param stack candidate stack
      * @return {@code false} when {@link #canStore} would refuse the stack for a vanilla reason
@@ -119,9 +122,9 @@ public class JBItem extends SomeBucketItem {
     }
 
     /**
-     * Whether {@code stack} may be held as one stored entry under vanilla rules:
-     * {@link #canStoreByVanillaRules} and within its own stack limit. Decode-time admission relies on
-     * this alone, since the loader item-inventory lookup is not consulted while a stack is decoded.
+     * Whether {@code stack} may be held as one stored entry under vanilla rules: {@link
+     * #canStoreByVanillaRules} and within its own stack limit. Decode-time admission relies on this
+     * alone, since the loader item-inventory lookup is not consulted while a stack is decoded.
      *
      * @param stack candidate entry
      * @return {@code true} when the entry is storable and not oversized
@@ -147,13 +150,24 @@ public class JBItem extends SomeBucketItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
-        tooltip.accept(Component.translatable(
-                "tooltip.somebuckets.storage_bucket.stacks", BucketState.getStoredItemCount(stack), capacity));
+    // The 26.1.1 tooltip callback supplies the target TooltipDisplay and consumer contract.
+    @SuppressWarnings("deprecation")
+    public void appendHoverText(
+            ItemStack stack,
+            Item.TooltipContext context,
+            TooltipDisplay display,
+            Consumer<Component> tooltip,
+            TooltipFlag flag) {
+        tooltip.accept(
+                Component.translatable(
+                        "tooltip.somebuckets.storage_bucket.stacks",
+                        BucketState.getStoredItemCount(stack),
+                        capacity));
         int setAside = BucketState.getSetAsideCount(stack);
         if (setAside > 0) {
-            tooltip.accept(Component.translatable("tooltip.somebuckets.storage_bucket.set_aside", setAside));
+            tooltip.accept(
+                    Component.translatable(
+                            "tooltip.somebuckets.storage_bucket.set_aside", setAside));
         }
     }
 
@@ -163,15 +177,22 @@ public class JBItem extends SomeBucketItem {
      * Plays this bucket's intake feedback at the acting player's position.
      *
      * <p>Called unconditionally on both sides so the acting player hears their own client-predicted
-     * result, matching the pattern fluid pickup and placement use; the server broadcasts to everyone
-     * else.
+     * result, matching the pattern fluid pickup and placement use; the server broadcasts to
+     * everyone else.
      *
      * @param level level to play the sound in
      * @param player acting player and sound origin
      */
     protected void playIntakeSound(Level level, Player player) {
-        level.playSound(player, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.8F, 1.0F);
+        level.playSound(
+                player,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.BUNDLE_INSERT,
+                SoundSource.PLAYERS,
+                0.8F,
+                1.0F);
     }
 
     /**
@@ -183,16 +204,23 @@ public class JBItem extends SomeBucketItem {
      * @param pos world position the sound originates from
      */
     protected void playEjectSound(Level level, Player player, Vec3 pos) {
-        level.playSound(player, pos.x, pos.y, pos.z,
-                SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.PLAYERS, 0.8F, 1.0F);
+        level.playSound(
+                player,
+                pos.x,
+                pos.y,
+                pos.z,
+                SoundEvents.BUNDLE_REMOVE_ONE,
+                SoundSource.PLAYERS,
+                0.8F,
+                1.0F);
     }
 
     // ----- World interactions -----
 
     /**
-     * Collects nearby eligible item entities into the bucket, or throws the oldest stored stack from
-     * the player when sneaking. Runs on both sides so the acting player hears predicted feedback; the
-     * server performs the authorized mutation.
+     * Collects nearby eligible item entities into the bucket, or throws the oldest stored stack
+     * from the player when sneaking. Runs on both sides so the acting player hears predicted
+     * feedback; the server performs the authorized mutation.
      */
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
@@ -200,20 +228,27 @@ public class JBItem extends SomeBucketItem {
 
         if (player.isShiftKeyDown()) return trySneakEject(level, player, bucket);
 
-        List<ItemEntity> items = findIntakeCandidates(level, player.getBoundingBox().inflate(pickupRadius));
+        List<ItemEntity> items =
+                findIntakeCandidates(level, player.getBoundingBox().inflate(pickupRadius));
         if (items.isEmpty()) return InteractionResult.PASS;
 
         if (level.isClientSide()) {
             List<ItemStack> stored = BucketState.getStoredItems(bucket);
-            boolean canAbsorb = items.stream().anyMatch(entity -> canIntakeCandidate(stored, entity.getItem()));
+            boolean canAbsorb =
+                    items.stream().anyMatch(entity -> canIntakeCandidate(stored, entity.getItem()));
             if (!canAbsorb) return InteractionResult.PASS;
             playIntakeSound(level, player);
             return InteractionResult.SUCCESS;
         }
 
         ProtectionContext context = ProtectionContext.player(player, hand);
-        boolean absorbedAny = HeldTransfers.fillFromHand(level, player, hand, bucket,
-                working -> absorbItemEntities(level, working, items, context));
+        boolean absorbedAny =
+                HeldTransfers.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        bucket,
+                        working -> absorbItemEntities(level, working, items, context));
 
         if (absorbedAny) {
             playIntakeSound(level, player);
@@ -224,7 +259,8 @@ public class JBItem extends SomeBucketItem {
 
     /**
      * Throws the oldest stored stack the way vanilla's drop-item key throws a held item, so a
-     * sneaking player can eject without a block to target. A cancelled toss leaves the stack stored.
+     * sneaking player can eject without a block to target. A cancelled toss leaves the stack
+     * stored.
      *
      * @param level acting level
      * @param player acting player
@@ -252,8 +288,8 @@ public class JBItem extends SomeBucketItem {
 
     /**
      * On a sneak-use against a block, ejects the oldest stored stack into the space adjacent to the
-     * clicked face. A non-sneaking use passes so the block's own interaction still runs. Client-side
-     * play is prediction; the server authorizes the release and adds the dropped item.
+     * clicked face. A non-sneaking use passes so the block's own interaction still runs.
+     * Client-side play is prediction; the server authorizes the release and adds the dropped item.
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -278,7 +314,8 @@ public class JBItem extends SomeBucketItem {
         }
 
         ProtectionContext protectionContext = ProtectionContext.player(player, context.getHand());
-        if (!Protections.mayModify(level, protectionContext, dropPos, context.getClickedFace(), bucket)) {
+        if (!Protections.mayModify(
+                level, protectionContext, dropPos, context.getClickedFace(), bucket)) {
             return InteractionResult.PASS;
         }
 
@@ -295,12 +332,12 @@ public class JBItem extends SomeBucketItem {
     /**
      * Feeds a target animal from stored food. The client swaps a one-count probe of the stored food
      * into the hand so vanilla interaction predicts the feedback without touching bucket contents;
-     * the server runs the authorized feeding and consumes one stored item when the interaction takes
-     * it.
+     * the server runs the authorized feeding and consumes one stored item when the interaction
+     * takes it.
      */
     @Override
-    public InteractionResult interactLivingEntity(ItemStack bucket, Player player, LivingEntity target,
-                                                  InteractionHand hand) {
+    public InteractionResult interactLivingEntity(
+            ItemStack bucket, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof Animal animal)) return InteractionResult.PASS;
         if (!canFeed(bucket, animal)) return InteractionResult.PASS;
 
@@ -327,7 +364,8 @@ public class JBItem extends SomeBucketItem {
      * Reports whether an item entity is a legal, currently collectible storage-bucket input.
      *
      * @param entity item entity to test
-     * @return {@code true} when the entity is alive, past its pickup delay, and holds a storable stack
+     * @return {@code true} when the entity is alive, past its pickup delay, and holds a storable
+     *     stack
      */
     public static boolean isIntakeCandidate(ItemEntity entity) {
         return entity.isAlive() && !entity.hasPickUpDelay() && canStore(entity.getItem());
@@ -343,8 +381,12 @@ public class JBItem extends SomeBucketItem {
      */
     public List<ItemEntity> findIntakeCandidates(Level level, AABB box) {
         List<ItemEntity> result = new ArrayList<>();
-        level.getEntities(EntityTypeTest.forClass(ItemEntity.class), box, JBItem::isIntakeCandidate,
-                result, entityLimit);
+        level.getEntities(
+                EntityTypeTest.forClass(ItemEntity.class),
+                box,
+                JBItem::isIntakeCandidate,
+                result,
+                entityLimit);
         return result;
     }
 
@@ -374,7 +416,8 @@ public class JBItem extends SomeBucketItem {
      * @param original copy of the entity's stack before intake
      * @param count number of items collected
      */
-    static void completePlayerCollect(ItemEntity entity, @Nullable Player player, ItemStack original, int count) {
+    static void completePlayerCollect(
+            ItemEntity entity, @Nullable Player player, ItemStack original, int count) {
         if (player == null) return;
         BucketOperations.get().afterItemPickup(player, entity, original, count);
         player.take(entity, count);
@@ -389,13 +432,13 @@ public class JBItem extends SomeBucketItem {
      *
      * @param level acting level
      * @param bucket the bucket stack, mutated in place when anything is absorbed
-     * @param entities intake candidates from {@link #findIntakeCandidates}, which applies eligibility
-     *                 and the entity limit
+     * @param entities intake candidates from {@link #findIntakeCandidates}, which applies
+     *     eligibility and the entity limit
      * @param context authorization identity applied per entity
      * @return {@code true} iff at least one item count moved into the bucket
      */
-    public boolean absorbItemEntities(Level level, ItemStack bucket, List<ItemEntity> entities,
-                                      ProtectionContext context) {
+    public boolean absorbItemEntities(
+            Level level, ItemStack bucket, List<ItemEntity> entities, ProtectionContext context) {
         List<ItemStack> stored = BucketState.getStoredItems(bucket);
         long layoutSeed = BucketState.getJunkLayoutSeed(bucket);
         boolean absorbedAny = false;
@@ -404,10 +447,11 @@ public class JBItem extends SomeBucketItem {
             if (!hasRoom) break;
             ItemStack incoming = entity.getItem().copy();
             int before = incoming.getCount();
-            if (absorbItemEntity(level, bucket, stored, entity, context)) {
+            if (absorbItemEntity(level, stored, entity, context)) {
                 int remaining = entity.isAlive() ? entity.getItem().getCount() : 0;
-                layoutSeed = BucketState.nextJunkLayoutSeed(
-                        layoutSeed, incoming, before - remaining, stored.size());
+                layoutSeed =
+                        BucketState.nextJunkLayoutSeed(
+                                layoutSeed, incoming, before - remaining, stored.size());
                 absorbedAny = true;
                 hasRoom = canIntakeAnything(stored);
             }
@@ -423,15 +467,13 @@ public class JBItem extends SomeBucketItem {
      * Applies one authorized item-entity intake to the detached {@code stored} list.
      *
      * @param level acting level
-     * @param bucket the bucket stack driving the action
      * @param stored detached working list of stored stacks, updated on success
      * @param entity item entity to draw from, shrunk or discarded on success
      * @param context authorization identity
      * @return {@code true} iff at least one item count moved; on failure neither input changes
      */
-    private boolean absorbItemEntity(Level level, ItemStack bucket, List<ItemStack> stored,
-                                     ItemEntity entity,
-                                     ProtectionContext context) {
+    private boolean absorbItemEntity(
+            Level level, List<ItemStack> stored, ItemEntity entity, ProtectionContext context) {
         if (!canIntakeCandidate(stored, entity.getItem())) return false;
         if (!Protections.mayInteractWithEntity(level, entity.blockPosition())
                 || !playerMayCollect(entity, context.player())) {
@@ -460,8 +502,8 @@ public class JBItem extends SomeBucketItem {
     }
 
     /**
-     * Reports whether the bucket holds food the animal eats. Whether the animal takes it now is left
-     * to the animal's own interaction.
+     * Reports whether the bucket holds food the animal eats. Whether the animal takes it now is
+     * left to the animal's own interaction.
      *
      * @param bucket the bucket stack
      * @param animal candidate animal
@@ -481,7 +523,8 @@ public class JBItem extends SomeBucketItem {
      * @return {@code true} when a held storage bucket stores a matching stack
      */
     public static boolean holdsStoredMatch(LivingEntity holder, Predicate<ItemStack> wanted) {
-        return storesMatch(holder.getMainHandItem(), wanted) || storesMatch(holder.getOffhandItem(), wanted);
+        return storesMatch(holder.getMainHandItem(), wanted)
+                || storesMatch(holder.getOffhandItem(), wanted);
     }
 
     private static boolean storesMatch(ItemStack bucket, Predicate<ItemStack> wanted) {
@@ -514,9 +557,9 @@ public class JBItem extends SomeBucketItem {
     /**
      * Attempts one authorized feeding action with matching stored food.
      *
-     * <p>The feeder, a real player or a dispenser's automation player, presents one stored food item
-     * to the animal's own interaction, so vanilla or modded behavior decides the outcome and item
-     * consumption.
+     * <p>The feeder, a real player or a dispenser's automation player, presents one stored food
+     * item to the animal's own interaction, so vanilla or modded behavior decides the outcome and
+     * item consumption.
      *
      * @param bucket the bucket stack
      * @param animal animal to feed
@@ -524,10 +567,14 @@ public class JBItem extends SomeBucketItem {
      * @param hand hand used to present the probe food
      * @param context authorization identity
      * @return {@code true} iff the animal interaction consumed the action, not merely because a
-     *         food candidate existed
+     *     food candidate existed
      */
-    public boolean feedAnimal(ItemStack bucket, Animal animal, Player feeder, InteractionHand hand,
-                              ProtectionContext context) {
+    public boolean feedAnimal(
+            ItemStack bucket,
+            Animal animal,
+            Player feeder,
+            InteractionHand hand,
+            ProtectionContext context) {
         FoodProbe food = buildFoodProbe(bucket, animal);
         if (food == null) return false;
         if (context.isAutomation() && !automationMayFeed(animal)) return false;
@@ -535,8 +582,8 @@ public class JBItem extends SomeBucketItem {
             return false;
         }
 
-        HeldTransfers.HeldInteraction interaction = HeldTransfers.interactHolding(
-                feeder, hand, food.stack(), animal);
+        HeldTransfers.HeldInteraction interaction =
+                HeldTransfers.interactHolding(feeder, hand, food.stack(), animal);
         if (!interaction.result().consumesAction()) return false;
 
         if (interaction.remaining().isEmpty()) {
@@ -580,10 +627,10 @@ public class JBItem extends SomeBucketItem {
     // ----- Inventory stack-on overrides -----
 
     /**
-     * On a secondary click with the bucket on the cursor, moves as much as possible from
-     * {@code other} into storage. Items leave the slot through {@link Slot#safeTake}, as with a
-     * bundle, so the slot's pickup rules and take handling (crafting, trading, smelting rewards)
-     * apply; a slot that refuses the partial or complete take leaves both stacks unchanged.
+     * On a secondary click with the bucket on the cursor, moves as much as possible from {@code
+     * other} into storage. Items leave the slot through {@link Slot#safeTake}, as with a bundle, so
+     * the slot's pickup rules and take handling (crafting, trading, smelting rewards) apply; a slot
+     * that refuses the partial or complete take leaves both stacks unchanged.
      *
      * @param mine the bucket stack on the cursor
      * @param other the clicked slot
@@ -592,7 +639,8 @@ public class JBItem extends SomeBucketItem {
      * @return {@code true} iff at least one item moved
      */
     @Override
-    public boolean overrideStackedOnOther(ItemStack mine, Slot other, ClickAction action, Player player) {
+    public boolean overrideStackedOnOther(
+            ItemStack mine, Slot other, ClickAction action, Player player) {
         if (action != ClickAction.SECONDARY) return false;
         if (mine.getCount() > 1) return false;
         if (!other.hasItem()) return false;
@@ -609,9 +657,9 @@ public class JBItem extends SomeBucketItem {
     }
 
     /**
-     * On a secondary click with the bucket in a slot, inserts from a nonempty cursor or extracts the
-     * oldest stored entry to an empty cursor. A slot that does not allow modification, such as a
-     * result slot, is left alone.
+     * On a secondary click with the bucket in a slot, inserts from a nonempty cursor or extracts
+     * the oldest stored entry to an empty cursor. A slot that does not allow modification, such as
+     * a result slot, is left alone.
      *
      * @param mine the bucket stack in the slot
      * @param other the cursor stack
@@ -622,8 +670,13 @@ public class JBItem extends SomeBucketItem {
      * @return {@code true} iff an insertion moved items or an extraction was accepted
      */
     @Override
-    public boolean overrideOtherStackedOnMe(ItemStack mine, ItemStack other, Slot slot, ClickAction action,
-                                            Player player, SlotAccess access) {
+    public boolean overrideOtherStackedOnMe(
+            ItemStack mine,
+            ItemStack other,
+            Slot slot,
+            ClickAction action,
+            Player player,
+            SlotAccess access) {
         if (action != ClickAction.SECONDARY) return false;
         if (mine.getCount() > 1) return false;
         if (!slot.allowModification(player)) return false;
@@ -651,9 +704,9 @@ public class JBItem extends SomeBucketItem {
 
     // ----- storage helpers -----
     /**
-     * This bucket's intake rule: applies {@code incoming} to the detached {@code stored} list without
-     * changing {@code incoming}. The Junk Bucket merges into compatible entries, then allocates new
-     * entries while capacity remains. Called only with a storable, non-empty stack.
+     * This bucket's intake rule: applies {@code incoming} to the detached {@code stored} list
+     * without changing {@code incoming}. The Junk Bucket merges into compatible entries, then
+     * allocates new entries while capacity remains. Called only with a storable, non-empty stack.
      *
      * @param stored detached working list of stored stacks, updated in place
      * @param incoming offered stack; left unchanged
