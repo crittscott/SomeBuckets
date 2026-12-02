@@ -104,9 +104,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">FluidBucketItem</span>
 <span class="extends-implements">extends <a href="SomeBucketItem.html" title="class in com.github.crittscott.somebuckets.item">SomeBucketItem</a></span></div>
 <div class="block">Base of the mod's single-fluid-container buckets (Big, Huge, and Source Bucket): the fluid
- container rules every loader's fluid storage and the shared fluid logic apply, content naming, the
- crafting remainder contract, lava fuel, cow milking, milk drinking, and the gesture helpers both
- item classes share.
+ container rules every loader's fluid storage and the shared fluid logic apply, content naming,
+ the crafting remainder contract, lava fuel, cow milking, milk drinking, and the gesture helpers
+ both item classes share.
 
  <p>The container rules are pure: <a href="#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)"><code>acceptable(net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.util.StoredFluid)</code></a> and <a href="#extractable(net.minecraft.world.item.ItemStack,int)"><code>extractable(net.minecraft.world.item.ItemStack, int)</code></a> preview a transfer
  in <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util"><code>StoredFluid</code></a> terms without changing the stack, and <a href="#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)"><code>insert(net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.util.StoredFluid, int)</code></a> and <a href="#extract(net.minecraft.world.item.ItemStack,int)"><code>extract(net.minecraft.world.item.ItemStack, int)</code></a>
@@ -291,10 +291,10 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.phys.HitResult&nbsp;hit,
  boolean&nbsp;includeCauldrons)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Reports whether a hit targets a block the item leaves to block-side handling: an exposed loader
- fluid store, served from <code>useOn</code>, or, when <code>includeCauldrons</code>, a vanilla cauldron,
- served by the Source Bucket's own <code>useOn</code> or by the cauldron interaction map for Big and
- Huge Buckets.</div>
+<div class="block">Reports whether a hit targets a block the item leaves to block-side handling: an exposed
+ loader fluid store, served from <code>useOn</code>, or, when <code>includeCauldrons</code>, a vanilla
+ cauldron, served by the Source Bucket's own <code>useOn</code> or by the cauldron interaction map
+ for Big and Huge Buckets.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isLavaFuel(net.minecraft.world.item.ItemStack)" class="member-name-link">isLavaFuel</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
@@ -322,8 +322,7 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Starts drinking held milk through vanilla's use, which starts the stack's
- <code>DataComponents.CONSUMABLE</code>, or passes when the stack holds no milk the player can drink.</div>
+<div class="block">Starts drinking held milk through vanilla's use, which starts the stack's <code>DataComponents.CONSUMABLE</code>, or passes when the stack holds no milk the player can drink.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryCrossHandTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)" class="member-name-link">tryCrossHandTransfer</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -332,8 +331,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.HitResult&nbsp;airHit)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryShiftClear(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)" class="member-name-link">tryShiftClear</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -614,8 +614,7 @@ loadScripts(document, 'script');</script>
 <h3>addMilk</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addMilk</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;mb)</span></div>
-<div class="block">Adds <code>mb</code> of milk to an empty or milk-holding bucket. The caller has checked
- <a href="#milkRoomMb(net.minecraft.world.item.ItemStack)"><code>milkRoomMb(net.minecraft.world.item.ItemStack)</code></a>.</div>
+<div class="block">Adds <code>mb</code> of milk to an empty or milk-holding bucket. The caller has checked <a href="#milkRoomMb(net.minecraft.world.item.ItemStack)"><code>milkRoomMb(net.minecraft.world.item.ItemStack)</code></a>.</div>
 </section>
 </li>
 <li>
@@ -698,7 +697,7 @@ loadScripts(document, 'script');</script>
 <dd><code>pos</code> - the position to re-target at</dd>
 <dt>Returns:</dt>
 <dd><code>base</code> re-targeted at <code>pos</code>, or <code>base</code> unchanged when <code>pos</code>
-         already matches it</dd>
+     already matches it</dd>
 </dl>
 </section>
 </li>
@@ -708,11 +707,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isBlockTarget</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.phys.HitResult&nbsp;hit,
  boolean&nbsp;includeCauldrons)</span></div>
-<div class="block">Reports whether a hit targets a block the item leaves to block-side handling: an exposed loader
- fluid store, served from <code>useOn</code>, or, when <code>includeCauldrons</code>, a vanilla cauldron,
- served by the Source Bucket's own <code>useOn</code> or by the cauldron interaction map for Big and
- Huge Buckets. Vanilla dispatch posts the loader's block-interaction event before either, which
- is where claim mods decide whether a player may use a block.</div>
+<div class="block">Reports whether a hit targets a block the item leaves to block-side handling: an exposed
+ loader fluid store, served from <code>useOn</code>, or, when <code>includeCauldrons</code>, a vanilla
+ cauldron, served by the Source Bucket's own <code>useOn</code> or by the cauldron interaction map
+ for Big and Huge Buckets. Vanilla dispatch posts the loader's block-interaction event before
+ either, which is where claim mods decide whether a player may use a block.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>hit</code> - candidate hit; a miss is never a block target</dd>
@@ -762,8 +761,7 @@ loadScripts(document, 'script');</script>
 <dd><code>level</code> - acting level; the mutation runs on the server only</dd>
 <dd><code>player</code> - acting player</dd>
 <dd><code>stack</code> - the bucket stack</dd>
-<dd><code>airHit</code> - the caller's own <code>ClipContext.Fluid.NONE</code> raytrace, shared with
-               <a href="#tryCrossHandTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)"><code>tryCrossHandTransfer(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.HitResult)</code></a></dd>
+<dd><code>airHit</code> - the caller's own <code>ClipContext.Fluid.NONE</code> raytrace, shared with <a href="#tryCrossHandTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)"><code>tryCrossHandTransfer(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.HitResult)</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff the interaction was handled (the bucket had content to clear)</dd>
 </dl>
@@ -777,8 +775,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.HitResult&nbsp;airHit)</span></div>
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level</dd>
@@ -797,8 +796,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">startMilkDrink</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Starts drinking held milk through vanilla's use, which starts the stack's
- <code>DataComponents.CONSUMABLE</code>, or passes when the stack holds no milk the player can drink.</div>
+<div class="block">Starts drinking held milk through vanilla's use, which starts the stack's <code>DataComponents.CONSUMABLE</code>, or passes when the stack holds no milk the player can drink.</div>
 </section>
 </li>
 <li>

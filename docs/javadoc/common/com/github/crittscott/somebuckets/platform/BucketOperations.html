@@ -95,10 +95,10 @@ loadScripts(document, 'script');</script>
  world placement, block interactions run from <code>useOn</code>, and the Forge <code>FillBucketEvent</code>
  carve-out.
 
- <p>World-operation methods are called on both logical sides. Unless stated otherwise, a
- <code>true</code> result means an accepted client prediction or a completed server operation;
- <code>false</code> means the operation was rejected without changing bucket or world state. The server
- is authoritative. Keep signatures in vanilla and <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util"><code>StoredFluid</code></a> terms; convert loader-native
+ <p>World-operation methods are called on both logical sides. Unless stated otherwise, a <code>
+ true</code> result means an accepted client prediction or a completed server operation; <code>false</code>
+ means the operation was rejected without changing bucket or world state. The server is
+ authoritative. Keep signatures in vanilla and <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util"><code>StoredFluid</code></a> terms; convert loader-native
  fluid values at the loader boundary.</div>
 </section>
 <section class="summary">
@@ -255,8 +255,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.core.BlockPos&nbsp;pos)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Posts the loader's block-break check for a real player removing the fluid or block at
- <code>pos</code>, the event claim and protection mods observe.</div>
+<div class="block">Posts the loader's block-break check for a real player removing the fluid or block at <code>
+ pos</code>, the event claim and protection mods observe.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;net.minecraft.sounds.SoundEvent&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#pickupSound(net.minecraft.world.level.block.BucketPickup,net.minecraft.world.level.block.state.BlockState)" class="member-name-link">pickupSound</a><wbr>(net.minecraft.world.level.block.BucketPickup&nbsp;pickup,
@@ -283,15 +283,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Runs <code>place</code>, one world placement at <code>pos</code> against <code>face</code>, under the loader's
- block-place check for a real player on the server, so claim and protection mods judge the block
- actually placed.</div>
+<div class="block">Runs <code>place</code>, one world placement at <code>pos</code> against <code>face</code>, under the
+ loader's block-place check for a real player on the server, so claim and protection mods
+ judge the block actually placed.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#releasedFluidVariantIsRawTag()" class="member-name-link">releasedFluidVariantIsRawTag</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Whether this loader's 1.21.1 release saved a stored fluid's variant as the loader's native raw
- tag rather than an encoded component patch.</div>
+<div class="block">Whether this loader's 1.21.1 release saved a stored fluid's variant as the loader's native
+ raw tag rather than an encoded component patch.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>net.minecraft.core.BlockPos</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#resolveArbitraryPlaceTarget(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">resolveArbitraryPlaceTarget</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -302,8 +302,8 @@ loadScripts(document, 'script');</script>
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;stored,
  boolean&nbsp;allowFaceOffset)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection or
- changing state.</div>
+<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection
+ or changing state.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#tossFromPlayer(net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack)" class="member-name-link">tossFromPlayer</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
@@ -389,7 +389,7 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unlimited</code> - whether <code>from</code> is an assigned, allowed Source Bucket, which fills
-                  <code>to</code> to capacity with its fluid without depleting</dd>
+     <code>to</code> to capacity with its fluid without depleting</dd>
 <dt>Returns:</dt>
 <dd>the move, or <code>null</code> when nothing moved and neither stack changed</dd>
 </dl>
@@ -419,8 +419,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.core.Direction&nbsp;face)</span></div>
 <div class="block">Returns the loader fluid store the block at <code>pos</code> exposes on <code>face</code>. Vanilla
- cauldrons never report one, since <code>Cauldrons</code> owns them on every loader. A present store
- owns the interaction even when it refuses.</div>
+ cauldrons never report one, since <code>Cauldrons</code> owns them on every loader. A present
+ store owns the interaction even when it refuses.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the store, or <code>null</code> when the face exposes none</dd>
@@ -481,7 +481,7 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> when the stack entered the world; <code>false</code> when nothing was thrown,
-         including a cancelled toss</dd>
+     including a cancelled toss</dd>
 </dl>
 </section>
 </li>
@@ -491,8 +491,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">permitsBlockBreak</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level,
  net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.core.BlockPos&nbsp;pos)</span></div>
-<div class="block">Posts the loader's block-break check for a real player removing the fluid or block at
- <code>pos</code>, the event claim and protection mods observe. Server-only.</div>
+<div class="block">Posts the loader's block-break check for a real player removing the fluid or block at <code>
+ pos</code>, the event claim and protection mods observe. Server-only.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>false</code> when a listener denies the removal</dd>
@@ -507,11 +507,11 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</span></div>
-<div class="block">Runs <code>place</code>, one world placement at <code>pos</code> against <code>face</code>, under the loader's
- block-place check for a real player on the server, so claim and protection mods judge the block
- actually placed. A refused placement leaves the world unchanged. Automation and client
- prediction run <code>place</code> unchecked, as vanilla dispensers post no check. Callers debit the
- bucket only after success.</div>
+<div class="block">Runs <code>place</code>, one world placement at <code>pos</code> against <code>face</code>, under the
+ loader's block-place check for a real player on the server, so claim and protection mods
+ judge the block actually placed. A refused placement leaves the world unchanged. Automation
+ and client prediction run <code>place</code> unchecked, as vanilla dispensers post no check.
+ Callers debit the bucket only after success.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>place</code> - performs the placement, returning <code>false</code> when it did not happen</dd>
@@ -544,14 +544,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.phys.BlockHitResult&gt;&nbsp;hit)</span></div>
 <div class="block">Forge-only lazy pre-dispatch hook firing <code>FillBucketEvent</code>. NeoForge and Fabric return
- <code>null</code> without resolving <code>hit</code>. Common code treats <code>null</code> as "continue normal
- bucket processing". Only cancellation is honored; a listener cannot substitute a filled bucket
- for a Some Buckets item. The supplier may return <code>null</code> when no block operation should be
- announced.</div>
+ <code>null</code> without resolving <code>hit</code>. Common code treats <code>null</code> as "continue
+ normal bucket processing". Only cancellation is honored; a listener cannot substitute a
+ filled bucket for a Some Buckets item. The supplier may return <code>null</code> when no block
+ operation should be announced.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd><code>InteractionResult.FAIL</code> when a Forge listener cancelled the use, or
-         <code>null</code> to continue</dd>
+<dd><code>InteractionResult.FAIL</code> when a Forge listener cancelled the use, or <code>
+     null</code> to continue</dd>
 </dl>
 </section>
 </li>
@@ -559,9 +559,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="releasedFluidVariantIsRawTag()">
 <h3>releasedFluidVariantIsRawTag</h3>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">releasedFluidVariantIsRawTag</span>()</div>
-<div class="block">Whether this loader's 1.21.1 release saved a stored fluid's variant as the loader's native raw
- tag rather than an encoded component patch. Only Forge does, because its fluid stack carried a
- free-form tag; NeoForge and Fabric return <code>false</code>.</div>
+<div class="block">Whether this loader's 1.21.1 release saved a stored fluid's variant as the loader's native
+ raw tag rather than an encoded component patch. Only Forge does, because its fluid stack
+ carried a free-form tag; NeoForge and Fabric return <code>false</code>.</div>
 </section>
 </li>
 <li>
@@ -605,8 +605,8 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;allowFaceOffset)</span></div>
 <div class="block">Places one bucket-volume of <code>stored</code> into the world honoring the loader's vaporization,
  block-state, and empty-sound rules. Checks <a href="../protection/Protections.html#mayModify(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack)"><code>Protections.mayModify(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code></a>, places through
- <a href="#placeChecked(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,java.util.function.BooleanSupplier)"><code>placeChecked(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, java.util.function.BooleanSupplier)</code></a>, emits the fluid-place game event, and on server success debits a finite
- bucket while leaving a Source Bucket unchanged.</div>
+ <a href="#placeChecked(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,java.util.function.BooleanSupplier)"><code>placeChecked(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, java.util.function.BooleanSupplier)</code></a>, emits the fluid-place game event, and on server success debits a
+ finite bucket while leaving a Source Bucket unchanged.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor</dd>
@@ -625,8 +625,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;stored,
  boolean&nbsp;allowFaceOffset)</span></div>
-<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection or
- changing state.</div>
+<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection
+ or changing state.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>allowFaceOffset</code> - whether placement may target the neighbor along the clicked face</dd>

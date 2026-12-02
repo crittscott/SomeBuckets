@@ -92,15 +92,14 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ModDataComponentTypes</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The <code>DataComponentType</code>s that carry every bucket family's persistent per-stack state.
- Runtime bucket behavior accesses these components through <code>BucketState</code>; loader registration
- code enters the instances into <code>Registries.DATA_COMPONENT_TYPE</code>, and data-driven item
- construction may write a component directly. Each persistent codec reads saved data through
- <a href="../util/BucketStateMigration.html" title="class in com.github.crittscott.somebuckets.util"><code>BucketStateMigration</code></a>, which brings older formats up to the current one first; the codecs
- here describe only the current format.
+ Runtime bucket behavior accesses these components through <code>BucketState</code>; loader
+ registration code enters the instances into <code>Registries.DATA_COMPONENT_TYPE</code>, and
+ data-driven item construction may write a component directly. Each persistent codec reads saved
+ data through <a href="../util/BucketStateMigration.html" title="class in com.github.crittscott.somebuckets.util"><code>BucketStateMigration</code></a>, which brings older formats up to the current one
+ first; the codecs here describe only the current format.
 
- <p><a href="#FLUID_CONTENT"><code>FLUID_CONTENT</code></a>, <a href="#MILK_AMOUNT"><code>MILK_AMOUNT</code></a>, <a href="#POWDER_UNITS"><code>POWDER_UNITS</code></a>, and <a href="#CAPTURED_MOBS"><code>CAPTURED_MOBS</code></a>
- are the mutually exclusive content group a bucket write clears before selecting one;
- <a href="#JUNK_CONTENTS"><code>JUNK_CONTENTS</code></a> is independent and coexists with any of them.</div>
+ <p><a href="#FLUID_CONTENT"><code>FLUID_CONTENT</code></a>, <a href="#MILK_AMOUNT"><code>MILK_AMOUNT</code></a>, <a href="#POWDER_UNITS"><code>POWDER_UNITS</code></a>, and <a href="#CAPTURED_MOBS"><code>CAPTURED_MOBS</code></a> are the mutually exclusive content group a bucket write clears before selecting
+ one; <a href="#JUNK_CONTENTS"><code>JUNK_CONTENTS</code></a> is independent and coexists with any of them.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -355,7 +354,7 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>registrar</code> - sink each loader adapts to its own <code>Registries.DATA_COMPONENT_TYPE</code>
-                  registration call</dd>
+     registration call</dd>
 </dl>
 </section>
 </li>

@@ -30,4 +30,8 @@ Forge and NeoForge GameTests additionally load common/src/gametest/registered-te
 
 The mod still uses javax.annotation.Nullable, so mod.gradle adds JSR 305 compile-only annotations alongside the shared JSpecify annotations.
 
-The owner runs all builds and validation. No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+
+## Native development modules
+
+Common and native loader implementations share packages and use installed platform services rather than ExpectPlatform stubs. The native loaders group common's main source set into the main Loom development mod and remove common from the separate development configuration, retaining the compile classpath and production Shadow transform. Shared client environment annotations are supplied compile-only; no Fabric runtime is bundled.

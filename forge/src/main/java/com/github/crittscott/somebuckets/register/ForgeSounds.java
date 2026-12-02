@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.register;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
+
 import net.minecraft.sounds.SoundEvent;
 import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.registries.DeferredRegister;
@@ -14,7 +15,9 @@ public final class ForgeSounds {
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, SomeBuckets.MODID);
 
     static {
-        SOUNDS.register(BucketDefinitions.TB_EJECT_SOUND_ID.getPath(), () -> BucketDefinitions.TB_EJECT_SOUND);
+        SOUNDS.register(
+                BucketDefinitions.TB_EJECT_SOUND_ID.getPath(),
+                () -> BucketDefinitions.TB_EJECT_SOUND);
     }
 
     /** Attaches sound-event registration to the mod event bus. */

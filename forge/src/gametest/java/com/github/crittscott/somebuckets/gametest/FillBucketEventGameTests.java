@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.item.BBItem;
 import com.github.crittscott.somebuckets.item.SBItem;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -24,8 +25,8 @@ import java.util.function.Predicate;
 /**
  * Coverage for the player world-use {@code FillBucketEvent} contract: fires exactly once per
  * supported world/cauldron interaction, at the position that will actually be mutated, with only
- * cancellation honored. Capability transactions and native powder-block
- * output do not post it. See {@code ForgeBucketOperations.beforeWorldBucketUse}.
+ * cancellation honored. Capability transactions and native powder-block output do not post it. See
+ * {@code ForgeBucketOperations.beforeWorldBucketUse}.
  */
 public final class FillBucketEventGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
@@ -33,7 +34,8 @@ public final class FillBucketEventGameTests {
     private FillBucketEventGameTests() {}
 
     /** Registers {@code listener}, runs {@code action}, and always unregisters it afterward. */
-    private static void withFillBucketListener(Predicate<FillBucketEvent> listener, Runnable action) {
+    private static void withFillBucketListener(
+            Predicate<FillBucketEvent> listener, Runnable action) {
         var registration = FillBucketEvent.BUS.addListener(listener);
         try {
             action.run();
@@ -42,8 +44,8 @@ public final class FillBucketEventGameTests {
         }
     }
 
-    private static Predicate<FillBucketEvent> cancelling() {
-        return event -> true;
+    private static boolean cancelling(FillBucketEvent event) {
+        return true;
     }
 
     private static Predicate<FillBucketEvent> allowing(ItemStack result) {
@@ -54,11 +56,9 @@ public final class FillBucketEventGameTests {
         };
     }
 
-    private static Predicate<FillBucketEvent> denying() {
-        return event -> {
-            event.setResult(Result.DENY);
-            return false;
-        };
+    private static boolean denying(FillBucketEvent event) {
+        event.setResult(Result.DENY);
+        return false;
     }
 
     private static Predicate<FillBucketEvent> capturing(List<BlockPos> captured) {
@@ -69,8 +69,8 @@ public final class FillBucketEventGameTests {
     }
 
     /**
-     * No in-game form: cancels Forge FillBucketEvent during Big Bucket pickup and verifies world and
-     * bucket remain unchanged.
+     * No in-game form: cancels Forge FillBucketEvent during Big Bucket pickup and verifies world
+     * and bucket remain unchanged.
      */
     public static void cancelled_event_prevents_big_bucket_take(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -79,8 +79,9 @@ public final class FillBucketEventGameTests {
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
 
-        withFillBucketListener(cancelling(), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                FillBucketEventGameTests::cancelling,
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
         GameTestSupport.assertEmpty(bucket);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.WATER);
@@ -88,8 +89,8 @@ public final class FillBucketEventGameTests {
     }
 
     /**
-     * No in-game form: cancels Forge FillBucketEvent during Source Bucket placement and verifies world and
-     * assignment remain unchanged.
+     * No in-game form: cancels Forge FillBucketEvent during Source Bucket placement and verifies
+     * world and assignment remain unchanged.
      */
     public static void cancelled_event_prevents_source_bucket_place(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -99,12 +100,15 @@ public final class FillBucketEventGameTests {
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
 
-        withFillBucketListener(cancelling(), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                FillBucketEventGameTests::cancelling,
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
-        GameTestSupport.assertSameStack(before, bucket, "Cancelled placement mutated the Source Bucket");
+        GameTestSupport.assertSameStack(
+                before, bucket, "Cancelled placement mutated the Source Bucket");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.OAK_FENCE);
-        GameTestSupport.check(helper.getBlockState(TARGET).getFluidState().isEmpty(),
+        GameTestSupport.check(
+                helper.getBlockState(TARGET).getFluidState().isEmpty(),
                 "Cancelled placement waterlogged the fence anyway");
         helper.succeed();
     }
@@ -120,21 +124,24 @@ public final class FillBucketEventGameTests {
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
 
-        withFillBucketListener(allowing(new ItemStack(Items.WATER_BUCKET)), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                allowing(new ItemStack(Items.WATER_BUCKET)),
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
-        GameTestSupport.check(player.getItemInHand(InteractionHand.MAIN_HAND) == bucket,
+        GameTestSupport.check(
+                player.getItemInHand(InteractionHand.MAIN_HAND) == bucket,
                 "ALLOW result replaced the held Big Bucket");
         GameTestSupport.assertFluid(bucket, Fluids.WATER, 1000);
-        GameTestSupport.check(!player.getInventory().contains(new ItemStack(Items.WATER_BUCKET)),
+        GameTestSupport.check(
+                !player.getInventory().contains(new ItemStack(Items.WATER_BUCKET)),
                 "ALLOW result's listener-supplied bucket reached the inventory");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.AIR);
         helper.succeed();
     }
 
     /**
-     * No in-game form: returns a non-canceling DENY result and verifies normal Some Buckets dispatch still
-     * decides the interaction.
+     * No in-game form: returns a non-canceling DENY result and verifies normal Some Buckets
+     * dispatch still decides the interaction.
      */
     public static void non_canceling_deny_uses_normal_bucket_dispatch(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -143,8 +150,9 @@ public final class FillBucketEventGameTests {
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
 
-        withFillBucketListener(denying(), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                FillBucketEventGameTests::denying,
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
         GameTestSupport.assertFluid(bucket, Fluids.WATER, 1000);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.AIR);
@@ -152,10 +160,11 @@ public final class FillBucketEventGameTests {
     }
 
     /**
-     * No in-game form: makes a partial bucket unable to collect and verifies FillBucketEvent names the
-     * actual placement target.
+     * No in-game form: makes a partial bucket unable to collect and verifies FillBucketEvent names
+     * the actual placement target.
      */
-    public static void partial_bucket_posts_event_at_place_target_when_take_impossible(GameTestHelper helper) {
+    public static void partial_bucket_posts_event_at_place_target_when_take_impossible(
+            GameTestHelper helper) {
         BlockPos fallback = TARGET.below();
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 4000);
         BBItem item = (BBItem) bucket.getItem();
@@ -165,42 +174,57 @@ public final class FillBucketEventGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         List<BlockPos> captured = new ArrayList<>();
 
-        withFillBucketListener(capturing(captured), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                capturing(captured),
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
-        GameTestSupport.check(captured.size() == 1, "Expected exactly one FillBucketEvent, got " + captured.size());
-        GameTestSupport.check(captured.get(0).equals(helper.absolutePos(fallback)),
-                "Event posted at " + captured.get(0) + " instead of the actual place target " + fallback);
+        GameTestSupport.check(
+                captured.size() == 1,
+                "Expected exactly one FillBucketEvent, got " + captured.size());
+        GameTestSupport.check(
+                captured.get(0).equals(helper.absolutePos(fallback)),
+                "Event posted at "
+                        + captured.get(0)
+                        + " instead of the actual place target "
+                        + fallback);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.LAVA);
         GameTestSupport.assertBlock(helper, fallback, Blocks.OAK_FENCE);
-        GameTestSupport.check(helper.getBlockState(fallback).getFluidState().isSource(),
+        GameTestSupport.check(
+                helper.getBlockState(fallback).getFluidState().isSource(),
                 "Fence below the unreachable lava was not waterlogged by the fallback placement");
         GameTestSupport.assertFluid(bucket, Fluids.WATER, 3000);
         helper.succeed();
     }
 
     /**
-     * No in-game form: places through a solid clicked block and verifies FillBucketEvent names the mutated
-     * neighboring position.
+     * No in-game form: places through a solid clicked block and verifies FillBucketEvent names the
+     * mutated neighboring position.
      */
-    public static void full_bucket_placement_posts_event_at_fallthrough_neighbor(GameTestHelper helper) {
+    public static void full_bucket_placement_posts_event_at_fallthrough_neighbor(
+            GameTestHelper helper) {
         BlockPos neighbor = TARGET.north();
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 8000);
         BBItem item = (BBItem) bucket.getItem();
         helper.setBlock(TARGET, Blocks.STONE);
         helper.setBlock(neighbor, Blocks.AIR);
         helper.setBlock(TARGET.north(2), Blocks.AIR);
-        Player player = GameTestSupport.survivalPlayerLookingAt(
-                helper, TARGET.north(3), TARGET);
+        Player player = GameTestSupport.survivalPlayerLookingAt(helper, TARGET.north(3), TARGET);
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         List<BlockPos> captured = new ArrayList<>();
 
-        withFillBucketListener(capturing(captured), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                capturing(captured),
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
-        GameTestSupport.check(captured.size() == 1, "Expected exactly one FillBucketEvent, got " + captured.size());
-        GameTestSupport.check(captured.get(0).equals(helper.absolutePos(neighbor)),
-                "Event posted at " + captured.get(0) + " instead of the fall-through neighbor " + neighbor);
+        GameTestSupport.check(
+                captured.size() == 1,
+                "Expected exactly one FillBucketEvent, got " + captured.size());
+        GameTestSupport.check(
+                captured.get(0).equals(helper.absolutePos(neighbor)),
+                "Event posted at "
+                        + captured.get(0)
+                        + " instead of the fall-through neighbor "
+                        + neighbor);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.STONE);
         GameTestSupport.assertBlock(helper, neighbor, Blocks.WATER);
         GameTestSupport.assertFluid(bucket, Fluids.WATER, 7000);
@@ -220,11 +244,17 @@ public final class FillBucketEventGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         List<BlockPos> captured = new ArrayList<>();
 
-        withFillBucketListener(capturing(captured), () ->
-                bucket.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                        GameTestSupport.hit(helper, TARGET, Direction.UP))));
+        withFillBucketListener(
+                capturing(captured),
+                () ->
+                        bucket.useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, TARGET, Direction.UP))));
 
-        GameTestSupport.check(captured.isEmpty(),
+        GameTestSupport.check(
+                captured.isEmpty(),
                 "Powder-snow block output posted FillBucketEvent instead of using block placement hooks");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.STONE);
         GameTestSupport.assertBlock(helper, placeTarget, Blocks.POWDER_SNOW);
@@ -233,10 +263,11 @@ public final class FillBucketEventGameTests {
     }
 
     /**
-     * No in-game form: drives Source Bucket block use and verifies its world interaction posts one Forge
-     * FillBucketEvent.
+     * No in-game form: drives Source Bucket block use and verifies its world interaction posts one
+     * Forge FillBucketEvent.
      */
-    public static void source_bucket_block_interaction_posts_event_through_use(GameTestHelper helper) {
+    public static void source_bucket_block_interaction_posts_event_through_use(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.source();
         SBItem item = (SBItem) bucket.getItem();
         helper.setBlock(TARGET, Blocks.LAVA);
@@ -244,12 +275,15 @@ public final class FillBucketEventGameTests {
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         List<BlockPos> captured = new ArrayList<>();
 
-        withFillBucketListener(capturing(captured), () ->
-                item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
+        withFillBucketListener(
+                capturing(captured),
+                () -> item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND));
 
-        GameTestSupport.check(captured.size() == 1,
+        GameTestSupport.check(
+                captured.size() == 1,
                 "Source Bucket block interaction did not post FillBucketEvent through use()");
-        GameTestSupport.check(captured.get(0).equals(helper.absolutePos(TARGET)),
+        GameTestSupport.check(
+                captured.get(0).equals(helper.absolutePos(TARGET)),
                 "Event posted at " + captured.get(0) + " instead of " + TARGET);
         GameTestSupport.assertFluid(bucket, Fluids.LAVA, 1000);
         GameTestSupport.assertBlock(helper, TARGET, Blocks.AIR);
@@ -257,29 +291,37 @@ public final class FillBucketEventGameTests {
     }
 
     /**
-     * No in-game form: drains a block fluid capability and verifies {@code use()} leaves the tank to
-     * {@code useOn}, which drains it without posting Forge FillBucketEvent.
+     * No in-game form: drains a block fluid capability and verifies {@code use()} leaves the tank
+     * to {@code useOn}, which drains it without posting Forge FillBucketEvent.
      */
-    public static void capability_drain_runs_from_use_on_without_fill_bucket_event(GameTestHelper helper) {
-        GameTestSupport.SidedFluidBlockEntity tank = GameTestSupport.fluidTank(helper, TARGET,
-                Direction.UP, 4000, new StoredFluid(Fluids.WATER, 2000));
+    public static void capability_drain_runs_from_use_on_without_fill_bucket_event(
+            GameTestHelper helper) {
+        GameTestSupport.SidedFluidBlockEntity tank =
+                GameTestSupport.fluidTank(
+                        helper, TARGET, Direction.UP, 4000, new StoredFluid(Fluids.WATER, 2000));
         ItemStack bucket = GameTestSupport.big8();
         BBItem item = (BBItem) bucket.getItem();
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, TARGET.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);
         List<BlockPos> captured = new ArrayList<>();
 
-        withFillBucketListener(capturing(captured), () -> {
-            item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-            GameTestSupport.assertEmpty(bucket);
-            item.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                    GameTestSupport.hit(helper, TARGET, Direction.UP)));
-        });
+        withFillBucketListener(
+                capturing(captured),
+                () -> {
+                    item.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+                    GameTestSupport.assertEmpty(bucket);
+                    item.useOn(
+                            new UseOnContext(
+                                    player,
+                                    InteractionHand.MAIN_HAND,
+                                    GameTestSupport.hit(helper, TARGET, Direction.UP)));
+                });
 
-        GameTestSupport.check(captured.isEmpty(),
-                "Capability-mediated drain posted FillBucketEvent");
+        GameTestSupport.check(
+                captured.isEmpty(), "Capability-mediated drain posted FillBucketEvent");
         GameTestSupport.assertFluid(bucket, Fluids.WATER, 1000);
-        GameTestSupport.check(tank.contents().amount() == 1000,
+        GameTestSupport.check(
+                tank.contents().amount() == 1000,
                 "Capability drain did not remove exactly one bucket volume");
         helper.succeed();
     }

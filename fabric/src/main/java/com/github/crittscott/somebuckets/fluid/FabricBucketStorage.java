@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.register.FabricItems;
 import com.github.crittscott.somebuckets.register.ModDataComponentTypes;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -16,6 +17,8 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
+
+import javax.annotation.Nullable;
 
 /**
  * Transactional Fabric fluid storage backed directly by a bucket stack's component state. Converts
@@ -31,14 +34,19 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
         this.item = item;
     }
 
-    /** Registers the Big, Huge, and Source Bucket item-storage providers with Fabric Transfer API. */
+    /**
+     * Registers the Big, Huge, and Source Bucket item-storage providers with Fabric Transfer API.
+     */
     public static void register() {
         FluidStorage.ITEM.registerForItems(
-                (stack, context) -> of(context, FabricItems.BIG_BUCKET_8), FabricItems.BIG_BUCKET_8);
+                (stack, context) -> of(context, FabricItems.BIG_BUCKET_8),
+                FabricItems.BIG_BUCKET_8);
         FluidStorage.ITEM.registerForItems(
-                (stack, context) -> of(context, FabricItems.BIG_BUCKET_64), FabricItems.BIG_BUCKET_64);
+                (stack, context) -> of(context, FabricItems.BIG_BUCKET_64),
+                FabricItems.BIG_BUCKET_64);
         FluidStorage.ITEM.registerForItems(
-                (stack, context) -> of(context, FabricItems.SOURCE_BUCKET), FabricItems.SOURCE_BUCKET);
+                (stack, context) -> of(context, FabricItems.SOURCE_BUCKET),
+                FabricItems.SOURCE_BUCKET);
     }
 
     /**
@@ -77,7 +85,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
         if (requestedMb == 0) return 0;
 
         ItemStack current = backend.stack();
-        StoredFluid offered = new StoredFluid(resource.getFluid(), requestedMb, resource.getComponents());
+        StoredFluid offered =
+                new StoredFluid(resource.getFluid(), requestedMb, resource.getComponents());
         int acceptedMb = item.acceptable(current, offered);
         if (acceptedMb <= 0) return 0;
 
@@ -98,21 +107,40 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
 
         ItemStack updated = current.copy();
         item.extract(updated, yielded.amount());
-        return commit(current, updated, transaction) ? FabricFluidVariants.droplets(yielded.amount()) : 0;
+        return commit(current, updated, transaction)
+                ? FabricFluidVariants.droplets(yielded.amount())
+                : 0;
     }
 
-    @Override public boolean isResourceBlank() { return variant().isBlank(); }
-    @Override public FluidVariant getResource() { return variant(); }
-    @Override public long getAmount() { return FabricFluidVariants.droplets(stored().amount()); }
-    @Override public long getCapacity() { return FabricFluidVariants.droplets(item.getCapacityMb()); }
+    @Override
+    public boolean isResourceBlank() {
+        return variant().isBlank();
+    }
+
+    @Override
+    public FluidVariant getResource() {
+        return variant();
+    }
+
+    @Override
+    public long getAmount() {
+        return FabricFluidVariants.droplets(stored().amount());
+    }
+
+    @Override
+    public long getCapacity() {
+        return FabricFluidVariants.droplets(item.getCapacityMb());
+    }
 
     /* Writes the updated stack back, skipping the write when the rules left the state unchanged. */
     private boolean commit(ItemStack current, ItemStack updated, TransactionContext transaction) {
-        return ItemStack.isSameItemSameComponents(current, updated) || backend.replace(updated, transaction);
+        return ItemStack.isSameItemSameComponents(current, updated)
+                || backend.replace(updated, transaction);
     }
 
     private interface Backend {
         ItemStack stack();
+
         boolean replace(ItemStack updated, TransactionContext transaction);
     }
 
@@ -122,8 +150,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
      */
     private static final class ContextBackend implements Backend {
         private final ContainerItemContext context;
-        private ItemVariant cachedVariant;
-        private ItemStack cachedStack;
+        @Nullable private ItemVariant cachedVariant;
+        @Nullable private ItemStack cachedStack;
 
         private ContextBackend(ContainerItemContext context) {
             this.context = context;
@@ -132,7 +160,7 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
         @Override
         public ItemStack stack() {
             ItemVariant current = context.getItemVariant();
-            if (!current.equals(cachedVariant)) {
+            if (cachedStack == null || !current.equals(cachedVariant)) {
                 cachedVariant = current;
                 cachedStack = current.toStack();
             }
@@ -146,7 +174,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
     }
 
     /* Snapshots raw stack state so it can participate beside block storage in one transaction. */
-    private static final class StackBackend extends SnapshotParticipant<ItemStack> implements Backend {
+    private static final class StackBackend extends SnapshotParticipant<ItemStack>
+            implements Backend {
         private final ItemStack stack;
 
         private StackBackend(ItemStack stack) {
@@ -182,7 +211,8 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
             copyComponent(source, target, DataComponents.CONSUMABLE);
         }
 
-        private static <T> void copyComponent(ItemStack source, ItemStack target, DataComponentType<T> type) {
+        private static <T> void copyComponent(
+                ItemStack source, ItemStack target, DataComponentType<T> type) {
             T value = source.get(type);
             if (value == null) {
                 target.remove(type);

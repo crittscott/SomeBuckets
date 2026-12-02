@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,16 +32,22 @@ import java.util.stream.Stream;
  */
 public record NeoForgeEmptyBucketIngredient(Item item) implements ICustomIngredient {
     /** Map codec for the configured bucket item. */
-    public static final MapCodec<NeoForgeEmptyBucketIngredient> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                    BuiltInRegistries.ITEM.byNameCodec().fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
-                            .forGetter(NeoForgeEmptyBucketIngredient::item)
-            ).apply(instance, NeoForgeEmptyBucketIngredient::new));
+    public static final MapCodec<NeoForgeEmptyBucketIngredient> CODEC =
+            RecordCodecBuilder.mapCodec(instance ->
+                    instance.group(
+                                    BuiltInRegistries.ITEM
+                                            .byNameCodec()
+                                            .fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
+                                            .forGetter(NeoForgeEmptyBucketIngredient::item))
+                            .apply(instance, NeoForgeEmptyBucketIngredient::new));
 
     /** Network codec for the configured bucket item. */
-    public static final StreamCodec<RegistryFriendlyByteBuf, NeoForgeEmptyBucketIngredient> STREAM_CODEC =
-            ByteBufCodecs.registry(Registries.ITEM)
-                    .map(NeoForgeEmptyBucketIngredient::new, NeoForgeEmptyBucketIngredient::item);
+    public static final StreamCodec<RegistryFriendlyByteBuf, NeoForgeEmptyBucketIngredient>
+            STREAM_CODEC =
+                    ByteBufCodecs.registry(Registries.ITEM)
+                            .map(
+                                    NeoForgeEmptyBucketIngredient::new,
+                                    NeoForgeEmptyBucketIngredient::item);
 
     /** Registered NeoForge ingredient type. */
     public static final IngredientType<NeoForgeEmptyBucketIngredient> TYPE =
@@ -64,6 +71,8 @@ public record NeoForgeEmptyBucketIngredient(Item item) implements ICustomIngredi
     }
 
     @Override
+    // The 1.21.11 native ingredient requires registered holders and its native item stream.
+    @SuppressWarnings("deprecation")
     public Stream<Holder<Item>> items() {
         return Stream.of(item.builtInRegistryHolder());
     }

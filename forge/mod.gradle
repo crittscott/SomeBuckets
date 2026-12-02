@@ -1,3 +1,15 @@
+// Common and Forge share packages and have no ExpectPlatform stubs; dev runs load one module.
+configurations.developmentForge.setExtendsFrom(
+        configurations.developmentForge.extendsFrom.findAll { it != configurations.common })
+loom.mods.named('main') {
+    sourceSet project(':common').sourceSets.main
+}
+
+// Shared client environment annotations are compile-only; no Fabric runtime is bundled.
+dependencies {
+    compileOnly "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+}
+
 // Some Buckets native loot data, access rules, and loader additions.
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
@@ -17,7 +29,15 @@ loom {
     }
 }
 
-loom.forge.mixinConfig 'somebuckets.common.mixins.json'
+loom {
+    forge {
+        mixinConfig 'somebuckets.common.mixins.json'
+        // The mod-owned AT already mirrors common's widener and adds Forge-only access rules.
+        convertAccessWideners = false
+        extraAccessWideners.set([])
+    }
+}
+remapJar { atAccessWideners.set([]) }
 shadowJar { manifest.attributes 'MixinConfigs': 'somebuckets.common.mixins.json' }
 
 def commonAccessWidener = rootProject.file('common/src/main/resources/somebuckets.accesswidener')

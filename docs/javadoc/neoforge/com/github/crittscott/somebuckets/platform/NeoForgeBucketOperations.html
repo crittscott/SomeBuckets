@@ -217,10 +217,10 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts
- <code>EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around
- <code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
- block placement and neighbor updates that capture deferred.</div>
+<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts <code>
+ EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around <code>
+ useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+ placement and neighbor updates that capture deferred.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#releasedFluidVariantIsRawTag()" class="member-name-link">releasedFluidVariantIsRawTag</a>()</code></div>
@@ -391,10 +391,10 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</span></div>
-<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts
- <code>EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around
- <code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
- block placement and neighbor updates that capture deferred. Capture the loader armed around an
+<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts <code>
+ EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around <code>
+ useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+ placement and neighbor updates that capture deferred. Capture the loader armed around an
  enclosing <code>useOn</code> is suspended with its snapshots set aside, so that hook sees none of
  this placement.</div>
 <dl class="notes">
@@ -417,7 +417,8 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <li>
 <section class="detail" id="beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,java.util.function.Supplier)">
 <h3>beforeWorldBucketUse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">beforeWorldBucketUse</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">beforeWorldBucketUse</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.phys.BlockHitResult&gt;&nbsp;hit)</span></div>

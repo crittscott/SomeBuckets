@@ -94,8 +94,7 @@ loadScripts(document, 'script');</script>
 <div class="block">Boundary conversions between Forge's fluid value and the loader-neutral persisted representation.
 
  <p>Forge's <code>FluidStack</code> carries its variant payload as a <code>CompoundTag</code>; the
- loader-neutral value carries a <code>DataComponentPatch</code>. The tag travels as the patch's
- <code>DataComponents.CUSTOM_DATA</code> component, the same place vanilla keeps free-form item NBT.</div>
+ loader-neutral value carries a <code>DataComponentPatch</code>. The tag travels as the patch's <code>DataComponents.CUSTOM_DATA</code> component, the same place vanilla keeps free-form item NBT.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -188,8 +187,7 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>stored</code> - the loader-neutral fluid value</dd>
 <dt>Returns:</dt>
-<dd>the assembled fluid stack carrying the stored custom data as its tag, or
-         <code>FluidStack.EMPTY</code> when <code>stored</code> is empty</dd>
+<dd>the assembled fluid stack carrying the stored custom data as its tag, or <code>FluidStack.EMPTY</code> when <code>stored</code> is empty</dd>
 </dl>
 </section>
 </li>
@@ -218,7 +216,7 @@ loadScripts(document, 'script');</script>
 <dd><code>fluidStack</code> - the stack to read</dd>
 <dt>Returns:</dt>
 <dd>a patch holding the stack's tag as custom data, or <code>DataComponentPatch.EMPTY</code>
-         when it has none</dd>
+     when it has none</dd>
 </dl>
 </section>
 </li>

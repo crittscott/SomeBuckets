@@ -9,7 +9,9 @@ import com.github.crittscott.somebuckets.item.SBItem;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import eu.pb4.common.protection.api.CommonProtection;
+
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
@@ -47,12 +49,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
+
 import javax.annotation.Nullable;
 
 /** Fabric Transfer API implementation of the shared bucket fluid primitives. */
 public final class FabricBucketOperations implements BucketOperations {
     private static final long BUCKET = FluidConstants.BUCKET;
     private static final int MAX_CONTEXT_REPLACEMENTS = 64;
+
     /** Whether Patbox's Common Protection API, the shared Fabric claim-check API, is installed. */
     private static final boolean COMMON_PROTECTION =
             FabricLoader.getInstance().isModLoaded("common-protection-api");
@@ -85,13 +89,22 @@ public final class FabricBucketOperations implements BucketOperations {
             Storage<FluidVariant> toStorage = destination.storage();
             if (fromStorage == null || toStorage == null) break;
 
-            FluidVariant resource = unlimited ? FabricFluidVariants.toVariant(BucketState.getStoredFluid(from))
-                    : StorageUtil.findExtractableResource(fromStorage, null);
+            FluidVariant resource =
+                    unlimited
+                            ? FabricFluidVariants.toVariant(BucketState.getStoredFluid(from))
+                            : StorageUtil.findExtractableResource(fromStorage, null);
             if (resource == null) break;
             long moved;
             try (Transaction transaction = Transaction.openOuter()) {
-                moved = unlimited ? toStorage.insert(resource, Long.MAX_VALUE, transaction)
-                        : StorageUtil.move(fromStorage, toStorage, resource::equals, Long.MAX_VALUE, transaction);
+                moved =
+                        unlimited
+                                ? toStorage.insert(resource, Long.MAX_VALUE, transaction)
+                                : StorageUtil.move(
+                                        fromStorage,
+                                        toStorage,
+                                        resource::equals,
+                                        Long.MAX_VALUE,
+                                        transaction);
                 if (moved <= 0) break;
                 transaction.commit();
             }
@@ -102,13 +115,16 @@ public final class FabricBucketOperations implements BucketOperations {
         if (movedResource == null) return null;
         // A sub-millibucket move still reports a fluid, which the transfer sound is looked up by.
         int movedMb = Math.max(1, FabricFluidVariants.wholeMb(movedTotal));
-        return new HeldMove(new StoredFluid(movedResource.getFluid(), movedMb, movedResource.getComponents()),
-                source.result(), destination.result());
+        return new HeldMove(
+                new StoredFluid(movedResource.getFluid(), movedMb, movedResource.getComponents()),
+                source.result(),
+                destination.result());
     }
 
     @Override
     public boolean holdsFluid(ItemStack stack) {
-        Storage<FluidVariant> storage = ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
+        Storage<FluidVariant> storage =
+                ContainerItemContext.withConstant(stack).find(FluidStorage.ITEM);
         return storage != null && StorageUtil.findExtractableResource(storage, null) != null;
     }
 
@@ -132,8 +148,7 @@ public final class FabricBucketOperations implements BucketOperations {
 
     /** Fabric API has no post-pickup event. */
     @Override
-    public void afterItemPickup(Player player, ItemEntity entity, ItemStack original, int count) {
-    }
+    public void afterItemPickup(Player player, ItemEntity entity, ItemStack original, int count) {}
 
     /** Fabric API has no toss event; this is the vanilla drop-item throw. */
     @Override
@@ -144,19 +159,26 @@ public final class FabricBucketOperations implements BucketOperations {
     @Override
     public boolean permitsBlockBreak(ServerLevel level, ServerPlayer player, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return PlayerBlockBreakEvents.BEFORE.invoker()
-                .beforeBlockBreak(level, player, pos, state, level.getBlockEntity(pos))
+        return PlayerBlockBreakEvents.BEFORE
+                        .invoker()
+                        .beforeBlockBreak(level, player, pos, state, level.getBlockEntity(pos))
                 && (!COMMON_PROTECTION || CommonProtectionChecks.canBreak(level, pos, player));
     }
 
     /**
-     * Fabric API has no block-place event; Common Protection API, when installed, is consulted before a
-     * real player's placement runs.
+     * Fabric API has no block-place event; Common Protection API, when installed, is consulted
+     * before a real player's placement runs.
      */
     @Override
-    public boolean placeChecked(Level level, ProtectionContext context, BlockPos pos, Direction face,
-                                BooleanSupplier place) {
-        if (COMMON_PROTECTION && !level.isClientSide() && context.player() instanceof ServerPlayer player
+    public boolean placeChecked(
+            Level level,
+            ProtectionContext context,
+            BlockPos pos,
+            Direction face,
+            BooleanSupplier place) {
+        if (COMMON_PROTECTION
+                && !level.isClientSide()
+                && context.player() instanceof ServerPlayer player
                 && !CommonProtectionChecks.canPlace(level, pos, player)) return false;
         return place.getAsBoolean();
     }
@@ -169,8 +191,8 @@ public final class FabricBucketOperations implements BucketOperations {
 
     @Nullable
     @Override
-    public InteractionResult beforeWorldBucketUse(Player player, Level level,
-                                                  ItemStack stack, Supplier<BlockHitResult> hit) {
+    public InteractionResult beforeWorldBucketUse(
+            Player player, Level level, ItemStack stack, Supplier<BlockHitResult> hit) {
         // Forge-only seam: Fabric has no FillBucketEvent successor. Same as NeoForge.
         return null;
     }
@@ -187,7 +209,8 @@ public final class FabricBucketOperations implements BucketOperations {
 
     @Override
     public Optional<SoundEvent> fillSound(StoredFluid fluid) {
-        return Optional.of(FluidVariantAttributes.getFillSound(FabricFluidVariants.toVariant(fluid)));
+        return Optional.of(
+                FluidVariantAttributes.getFillSound(FabricFluidVariants.toVariant(fluid)));
     }
 
     @Override
@@ -197,7 +220,8 @@ public final class FabricBucketOperations implements BucketOperations {
 
     @Override
     public Optional<SoundEvent> emptySound(StoredFluid fluid) {
-        return Optional.of(FluidVariantAttributes.getEmptySound(FabricFluidVariants.toVariant(fluid)));
+        return Optional.of(
+                FluidVariantAttributes.getEmptySound(FabricFluidVariants.toVariant(fluid)));
     }
 
     /*
@@ -215,15 +239,26 @@ public final class FabricBucketOperations implements BucketOperations {
 
     /* The bucket is debited through its own transactional storage, which applies the item's rules. */
     @Override
-    public boolean placeArbitraryFluid(Level level, BlockHitResult hit, ItemStack stack,
-                                       ProtectionContext context, StoredFluid stored,
-                                       boolean allowFaceOffset) {
+    public boolean placeArbitraryFluid(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
         Storage<FluidVariant> bucket = FabricBucketStorage.of(stack);
         FluidVariant variant = FabricFluidVariants.toVariant(stored);
         try (Transaction transaction = Transaction.openOuter()) {
-            boolean placed = FluidTransactions.emptyFluid(level, context, stack, hit.getBlockPos(),
-                    hit.getDirection(), allowFaceOffset, stored,
-                    () -> bucket.extract(variant, BUCKET, transaction) == BUCKET);
+            boolean placed =
+                    FluidTransactions.emptyFluid(
+                            level,
+                            context,
+                            stack,
+                            hit.getBlockPos(),
+                            hit.getDirection(),
+                            allowFaceOffset,
+                            stored,
+                            () -> bucket.extract(variant, BUCKET, transaction) == BUCKET);
             if (!placed) return false;
             if (!level.isClientSide()) transaction.commit();
             return true;
@@ -231,11 +266,21 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     @Override
-    public BlockPos resolveArbitraryPlaceTarget(Level level, BlockHitResult hit, ItemStack stack,
-                                                Player player, InteractionHand hand,
-                                                StoredFluid stored, boolean allowFaceOffset) {
-        return FluidTransactions.resolveWorldTarget(level, player, hit.getBlockPos(), hit.getDirection(),
-                allowFaceOffset, stored.fluid());
+    public BlockPos resolveArbitraryPlaceTarget(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            Player player,
+            InteractionHand hand,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
+        return FluidTransactions.resolveWorldTarget(
+                level,
+                player,
+                hit.getBlockPos(),
+                hit.getDirection(),
+                allowFaceOffset,
+                stored.fluid());
     }
 
     /* Sided Transfer API storage in common terms; each call runs in its own outer transaction. */
@@ -244,8 +289,9 @@ public final class FabricBucketOperations implements BucketOperations {
         public List<StoredFluid> offered() {
             List<StoredFluid> offered = new ArrayList<>();
             for (StorageView<FluidVariant> view : storage.nonEmptyViews()) {
-                StoredFluid fluid = FabricFluidVariants.stored(view.getResource(),
-                        FabricFluidVariants.wholeMb(view.getAmount()));
+                StoredFluid fluid =
+                        FabricFluidVariants.stored(
+                                view.getResource(), FabricFluidVariants.wholeMb(view.getAmount()));
                 if (!fluid.isEmpty()) offered.add(fluid);
             }
             return offered;
@@ -254,8 +300,11 @@ public final class FabricBucketOperations implements BucketOperations {
         @Override
         public StoredFluid drain(StoredFluid request, boolean simulate) {
             try (Transaction transaction = Transaction.openOuter()) {
-                long extracted = storage.extract(FabricFluidVariants.toVariant(request),
-                        FabricFluidVariants.droplets(request.amount()), transaction);
+                long extracted =
+                        storage.extract(
+                                FabricFluidVariants.toVariant(request),
+                                FabricFluidVariants.droplets(request.amount()),
+                                transaction);
                 if (!simulate) transaction.commit();
                 return request.withAmount(FabricFluidVariants.wholeMb(extracted));
             }
@@ -264,8 +313,11 @@ public final class FabricBucketOperations implements BucketOperations {
         @Override
         public int fill(StoredFluid offered, boolean simulate) {
             try (Transaction transaction = Transaction.openOuter()) {
-                long inserted = storage.insert(FabricFluidVariants.toVariant(offered),
-                        FabricFluidVariants.droplets(offered.amount()), transaction);
+                long inserted =
+                        storage.insert(
+                                FabricFluidVariants.toVariant(offered),
+                                FabricFluidVariants.droplets(offered.amount()),
+                                transaction);
                 if (!simulate) transaction.commit();
                 return FabricFluidVariants.wholeMb(inserted);
             }
@@ -278,10 +330,8 @@ public final class FabricBucketOperations implements BucketOperations {
      */
     private static final class HeldSide {
         private final ItemStack stack;
-        @Nullable
-        private final SimpleContainer container;
-        @Nullable
-        private final ContainerItemContext context;
+        @Nullable private final SimpleContainer container;
+        @Nullable private final ContainerItemContext context;
 
         private HeldSide(ItemStack stack) {
             this.stack = stack;
@@ -290,13 +340,17 @@ public final class FabricBucketOperations implements BucketOperations {
                 this.context = null;
             } else {
                 this.container = new SimpleContainer(stack.copy());
-                this.context = ContainerItemContext.ofSingleSlot(InventoryStorage.of(container, null).getSlot(0));
+                this.context =
+                        ContainerItemContext.ofSingleSlot(
+                                InventoryStorage.of(container, null).getSlot(0));
             }
         }
 
         @Nullable
         Storage<FluidVariant> storage() {
-            return context == null ? FabricBucketStorage.of(stack) : context.find(FluidStorage.ITEM);
+            return context == null
+                    ? FabricBucketStorage.of(stack)
+                    : context.find(FluidStorage.ITEM);
         }
 
         ItemStack result() {

@@ -9,6 +9,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -26,15 +27,17 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 
-import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.Reader;
 import java.util.ArrayDeque;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Queue;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.CompletableFuture;
+
+import javax.annotation.Nullable;
 
 /** Reload-scoped Mob Bucket palettes, sampled lazily from rendered spawn eggs on the client. */
 @Environment(EnvType.CLIENT)
@@ -42,11 +45,14 @@ public final class MobEggColors {
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Identifier OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
-    private static final Codec<Integer> RGB_CODEC = TextColor.CODEC.xmap(TextColor::getValue, TextColor::fromRgb);
-    private static final Codec<Colors> COLORS_CODEC = RecordCodecBuilder.create(instance -> instance.group(
-            RGB_CODEC.fieldOf("primary").forGetter(Colors::primary),
-            RGB_CODEC.fieldOf("secondary").forGetter(Colors::secondary)
-    ).apply(instance, Colors::new));
+    private static final Codec<Integer> RGB_CODEC =
+            TextColor.CODEC.xmap(TextColor::getValue, TextColor::fromRgb);
+    private static final Codec<Colors> COLORS_CODEC =
+            RecordCodecBuilder.create(instance ->
+                    instance.group(
+                                    RGB_CODEC.fieldOf("primary").forGetter(Colors::primary),
+                                    RGB_CODEC.fieldOf("secondary").forGetter(Colors::secondary))
+                            .apply(instance, Colors::new));
     private static final Codec<Map<Identifier, Colors>> OVERRIDES_CODEC =
             Codec.unboundedMap(Identifier.CODEC, COLORS_CODEC).fieldOf("overrides").codec();
 
@@ -60,19 +66,30 @@ public final class MobEggColors {
     /** Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only. */
     public record ReportSamples(Map<Identifier, Colors> overrides, Map<Item, Sample> eggs) {}
 
-    /** Straight-alpha, top-to-bottom ARGB thumbnail and either its palette or a failure explanation. */
+    /**
+     * Straight-alpha, top-to-bottom ARGB thumbnail and either its palette or a failure explanation.
+     */
+    // Pixel snapshots are read-only shared GPU results; record value equality is never used.
+    @SuppressWarnings("ArrayRecordComponent")
     public record Sample(@Nullable Colors colors, int[] pixels, @Nullable String error) {}
 
-    /** The two overlay colors of the captured mob, with gray used while a sample is pending or absent. */
+    /**
+     * The two overlay colors of the captured mob, with gray used while a sample is pending or
+     * absent.
+     */
     public record Tint(int index) implements ItemTintSource {
-        public static final MapCodec<Tint> MAP_CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                Codec.intRange(0, 1).fieldOf("index").forGetter(Tint::index)
-        ).apply(instance, Tint::new));
+        public static final MapCodec<Tint> MAP_CODEC =
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(Codec.intRange(0, 1).fieldOf("index").forGetter(Tint::index))
+                                .apply(instance, Tint::new));
 
         @Override
-        public int calculate(ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {
+        public int calculate(
+                ItemStack stack, @Nullable ClientLevel level, @Nullable LivingEntity entity) {
             Colors colors = colors(stack);
-            return colors == null ? MISSING_COLOR : index == 0 ? colors.primary() : colors.secondary();
+            return colors == null
+                    ? MISSING_COLOR
+                    : index == 0 ? colors.primary() : colors.secondary();
         }
 
         @Override
@@ -87,7 +104,7 @@ public final class MobEggColors {
         private final Map<Item, CompletableFuture<Sample>> samples = new LinkedHashMap<>();
         private boolean busy;
         private boolean scheduled;
-        private EggPaletteSampler sampler;
+        @Nullable private EggPaletteSampler sampler;
 
         private State(Map<Identifier, Colors> overrides) {
             this.overrides = overrides;
@@ -120,13 +137,16 @@ public final class MobEggColors {
 
     static Loaded load(ResourceManager resources) {
         Map<Identifier, Colors> overrides = new LinkedHashMap<>();
-        for (Resource resource : resources.getResourceStack(OVERRIDES_FILE)) readOverrides(resource, overrides);
+        for (Resource resource : resources.getResourceStack(OVERRIDES_FILE))
+            readOverrides(resource, overrides);
         return new Loaded(Map.copyOf(overrides));
     }
 
     static boolean pending(ItemStack bucket) {
         EntityType<?> type = BucketState.getCurrentEntityType(bucket);
-        if (type == null || current.overrides.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(type))) return false;
+        if (type == null
+                || current.overrides.containsKey(BuiltInRegistries.ENTITY_TYPE.getKey(type)))
+            return false;
         SpawnEggItem egg = SpawnEggItem.byId(type);
         return egg != null && !request(current, egg).isDone();
     }
@@ -150,15 +170,23 @@ public final class MobEggColors {
     private static void readOverrides(Resource resource, Map<Identifier, Colors> overrides) {
         Map<Identifier, Colors> table;
         try (Reader reader = resource.openAsReader()) {
-            table = OVERRIDES_CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
-                    .getOrThrow(IllegalArgumentException::new);
+            table =
+                    OVERRIDES_CODEC
+                            .parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
+                            .getOrThrow(IllegalArgumentException::new);
         } catch (IOException | RuntimeException exception) {
-            SomeBuckets.LOGGER.warn("Ignoring unreadable {} from pack {}", OVERRIDES_FILE,
-                    resource.sourcePackId(), exception);
+            SomeBuckets.LOGGER.warn(
+                    "Ignoring unreadable {} from pack {}",
+                    OVERRIDES_FILE,
+                    resource.sourcePackId(),
+                    exception);
             return;
         }
-        table.forEach((id, colors) -> overrides.put(id,
-                new Colors(ARGB.opaque(colors.primary()), ARGB.opaque(colors.secondary()))));
+        table.forEach((id, colors) ->
+                overrides.put(
+                        id,
+                        new Colors(
+                                ARGB.opaque(colors.primary()), ARGB.opaque(colors.secondary()))));
     }
 
     private static CompletableFuture<Sample> request(State state, Item egg) {
@@ -171,7 +199,9 @@ public final class MobEggColors {
         return future;
     }
 
-    /** Queues every registered egg, including overridden ones, and completes after their readbacks. */
+    /**
+     * Queues every registered egg, including overridden ones, and completes after their readbacks.
+     */
     public static CompletableFuture<ReportSamples> sampleAll() {
         State state = current;
         Map<Item, CompletableFuture<Sample>> requested = new LinkedHashMap<>();
@@ -189,10 +219,13 @@ public final class MobEggColors {
     private static void sampled(State state, Item egg, Sample sample) {
         if (state != current) return;
         state.busy = false;
-        state.samples.get(egg).complete(sample);
+        Objects.requireNonNull(state.samples.get(egg), "Queued egg has a registered future")
+                .complete(sample);
         if (sample.error() != null) {
-            SomeBuckets.LOGGER.warn("Could not sample spawn egg {}: {}; using gray Mob Bucket tint",
-                    BuiltInRegistries.ITEM.getKey(egg), sample.error());
+            SomeBuckets.LOGGER.warn(
+                    "Could not sample spawn egg {}: {}; using gray Mob Bucket tint",
+                    BuiltInRegistries.ITEM.getKey(egg),
+                    sample.error());
         }
         if (state.queue.isEmpty()) {
             if (state.sampler != null) state.sampler.close();
@@ -205,9 +238,8 @@ public final class MobEggColors {
     private static void schedule(State state) {
         if (state.scheduled || state.busy) return;
         state.scheduled = true;
-        // Fence callbacks run between frames. schedule always enqueues, unlike execute on this thread.
+        // Fence callbacks run between frames. schedule always enqueues, unlike execute on this
+        // thread.
         RenderSystem.queueFencedTask(() -> Minecraft.getInstance().schedule(() -> pump(state)));
     }
-
-
 }

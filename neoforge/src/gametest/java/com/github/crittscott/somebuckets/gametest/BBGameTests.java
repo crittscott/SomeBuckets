@@ -11,8 +11,11 @@ public final class BBGameTests {
         BBScenarios.empty_bucket_collects_source(helper);
     }
 
-    /** See {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion}. */
-    public static void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper helper) {
+    /**
+     * See {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion}.
+     */
+    public static void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(
+            GameTestHelper helper) {
         BBScenarios.player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
 
@@ -42,7 +45,8 @@ public final class BBGameTests {
     }
 
     /** See {@link BBScenarios#placement_consumes_one_unit_and_final_unit_normalizes}. */
-    public static void placement_consumes_one_unit_and_final_unit_normalizes(GameTestHelper helper) {
+    public static void placement_consumes_one_unit_and_final_unit_normalizes(
+            GameTestHelper helper) {
         BBScenarios.placement_consumes_one_unit_and_final_unit_normalizes(helper);
     }
 
@@ -67,12 +71,14 @@ public final class BBGameTests {
     }
 
     /** See {@link BBScenarios#powder_snow_protection_denial_precedes_native_placement}. */
-    public static void powder_snow_protection_denial_precedes_native_placement(GameTestHelper helper) {
+    public static void powder_snow_protection_denial_precedes_native_placement(
+            GameTestHelper helper) {
         BBScenarios.powder_snow_protection_denial_precedes_native_placement(helper);
     }
 
     /** See {@link BBScenarios#powder_snow_player_placement_emits_native_observability}. */
-    public static void powder_snow_player_placement_emits_native_observability(GameTestHelper helper) {
+    public static void powder_snow_player_placement_emits_native_observability(
+            GameTestHelper helper) {
         BBScenarios.powder_snow_player_placement_emits_native_observability(helper);
     }
 
@@ -107,17 +113,20 @@ public final class BBGameTests {
     }
 
     /** See {@link BBScenarios#stacked_empty_pickup_moves_one_filled_bucket_to_inventory}. */
-    public static void stacked_empty_pickup_moves_one_filled_bucket_to_inventory(GameTestHelper helper) {
+    public static void stacked_empty_pickup_moves_one_filled_bucket_to_inventory(
+            GameTestHelper helper) {
         BBScenarios.stacked_empty_pickup_moves_one_filled_bucket_to_inventory(helper);
     }
 
     /** See {@link BBScenarios#stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full}. */
-    public static void stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full(GameTestHelper helper) {
+    public static void stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full(
+            GameTestHelper helper) {
         BBScenarios.stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full(helper);
     }
 
     /** See {@link BBScenarios#stacked_empty_milking_moves_one_filled_bucket_to_inventory}. */
-    public static void stacked_empty_milking_moves_one_filled_bucket_to_inventory(GameTestHelper helper) {
+    public static void stacked_empty_milking_moves_one_filled_bucket_to_inventory(
+            GameTestHelper helper) {
         BBScenarios.stacked_empty_milking_moves_one_filled_bucket_to_inventory(helper);
     }
 

@@ -1,14 +1,16 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.resources.Identifier;
 
 /**
- * Ids of the item-definition types Some Buckets adds: the {@link FluidBucketModel} and {@link MobBucketModel} item models, the
- * {@link JunkContentsRenderer} special renderer, and the {@link MobEggColors.Tint} tint source. Each
- * loader registers them with their codecs before the first client resource load.
+ * Ids of the item-definition types Some Buckets adds: the {@link FluidBucketModel} and {@link
+ * MobBucketModel} item models, the {@link JunkContentsRenderer} special renderer, and the {@link
+ * MobEggColors.Tint} tint source. Each loader registers them with their codecs before the first
+ * client resource load.
  */
 @Environment(EnvType.CLIENT)
 public final class ClientModelTypes {
