@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.register;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.bus.api.IEventBus;
@@ -13,9 +14,12 @@ public final class ModSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, SomeBuckets.MODID);
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> TB_EJECT = SOUNDS.register(
-            BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID.getPath(),
-            () -> SoundEvent.createVariableRangeEvent(BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID));
+    public static final DeferredHolder<SoundEvent, SoundEvent> TB_EJECT =
+            SOUNDS.register(
+                    BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID.getPath(),
+                    () ->
+                            SoundEvent.createVariableRangeEvent(
+                                    BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID));
 
     private ModSounds() {}
 

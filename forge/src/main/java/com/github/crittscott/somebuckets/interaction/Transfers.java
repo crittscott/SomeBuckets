@@ -1,9 +1,10 @@
 package com.github.crittscott.somebuckets.interaction;
 
+import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.item.SBItem;
-import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
@@ -14,27 +15,28 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.fluids.capability.wrappers.FluidBucketWrapper;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.annotation.Nullable;
 
 /**
  * Hand-to-hand transfer between one of this mod's buckets and whatever the other hand holds.
  *
- * <p>Any item exposing {@link IFluidHandlerItem} is a valid partner. Forge's standard
- * {@link FluidBucketWrapper} supplies the same contract for {@link BucketItem}s, including vanilla
+ * <p>Any item exposing {@link IFluidHandlerItem} is a valid partner. Forge's standard {@link
+ * FluidBucketWrapper} supplies the same contract for {@link BucketItem}s, including vanilla
  * buckets, which do not expose the capability directly on this Forge branch. Milk is not a Forge
  * fluid here, so it has its own branch.
  *
  * <p>A held stack is worked through one item at a time, moving as much as each pair allows. The
- * hand keeps one stack, preferring one that still holds something, and the remainder is dropped:
- * a filled container and the empties it left behind cannot occupy the same slot.
+ * hand keeps one stack, preferring one that still holds something, and the remainder is dropped: a
+ * filled container and the empties it left behind cannot occupy the same slot.
  */
 public final class Transfers {
 
@@ -58,12 +60,15 @@ public final class Transfers {
      * @param toHand hand holding the destination stack
      * @param toStack stack filled into
      * @return {@code true} only when content was accepted and transfer side effects were applied;
-     *         {@code false} means no stack, hand, sound, statistic, or world drop changed
+     *     {@code false} means no stack, hand, sound, statistic, or world drop changed
      */
-    public static boolean tryTransferOne(Level level,
-                                         Player player,
-                                         InteractionHand fromHand, ItemStack fromStack,
-                                         InteractionHand toHand,   ItemStack toStack) {
+    public static boolean tryTransferOne(
+            Level level,
+            Player player,
+            InteractionHand fromHand,
+            ItemStack fromStack,
+            InteractionHand toHand,
+            ItemStack toStack) {
         // One side must be ours; two foreign containers are not this mod's business.
         if (!isOurs(fromStack) && !isOurs(toStack)) return false;
 
@@ -76,7 +81,11 @@ public final class Transfers {
         if (isOurs(fromStack)) {
             return fillFrom(level, player, fromStack, toHand, toStack);
         }
-        return HeldTransferSettlement.fillFromHand(level, player, toHand, toStack,
+        return HeldTransferSettlement.fillFromHand(
+                level,
+                player,
+                toHand,
+                toStack,
                 bucket -> drainInto(level, player, fromHand, fromStack, bucket));
     }
 
@@ -92,24 +101,33 @@ public final class Transfers {
      * @param offStack the off-hand stack
      * @return {@code true} when either ordered one-way attempt succeeds
      */
-    public static boolean tryTransferEither(Level level,
-                                            Player player,
-                                            InteractionHand mainHand, ItemStack mainStack,
-                                            InteractionHand offHand,  ItemStack offStack) {
+    public static boolean tryTransferEither(
+            Level level,
+            Player player,
+            InteractionHand mainHand,
+            ItemStack mainStack,
+            InteractionHand offHand,
+            ItemStack offStack) {
         if (tryTransferOne(level, player, mainHand, mainStack, offHand, offStack)) return true;
         return tryTransferOne(level, player, offHand, offStack, mainHand, mainStack);
     }
 
     /** Fills the containers in the other hand from one of ours. */
-    private static boolean fillFrom(Level level, Player player, ItemStack source,
-                                    InteractionHand destinationHand, ItemStack destinationStack) {
+    private static boolean fillFrom(
+            Level level,
+            Player player,
+            ItemStack source,
+            InteractionHand destinationHand,
+            ItemStack destinationStack) {
         IFluidHandlerItem sourceHandler = handler(source);
         if (sourceHandler == null || sourceHandler.getFluidInTank(0).isEmpty()) return false;
         FluidStack movedFluid = sourceHandler.getFluidInTank(0).copy();
 
         // An assigned Source Bucket never runs dry. Its public one-bucket-per-call capability is a
         // deliberate machine limit; direct held transfer fills a large destination in one shot.
-        boolean infinite = source.getItem() instanceof SBItem && BucketState.getMode(source) == BucketState.Mode.FLUID;
+        boolean infinite =
+                source.getItem() instanceof SBItem
+                        && BucketState.getMode(source) == BucketState.Mode.FLUID;
 
         List<ItemStack> filled = new ArrayList<>();
         int untouched = destinationStack.getCount();
@@ -117,8 +135,9 @@ public final class Transfers {
         while (untouched > 0) {
             ItemStack one = single(destinationStack);
             IFluidHandlerItem target = handler(one);
-            int moved = target == null ? 0
-                    : infinite ? pumpUnlimited(sourceHandler, target) : pump(sourceHandler, target);
+            if (target == null) break;
+            int moved =
+                    infinite ? pumpUnlimited(sourceHandler, target) : pump(sourceHandler, target);
             if (moved <= 0) break;
 
             filled.add(target.getContainer());
@@ -134,9 +153,12 @@ public final class Transfers {
     }
 
     /** Empties the containers in the other hand into one of ours. */
-    private static boolean drainInto(Level level, Player player,
-                                     InteractionHand sourceHand, ItemStack sourceStack,
-                                     ItemStack destination) {
+    private static boolean drainInto(
+            Level level,
+            Player player,
+            InteractionHand sourceHand,
+            ItemStack sourceStack,
+            ItemStack destination) {
         IFluidHandlerItem destinationHandler = handler(destination);
         if (destinationHandler == null) return false;
 
@@ -167,14 +189,15 @@ public final class Transfers {
     }
 
     /**
-     * Fills the destination to its real capacity in one simulate/execute round, for a source that is
-     * known not to run dry. The public capability is left untouched (still 1,000 mB per call for
-     * machines); this bypasses it only for our own confirmed-infinite Source Bucket, since nothing is
-     * actually drained from an infinite source.
+     * Fills the destination to its real capacity in one simulate/execute round, for a source that
+     * is known not to run dry. The public capability is left untouched (still 1,000 mB per call for
+     * machines); this bypasses it only for our own confirmed-infinite Source Bucket, since nothing
+     * is actually drained from an infinite source.
      */
     private static int pumpUnlimited(IFluidHandlerItem source, IFluidHandlerItem destination) {
-        // A 1-unit probe still routes through the Source Bucket's own policy check, so an unassigned
-        // or now-disallowed content correctly transfers nothing, same as the stepped path.
+        // A 1-unit probe still routes through the Source Bucket's own policy check, so an
+        // unassigned or now-disallowed content correctly transfers nothing, same as the stepped
+        // path.
         FluidStack probe = source.drain(1, IFluidHandler.FluidAction.SIMULATE);
         if (probe.isEmpty()) return 0;
 
@@ -189,17 +212,23 @@ public final class Transfers {
         int room = destination.fill(toOffer, IFluidHandler.FluidAction.SIMULATE);
         if (room <= 0) return 0;
 
-        return destination.fill(ForgeFluidStacks.resized(probe, room),
-                IFluidHandler.FluidAction.EXECUTE);
+        return destination.fill(
+                ForgeFluidStacks.resized(probe, room), IFluidHandler.FluidAction.EXECUTE);
     }
 
     /**
      * Settles a stack-wide transfer. The hand keeps one stack, preferring one that still holds
      * fluid, and everything else is dropped at the player's feet.
      */
-    private static void settle(Level level, Player player, InteractionHand hand, ItemStack original,
-                               List<ItemStack> results, int untouched) {
-        HeldTransferSettlement.settle(level, player, hand, original, results, untouched, Transfers::holdsSomething);
+    private static void settle(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            ItemStack original,
+            List<ItemStack> results,
+            int untouched) {
+        HeldTransferSettlement.settle(
+                level, player, hand, original, results, untouched, Transfers::holdsSomething);
     }
 
     private static boolean isOurs(ItemStack stack) {
@@ -208,16 +237,16 @@ public final class Transfers {
 
     @Nullable
     private static IFluidHandlerItem handler(ItemStack stack) {
-        IFluidHandlerItem capability = stack.getCapability(
-                ForgeCapabilities.FLUID_HANDLER_ITEM).orElse(null);
+        IFluidHandlerItem capability =
+                stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).orElse(null);
         if (capability != null) return capability;
 
-        return stack.getItem() instanceof BucketItem
-                ? new FluidBucketWrapper(stack)
-                : null;
+        return stack.getItem() instanceof BucketItem ? new FluidBucketWrapper(stack) : null;
     }
 
-    /** Whether a stack still carries content. Milk is not a Forge fluid, so it is named directly. */
+    /**
+     * Whether a stack still carries content. Milk is not a Forge fluid, so it is named directly.
+     */
     private static boolean holdsSomething(ItemStack stack) {
         if (stack.getItem() == Items.MILK_BUCKET) return true;
         IFluidHandlerItem handler = handler(stack);

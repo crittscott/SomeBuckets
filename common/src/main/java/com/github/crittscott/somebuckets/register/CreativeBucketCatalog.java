@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -22,10 +23,11 @@ public final class CreativeBucketCatalog {
 
     /**
      * Emits the creative-tab entries in display order: the empty Big and Huge Buckets, then their
-     * water, lava, milk, and powder-snow prefilled variants; the empty Source Bucket, then its water,
-     * lava, and milk variants; and finally the empty Junk, Mob, and Trash Buckets. Big and Huge
-     * variants are filled to the item's capacity; Source variants hold one bucket volume. Items are
-     * looked up by their {@link BucketDefinitions} ids, so this runs after item registration.
+     * water, lava, milk, and powder-snow prefilled variants; the empty Source Bucket, then its
+     * water, lava, and milk variants; and finally the empty Junk, Mob, and Trash Buckets. Big and
+     * Huge variants are filled to the item's capacity; Source variants hold one bucket volume.
+     * Items are looked up by their {@link BucketDefinitions} ids, so this runs after item
+     * registration.
      *
      * @param output sink receiving each tab entry in order
      */

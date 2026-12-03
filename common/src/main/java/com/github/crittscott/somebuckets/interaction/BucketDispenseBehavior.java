@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.util.LegacyBucketMigration;
+
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;
 import net.minecraft.core.dispenser.BlockSource;
@@ -9,10 +10,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.DispenserBlock;
 
 /**
- * Runs one bucket operation against one item and settles its result back into the dispenser.
- * Empty Some Buckets items may be stacked, but any successful intake makes the operated item
- * unstackable; the remaining empty items therefore stay in the selected slot while the result is
- * inserted elsewhere or ejected when the dispenser is full.
+ * Runs one bucket operation against one item and settles its result back into the dispenser. Empty
+ * Some Buckets items may be stacked, but any successful intake makes the operated item unstackable;
+ * the remaining empty items therefore stay in the selected slot while the result is inserted
+ * elsewhere or ejected when the dispenser is full.
  */
 public abstract class BucketDispenseBehavior extends OptionalDispenseItemBehavior {
     private static final int RESULT_EJECTION_SPEED = 6;

@@ -5,12 +5,13 @@ import com.github.crittscott.somebuckets.fluid.SBFluidLogic;
 import com.github.crittscott.somebuckets.interaction.HeldTransferSettlement;
 import com.github.crittscott.somebuckets.interaction.MilkTransfers;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
+import com.github.crittscott.somebuckets.protection.ProtectionAction;
+import com.github.crittscott.somebuckets.protection.ProtectionContext;
+import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.LegacyBucketMigration;
 import com.github.crittscott.somebuckets.util.StoredFluid;
-import com.github.crittscott.somebuckets.protection.Protections;
-import com.github.crittscott.somebuckets.protection.ProtectionAction;
-import com.github.crittscott.somebuckets.protection.ProtectionContext;
+
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.stats.Stats;
@@ -30,15 +31,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import javax.annotation.Nullable;
-
 /**
  * Infinite source and sink assigned to one server-allowed fluid or to allowed milk. Stacks like a
  * vanilla bucket: up to {@value VariableStackItem#EMPTY_STACK_SIZE} while unassigned, one once
  * assigned. The allowlist is enforced at assignment and every later input or output boundary;
- * disallowed existing assignments retain their state but remain inert until reset.
- * Dynamic names append a content suffix to the registered description ID, and the model uses
- * {@link FluidBucketItem#CONTENT_PROPERTY} for the shared content-state protocol.
+ * disallowed existing assignments retain their state but remain inert until reset. Dynamic names
+ * append a content suffix to the registered description ID, and the model uses {@link
+ * FluidBucketItem#CONTENT_PROPERTY} for the shared content-state protocol.
  */
 public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
 
@@ -51,9 +50,12 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
         return BucketState.isEmptyBucket(stack);
     }
 
-    /** Converts a pre-1.21.1 bucket payload the first tick it's carried after loading an old save. */
+    /**
+     * Converts a pre-1.21.1 bucket payload the first tick it's carried after loading an old save.
+     */
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+    public void inventoryTick(
+            ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!level.isClientSide) {
             LegacyBucketMigration.migrate(stack, level.registryAccess());
         }
@@ -63,11 +65,12 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
      * Drives the Source Bucket gesture. A held-container transfer takes priority; then an assigned
      * bucket places its fluid on a normal targeted use, removes one matching source unit on a
      * sneak-targeted use, drinks assigned milk, or resets to empty on a sneak-use against air. An
-     * unassigned bucket assigns itself from an allowed targeted source. The assignment never changes
-     * on a take or place. A stack of unassigned buckets assigns one.
+     * unassigned bucket assigns itself from an allowed targeted source. The assignment never
+     * changes on a take or place. A stack of unassigned buckets assigns one.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         BlockHitResult targetHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
@@ -89,18 +92,24 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
         }
 
         if (mode == BucketState.Mode.NONE) {
-            BlockHitResult takeHit = getPlayerPOVHitResult(
-                    level, player, ClipContext.Fluid.SOURCE_ONLY);
-            if (takeHit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
+            BlockHitResult takeHit =
+                    getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+            if (takeHit.getType() != HitResult.Type.BLOCK)
+                return InteractionResultHolder.pass(stack);
 
             if (BucketOperations.get().firesWorldBucketEvent()
-                    && !BucketOperations.get().hasBlockStorage(
-                            level, takeHit.getBlockPos(), takeHit.getDirection())) {
-                InteractionResultHolder<ItemStack> claimed = BucketOperations.get()
-                        .beforeWorldBucketUse(player, level, stack, takeHit);
+                    && !BucketOperations.get()
+                            .hasBlockStorage(
+                                    level, takeHit.getBlockPos(), takeHit.getDirection())) {
+                InteractionResultHolder<ItemStack> claimed =
+                        BucketOperations.get().beforeWorldBucketUse(player, level, stack, takeHit);
                 if (claimed != null) return claimed;
             }
-            if (HeldTransferSettlement.fillFromHand(level, player, hand, stack,
+            if (HeldTransferSettlement.fillFromHand(
+                    level,
+                    player,
+                    hand,
+                    stack,
                     bucket -> SBFluidLogic.tryTake(level, takeHit, bucket, player, hand))) {
                 return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
             }
@@ -111,14 +120,16 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
             if (player.isShiftKeyDown()) {
                 if (targetHit.getType() != HitResult.Type.BLOCK
                         || SBFluidLogic.classifyTarget(level, targetHit, stack)
-                        != BucketOperations.SourceTarget.MATCHING_FLUID) {
+                                != BucketOperations.SourceTarget.MATCHING_FLUID) {
                     return InteractionResultHolder.pass(stack);
                 }
                 if (BucketOperations.get().firesWorldBucketEvent()
-                        && !BucketOperations.get().hasBlockStorage(
-                                level, targetHit.getBlockPos(), targetHit.getDirection())) {
-                    InteractionResultHolder<ItemStack> claimed = BucketOperations.get()
-                            .beforeWorldBucketUse(player, level, stack, targetHit);
+                        && !BucketOperations.get()
+                                .hasBlockStorage(
+                                        level, targetHit.getBlockPos(), targetHit.getDirection())) {
+                    InteractionResultHolder<ItemStack> claimed =
+                            BucketOperations.get()
+                                    .beforeWorldBucketUse(player, level, stack, targetHit);
                     if (claimed != null) return claimed;
                 }
                 if (SBFluidLogic.tryTake(level, targetHit, stack, player, hand)) {
@@ -128,15 +139,19 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
             }
 
             BlockHitResult placeHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
-            if (placeHit.getType() != HitResult.Type.BLOCK) return InteractionResultHolder.pass(stack);
+            if (placeHit.getType() != HitResult.Type.BLOCK)
+                return InteractionResultHolder.pass(stack);
             if (BucketOperations.get().firesWorldBucketEvent()
-                    && !BucketOperations.get().hasBlockStorage(
-                            level, placeHit.getBlockPos(), placeHit.getDirection())) {
-                BlockHitResult eventHit = FluidBucketItem.withPos(placeHit,
-                        SBFluidLogic.resolvePlaceTarget(
-                                level, placeHit, stack, player, hand, true));
-                InteractionResultHolder<ItemStack> claimed = BucketOperations.get()
-                        .beforeWorldBucketUse(player, level, stack, eventHit);
+                    && !BucketOperations.get()
+                            .hasBlockStorage(
+                                    level, placeHit.getBlockPos(), placeHit.getDirection())) {
+                BlockHitResult eventHit =
+                        FluidBucketItem.withPos(
+                                placeHit,
+                                SBFluidLogic.resolvePlaceTarget(
+                                        level, placeHit, stack, player, hand, true));
+                InteractionResultHolder<ItemStack> claimed =
+                        BucketOperations.get().beforeWorldBucketUse(player, level, stack, eventHit);
                 if (claimed != null) return claimed;
             }
             if (SBFluidLogic.tryPlace(level, placeHit, stack, player, hand)) {
@@ -148,14 +163,14 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
     }
 
     /**
-     * Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist permits
-     * milk; a stack of unassigned buckets assigns one. Milking is routed through the cow's own
-     * interaction; the client predicts the vanilla feedback and the server records the assignment
-     * only after an authorized interaction consumes the action.
+     * Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist
+     * permits milk; a stack of unassigned buckets assigns one. Milking is routed through the cow's
+     * own interaction; the client predicts the vanilla feedback and the server records the
+     * assignment only after an authorized interaction consumes the action.
      */
     @Override
-    public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,
-                                                  InteractionHand hand) {
+    public InteractionResult interactLivingEntity(
+            ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof Cow cow) || cow.isBaby()) return InteractionResult.PASS;
         if (!SBFluidLogic.canAssignMilk(stack)) return InteractionResult.PASS;
 
@@ -165,16 +180,26 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
             MilkTransfers.milkCow(cow, player, hand);
             return InteractionResult.sidedSuccess(true);
         }
-        if (!Protections.mayAct(level, ProtectionContext.player(player, hand),
-                ProtectionAction.ENTITY_INTERACT, cow.blockPosition(), Direction.UP,
-                stack, cow)) return InteractionResult.PASS;
+        if (!Protections.mayAct(
+                level,
+                ProtectionContext.player(player, hand),
+                ProtectionAction.ENTITY_INTERACT,
+                cow.blockPosition(),
+                Direction.UP,
+                stack,
+                cow)) return InteractionResult.PASS;
 
         if (!MilkTransfers.milkCow(cow, player, hand)) return InteractionResult.PASS;
 
-        HeldTransferSettlement.fillFromHand(level, player, hand, stack, bucket -> {
-            BucketState.setMilkAmount(bucket, BUCKET_VOLUME_MB);
-            return true;
-        });
+        HeldTransferSettlement.fillFromHand(
+                level,
+                player,
+                hand,
+                stack,
+                bucket -> {
+                    BucketState.setMilkAmount(bucket, BUCKET_VOLUME_MB);
+                    return true;
+                });
         player.setItemInHand(hand, stack);
         player.getInventory().setChanged();
         player.awardStat(Stats.ITEM_USED.get(this));
@@ -226,8 +251,8 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
      * expose this through {@code getCraftingRemainingItem}.
      *
      * @param stack the bucket stack consumed by the recipe
-     * @return a 1-count copy with its assignment intact, since a Source Bucket is an infinite source;
-     *         {@link ItemStack#EMPTY} for an unassigned bucket
+     * @return a 1-count copy with its assignment intact, since a Source Bucket is an infinite
+     *     source; {@link ItemStack#EMPTY} for an unassigned bucket
      */
     public ItemStack getUnitRemainder(ItemStack stack) {
         if (BucketState.isEmptyBucket(stack)) return ItemStack.EMPTY;

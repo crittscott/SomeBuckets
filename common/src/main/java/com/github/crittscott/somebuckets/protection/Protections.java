@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.protection;
 
 import com.github.crittscott.somebuckets.platform.BucketOperations;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -11,9 +12,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.annotation.Nullable;
 
 /**
  * The permission checks a vanilla bucket applies before it changes the world, plus the registry of
@@ -26,9 +28,9 @@ import java.util.List;
  * <p>Providers are composed by unanimous consent: the first denial vetoes the action and prevents
  * later providers and the mod-owned mutation from running. Registration occurs during mod setup and
  * interaction-time reads occur on the server thread; the registry is intentionally not safe for
- * concurrent registration and lookup. Loader-specific optional-integration bootstrap (deciding which
- * providers to register, such as FTB Chunks) is not this class's job; each loader entrypoint calls
- * {@link #register} directly for whatever optional integrations it finds loaded.
+ * concurrent registration and lookup. Loader-specific optional-integration bootstrap (deciding
+ * which providers to register, such as FTB Chunks) is not this class's job; each loader entrypoint
+ * calls {@link #register} directly for whatever optional integrations it finds loaded.
  */
 public final class Protections {
     private static final List<ClaimProtectionProvider> PROVIDERS = new ArrayList<>();
@@ -40,11 +42,11 @@ public final class Protections {
      * and target.
      *
      * <p>The vanilla {@link Level#mayInteract} spawn-protection and world-border gate is applied to
-     * every player action, including {@link ProtectionAction#ENTITY_INTERACT}, at the target entity's
-     * own position. The stricter {@link Player#mayUseItemAt} block-placement gate is skipped for
-     * {@code ENTITY_INTERACT}, since interacting with a mob neither places nor breaks a block. Claim
-     * providers receive every action, including automation contexts and the dispenser's source
-     * block.
+     * every player action, including {@link ProtectionAction#ENTITY_INTERACT}, at the target
+     * entity's own position. The stricter {@link Player#mayUseItemAt} block-placement gate is
+     * skipped for {@code ENTITY_INTERACT}, since interacting with a mob neither places nor breaks a
+     * block. Claim providers receive every action, including automation contexts and the
+     * dispenser's source block.
      *
      * @param level level the action applies in
      * @param context acting player and hand, dispenser source, or explicit unowned automation
@@ -53,18 +55,24 @@ public final class Protections {
      * @param face face or direction associated with the action
      * @param stack bucket stack driving the action
      * @param targetEntity entity being interacted with or released, or {@code null} when the action
-     *                     has no entity target
-     * @return {@code true} when every gate and provider allows the action, {@code false} on the first
-     *         denial
+     *     has no entity target
+     * @return {@code true} when every gate and provider allows the action, {@code false} on the
+     *     first denial
      */
-    public static boolean mayAct(Level level, ProtectionContext context, ProtectionAction action,
-                                 BlockPos pos, Direction face, ItemStack stack,
-                                 @Nullable Entity targetEntity) {
+    public static boolean mayAct(
+            Level level,
+            ProtectionContext context,
+            ProtectionAction action,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            @Nullable Entity targetEntity) {
         if (!level.getWorldBorder().isWithinBounds(pos)) return false;
         Player player = context.player();
         if (player != null) {
             if (!level.mayInteract(player, pos)) return false;
-            if (action != ProtectionAction.ENTITY_INTERACT && !player.mayUseItemAt(pos, face, stack)) {
+            if (action != ProtectionAction.ENTITY_INTERACT
+                    && !player.mayUseItemAt(pos, face, stack)) {
                 return false;
             }
         }
@@ -73,19 +81,38 @@ public final class Protections {
     }
 
     /** Authorizes removal from the world through the claim provider and native break hook. */
-    public static boolean mayRemove(Level level, ProtectionContext context, ProtectionAction action,
-                                    BlockPos pos, Direction face, ItemStack stack, @Nullable Entity target) {
+    public static boolean mayRemove(
+            Level level,
+            ProtectionContext context,
+            ProtectionAction action,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            @Nullable Entity target) {
         return mayAct(level, context, action, pos, face, stack, target)
-                && (!(level instanceof ServerLevel server) || !(context.player() instanceof ServerPlayer player)
-                || BucketOperations.get().permitsBlockBreak(server, player, pos));
+                && (!(level instanceof ServerLevel server)
+                        || !(context.player() instanceof ServerPlayer player)
+                        || BucketOperations.get().permitsBlockBreak(server, player, pos));
     }
 
     /** Authorizes bucket intake through the claim provider and the loader's player pickup hook. */
-    public static boolean mayPickUp(Level level, ProtectionContext context, ItemEntity item,
-                                    Direction face, ItemStack stack) {
-        return mayAct(level, context, ProtectionAction.ENTITY_INTERACT, item.blockPosition(), face, stack, item)
-                && (!(level instanceof ServerLevel) || !(context.player() instanceof ServerPlayer player)
-                || BucketOperations.get().allowsItemPickup(item, player));
+    public static boolean mayPickUp(
+            Level level,
+            ProtectionContext context,
+            ItemEntity item,
+            Direction face,
+            ItemStack stack) {
+        return mayAct(
+                        level,
+                        context,
+                        ProtectionAction.ENTITY_INTERACT,
+                        item.blockPosition(),
+                        face,
+                        stack,
+                        item)
+                && (!(level instanceof ServerLevel)
+                        || !(context.player() instanceof ServerPlayer player)
+                        || BucketOperations.get().allowsItemPickup(item, player));
     }
 
     /**
@@ -102,12 +129,20 @@ public final class Protections {
         return () -> PROVIDERS.remove(provider);
     }
 
-    /** Asks each registered claim provider to authorize one action, stopping at the first denial. */
-    private static boolean claimsAllow(ServerLevel level, ProtectionContext context, ProtectionAction action,
-                                       BlockPos target, Direction face, ItemStack stack,
-                                       @Nullable Entity targetEntity) {
+    /**
+     * Asks each registered claim provider to authorize one action, stopping at the first denial.
+     */
+    private static boolean claimsAllow(
+            ServerLevel level,
+            ProtectionContext context,
+            ProtectionAction action,
+            BlockPos target,
+            Direction face,
+            ItemStack stack,
+            @Nullable Entity targetEntity) {
         for (ClaimProtectionProvider provider : PROVIDERS) {
-            if (!provider.mayAct(level, context, action, target, face, stack, targetEntity)) return false;
+            if (!provider.mayAct(level, context, action, target, face, stack, targetEntity))
+                return false;
         }
         return true;
     }

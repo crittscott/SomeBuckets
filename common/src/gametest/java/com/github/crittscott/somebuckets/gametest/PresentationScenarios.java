@@ -11,6 +11,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
@@ -51,27 +52,35 @@ final class PresentationScenarios {
         JsonObject language = readJson("lang/en_us.json");
         expectedNames.forEach((key, expected) -> {
             JsonElement value = language.get(key);
-            GameTestSupport.check(value != null && expected.equals(value.getAsString()),
+            GameTestSupport.check(
+                    value != null && expected.equals(value.getAsString()),
                     "Language entry " + key + " was not '" + expected + "'");
         });
         helper.succeed();
     }
 
     /**
-     * Every mod sound event declares a subtitle whose key the language file translates. In game: turn
-     * on subtitles, put an item in a Trash Bucket, pick up a different item with it, and see "Trash
-     * Bucket ejects item".
+     * Every mod sound event declares a subtitle whose key the language file translates. In game:
+     * turn on subtitles, put an item in a Trash Bucket, pick up a different item with it, and see
+     * "Trash Bucket ejects item".
      */
     static void every_sound_event_has_a_translated_subtitle(GameTestHelper helper) {
         JsonObject sounds = readJson("sounds.json");
         JsonObject language = readJson("lang/en_us.json");
         GameTestSupport.check(!sounds.keySet().isEmpty(), "sounds.json declares no sound events");
-        sounds.entrySet().forEach(entry -> {
-            JsonElement subtitle = entry.getValue().getAsJsonObject().get("subtitle");
-            GameTestSupport.check(subtitle != null, "Sound event " + entry.getKey() + " has no subtitle");
-            GameTestSupport.check(language.has(subtitle.getAsString()),
-                    "Subtitle " + subtitle.getAsString() + " of " + entry.getKey() + " is not translated");
-        });
+        sounds.entrySet()
+                .forEach(entry -> {
+                    JsonElement subtitle = entry.getValue().getAsJsonObject().get("subtitle");
+                    GameTestSupport.check(
+                            subtitle != null, "Sound event " + entry.getKey() + " has no subtitle");
+                    GameTestSupport.check(
+                            language.has(subtitle.getAsString()),
+                            "Subtitle "
+                                    + subtitle.getAsString()
+                                    + " of "
+                                    + entry.getKey()
+                                    + " is not translated");
+                });
         helper.succeed();
     }
 
@@ -80,46 +89,61 @@ final class PresentationScenarios {
      * each show their own model. Guards that the item-model predicate values the code reports match
      * the overrides in the shipped model files.
      */
-    static void model_predicates_match_java_protocol(GameTestHelper helper, Item big, Item mob,
-                                                      boolean explicitFluidOverrides) {
+    static void model_predicates_match_java_protocol(
+            GameTestHelper helper, Item big, Item mob, boolean explicitFluidOverrides) {
         ItemStack empty = new ItemStack(big);
-        assertFloat(FluidBucketItem.getContentProperty(empty),
-                FluidBucketItem.CONTENT_EMPTY, "empty BB predicate");
+        assertFloat(
+                FluidBucketItem.getContentProperty(empty),
+                FluidBucketItem.CONTENT_EMPTY,
+                "empty BB predicate");
 
         ItemStack fluid = storedFluid(big, Fluids.WATER);
-        assertFloat(FluidBucketItem.getContentProperty(fluid),
-                FluidBucketItem.CONTENT_FLUID, "fluid BB predicate");
+        assertFloat(
+                FluidBucketItem.getContentProperty(fluid),
+                FluidBucketItem.CONTENT_FLUID,
+                "fluid BB predicate");
 
         ItemStack milk = new ItemStack(big);
         BucketState.setMilkAmount(milk, FluidBucketItem.BUCKET_VOLUME_MB);
-        assertFloat(FluidBucketItem.getContentProperty(milk),
-                FluidBucketItem.CONTENT_MILK, "milk BB predicate");
+        assertFloat(
+                FluidBucketItem.getContentProperty(milk),
+                FluidBucketItem.CONTENT_MILK,
+                "milk BB predicate");
 
         ItemStack powder = new ItemStack(big);
         BucketState.setPowderUnits(powder, 1);
-        assertFloat(FluidBucketItem.getContentProperty(powder),
-                FluidBucketItem.CONTENT_POWDER_SNOW, "powder-snow BB predicate");
+        assertFloat(
+                FluidBucketItem.getContentProperty(powder),
+                FluidBucketItem.CONTENT_POWDER_SNOW,
+                "powder-snow BB predicate");
 
         ItemStack mobStack = new ItemStack(mob);
         assertFloat(MBItem.getFilledProperty(mobStack), MBItem.MODEL_EMPTY, "empty MB predicate");
         BucketState.addEntitySnapshot(mobStack, "minecraft:pig", new CompoundTag());
         assertFloat(MBItem.getFilledProperty(mobStack), MBItem.MODEL_FILLED, "filled MB predicate");
 
-        float[] finiteValues = explicitFluidOverrides
-                ? new float[]{FluidBucketItem.CONTENT_FLUID, FluidBucketItem.CONTENT_MILK,
-                FluidBucketItem.CONTENT_POWDER_SNOW}
-                : new float[]{FluidBucketItem.CONTENT_MILK, FluidBucketItem.CONTENT_POWDER_SNOW};
-        float[] sourceValues = explicitFluidOverrides
-                ? new float[]{FluidBucketItem.CONTENT_FLUID, FluidBucketItem.CONTENT_MILK}
-                : new float[]{FluidBucketItem.CONTENT_MILK};
-        assertModelPredicates("models/item/big_bucket_8.json",
-                FluidBucketItem.CONTENT_PROPERTY, finiteValues);
-        assertModelPredicates("models/item/big_bucket_64.json",
-                FluidBucketItem.CONTENT_PROPERTY, finiteValues);
-        assertModelPredicates("models/item/source_bucket.json",
-                FluidBucketItem.CONTENT_PROPERTY, sourceValues);
-        assertModelPredicates("models/item/mob_bucket.json", MBItem.FILLED_PROPERTY,
-                MBItem.MODEL_FILLED);
+        float[] finiteValues =
+                explicitFluidOverrides
+                        ? new float[] {
+                            FluidBucketItem.CONTENT_FLUID,
+                            FluidBucketItem.CONTENT_MILK,
+                            FluidBucketItem.CONTENT_POWDER_SNOW
+                        }
+                        : new float[] {
+                            FluidBucketItem.CONTENT_MILK, FluidBucketItem.CONTENT_POWDER_SNOW
+                        };
+        float[] sourceValues =
+                explicitFluidOverrides
+                        ? new float[] {FluidBucketItem.CONTENT_FLUID, FluidBucketItem.CONTENT_MILK}
+                        : new float[] {FluidBucketItem.CONTENT_MILK};
+        assertModelPredicates(
+                "models/item/big_bucket_8.json", FluidBucketItem.CONTENT_PROPERTY, finiteValues);
+        assertModelPredicates(
+                "models/item/big_bucket_64.json", FluidBucketItem.CONTENT_PROPERTY, finiteValues);
+        assertModelPredicates(
+                "models/item/source_bucket.json", FluidBucketItem.CONTENT_PROPERTY, sourceValues);
+        assertModelPredicates(
+                "models/item/mob_bucket.json", MBItem.FILLED_PROPERTY, MBItem.MODEL_FILLED);
         helper.succeed();
     }
 
@@ -129,11 +153,18 @@ final class PresentationScenarios {
      * Junk, Mob, and Trash Buckets.
      */
     static void creative_catalog_has_shared_order_and_full_variants(
-            GameTestHelper helper, Item big, Item huge, Item source, Item junk, Item mob, Item trash) {
+            GameTestHelper helper,
+            Item big,
+            Item huge,
+            Item source,
+            Item junk,
+            Item mob,
+            Item trash) {
         List<ItemStack> stacks = new ArrayList<>();
         CreativeBucketCatalog.populate(stacks::add);
 
-        GameTestSupport.check(stacks.size() == 17,
+        GameTestSupport.check(
+                stacks.size() == 17,
                 "Creative catalog contained " + stacks.size() + " stacks instead of 17");
         assertItem(stacks.get(0), big, "empty Big Bucket");
         GameTestSupport.assertEmpty(stacks.get(0));
@@ -172,8 +203,8 @@ final class PresentationScenarios {
         helper.succeed();
     }
 
-    private static void assertFiniteNames(Item item, String baseKey, String displayPrefix,
-                                          Map<String, String> expectedNames) {
+    private static void assertFiniteNames(
+            Item item, String baseKey, String displayPrefix, Map<String, String> expectedNames) {
         assertName(new ItemStack(item), baseKey);
         expectedNames.put(baseKey, displayPrefix + " Bucket");
 
@@ -219,55 +250,68 @@ final class PresentationScenarios {
 
     private static ItemStack storedFluid(Item item, Fluid fluid) {
         ItemStack stack = new ItemStack(item);
-        BucketState.setStoredFluid(stack,
-                new StoredFluid(fluid, FluidBucketItem.BUCKET_VOLUME_MB, null));
+        BucketState.setStoredFluid(
+                stack, new StoredFluid(fluid, FluidBucketItem.BUCKET_VOLUME_MB, null));
         return stack;
     }
 
     private static void assertItem(ItemStack stack, Item expected, String label) {
-        GameTestSupport.check(stack.is(expected),
-                label + " used " + stack.getItem() + " instead of " + expected);
+        GameTestSupport.check(
+                stack.is(expected), label + " used " + stack.getItem() + " instead of " + expected);
     }
 
     private static void assertName(ItemStack stack, String expectedKey) {
         Component name = stack.getHoverName();
-        GameTestSupport.check(name.getContents() instanceof TranslatableContents,
+        GameTestSupport.check(
+                name.getContents() instanceof TranslatableContents,
                 "Bucket name was not translatable: " + name);
         String actualKey = ((TranslatableContents) name.getContents()).getKey();
-        GameTestSupport.check(expectedKey.equals(actualKey),
+        GameTestSupport.check(
+                expectedKey.equals(actualKey),
                 "Expected name key " + expectedKey + ", got " + actualKey);
     }
 
-    private static void assertModelPredicates(String path, ResourceLocation property,
-                                              float... expectedValues) {
+    private static void assertModelPredicates(
+            String path, ResourceLocation property, float... expectedValues) {
         JsonArray overrides = readJson(path).getAsJsonArray("overrides");
-        GameTestSupport.check(overrides.size() == expectedValues.length,
-                path + " had " + overrides.size() + " overrides instead of " + expectedValues.length);
+        GameTestSupport.check(
+                overrides.size() == expectedValues.length,
+                path
+                        + " had "
+                        + overrides.size()
+                        + " overrides instead of "
+                        + expectedValues.length);
 
         for (int index = 0; index < expectedValues.length; index++) {
-            JsonObject predicate = overrides.get(index).getAsJsonObject().getAsJsonObject("predicate");
-            GameTestSupport.check(predicate.size() == 1 && predicate.has(property.toString()),
+            JsonObject predicate =
+                    overrides.get(index).getAsJsonObject().getAsJsonObject("predicate");
+            GameTestSupport.check(
+                    predicate.size() == 1 && predicate.has(property.toString()),
                     path + " override " + index + " did not use " + property);
-            assertFloat(predicate.get(property.toString()).getAsFloat(), expectedValues[index],
+            assertFloat(
+                    predicate.get(property.toString()).getAsFloat(),
+                    expectedValues[index],
                     path + " override " + index);
         }
     }
 
     private static void assertFloat(float actual, float expected, String label) {
-        GameTestSupport.check(Float.compare(actual, expected) == 0,
+        GameTestSupport.check(
+                Float.compare(actual, expected) == 0,
                 label + " was " + actual + " instead of " + expected);
     }
 
     private static JsonObject readJson(String path) {
         String resourcePath = ASSET_ROOT + path;
         try (InputStream input = SomeBuckets.class.getResourceAsStream(resourcePath)) {
-            if (input == null) throw new GameTestAssertException("Missing resource " + resourcePath);
+            if (input == null)
+                throw new GameTestAssertException("Missing resource " + resourcePath);
             try (InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
                 return JsonParser.parseReader(reader).getAsJsonObject();
             }
         } catch (IOException exception) {
-            throw new GameTestAssertException("Could not read " + resourcePath + ": "
-                    + exception.getMessage());
+            throw new GameTestAssertException(
+                    "Could not read " + resourcePath + ": " + exception.getMessage());
         }
     }
 }

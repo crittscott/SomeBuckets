@@ -6,6 +6,7 @@ import com.github.crittscott.somebuckets.item.FabricSBItem;
 import com.github.crittscott.somebuckets.item.JBItem;
 import com.github.crittscott.somebuckets.item.MBItem;
 import com.github.crittscott.somebuckets.item.TBItem;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -13,12 +14,12 @@ import net.minecraft.world.item.Item;
 
 /** Registers the six Fabric item instances. */
 public final class FabricItems {
-    public static final FabricBBItem BIG_BUCKET_64 = new FabricBBItem(
-            new Item.Properties(), BucketDefinitions.HUGE_BUCKET_CAPACITY_UNITS);
-    public static final FabricBBItem BIG_BUCKET_8 = new FabricBBItem(
-            new Item.Properties(), BucketDefinitions.BIG_BUCKET_CAPACITY_UNITS);
-    public static final JBItem JUNK_BUCKET = new JBItem(
-            new Item.Properties(), BucketDefinitions.JUNK_BUCKET_CAPACITY_STACKS);
+    public static final FabricBBItem BIG_BUCKET_64 =
+            new FabricBBItem(new Item.Properties(), BucketDefinitions.HUGE_BUCKET_CAPACITY_UNITS);
+    public static final FabricBBItem BIG_BUCKET_8 =
+            new FabricBBItem(new Item.Properties(), BucketDefinitions.BIG_BUCKET_CAPACITY_UNITS);
+    public static final JBItem JUNK_BUCKET =
+            new JBItem(new Item.Properties(), BucketDefinitions.JUNK_BUCKET_CAPACITY_STACKS);
     public static final MBItem MOB_BUCKET = new MBItem(new Item.Properties());
     public static final FabricSBItem SOURCE_BUCKET = new FabricSBItem(new Item.Properties());
     public static final TBItem TRASH_BUCKET = new TBItem(new Item.Properties());

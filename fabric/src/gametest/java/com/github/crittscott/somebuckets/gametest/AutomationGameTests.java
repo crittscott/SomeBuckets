@@ -75,8 +75,10 @@ public final class AutomationGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public void dispenser_stacked_empty_mob_buckets_settle_one_result_and_release_it(GameTestHelper helper) {
-        AutomationScenarios.dispenser_stacked_empty_mob_buckets_settle_one_result_and_release_it(helper);
+    public void dispenser_stacked_empty_mob_buckets_settle_one_result_and_release_it(
+            GameTestHelper helper) {
+        AutomationScenarios.dispenser_stacked_empty_mob_buckets_settle_one_result_and_release_it(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
@@ -95,8 +97,10 @@ public final class AutomationGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public void dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(GameTestHelper helper) {
-        AutomationScenarios.dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(helper);
+    public void dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(
+            GameTestHelper helper) {
+        AutomationScenarios.dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
@@ -110,12 +114,15 @@ public final class AutomationGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public void dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared(GameTestHelper helper) {
-        AutomationScenarios.dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared(helper);
+    public void dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared(
+            GameTestHelper helper) {
+        AutomationScenarios
+                .dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public void dispenser_nonempty_mob_bucket_does_not_capture_another_entity(GameTestHelper helper) {
+    public void dispenser_nonempty_mob_bucket_does_not_capture_another_entity(
+            GameTestHelper helper) {
         AutomationScenarios.dispenser_nonempty_mob_bucket_does_not_capture_another_entity(helper);
     }
 
@@ -125,7 +132,8 @@ public final class AutomationGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public void dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked(GameTestHelper helper) {
+    public void dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked(
+            GameTestHelper helper) {
         AutomationScenarios.dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked(helper);
     }
 
@@ -150,13 +158,14 @@ public final class AutomationGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public void dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed(GameTestHelper helper) {
-        AutomationScenarios.dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed(helper);
+    public void dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed(
+            GameTestHelper helper) {
+        AutomationScenarios.dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public void dispenser_claim_denial_preserves_every_automation_path(GameTestHelper helper) {
         AutomationScenarios.dispenser_claim_denial_preserves_every_automation_path(helper);
     }
-
 }

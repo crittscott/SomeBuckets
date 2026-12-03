@@ -5,6 +5,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
 import net.minecraft.resources.ResourceLocation;
 
 import java.io.InputStream;
@@ -20,7 +21,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/** Defines the vanilla structure loot tables and independent bucket rolls shared by both loaders. */
+/**
+ * Defines the vanilla structure loot tables and independent bucket rolls shared by both loaders.
+ */
 public final class BucketLootTables {
     /**
      * One independent structure-loot roll. The shipped manifest supplies each value's item,
@@ -94,7 +97,8 @@ public final class BucketLootTables {
 
     private static final Map<Reward, RewardDefinition> DEFINITIONS = loadDefinitions();
 
-    private static final Map<ResourceLocation, List<Reward>> REWARDS_BY_TABLE = buildRewardsByTable();
+    private static final Map<ResourceLocation, List<Reward>> REWARDS_BY_TABLE =
+            buildRewardsByTable();
 
     private BucketLootTables() {}
 
@@ -103,7 +107,7 @@ public final class BucketLootTables {
      *
      * @param lootTableId the loot table being populated
      * @return the applicable rewards in {@link Reward} declaration order, or an empty list when the
-     *         table is not a bucket-roll target
+     *     table is not a bucket-roll target
      */
     public static List<Reward> rewardsFor(ResourceLocation lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());
@@ -117,13 +121,17 @@ public final class BucketLootTables {
         return Collections.unmodifiableMap(rewards);
     }
 
-    private static void add(Map<ResourceLocation, List<Reward>> rewards,
-                            Set<ResourceLocation> targets, Reward reward) {
+    private static void add(
+            Map<ResourceLocation, List<Reward>> rewards,
+            Set<ResourceLocation> targets,
+            Reward reward) {
         for (ResourceLocation target : targets) {
             rewards.computeIfAbsent(target, ignored -> new ArrayList<>()).add(reward);
         }
     }
 
+    // loadDefinitions validates that every Reward is present before publishing the map.
+    @SuppressWarnings("NullAway")
     private static RewardDefinition definition(Reward reward) {
         return DEFINITIONS.get(reward);
     }
@@ -131,7 +139,8 @@ public final class BucketLootTables {
     private static Map<Reward, RewardDefinition> loadDefinitions() {
         InputStream input = BucketLootTables.class.getResourceAsStream(MANIFEST_PATH);
         if (input == null) {
-            SomeBuckets.LOGGER.error("Bucket loot manifest {} is missing from the mod jar", MANIFEST_PATH);
+            SomeBuckets.LOGGER.error(
+                    "Bucket loot manifest {} is missing from the mod jar", MANIFEST_PATH);
             throw new IllegalStateException("Missing bucket loot manifest");
         }
 
@@ -139,7 +148,8 @@ public final class BucketLootTables {
         try (InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
             rewards = JsonParser.parseReader(reader).getAsJsonObject().getAsJsonArray("rewards");
         } catch (java.io.IOException exception) {
-            SomeBuckets.LOGGER.error("Could not read bucket loot manifest {}", MANIFEST_PATH, exception);
+            SomeBuckets.LOGGER.error(
+                    "Could not read bucket loot manifest {}", MANIFEST_PATH, exception);
             throw new IllegalStateException("Unreadable bucket loot manifest", exception);
         }
 
@@ -153,34 +163,51 @@ public final class BucketLootTables {
             for (JsonElement target : json.getAsJsonArray("targets")) {
                 targets.add(ResourceLocation.parse(target.getAsString()));
             }
-            RewardDefinition previous = definitions.put(reward, new RewardDefinition(
-                    ResourceLocation.parse(json.get("item").getAsString()),
-                    json.get("chance").getAsFloat(),
-                    json.has("powder_units") ? json.get("powder_units").getAsInt() : 0,
-                    Collections.unmodifiableSet(targets)));
+            RewardDefinition previous =
+                    definitions.put(
+                            reward,
+                            new RewardDefinition(
+                                    ResourceLocation.parse(json.get("item").getAsString()),
+                                    json.get("chance").getAsFloat(),
+                                    json.has("powder_units")
+                                            ? json.get("powder_units").getAsInt()
+                                            : 0,
+                                    Collections.unmodifiableSet(targets)));
             if (previous != null) {
                 SomeBuckets.LOGGER.error(
                         "Duplicate reward '{}' in bucket loot manifest {}; offending row: {}",
-                        name, MANIFEST_PATH, json);
+                        name,
+                        MANIFEST_PATH,
+                        json);
                 throw new IllegalStateException("Duplicate bucket loot reward: " + name);
             }
         }
         if (definitions.size() != Reward.values().length) {
             SomeBuckets.LOGGER.error(
                     "Bucket loot manifest {} defines {} of {} rewards; parsed {}",
-                    MANIFEST_PATH, definitions.size(), Reward.values().length, definitions.keySet());
+                    MANIFEST_PATH,
+                    definitions.size(),
+                    Reward.values().length,
+                    definitions.keySet());
             throw new IllegalStateException("Incomplete bucket loot manifest");
         }
 
-        long targetTables = definitions.values().stream()
-                .flatMap(definition -> definition.targets().stream())
-                .distinct()
-                .count();
-        SomeBuckets.LOGGER.info("Bucket loot manifest {} loaded: {} rewards across {} target tables",
-                MANIFEST_PATH, definitions.size(), targetTables);
+        long targetTables =
+                definitions.values().stream()
+                        .flatMap(definition -> definition.targets().stream())
+                        .distinct()
+                        .count();
+        SomeBuckets.LOGGER.info(
+                "Bucket loot manifest {} loaded: {} rewards across {} target tables",
+                MANIFEST_PATH,
+                definitions.size(),
+                targetTables);
         return Collections.unmodifiableMap(definitions);
     }
 
-    private record RewardDefinition(ResourceLocation itemId, float chance, int powderUnits,
-                                    Set<ResourceLocation> targets) {}
+    private record RewardDefinition(
+            ResourceLocation itemId,
+            float chance,
+            int powderUnits,
+            Set<ResourceLocation> targets) {}
 }

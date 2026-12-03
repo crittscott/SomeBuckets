@@ -6,6 +6,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -39,64 +40,79 @@ public final class LootGameTests {
     }
 
     /**
-     * No in-game form: guards that the checked-in Forge global loot modifiers and their
-     * entry list match the shared reward manifest, so regenerated data cannot drift from it. In game the
+     * No in-game form: guards that the checked-in Forge global loot modifiers and their entry list
+     * match the shared reward manifest, so regenerated data cannot drift from it. In game the
      * rewards show only statistically in structure chests.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void forge_loot_modifier_resources_match_shared_manifest(GameTestHelper helper) {
         for (Reward reward : Reward.values()) assertModifier(reward);
 
-        JsonArray entries = readJson("forge/loot_modifiers/global_loot_modifiers.json")
-                .getAsJsonArray("entries");
+        JsonArray entries =
+                readJson("forge/loot_modifiers/global_loot_modifiers.json")
+                        .getAsJsonArray("entries");
         List<String> actualEntries = new ArrayList<>();
         for (JsonElement entry : entries) actualEntries.add(entry.getAsString());
-        List<String> expectedEntries = Arrays.stream(Reward.values())
-                .map(reward -> reward.modifierId().toString())
-                .toList();
-        GameTestSupport.check(actualEntries.stream().sorted().toList()
+        List<String> expectedEntries =
+                Arrays.stream(Reward.values())
+                        .map(reward -> reward.modifierId().toString())
+                        .toList();
+        GameTestSupport.check(
+                actualEntries.stream()
+                        .sorted()
+                        .toList()
                         .equals(expectedEntries.stream().sorted().toList()),
-                "Global loot modifier entries were " + actualEntries + " instead of " + expectedEntries);
+                "Global loot modifier entries were "
+                        + actualEntries
+                        + " instead of "
+                        + expectedEntries);
         helper.succeed();
     }
 
     private static void assertModifier(Reward reward) {
         String name = reward.modifierId().getPath();
         JsonObject modifier = readJson("somebuckets/loot_modifiers/" + name + ".json");
-        GameTestSupport.check("somebuckets:add_bucket".equals(modifier.get("type").getAsString()),
+        GameTestSupport.check(
+                "somebuckets:add_bucket".equals(modifier.get("type").getAsString()),
                 name + " used the wrong modifier type");
-        GameTestSupport.check(reward.itemId().toString().equals(modifier.get("item").getAsString()),
+        GameTestSupport.check(
+                reward.itemId().toString().equals(modifier.get("item").getAsString()),
                 name + " used the wrong item");
-        GameTestSupport.check(modifier.has("powder_units")
+        GameTestSupport.check(
+                modifier.has("powder_units")
                         ? modifier.get("powder_units").getAsInt() == reward.powderUnits()
                         : reward.powderUnits() == 0,
                 name + " used the wrong powder-snow amount");
 
         JsonArray conditions = modifier.getAsJsonArray("conditions");
         float chance = conditions.get(1).getAsJsonObject().get("chance").getAsFloat();
-        GameTestSupport.check(Float.compare(chance, reward.chance()) == 0,
+        GameTestSupport.check(
+                Float.compare(chance, reward.chance()) == 0,
                 name + " used chance " + chance + " instead of " + reward.chance());
 
         JsonArray terms = conditions.get(0).getAsJsonObject().getAsJsonArray("terms");
         Set<ResourceLocation> actualTargets = new LinkedHashSet<>();
         for (JsonElement term : terms) {
-            actualTargets.add(ResourceLocation.parse(term.getAsJsonObject()
-                    .get("loot_table_id").getAsString()));
+            actualTargets.add(
+                    ResourceLocation.parse(
+                            term.getAsJsonObject().get("loot_table_id").getAsString()));
         }
-        GameTestSupport.check(actualTargets.equals(reward.targets()),
+        GameTestSupport.check(
+                actualTargets.equals(reward.targets()),
                 name + " target mismatch: " + actualTargets);
     }
 
     private static JsonObject readJson(String path) {
         String resourcePath = DATA_ROOT + path;
         try (InputStream input = SomeBuckets.class.getResourceAsStream(resourcePath)) {
-            if (input == null) throw new GameTestAssertException("Missing resource " + resourcePath);
+            if (input == null)
+                throw new GameTestAssertException("Missing resource " + resourcePath);
             try (InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
                 return JsonParser.parseReader(reader).getAsJsonObject();
             }
         } catch (IOException exception) {
-            throw new GameTestAssertException("Could not read " + resourcePath + ": "
-                    + exception.getMessage());
+            throw new GameTestAssertException(
+                    "Could not read " + resourcePath + ": " + exception.getMessage());
         }
     }
 }

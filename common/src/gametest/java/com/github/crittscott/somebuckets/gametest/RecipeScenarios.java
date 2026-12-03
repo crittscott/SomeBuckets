@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -34,9 +35,11 @@ final class RecipeScenarios {
     private static void checkRecipeResult(GameTestHelper helper, String path, ItemStack expected) {
         Recipe<?> recipe = recipe(helper, path);
         ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
-        GameTestSupport.check(result.getItem() == expected.getItem(),
+        GameTestSupport.check(
+                result.getItem() == expected.getItem(),
                 "Recipe somebuckets:" + path + " produced " + result);
-        GameTestSupport.check(BucketState.isEmptyBucket(result),
+        GameTestSupport.check(
+                BucketState.isEmptyBucket(result),
                 "Recipe somebuckets:" + path + " produced a non-empty bucket");
     }
 
@@ -49,31 +52,39 @@ final class RecipeScenarios {
         ItemStack empty = GameTestSupport.big8();
         ItemStack filled = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000);
 
-        GameTestSupport.check(anyIngredientMatches(recipe, empty),
+        GameTestSupport.check(
+                anyIngredientMatches(recipe, empty),
                 "Huge Bucket recipe did not accept empty Big Bucket");
-        GameTestSupport.check(!anyIngredientMatches(recipe, filled),
+        GameTestSupport.check(
+                !anyIngredientMatches(recipe, filled),
                 "Huge Bucket recipe accepted filled Big Bucket");
         helper.succeed();
     }
 
     /**
-     * In game: the Mob Bucket recipe crafts from an empty Source Bucket and a pig spawn egg, but not
-     * from a water Source Bucket or with a porkchop in place of the egg.
+     * In game: the Mob Bucket recipe crafts from an empty Source Bucket and a pig spawn egg, but
+     * not from a water Source Bucket or with a porkchop in place of the egg.
      */
-    static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(GameTestHelper helper) {
+    static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
+            GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "mob_bucket");
         ItemStack emptySource = GameTestSupport.source();
-        ItemStack filledSource = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
+        ItemStack filledSource =
+                GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
         ItemStack spawnEgg = new ItemStack(Items.PIG_SPAWN_EGG);
         ItemStack ordinaryItem = new ItemStack(Items.PORKCHOP);
 
-        GameTestSupport.check(anyIngredientMatches(recipe, emptySource),
+        GameTestSupport.check(
+                anyIngredientMatches(recipe, emptySource),
                 "Mob Bucket recipe did not accept empty Source Bucket");
-        GameTestSupport.check(!anyIngredientMatches(recipe, filledSource),
+        GameTestSupport.check(
+                !anyIngredientMatches(recipe, filledSource),
                 "Mob Bucket recipe accepted assigned Source Bucket");
-        GameTestSupport.check(anyIngredientMatches(recipe, spawnEgg),
+        GameTestSupport.check(
+                anyIngredientMatches(recipe, spawnEgg),
                 "Mob Bucket recipe did not accept a standard spawn egg");
-        GameTestSupport.check(!anyIngredientMatches(recipe, ordinaryItem),
+        GameTestSupport.check(
+                !anyIngredientMatches(recipe, ordinaryItem),
                 "Mob Bucket recipe accepted a non-spawn-egg item");
         helper.succeed();
     }
@@ -88,16 +99,18 @@ final class RecipeScenarios {
         ItemStack filled = GameTestSupport.junk();
         BucketState.setStoredItems(filled, List.of(new ItemStack(Items.APPLE)));
 
-        GameTestSupport.check(anyIngredientMatches(recipe, empty),
+        GameTestSupport.check(
+                anyIngredientMatches(recipe, empty),
                 "Trash Bucket recipe did not accept an empty Junk Bucket");
-        GameTestSupport.check(!anyIngredientMatches(recipe, filled),
+        GameTestSupport.check(
+                !anyIngredientMatches(recipe, filled),
                 "Trash Bucket recipe accepted a non-empty Junk Bucket");
         helper.succeed();
     }
 
     /**
-     * In game: the Source Bucket recipe crafts from an empty Trash Bucket but not from one holding an
-     * apple.
+     * In game: the Source Bucket recipe crafts from an empty Trash Bucket but not from one holding
+     * an apple.
      */
     static void source_bucket_recipe_accepts_only_empty_trash_buckets(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "source_bucket");
@@ -105,17 +118,21 @@ final class RecipeScenarios {
         ItemStack filled = GameTestSupport.trash();
         BucketState.setStoredItems(filled, List.of(new ItemStack(Items.APPLE)));
 
-        GameTestSupport.check(anyIngredientMatches(recipe, empty),
+        GameTestSupport.check(
+                anyIngredientMatches(recipe, empty),
                 "Source Bucket recipe did not accept an empty Trash Bucket");
-        GameTestSupport.check(!anyIngredientMatches(recipe, filled),
+        GameTestSupport.check(
+                !anyIngredientMatches(recipe, filled),
                 "Source Bucket recipe accepted a non-empty Trash Bucket");
         helper.succeed();
     }
 
     private static Recipe<?> recipe(GameTestHelper helper, String path) {
-        return helper.getLevel().getRecipeManager()
+        return helper.getLevel()
+                .getRecipeManager()
                 .byKey(ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, path))
-                .orElseThrow(() -> new GameTestAssertException("Missing recipe somebuckets:" + path))
+                .orElseThrow(
+                        () -> new GameTestAssertException("Missing recipe somebuckets:" + path))
                 .value();
     }
 
@@ -126,4 +143,3 @@ final class RecipeScenarios {
         return false;
     }
 }
-

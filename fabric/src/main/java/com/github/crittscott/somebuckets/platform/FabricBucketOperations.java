@@ -17,6 +17,7 @@ import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketStackState;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
@@ -54,9 +55,10 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.annotation.Nullable;
 
 /** Fabric Transfer API implementation of the shared bucket fluid primitives. */
 public final class FabricBucketOperations implements BucketOperations {
@@ -64,13 +66,18 @@ public final class FabricBucketOperations implements BucketOperations {
     private static final int MAX_CONTEXT_REPLACEMENTS = 64;
 
     @Override
-    public boolean tryHeldTransfer(Level level, Player player, InteractionHand bucketHand, ItemStack bucket,
-                                   InteractionHand otherHand, ItemStack other) {
+    public boolean tryHeldTransfer(
+            Level level,
+            Player player,
+            InteractionHand bucketHand,
+            ItemStack bucket,
+            InteractionHand otherHand,
+            ItemStack other) {
         if (tryMilkTransfer(level, player, bucketHand, bucket, otherHand, other)) return true;
 
-        // Any fluid container that stacks while empty, vanilla or modded, is worked through one unit
-        // at a time: a stack cannot hold a mix of filled and empty entries, so each unit is peeled
-        // off and moved individually, and the results are piled back together afterward.
+        // Any fluid container that stacks while empty, vanilla or modded, is worked through one
+        // unit at a time: a stack cannot hold a mix of filled and empty entries, so each unit is
+        // peeled off and moved individually, and the results are piled back together afterward.
         ItemStack stackedOthers = ItemStack.EMPTY;
         if (!level.isClientSide && !player.getAbilities().instabuild && other.getCount() > 1) {
             stackedOthers = other;
@@ -79,7 +86,9 @@ public final class FabricBucketOperations implements BucketOperations {
             player.setItemInHand(otherHand, other);
         }
 
-        boolean infiniteSource = bucket.getItem() instanceof SBItem && BucketState.getMode(bucket) == BucketState.Mode.FLUID;
+        boolean infiniteSource =
+                bucket.getItem() instanceof SBItem
+                        && BucketState.getMode(bucket) == BucketState.Mode.FLUID;
         int remaining = stackedOthers.isEmpty() ? 1 : stackedOthers.getCount();
         List<ItemStack> produced = new ArrayList<>();
         FluidVariant movedResource = null;
@@ -87,15 +96,18 @@ public final class FabricBucketOperations implements BucketOperations {
         boolean emptiedBucket = false;
 
         while (remaining > 0) {
-            ContainerItemContext bucketContext = ContainerItemContext.forPlayerInteraction(player, bucketHand);
-            ContainerItemContext otherContext = ContainerItemContext.forPlayerInteraction(player, otherHand);
+            ContainerItemContext bucketContext =
+                    ContainerItemContext.forPlayerInteraction(player, bucketHand);
+            ContainerItemContext otherContext =
+                    ContainerItemContext.forPlayerInteraction(player, otherHand);
 
             FluidVariant result;
             boolean thisFillsOther;
             if (fillsOther == null || fillsOther) {
-                result = infiniteSource
-                        ? moveInfiniteHeld(level, bucket, otherContext)
-                        : moveHeld(level, bucketContext, otherContext);
+                result =
+                        infiniteSource
+                                ? moveInfiniteHeld(level, bucket, otherContext)
+                                : moveHeld(level, bucketContext, otherContext);
                 thisFillsOther = result != null;
                 if (result == null && fillsOther == null) {
                     result = moveHeld(level, otherContext, bucketContext);
@@ -133,28 +145,40 @@ public final class FabricBucketOperations implements BucketOperations {
             player.setItemInHand(bucketHand, bucket);
         }
         if (!stackedOthers.isEmpty()) {
-            HeldTransferSettlement.settle(level, player, otherHand, stackedOthers, produced,
-                    stackedOthers.getCount() - produced.size(), FabricBucketOperations::holdsFluid);
+            HeldTransferSettlement.settle(
+                    level,
+                    player,
+                    otherHand,
+                    stackedOthers,
+                    produced,
+                    stackedOthers.getCount() - produced.size(),
+                    FabricBucketOperations::holdsFluid);
         }
         player.awardStat(Stats.ITEM_USED.get(bucket.getItem()));
-        level.playSound(player, player.blockPosition(), emptiedBucket
+        level.playSound(
+                player,
+                player.blockPosition(),
+                emptiedBucket
                         ? FluidVariantAttributes.getEmptySound(movedResource)
                         : FluidVariantAttributes.getFillSound(movedResource),
-                SoundSource.PLAYERS, 1.0F, 1.0F);
+                SoundSource.PLAYERS,
+                1.0F,
+                1.0F);
         return true;
     }
 
     /** Whether an arbitrary produced or leftover stack still exposes extractable fluid content. */
     private static boolean holdsFluid(ItemStack stack) {
-        ContainerItemContext context = ContainerItemContext.ofSingleSlot(
-                InventoryStorage.of(new SimpleContainer(stack), null).getSlot(0));
+        ContainerItemContext context =
+                ContainerItemContext.ofSingleSlot(
+                        InventoryStorage.of(new SimpleContainer(stack), null).getSlot(0));
         Storage<FluidVariant> storage = FluidStorage.ITEM.find(stack, context);
         return storage != null && StorageUtil.findExtractableResource(storage, null) != null;
     }
 
     @Nullable
-    private static FluidVariant moveHeld(Level level, ContainerItemContext fromContext,
-                                         ContainerItemContext toContext) {
+    private static FluidVariant moveHeld(
+            Level level, ContainerItemContext fromContext, ContainerItemContext toContext) {
         FluidVariant movedResource = null;
         for (int pass = 0; pass < MAX_CONTEXT_REPLACEMENTS; pass++) {
             Storage<FluidVariant> from = fromContext.find(FluidStorage.ITEM);
@@ -165,22 +189,27 @@ public final class FabricBucketOperations implements BucketOperations {
             if (resource == null) break;
             long moved;
             try (Transaction transaction = Transaction.openOuter()) {
-                moved = StorageUtil.move(from, to, candidate -> candidate.equals(resource),
-                        Long.MAX_VALUE, transaction);
+                moved =
+                        StorageUtil.move(
+                                from,
+                                to,
+                                candidate -> candidate.equals(resource),
+                                Long.MAX_VALUE,
+                                transaction);
                 if (moved <= 0) break;
                 if (!level.isClientSide) transaction.commit();
             }
             movedResource = resource;
             if (level.isClientSide
                     || (fromContext.getItemVariant().getItem() instanceof FluidBucketItem
-                    && toContext.getItemVariant().getItem() instanceof SBItem)) break;
+                            && toContext.getItemVariant().getItem() instanceof SBItem)) break;
         }
         return movedResource;
     }
 
     @Nullable
-    private static FluidVariant moveInfiniteHeld(Level level, ItemStack source,
-                                                 ContainerItemContext toContext) {
+    private static FluidVariant moveInfiniteHeld(
+            Level level, ItemStack source, ContainerItemContext toContext) {
         StoredFluid stored = BucketState.getStoredFluid(source);
         if (stored.isEmpty() || !SBPolicy.allows(stored.fluid())) return null;
         FluidVariant resource = variant(stored);
@@ -209,7 +238,8 @@ public final class FabricBucketOperations implements BucketOperations {
      */
     @Override
     public boolean carriesItemContainer(ItemStack stack) {
-        Storage<ItemVariant> storage = ContainerItemContext.withConstant(stack).find(ItemStorage.ITEM);
+        Storage<ItemVariant> storage =
+                ContainerItemContext.withConstant(stack).find(ItemStorage.ITEM);
         return storage != null && StorageUtil.findStoredResource(storage) != null;
     }
 
@@ -218,11 +248,12 @@ public final class FabricBucketOperations implements BucketOperations {
         return false;
     }
 
-    @Nullable
     @Override
     public boolean permitsBlockBreak(ServerLevel level, ServerPlayer player, BlockPos pos) {
-        return PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(
-                level, player, pos, level.getBlockState(pos), level.getBlockEntity(pos));
+        return PlayerBlockBreakEvents.BEFORE
+                .invoker()
+                .beforeBlockBreak(
+                        level, player, pos, level.getBlockState(pos), level.getBlockEntity(pos));
     }
 
     @Override
@@ -231,8 +262,9 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> beforeWorldBucketUse(Player player, Level level,
-                                                                   ItemStack stack, BlockHitResult hit) {
+    @Nullable
+    public InteractionResultHolder<ItemStack> beforeWorldBucketUse(
+            Player player, Level level, ItemStack stack, BlockHitResult hit) {
         // Forge-only seam: Fabric has no FillBucketEvent successor. Same as NeoForge.
         return null;
     }
@@ -264,14 +296,19 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     @Override
-    public boolean takeAquaticSourceWater(Level level, BlockPos pos, StoredFluid expected, Player player) {
-        return WorldFluidPickup.take(level, pos, expected, player,
+    public boolean takeAquaticSourceWater(
+            Level level, BlockPos pos, StoredFluid expected, @Nullable Player player) {
+        return WorldFluidPickup.take(
+                level,
+                pos,
+                expected,
+                player,
                 FluidVariantAttributes.getFillSound(variant(expected)));
     }
 
     @Override
-    public boolean placeAquaticSourceWater(Level level, BlockPos pos, ItemStack stack,
-                                           ProtectionContext context, Direction face) {
+    public boolean placeAquaticSourceWater(
+            Level level, BlockPos pos, ItemStack stack, ProtectionContext context, Direction face) {
         return FluidPlacement.emptyContents(level, context, stack, pos, face, false, Fluids.WATER);
     }
 
@@ -280,25 +317,36 @@ public final class FabricBucketOperations implements BucketOperations {
         Storage<FluidVariant> block = blockStorage(level, hit);
         if (block == null) return BlockFluidOutcome.NO_STORE;
         return findOneBucket(block, bucketStorage(stack, false)) != null
-                ? BlockFluidOutcome.SUCCESS : BlockFluidOutcome.REFUSED;
+                ? BlockFluidOutcome.SUCCESS
+                : BlockFluidOutcome.REFUSED;
     }
 
     @Override
-    public BlockFluidOutcome blockTake(Level level, BlockHitResult hit, ItemStack stack,
-                                       ProtectionContext context, boolean asSource) {
+    public BlockFluidOutcome blockTake(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean asSource) {
         Storage<FluidVariant> block = blockStorage(level, hit);
         if (block == null) return BlockFluidOutcome.NO_STORE;
         return takeFromStorage(level, hit, stack, context, asSource, block)
-                ? BlockFluidOutcome.SUCCESS : BlockFluidOutcome.REFUSED;
+                ? BlockFluidOutcome.SUCCESS
+                : BlockFluidOutcome.REFUSED;
     }
 
     @Override
-    public BlockFluidOutcome blockPlace(Level level, BlockHitResult hit, ItemStack stack,
-                                        ProtectionContext context, boolean asSource) {
+    public BlockFluidOutcome blockPlace(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean asSource) {
         Storage<FluidVariant> block = blockStorage(level, hit);
         if (block == null) return BlockFluidOutcome.NO_STORE;
         return placeIntoStorage(level, hit, stack, context, asSource, block)
-                ? BlockFluidOutcome.SUCCESS : BlockFluidOutcome.REFUSED;
+                ? BlockFluidOutcome.SUCCESS
+                : BlockFluidOutcome.REFUSED;
     }
 
     @Nullable
@@ -317,33 +365,56 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     @Override
-    public boolean cauldronTake(Level level, BlockPos pos, Direction face, ItemStack stack, Fluid fluid,
-                                ProtectionContext context) {
+    public boolean cauldronTake(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            Fluid fluid,
+            ProtectionContext context) {
         // Fabric exposes vanilla water/lava cauldrons as sided fluid storage, so cauldron takes are
         // served by blockTake; nothing reaches here.
         return false;
     }
 
     @Override
-    public boolean cauldronPlace(Level level, BlockPos pos, Direction face, ItemStack stack, Fluid fluid,
-                                 ProtectionContext context) {
-        // Reached only for a full matching cauldron (an empty one is served by blockPlace). A normal
-        // place gesture still reports success with the empty sound, matching placement onto a source.
-        if (!level.getBlockState(pos).equals(PowderSnowCauldrons.fullFluidState(fluid))) return false;
-        if (!Protections.mayAct(level, context, ProtectionAction.FLUID_EDIT, pos, face, stack, null)) return false;
+    public boolean cauldronPlace(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack stack,
+            Fluid fluid,
+            ProtectionContext context) {
+        // Reached only for a full matching cauldron (an empty one is served by blockPlace). A
+        // normal place gesture still reports success with the empty sound, matching placement onto
+        // a source.
+        if (!level.getBlockState(pos).equals(PowderSnowCauldrons.fullFluidState(fluid)))
+            return false;
+        if (!Protections.mayAct(
+                level, context, ProtectionAction.FLUID_EDIT, pos, face, stack, null)) return false;
         if (!level.isClientSide) {
             level.gameEvent(context.player(), GameEvent.FLUID_PLACE, pos);
-            if (context.player() != null) context.player().awardStat(Stats.ITEM_USED.get(stack.getItem()));
+            if (context.player() != null)
+                context.player().awardStat(Stats.ITEM_USED.get(stack.getItem()));
         }
-        play(level, pos, FluidVariantAttributes.getEmptySound(variant(BucketState.getStoredFluid(stack))));
+        play(
+                level,
+                pos,
+                FluidVariantAttributes.getEmptySound(variant(BucketState.getStoredFluid(stack))));
         return true;
     }
 
     @Override
-    public boolean placeArbitraryFluid(Level level, BlockHitResult hit, ItemStack stack,
-                                       ProtectionContext context, StoredFluid stored, boolean asSource,
-                                       boolean allowFaceOffset) {
-        if (!FabricFluidPlacement.place(level, hit, stack, context, stored, allowFaceOffset)) return false;
+    public boolean placeArbitraryFluid(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            StoredFluid stored,
+            boolean asSource,
+            boolean allowFaceOffset) {
+        if (!FabricFluidPlacement.place(level, hit, stack, context, stored, allowFaceOffset))
+            return false;
         if (!asSource && !level.isClientSide) {
             BucketState.drainFiniteContent(stack, FluidBucketItem.BUCKET_VOLUME_MB);
         }
@@ -351,26 +422,42 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     @Override
-    public BlockPos resolveArbitraryPlaceTarget(Level level, BlockHitResult hit, ItemStack stack,
-                                                @Nullable Player player, InteractionHand hand,
-                                                StoredFluid stored, boolean allowFaceOffset) {
+    public BlockPos resolveArbitraryPlaceTarget(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            @Nullable Player player,
+            InteractionHand hand,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
         return FabricFluidPlacement.resolveTarget(level, hit, stored, allowFaceOffset);
     }
 
     @Override
-    public boolean placeStoredPowder(Level level, BlockHitResult hit, ItemStack stack,
-                                     ProtectionContext context, boolean allowFaceOffset) {
+    public boolean placeStoredPowder(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean allowFaceOffset) {
         int units = BucketState.getPowderUnits(stack);
         ItemStack placementStack = stack.copy();
         placementStack.setCount(1);
         Player player = context.player();
         InteractionHand hand = context.interactionHand();
-        BlockPlaceContext placement = new BlockPlaceContext(level, player, hand, placementStack, hit);
+        BlockPlaceContext placement =
+                new BlockPlaceContext(level, player, hand, placementStack, hit);
         if (!allowFaceOffset && !placement.replacingClickedOnBlock()) return false;
 
         BlockPos placePos = placement.getClickedPos();
-        if (!Protections.mayAct(level, context, ProtectionAction.BLOCK_EDIT, placePos,
-                hit.getDirection(), stack, null)) return false;
+        if (!Protections.mayAct(
+                level,
+                context,
+                ProtectionAction.BLOCK_EDIT,
+                placePos,
+                hit.getDirection(),
+                stack,
+                null)) return false;
 
         if (!((BlockItem) Items.POWDER_SNOW_BUCKET).place(placement).consumesAction()) return false;
         if (!level.isClientSide) BucketState.setPowderUnits(stack, units - 1);
@@ -382,48 +469,72 @@ public final class FabricBucketOperations implements BucketOperations {
         return FluidStorage.SIDED.find(level, hit.getBlockPos(), hit.getDirection());
     }
 
-    private static boolean takeFromStorage(Level level, BlockHitResult hit, ItemStack stack,
-                                           ProtectionContext context, boolean source,
-                                           Storage<FluidVariant> block) {
+    private static boolean takeFromStorage(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean source,
+            Storage<FluidVariant> block) {
         Storage<FluidVariant> bucket = bucketStorage(stack, source);
         FluidVariant available = findOneBucket(block, bucket);
         if (available == null) return false;
-        if (!Protections.mayAct(level, context,
-                ProtectionAction.BLOCK_INTERACT, hit.getBlockPos(), hit.getDirection(), stack, null)) {
+        if (!Protections.mayAct(
+                level,
+                context,
+                ProtectionAction.BLOCK_INTERACT,
+                hit.getBlockPos(),
+                hit.getDirection(),
+                stack,
+                null)) {
             return false;
         }
         if (!level.isClientSide) {
             try (Transaction transaction = Transaction.openOuter()) {
-                if (StorageUtil.move(block, bucket, available::equals, BUCKET, transaction) != BUCKET) {
+                if (StorageUtil.move(block, bucket, available::equals, BUCKET, transaction)
+                        != BUCKET) {
                     return false;
                 }
                 transaction.commit();
             }
-            if (context.player() != null) context.player().awardStat(Stats.ITEM_USED.get(stack.getItem()));
+            if (context.player() != null)
+                context.player().awardStat(Stats.ITEM_USED.get(stack.getItem()));
             level.gameEvent(context.player(), GameEvent.FLUID_PICKUP, hit.getBlockPos());
         }
         play(level, hit.getBlockPos(), FluidVariantAttributes.getFillSound(available));
         return true;
     }
 
-    private static boolean placeIntoStorage(Level level, BlockHitResult hit, ItemStack stack,
-                                            ProtectionContext context, boolean source,
-                                            Storage<FluidVariant> block) {
+    private static boolean placeIntoStorage(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean source,
+            Storage<FluidVariant> block) {
         FluidVariant available = variant(BucketState.getStoredFluid(stack));
         Storage<FluidVariant> bucket = bucketStorage(stack, source);
         if (!canMoveExactly(bucket, block, available)) return false;
-        if (!Protections.mayAct(level, context,
-                ProtectionAction.BLOCK_INTERACT, hit.getBlockPos(), hit.getDirection(), stack, null)) {
+        if (!Protections.mayAct(
+                level,
+                context,
+                ProtectionAction.BLOCK_INTERACT,
+                hit.getBlockPos(),
+                hit.getDirection(),
+                stack,
+                null)) {
             return false;
         }
         if (!level.isClientSide) {
             try (Transaction transaction = Transaction.openOuter()) {
-                if (StorageUtil.move(bucket, block, available::equals, BUCKET, transaction) != BUCKET) {
+                if (StorageUtil.move(bucket, block, available::equals, BUCKET, transaction)
+                        != BUCKET) {
                     return false;
                 }
                 transaction.commit();
             }
-            if (context.player() != null) context.player().awardStat(Stats.ITEM_USED.get(stack.getItem()));
+            if (context.player() != null)
+                context.player().awardStat(Stats.ITEM_USED.get(stack.getItem()));
             level.gameEvent(context.player(), GameEvent.FLUID_PLACE, hit.getBlockPos());
         }
         play(level, hit.getBlockPos(), FluidVariantAttributes.getEmptySound(available));
@@ -431,7 +542,8 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     @Nullable
-    private static FluidVariant findOneBucket(Storage<FluidVariant> from, Storage<FluidVariant> to) {
+    private static FluidVariant findOneBucket(
+            Storage<FluidVariant> from, Storage<FluidVariant> to) {
         for (StorageView<FluidVariant> view : from.nonEmptyViews()) {
             FluidVariant candidate = view.getResource();
             if (canMoveExactly(from, to, candidate)) return candidate;
@@ -439,16 +551,18 @@ public final class FabricBucketOperations implements BucketOperations {
         return null;
     }
 
-    private static boolean canMoveExactly(Storage<FluidVariant> from, Storage<FluidVariant> to,
-                                          FluidVariant resource) {
+    private static boolean canMoveExactly(
+            Storage<FluidVariant> from, Storage<FluidVariant> to, FluidVariant resource) {
         try (Transaction transaction = Transaction.openOuter()) {
             return StorageUtil.move(from, to, resource::equals, BUCKET, transaction) == BUCKET;
         }
     }
 
     private static Storage<FluidVariant> bucketStorage(ItemStack stack, boolean source) {
-        return source ? FabricBucketStorage.source(stack)
-                : FabricBucketStorage.finite(stack, (com.github.crittscott.somebuckets.item.BBItem) stack.getItem());
+        return source
+                ? FabricBucketStorage.source(stack)
+                : FabricBucketStorage.finite(
+                        stack, (com.github.crittscott.somebuckets.item.BBItem) stack.getItem());
     }
 
     private static FluidVariant variant(StoredFluid fluid) {
@@ -462,18 +576,24 @@ public final class FabricBucketOperations implements BucketOperations {
     }
 
     /* Milk has no Fabric FluidVariant, so it goes through the shared loader-neutral milk rules. */
-    private static boolean tryMilkTransfer(Level level, Player player,
-                                           InteractionHand bucketHand, ItemStack bucket,
-                                           InteractionHand otherHand, ItemStack other) {
+    private static boolean tryMilkTransfer(
+            Level level,
+            Player player,
+            InteractionHand bucketHand,
+            ItemStack bucket,
+            InteractionHand otherHand,
+            ItemStack other) {
         if (BucketState.getMode(bucket) == BucketState.Mode.MILK) {
             if (other.getItem() instanceof FluidBucketItem || other.is(Items.BUCKET)) {
                 return MilkTransfers.pourMilk(level, player, bucket, otherHand, other);
             }
         }
-        if (other.getItem() instanceof FluidBucketItem && BucketState.getMode(other) == BucketState.Mode.MILK) {
+        if (other.getItem() instanceof FluidBucketItem
+                && BucketState.getMode(other) == BucketState.Mode.MILK) {
             return MilkTransfers.pourMilk(level, player, other, bucketHand, bucket);
         }
-        if (other.is(Items.MILK_BUCKET)) return MilkTransfers.takeMilk(level, player, otherHand, other, bucketHand, bucket);
+        if (other.is(Items.MILK_BUCKET))
+            return MilkTransfers.takeMilk(level, player, otherHand, other, bucketHand, bucket);
         return false;
     }
 }

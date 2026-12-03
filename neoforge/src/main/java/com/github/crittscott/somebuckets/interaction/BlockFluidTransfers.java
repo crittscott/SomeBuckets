@@ -1,11 +1,12 @@
 package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
-import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -23,19 +24,20 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import javax.annotation.Nullable;
 
 /**
- * One-bucket-volume transfer between a Some Buckets item handler and a sided block fluid capability.
+ * One-bucket-volume transfer between a Some Buckets item handler and a sided block fluid
+ * capability.
  *
- * <p>A present block handler owns dispatch even when it refuses the transaction, so callers fall back
- * to world-fluid handling only for {@link BlockTransferResult#NO_HANDLER}. Each mutating method
- * simulates, checks {@link ProtectionAction#BLOCK_INTERACT}, then executes on the server; the client
- * path stops after the preview.
+ * <p>A present block handler owns dispatch even when it refuses the transaction, so callers fall
+ * back to world-fluid handling only for {@link BlockTransferResult#NO_HANDLER}. Each mutating
+ * method simulates, checks {@link ProtectionAction#BLOCK_INTERACT}, then executes on the server;
+ * the client path stops after the preview.
  */
 public final class BlockFluidTransfers {
 
     /**
      * Result of dispatching a fluid operation to a block capability. A present capability owns the
-     * interaction even when it refuses, so callers may fall back to world behavior only for
-     * {@link #NO_HANDLER}.
+     * interaction even when it refuses, so callers may fall back to world behavior only for {@link
+     * #NO_HANDLER}.
      */
     public enum BlockTransferResult {
         /** The clicked face exposes no fluid handler; world fallback is permitted. */
@@ -74,13 +76,13 @@ public final class BlockFluidTransfers {
     }
 
     /** Read-only preview of an exact one-bucket-volume block drain. */
-    public static BlockTransferResult previewTakeFromBlock(Level level, BlockPos pos, Direction face,
-                                                           IFluidHandlerItem bucketHandler) {
+    public static BlockTransferResult previewTakeFromBlock(
+            Level level, BlockPos pos, Direction face, IFluidHandlerItem bucketHandler) {
         IFluidHandler blockHandler = blockHandler(level, pos, face);
         if (blockHandler == null) return BlockTransferResult.NO_HANDLER;
 
-        FluidStack available = blockHandler.drain(FluidType.BUCKET_VOLUME,
-                IFluidHandler.FluidAction.SIMULATE);
+        FluidStack available =
+                blockHandler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
         if (!isBucketVolume(available)) return BlockTransferResult.REFUSED;
 
         int accepted = bucketHandler.fill(available, IFluidHandler.FluidAction.SIMULATE);
@@ -90,22 +92,22 @@ public final class BlockFluidTransfers {
     }
 
     /** Classifies the contents of a present sided block handler for Source Bucket dispatch. */
-    public static BucketOperations.SourceTarget classifySourceTarget(Level level, BlockPos pos,
-                                                                      Direction face,
-                                                                      IFluidHandlerItem bucketHandler) {
+    public static BucketOperations.SourceTarget classifySourceTarget(
+            Level level, BlockPos pos, Direction face, IFluidHandlerItem bucketHandler) {
         IFluidHandler blockHandler = blockHandler(level, pos, face);
         if (blockHandler == null) return BucketOperations.SourceTarget.NO_FLUID;
 
-        FluidStack available = blockHandler.drain(FluidType.BUCKET_VOLUME,
-                IFluidHandler.FluidAction.SIMULATE);
+        FluidStack available =
+                blockHandler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
         if (isBucketVolume(available)
                 && bucketHandler.fill(available, IFluidHandler.FluidAction.SIMULATE)
-                == FluidType.BUCKET_VOLUME) {
+                        == FluidType.BUCKET_VOLUME) {
             return BucketOperations.SourceTarget.MATCHING_FLUID;
         }
 
         FluidStack any = blockHandler.drain(1, IFluidHandler.FluidAction.SIMULATE);
-        return any.isEmpty() ? BucketOperations.SourceTarget.NO_FLUID
+        return any.isEmpty()
+                ? BucketOperations.SourceTarget.NO_FLUID
                 : BucketOperations.SourceTarget.BLOCKING_FLUID;
     }
 
@@ -113,28 +115,33 @@ public final class BlockFluidTransfers {
      * Takes exactly one bucket volume from the sided block capability into the supplied BB/SB item
      * handler. A present handler owns dispatch even when it refuses the transaction.
      */
-    public static BlockTransferResult tryTakeFromBlock(Level level, BlockPos pos, Direction face,
-                                                       ItemStack bucketStack,
-                                                       IFluidHandlerItem bucketHandler,
-                                                       ProtectionContext context) {
+    public static BlockTransferResult tryTakeFromBlock(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack bucketStack,
+            IFluidHandlerItem bucketHandler,
+            ProtectionContext context) {
         IFluidHandler blockHandler = blockHandler(level, pos, face);
         if (blockHandler == null) return BlockTransferResult.NO_HANDLER;
 
-        FluidStack available = blockHandler.drain(FluidType.BUCKET_VOLUME,
-                IFluidHandler.FluidAction.SIMULATE);
+        FluidStack available =
+                blockHandler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
         if (!isBucketVolume(available)) return BlockTransferResult.REFUSED;
         if (bucketHandler.fill(available, IFluidHandler.FluidAction.SIMULATE)
                 != FluidType.BUCKET_VOLUME) return BlockTransferResult.REFUSED;
-        if (!Protections.mayAct(level, context, ProtectionAction.BLOCK_INTERACT, pos, face,
-                bucketStack, null)) return BlockTransferResult.REFUSED;
+        if (!Protections.mayAct(
+                level, context, ProtectionAction.BLOCK_INTERACT, pos, face, bucketStack, null))
+            return BlockTransferResult.REFUSED;
 
         if (!level.isClientSide) {
-            FluidStack removed = blockHandler.drain(
-                    NeoForgeFluidStacks.resized(available, FluidType.BUCKET_VOLUME),
-                    IFluidHandler.FluidAction.EXECUTE);
+            FluidStack removed =
+                    blockHandler.drain(
+                            NeoForgeFluidStacks.resized(available, FluidType.BUCKET_VOLUME),
+                            IFluidHandler.FluidAction.EXECUTE);
             if (!isBucketVolume(removed) || !NeoForgeFluidStacks.sameFluid(removed, available)) {
-                reportFluidContractViolation(level, pos, context, "block drain", blockHandler,
-                        available, removed);
+                reportFluidContractViolation(
+                        level, pos, context, "block drain", blockHandler, available, removed);
                 return BlockTransferResult.REFUSED;
             }
             bucketHandler.fill(removed, IFluidHandler.FluidAction.EXECUTE);
@@ -152,26 +159,36 @@ public final class BlockFluidTransfers {
      * Places exactly one bucket volume from the supplied BB/SB item handler into the sided block
      * capability. Finite versus infinite consumption is expressed by that item handler's drain.
      */
-    public static BlockTransferResult tryPlaceIntoBlock(Level level, BlockPos pos, Direction face,
-                                                        ItemStack bucketStack,
-                                                        IFluidHandlerItem bucketHandler,
-                                                        ProtectionContext context) {
+    public static BlockTransferResult tryPlaceIntoBlock(
+            Level level,
+            BlockPos pos,
+            Direction face,
+            ItemStack bucketStack,
+            IFluidHandlerItem bucketHandler,
+            ProtectionContext context) {
         IFluidHandler blockHandler = blockHandler(level, pos, face);
         if (blockHandler == null) return BlockTransferResult.NO_HANDLER;
 
-        FluidStack available = bucketHandler.drain(FluidType.BUCKET_VOLUME,
-                IFluidHandler.FluidAction.SIMULATE);
+        FluidStack available =
+                bucketHandler.drain(FluidType.BUCKET_VOLUME, IFluidHandler.FluidAction.SIMULATE);
         if (!isBucketVolume(available)) return BlockTransferResult.REFUSED;
         if (blockHandler.fill(available, IFluidHandler.FluidAction.SIMULATE)
                 != FluidType.BUCKET_VOLUME) return BlockTransferResult.REFUSED;
-        if (!Protections.mayAct(level, context, ProtectionAction.BLOCK_INTERACT, pos, face,
-                bucketStack, null)) return BlockTransferResult.REFUSED;
+        if (!Protections.mayAct(
+                level, context, ProtectionAction.BLOCK_INTERACT, pos, face, bucketStack, null))
+            return BlockTransferResult.REFUSED;
 
         if (!level.isClientSide) {
             int accepted = blockHandler.fill(available, IFluidHandler.FluidAction.EXECUTE);
             if (accepted != FluidType.BUCKET_VOLUME) {
-                reportFluidContractViolation(level, pos, context, "block fill", blockHandler,
-                        FluidType.BUCKET_VOLUME, accepted);
+                reportFluidContractViolation(
+                        level,
+                        pos,
+                        context,
+                        "block fill",
+                        blockHandler,
+                        FluidType.BUCKET_VOLUME,
+                        accepted);
                 return BlockTransferResult.REFUSED;
             }
             bucketHandler.drain(
@@ -183,7 +200,8 @@ public final class BlockFluidTransfers {
             level.gameEvent(context.player(), GameEvent.FLUID_PLACE, pos);
         }
 
-        BucketSounds.playBucketSound(level, context, pos, BucketSounds.resolveEmptySound(available));
+        BucketSounds.playBucketSound(
+                level, context, pos, BucketSounds.resolveEmptySound(available));
         return BlockTransferResult.SUCCESS;
     }
 
@@ -202,16 +220,29 @@ public final class BlockFluidTransfers {
         return level.getCapability(Capabilities.FluidHandler.BLOCK, pos, face);
     }
 
-    static void reportFluidContractViolation(Level level, BlockPos pos, ProtectionContext context,
-                                             String operation, Object handler,
-                                             Object expected, Object actual) {
+    static void reportFluidContractViolation(
+            Level level,
+            BlockPos pos,
+            ProtectionContext context,
+            String operation,
+            Object handler,
+            Object expected,
+            Object actual) {
         SomeBuckets.LOGGER.error(
                 "Fluid handler contract violation during {} at {} in {} (block {}, handler {}): expected {}, got {}",
-                operation, pos, level.dimension().location(), level.getBlockState(pos),
-                handler.getClass().getName(), expected, actual);
+                operation,
+                pos,
+                level.dimension().location(),
+                level.getBlockState(pos),
+                handler.getClass().getName(),
+                expected,
+                actual);
         if (context.player() != null) {
-            context.player().displayClientMessage(
-                    Component.translatable("message.somebuckets.fluid_transfer_inconsistent"), false);
+            context.player()
+                    .displayClientMessage(
+                            Component.translatable(
+                                    "message.somebuckets.fluid_transfer_inconsistent"),
+                            false);
         }
     }
 

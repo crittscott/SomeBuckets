@@ -6,10 +6,11 @@ import com.github.crittscott.somebuckets.interaction.MilkTransfers;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
+import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.LegacyBucketMigration;
 import com.github.crittscott.somebuckets.util.StoredFluid;
-import com.github.crittscott.somebuckets.protection.Protections;
+
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.stats.Stats;
@@ -32,16 +33,17 @@ import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
-import javax.annotation.Nullable;
 import java.util.List;
+
+import javax.annotation.Nullable;
 
 /**
  * Finite, single-content container shared by the Big and Huge Bucket tiers. Stacks like a vanilla
- * bucket: up to {@value VariableStackItem#EMPTY_STACK_SIZE} while empty, one once filled.
- * Capacity is expressed in whole bucket units, while loader fluid transfers retain mB
- * precision; fluid, milk, and powder-snow modes remain mutually exclusive.
- * Dynamic names append a content suffix to the registered description ID, and
- * {@link FluidBucketItem#CONTENT_PROPERTY} exposes the shared item-model state protocol.
+ * bucket: up to {@value VariableStackItem#EMPTY_STACK_SIZE} while empty, one once filled. Capacity
+ * is expressed in whole bucket units, while loader fluid transfers retain mB precision; fluid,
+ * milk, and powder-snow modes remain mutually exclusive. Dynamic names append a content suffix to
+ * the registered description ID, and {@link FluidBucketItem#CONTENT_PROPERTY} exposes the shared
+ * item-model state protocol.
  */
 public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
     private static final int EMPTY_BAR_COLOR = 0xAAAAAA;
@@ -60,16 +62,24 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
         return BucketState.isEmptyBucket(stack);
     }
 
-    /** Converts a pre-1.21.1 bucket payload the first tick it's carried after loading an old save. */
+    /**
+     * Converts a pre-1.21.1 bucket payload the first tick it's carried after loading an old save.
+     */
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+    public void inventoryTick(
+            ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!level.isClientSide) {
             LegacyBucketMigration.migrate(stack, level.registryAccess());
         }
     }
 
-    public int getCapacityUnits() { return capacityUnits; }
-    public int getCapacityMb()    { return capacityUnits * BUCKET_VOLUME_MB; }
+    public int getCapacityUnits() {
+        return capacityUnits;
+    }
+
+    public int getCapacityMb() {
+        return capacityUnits * BUCKET_VOLUME_MB;
+    }
 
     /**
      * Reports whether a finite Big or Huge Bucket can take one more bucket-volume of a fluid.
@@ -77,8 +87,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      *
      * @param stack candidate bucket stack
      * @param incoming fluid the caller wants to add one unit of
-     * @return {@code true} when the stack is a {@link BBItem} that carries no mode yet, or is already
-     *         in fluid mode holding a compatible variant with room for one more unit
+     * @return {@code true} when the stack is a {@link BBItem} that carries no mode yet, or is
+     *     already in fluid mode holding a compatible variant with room for one more unit
      */
     public static boolean canAcceptFluidUnit(ItemStack stack, StoredFluid incoming) {
         if (!(stack.getItem() instanceof BBItem item)) return false;
@@ -96,13 +106,14 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      * neither protection nor the world.
      *
      * @return {@code true} when the stack is a {@link BBItem} that carries no mode yet, or holds
-     *         powder snow below its capacity
+     *     powder snow below its capacity
      */
     public static boolean canAcceptPowderUnit(ItemStack stack) {
         if (!(stack.getItem() instanceof BBItem item)) return false;
         BucketState.Mode mode = BucketState.getMode(stack);
         return mode == BucketState.Mode.NONE
-                || (mode == BucketState.Mode.POWDER_SNOW && BucketState.getPowderUnits(stack) < item.getCapacityUnits());
+                || (mode == BucketState.Mode.POWDER_SNOW
+                        && BucketState.getPowderUnits(stack) < item.getCapacityUnits());
     }
 
     /**
@@ -110,29 +121,38 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      * checked {@link #canAcceptPowderUnit}.
      */
     public static void addPowderUnit(ItemStack stack) {
-        int units = BucketState.getMode(stack) == BucketState.Mode.POWDER_SNOW ? BucketState.getPowderUnits(stack) : 0;
+        int units =
+                BucketState.getMode(stack) == BucketState.Mode.POWDER_SNOW
+                        ? BucketState.getPowderUnits(stack)
+                        : 0;
         BucketState.setPowderUnits(stack, units + 1);
     }
 
     /* ------------------------- Tooltip and naming ------------------------- */
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                List<Component> tooltip, TooltipFlag flag) {
+    public void appendHoverText(
+            ItemStack stack,
+            Item.TooltipContext context,
+            List<Component> tooltip,
+            TooltipFlag flag) {
         BucketState.Mode mode = BucketState.getMode(stack);
         int capUnits = getCapacityUnits();
 
         switch (mode) {
             case FLUID, MILK -> {
                 int current = BucketState.getAmount(stack) / BUCKET_VOLUME_MB;
-                tooltip.add(Component.translatable(
-                        "tooltip.somebuckets.big_bucket.fluid", current, capUnits));
+                tooltip.add(
+                        Component.translatable(
+                                "tooltip.somebuckets.big_bucket.fluid", current, capUnits));
             }
             case POWDER_SNOW -> {
                 int current = BucketState.getPowderUnits(stack);
-                tooltip.add(Component.translatable(
-                        "tooltip.somebuckets.big_bucket.powder_snow", current, capUnits));
+                tooltip.add(
+                        Component.translatable(
+                                "tooltip.somebuckets.big_bucket.powder_snow", current, capUnits));
             }
+            case NONE, ENTITY -> {}
         }
     }
 
@@ -157,17 +177,25 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
 
     /* ------------------------- UI bar ------------------------- */
 
-    @Override public boolean isBarVisible(ItemStack stack) { return BucketState.getMode(stack) != BucketState.Mode.NONE; }
+    @Override
+    public boolean isBarVisible(ItemStack stack) {
+        return BucketState.getMode(stack) != BucketState.Mode.NONE;
+    }
 
     @Override
     public int getBarWidth(ItemStack stack) {
         int capUnits = ((BBItem) stack.getItem()).getCapacityUnits();
         BucketState.Mode mode = BucketState.getMode(stack);
         if (mode == BucketState.Mode.FLUID || mode == BucketState.Mode.MILK) {
-            return Math.round(VariableStackItem.ITEM_BAR_WIDTH * (float) BucketState.getAmount(stack)
-                    / (float) (capUnits * BUCKET_VOLUME_MB));
+            return Math.round(
+                    VariableStackItem.ITEM_BAR_WIDTH
+                            * (float) BucketState.getAmount(stack)
+                            / (float) (capUnits * BUCKET_VOLUME_MB));
         } else if (mode == BucketState.Mode.POWDER_SNOW) {
-            return Math.round(VariableStackItem.ITEM_BAR_WIDTH * (float) BucketState.getPowderUnits(stack) / (float)capUnits);
+            return Math.round(
+                    VariableStackItem.ITEM_BAR_WIDTH
+                            * (float) BucketState.getPowderUnits(stack)
+                            / (float) capUnits);
         }
         return 0;
     }
@@ -179,7 +207,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
             case FLUID -> {
                 StoredFluid fluid = BucketState.getStoredFluid(stack);
                 if (!fluid.isEmpty()) {
-                    return BucketOperations.get().fluidColor(fluid, VariableStackItem.DEFAULT_BUCKET_BAR_COLOR);
+                    return BucketOperations.get()
+                            .fluidColor(fluid, VariableStackItem.DEFAULT_BUCKET_BAR_COLOR);
                 }
                 return EMPTY_BAR_COLOR;
             }
@@ -200,8 +229,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
     /**
      * Handles a use against a block for a powder-snow-filled bucket: sneaking, or a target that
      * cannot be collected, places one block; otherwise the use passes so {@link #use} can run the
-     * take-then-place order. A non-sneaking use on a cauldron passes, since the cauldron interaction
-     * map already answered it. Buckets in any other mode pass.
+     * take-then-place order. A non-sneaking use on a cauldron passes, since the cauldron
+     * interaction map already answered it. Buckets in any other mode pass.
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -212,8 +241,12 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
         if (BucketState.getMode(stack) != BucketState.Mode.POWDER_SNOW
                 || BucketState.getPowderUnits(stack) <= 0) return InteractionResult.PASS;
 
-        BlockHitResult hit = new BlockHitResult(context.getClickLocation(), context.getClickedFace(),
-                context.getClickedPos(), context.isInside());
+        BlockHitResult hit =
+                new BlockHitResult(
+                        context.getClickLocation(),
+                        context.getClickedFace(),
+                        context.getClickedPos(),
+                        context.isInside());
         if (leftToCauldronMap(context.getLevel(), player, hit)) return InteractionResult.PASS;
         if (!player.isShiftKeyDown()
                 && BBFluidLogic.canAttemptTakePowderAt(context.getLevel(), hit, stack)) {
@@ -221,21 +254,22 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
         }
 
         return BBFluidLogic.tryPlacePowder(
-                context.getLevel(), hit, stack, player, context.getHand())
+                        context.getLevel(), hit, stack, player, context.getHand())
                 ? InteractionResult.sidedSuccess(context.getLevel().isClientSide)
                 : InteractionResult.PASS;
     }
 
     /**
-     * Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority; then
-     * a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible and
-     * places one unit when not, resolving take and place targets with separate raytraces for vanilla
-     * parity and posting the fill-bucket event at the position dispatch will act on. A stack of empty
-     * buckets fills one. A non-sneaking use at a cauldron no loader fluid store serves does nothing
-     * here, since the cauldron interaction map already answered it.
+     * Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority;
+     * then a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible
+     * and places one unit when not, resolving take and place targets with separate raytraces for
+     * vanilla parity and posting the fill-bucket event at the position dispatch will act on. A
+     * stack of empty buckets fills one. A non-sneaking use at a cauldron no loader fluid store
+     * serves does nothing here, since the cauldron interaction map already answered it.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         BlockHitResult airHit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
@@ -252,7 +286,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
         // Drinking milk
         if (mode == BucketState.Mode.MILK) {
             if (holdsDrinkableMilk(stack)) {
-                player.startUsingItem(hand); return InteractionResultHolder.consume(stack);
+                player.startUsingItem(hand);
+                return InteractionResultHolder.consume(stack);
             }
             return InteractionResultHolder.pass(stack);
         }
@@ -261,69 +296,94 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
         // parity). A cauldron the interaction map already answered counts as a miss unless a loader
         // fluid store serves it, so a refused cauldron interaction does not fall through to pouring
         // beside the cauldron.
-        BlockHitResult takeHit  = withoutMapCauldron(level, player,
-                getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY));
+        BlockHitResult takeHit =
+                withoutMapCauldron(
+                        level,
+                        player,
+                        getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY));
         BlockHitResult placeHit = withoutMapCauldron(level, player, airHit);
 
         // Sneaking at a powder-snow target prefers placing another block over taking the one
         // targeted, so a full-handed player can build outward instead of vacuuming their own wall.
-        boolean targetsPowderSnow = mode == BucketState.Mode.POWDER_SNOW
-                && takeHit.getType() == HitResult.Type.BLOCK
-                && BBFluidLogic.canAttemptTakePowderAt(level, takeHit, stack);
+        boolean targetsPowderSnow =
+                mode == BucketState.Mode.POWDER_SNOW
+                        && takeHit.getType() == HitResult.Type.BLOCK
+                        && BBFluidLogic.canAttemptTakePowderAt(level, takeHit, stack);
         boolean powderPickup = targetsPowderSnow && !player.isShiftKeyDown();
 
         // Announce fluid operations and powder pickup at the position this call would actually act
         // on. Powder output uses the native block-place event instead. Only Forge fires a world
         // bucket-use event, so other loaders skip the pre-resolution.
         if (BucketOperations.get().firesWorldBucketEvent()) {
-            BlockHitResult eventHit = resolveEventHit(level, player, hand, stack, mode, capMb, takeHit,
-                    placeHit, powderPickup);
-            if (eventHit != null && eventHit.getType() == HitResult.Type.BLOCK
+            BlockHitResult eventHit =
+                    resolveEventHit(
+                            level,
+                            player,
+                            hand,
+                            stack,
+                            mode,
+                            capMb,
+                            takeHit,
+                            placeHit,
+                            powderPickup);
+            if (eventHit != null
+                    && eventHit.getType() == HitResult.Type.BLOCK
                     && (mode != BucketState.Mode.POWDER_SNOW || powderPickup)) {
-                InteractionResultHolder<ItemStack> claimed = BucketOperations.get()
-                        .beforeWorldBucketUse(player, level, stack, eventHit);
+                InteractionResultHolder<ItemStack> claimed =
+                        BucketOperations.get().beforeWorldBucketUse(player, level, stack, eventHit);
                 if (claimed != null) return claimed;
             }
         }
 
         switch (mode) {
             case POWDER_SNOW:
-                if (powderPickup &&
-                        BBFluidLogic.tryTakePowder(level, takeHit, stack, player, hand))
+                if (powderPickup && BBFluidLogic.tryTakePowder(level, takeHit, stack, player, hand))
                     return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
                 break;
 
-            case FLUID: {
-                StoredFluid current = BucketState.getStoredFluid(stack);
-                int amt = current.amount();
+            case FLUID:
+                {
+                    StoredFluid current = BucketState.getStoredFluid(stack);
+                    int amt = current.amount();
 
-                if (amt == 0) {
-                    if (takeHit.getType() != HitResult.Type.MISS &&
-                            BBFluidLogic.tryTake(level, takeHit, stack, player, hand))
-                        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
-                } else if (amt >= capMb) {
-                    if (placeHit.getType() != HitResult.Type.MISS &&
-                            BBFluidLogic.tryPlace(level, placeHit, stack, player, hand))
-                        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
-                } else {
-                    // Partial: try take, else place (bucket intuition)
-                    if (takeHit.getType() != HitResult.Type.MISS &&
-                            BBFluidLogic.tryTake(level, takeHit, stack, player, hand))
-                        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                    if (amt == 0) {
+                        if (takeHit.getType() != HitResult.Type.MISS
+                                && BBFluidLogic.tryTake(level, takeHit, stack, player, hand))
+                            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                    } else if (amt >= capMb) {
+                        if (placeHit.getType() != HitResult.Type.MISS
+                                && BBFluidLogic.tryPlace(level, placeHit, stack, player, hand))
+                            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                    } else {
+                        // Partial: try take, else place (bucket intuition)
+                        if (takeHit.getType() != HitResult.Type.MISS
+                                && BBFluidLogic.tryTake(level, takeHit, stack, player, hand))
+                            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
 
-                    if (placeHit.getType() != HitResult.Type.MISS &&
-                            BBFluidLogic.tryPlace(level, placeHit, stack, player, hand))
-                        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                        if (placeHit.getType() != HitResult.Type.MISS
+                                && BBFluidLogic.tryPlace(level, placeHit, stack, player, hand))
+                            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+                    }
+                    break;
                 }
-                break;
-            }
 
             default: // Empty or unsupported content
                 if (takeHit.getType() == HitResult.Type.MISS) break;
-                if (HeldTransferSettlement.fillFromHand(level, player, hand, stack,
-                        bucket -> BBFluidLogic.tryTake(level, takeHit, bucket, player, hand))
-                        || HeldTransferSettlement.fillFromHand(level, player, hand, stack,
-                        bucket -> BBFluidLogic.tryTakePowder(level, takeHit, bucket, player, hand))) {
+                if (HeldTransferSettlement.fillFromHand(
+                                level,
+                                player,
+                                hand,
+                                stack,
+                                bucket ->
+                                        BBFluidLogic.tryTake(level, takeHit, bucket, player, hand))
+                        || HeldTransferSettlement.fillFromHand(
+                                level,
+                                player,
+                                hand,
+                                stack,
+                                bucket ->
+                                        BBFluidLogic.tryTakePowder(
+                                                level, takeHit, bucket, player, hand))) {
                     return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
                 }
                 break;
@@ -345,13 +405,19 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      * @param placeHit fluid-none raytrace used for placing
      * @param powderPickup whether this call would collect a powder-snow block
      * @return the hit to post the fill-bucket event against, or {@code null} when a block storage
-     *         owns the transfer or powder output will use its native block-place event
+     *     owns the transfer or powder output will use its native block-place event
      */
     @Nullable
-    private static BlockHitResult resolveEventHit(Level level, Player player, InteractionHand hand,
-                                                   ItemStack stack, BucketState.Mode mode, int capMb,
-                                                   BlockHitResult takeHit, BlockHitResult placeHit,
-                                                   boolean powderPickup) {
+    private static BlockHitResult resolveEventHit(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack,
+            BucketState.Mode mode,
+            int capMb,
+            BlockHitResult takeHit,
+            BlockHitResult placeHit,
+            boolean powderPickup) {
         if (mode == BucketState.Mode.POWDER_SNOW) {
             return powderPickup ? takeHit : null;
         }
@@ -362,26 +428,37 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
 
             if (amt == 0) {
                 return takeHit.getType() == HitResult.Type.BLOCK
-                        && BucketOperations.get().hasBlockStorage(level, takeHit.getBlockPos(), takeHit.getDirection())
-                        ? null : takeHit;
+                                && BucketOperations.get()
+                                        .hasBlockStorage(
+                                                level,
+                                                takeHit.getBlockPos(),
+                                                takeHit.getDirection())
+                        ? null
+                        : takeHit;
             }
 
             if (amt < capMb && takeHit.getType() == HitResult.Type.BLOCK) {
-                if (BucketOperations.get().hasBlockStorage(level, takeHit.getBlockPos(), takeHit.getDirection())) {
+                if (BucketOperations.get()
+                        .hasBlockStorage(level, takeHit.getBlockPos(), takeHit.getDirection())) {
                     return null;
                 }
                 if (BBFluidLogic.canAttemptTakeAt(level, takeHit, stack)) return takeHit;
             }
             if (placeHit.getType() != HitResult.Type.BLOCK) return placeHit;
-            if (BucketOperations.get().hasBlockStorage(level, placeHit.getBlockPos(), placeHit.getDirection())) {
+            if (BucketOperations.get()
+                    .hasBlockStorage(level, placeHit.getBlockPos(), placeHit.getDirection())) {
                 return null;
             }
-            return FluidBucketItem.withPos(placeHit, BucketOperations.get().resolveArbitraryPlaceTarget(
-                    level, placeHit, stack, player, hand, current, true));
+            return FluidBucketItem.withPos(
+                    placeHit,
+                    BucketOperations.get()
+                            .resolveArbitraryPlaceTarget(
+                                    level, placeHit, stack, player, hand, current, true));
         }
 
         if (takeHit.getType() == HitResult.Type.BLOCK
-                && BucketOperations.get().hasBlockStorage(level, takeHit.getBlockPos(), takeHit.getDirection())) {
+                && BucketOperations.get()
+                        .hasBlockStorage(level, takeHit.getBlockPos(), takeHit.getDirection())) {
             return null;
         }
         return takeHit; // Empty or unsupported content: take is the only possible action.
@@ -390,13 +467,15 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
     /**
      * Whether the cauldron interaction map has already answered a use aimed at {@code hit}: the
      * target is a cauldron and the player is not sneaking. Vanilla runs the block's interaction map
-     * before item use unless a sneaking player holds an item, so the map has accepted or refused this
-     * cauldron by the time {@code useOn} or {@code use} runs; placing in the world from there would
-     * pour or build beside the cauldron instead.
+     * before item use unless a sneaking player holds an item, so the map has accepted or refused
+     * this cauldron by the time {@code useOn} or {@code use} runs; placing in the world from there
+     * would pour or build beside the cauldron instead.
      */
     private static boolean leftToCauldronMap(Level level, Player player, BlockHitResult hit) {
-        return !player.isSecondaryUseActive() && hit.getType() == HitResult.Type.BLOCK
-                && level.getBlockState(hit.getBlockPos()).getBlock() instanceof AbstractCauldronBlock;
+        return !player.isSecondaryUseActive()
+                && hit.getType() == HitResult.Type.BLOCK
+                && level.getBlockState(hit.getBlockPos()).getBlock()
+                        instanceof AbstractCauldronBlock;
     }
 
     /*
@@ -405,18 +484,22 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      * target: the block-store path owns its dispatch even when refusing, so it never reaches world
      * placement.
      */
-    private static BlockHitResult withoutMapCauldron(Level level, Player player, BlockHitResult hit) {
+    private static BlockHitResult withoutMapCauldron(
+            Level level, Player player, BlockHitResult hit) {
         return leftToCauldronMap(level, player, hit)
-                && !BucketOperations.get().hasBlockStorage(level, hit.getBlockPos(), hit.getDirection())
+                        && !BucketOperations.get()
+                                .hasBlockStorage(level, hit.getBlockPos(), hit.getDirection())
                 ? BlockHitResult.miss(hit.getLocation(), hit.getDirection(), hit.getBlockPos())
                 : hit;
     }
 
-    @Override public int getUseDuration(ItemStack stack, LivingEntity user) {
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
         return holdsDrinkableMilk(stack) ? DRINK_DURATION_TICKS : 0;
     }
 
-    @Override public UseAnim getUseAnimation(ItemStack stack) {
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
         return holdsDrinkableMilk(stack) ? UseAnim.DRINK : UseAnim.NONE;
     }
 
@@ -437,14 +520,14 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
     /* ------------------------- Interact with entities ------------------------- */
 
     /**
-     * Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting milk
-     * mode on an empty bucket; a stack of empty buckets fills one. Milking is routed through the
-     * cow's own interaction; the client predicts the vanilla feedback and the server records the
-     * unit only after an authorized interaction consumes the action.
+     * Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting
+     * milk mode on an empty bucket; a stack of empty buckets fills one. Milking is routed through
+     * the cow's own interaction; the client predicts the vanilla feedback and the server records
+     * the unit only after an authorized interaction consumes the action.
      */
     @Override
-    public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target,
-                                                  InteractionHand hand) {
+    public InteractionResult interactLivingEntity(
+            ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         Level level = player.level();
 
         // Milking adds one bucket volume, up to capacity.
@@ -456,16 +539,28 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
                 MilkTransfers.milkCow(cow, player, hand);
                 return InteractionResult.sidedSuccess(true);
             }
-            if (!Protections.mayAct(level, ProtectionContext.player(player, hand),
-                    ProtectionAction.ENTITY_INTERACT, cow.blockPosition(), Direction.UP,
-                    stack, cow)) return InteractionResult.PASS;
+            if (!Protections.mayAct(
+                    level,
+                    ProtectionContext.player(player, hand),
+                    ProtectionAction.ENTITY_INTERACT,
+                    cow.blockPosition(),
+                    Direction.UP,
+                    stack,
+                    cow)) return InteractionResult.PASS;
 
             if (!MilkTransfers.milkCow(cow, player, hand)) return InteractionResult.PASS;
 
-            HeldTransferSettlement.fillFromHand(level, player, hand, stack, bucket -> {
-                MilkTransfers.addMilk(bucket, Math.min(BUCKET_VOLUME_MB, MilkTransfers.milkRoomMb(bucket)));
-                return true;
-            });
+            HeldTransferSettlement.fillFromHand(
+                    level,
+                    player,
+                    hand,
+                    stack,
+                    bucket -> {
+                        MilkTransfers.addMilk(
+                                bucket,
+                                Math.min(BUCKET_VOLUME_MB, MilkTransfers.milkRoomMb(bucket)));
+                        return true;
+                    });
 
             player.setItemInHand(hand, stack);
             player.getInventory().setChanged();
@@ -484,8 +579,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      *
      * @param stack the bucket stack consumed by the recipe
      * @return a 1-count copy with one bucket volume of fluid or milk, or one powder-snow block,
-     *         removed and its empty state canonicalized; {@link ItemStack#EMPTY} for an already-empty
-     *         bucket
+     *     removed and its empty state canonicalized; {@link ItemStack#EMPTY} for an already-empty
+     *     bucket
      */
     public ItemStack getUnitRemainder(ItemStack stack) {
         if (BucketState.isEmptyBucket(stack)) return ItemStack.EMPTY;

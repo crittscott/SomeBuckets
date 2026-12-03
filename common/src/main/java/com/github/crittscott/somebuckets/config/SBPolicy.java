@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.config;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.material.Fluid;
@@ -11,8 +12,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Immutable, reloadable view of the server allowlist governing every Source Bucket input and
- * output boundary, including the special non-fluid milk mode.
+ * Immutable, reloadable view of the server allowlist governing every Source Bucket input and output
+ * boundary, including the special non-fluid milk mode.
  *
  * <p>This class holds no reference to any loader's config machinery; each loader passes its
  * configured content list to {@link #refresh}.
@@ -22,17 +23,19 @@ public final class SBPolicy {
             ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "milk");
     public static final String CONFIG_SECTION = "sourceBucket";
     public static final String ALLOWED_CONTENTS_KEY = "allowedContents";
-    public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS = List.of(
-            "minecraft:water", "minecraft:lava", MILK_ID.toString());
+    public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS =
+            List.of("minecraft:water", "minecraft:lava", MILK_ID.toString());
 
-    /** Snapshot used before the owning loader's first {@link #refresh} call: the default allowlist. */
+    /**
+     * Snapshot used before the owning loader's first {@link #refresh} call: the default allowlist.
+     */
     private static volatile Snapshot snapshot = resolve(DEFAULT_ALLOWED_CONTENT_IDS);
 
     private SBPolicy() {}
 
     /**
-     * Reports whether the current allowlist permits a fluid as Source Bucket content: the fluid, or a
-     * fluid {@code isSame} with it such as its flowing form, is on the list.
+     * Reports whether the current allowlist permits a fluid as Source Bucket content: the fluid, or
+     * a fluid {@code isSame} with it such as its flowing form, is on the list.
      *
      * @param fluid fluid to test
      * @return {@code true} when the fluid is on the current allowlist
@@ -70,8 +73,8 @@ public final class SBPolicy {
      * @param source where the configured list came from, for logging
      * @param reload whether this refresh came from a config or data-pack reload
      */
-    public static synchronized void refresh(List<? extends String> configuredIds, String source,
-                                            boolean reload) {
+    public static synchronized void refresh(
+            List<? extends String> configuredIds, String source, boolean reload) {
         Snapshot previous = snapshot;
         Snapshot resolved = resolve(configuredIds);
         snapshot = resolved;
@@ -82,11 +85,15 @@ public final class SBPolicy {
         }
 
         if (!reload) {
-            SomeBuckets.LOGGER.info("Source Bucket allowlist resolved from {}: {}",
-                    source, describeAllowed(resolved));
+            SomeBuckets.LOGGER.info(
+                    "Source Bucket allowlist resolved from {}: {}",
+                    source,
+                    describeAllowed(resolved));
         } else if (!resolved.equals(previous)) {
-            SomeBuckets.LOGGER.info("Source Bucket allowlist reloaded from {}: {}",
-                    source, describeAllowed(resolved));
+            SomeBuckets.LOGGER.info(
+                    "Source Bucket allowlist reloaded from {}: {}",
+                    source,
+                    describeAllowed(resolved));
         }
     }
 
@@ -123,11 +130,9 @@ public final class SBPolicy {
             allowedFluids.add(BuiltInRegistries.FLUID.get(id));
         }
 
-        return new Snapshot(
-                Set.copyOf(allowedFluids),
-                milkAllowed,
-                Set.copyOf(unknownIds));
+        return new Snapshot(Set.copyOf(allowedFluids), milkAllowed, Set.copyOf(unknownIds));
     }
 
-    private record Snapshot(Set<Fluid> allowedFluids, boolean milkAllowed, Set<String> unknownIds) {}
+    private record Snapshot(
+            Set<Fluid> allowedFluids, boolean milkAllowed, Set<String> unknownIds) {}
 }

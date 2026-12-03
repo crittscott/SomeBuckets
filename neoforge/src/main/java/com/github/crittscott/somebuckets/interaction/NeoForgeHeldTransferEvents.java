@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -26,15 +27,20 @@ public final class NeoForgeHeldTransferEvents {
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         Player player = event.getEntity();
-        if (event.isCanceled() || !FluidBucketItem.offHandTransferHasPriority(player, event.getHand())) return;
+        if (event.isCanceled()
+                || !FluidBucketItem.offHandTransferHasPriority(player, event.getHand())) return;
 
         Level level = player.level();
         ItemStack mainHandStack = player.getMainHandItem();
         ItemStack offHandStack = player.getOffhandItem();
 
-        if (Transfers.tryTransferEither(level, player,
-                InteractionHand.MAIN_HAND, mainHandStack,
-                InteractionHand.OFF_HAND, offHandStack)) {
+        if (Transfers.tryTransferEither(
+                level,
+                player,
+                InteractionHand.MAIN_HAND,
+                mainHandStack,
+                InteractionHand.OFF_HAND,
+                offHandStack)) {
             event.setCanceled(true);
             event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
         }

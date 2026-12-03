@@ -6,6 +6,7 @@ import com.github.crittscott.somebuckets.fluid.SBFluidLogic;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.register.ModItems;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.world.item.ItemStack;
@@ -28,8 +29,9 @@ public final class Dispensers {
 
     /**
      * A Big or Huge Bucket tries, in order: placing powder snow; pouring water or lava into a
-     * cauldron; taking water or lava from a cauldron; taking powder snow from a cauldron; when empty
-     * or holding fluid, taking world fluid or powder snow in front; then placing one unit in front.
+     * cauldron; taking water or lava from a cauldron; taking powder snow from a cauldron; when
+     * empty or holding fluid, taking world fluid or powder snow in front; then placing one unit in
+     * front.
      */
     private static final class BBBehavior extends BucketDispenseBehavior {
         @Override
@@ -37,21 +39,32 @@ public final class Dispensers {
             DispenserTarget target = DispenserTarget.from(source);
             BucketState.Mode mode = BucketState.getMode(stack);
 
-            if (BBFluidLogic.tryPlacePowder(target.level(), target.hit(), stack, target.context(), false)) {
+            if (BBFluidLogic.tryPlacePowder(
+                    target.level(), target.hit(), stack, target.context(), false)) {
                 return true;
             }
-            if (Cauldrons.placeWater(target.level(), target.front(), target.face(), stack, target.context())
-                    || Cauldrons.placeLava(target.level(), target.front(), target.face(), stack,
-                    target.context())) {
+            if (Cauldrons.placeWater(
+                            target.level(), target.front(), target.face(), stack, target.context())
+                    || Cauldrons.placeLava(
+                            target.level(),
+                            target.front(),
+                            target.face(),
+                            stack,
+                            target.context())) {
                 return true;
             }
-            if (Cauldrons.takeWater(target.level(), target.front(), target.face(), stack, target.context())
-                    || Cauldrons.takeLava(target.level(), target.front(), target.face(), stack,
-                    target.context())) {
+            if (Cauldrons.takeWater(
+                            target.level(), target.front(), target.face(), stack, target.context())
+                    || Cauldrons.takeLava(
+                            target.level(),
+                            target.front(),
+                            target.face(),
+                            stack,
+                            target.context())) {
                 return true;
             }
-            if (PowderSnowCauldrons.take(target.level(), target.front(), target.face(), stack,
-                    target.context())) {
+            if (PowderSnowCauldrons.take(
+                    target.level(), target.front(), target.face(), stack, target.context())) {
                 return true;
             }
 
@@ -65,7 +78,8 @@ public final class Dispensers {
                     return true;
                 }
             }
-            return BBFluidLogic.tryPlace(target.level(), target.hit(), stack, target.context(), false);
+            return BBFluidLogic.tryPlace(
+                    target.level(), target.hit(), stack, target.context(), false);
         }
     }
 
@@ -83,8 +97,8 @@ public final class Dispensers {
             if (mode == BucketState.Mode.FLUID) {
                 if (!SBPolicy.allows(BucketState.getStoredFluid(stack).fluid())) return false;
 
-                BucketOperations.SourceTarget sourceTarget = SBFluidLogic.classifyTarget(
-                        target.level(), target.hit(), stack);
+                BucketOperations.SourceTarget sourceTarget =
+                        SBFluidLogic.classifyTarget(target.level(), target.hit(), stack);
                 if (sourceTarget == BucketOperations.SourceTarget.MATCHING_FLUID) {
                     return SBFluidLogic.tryTakeWithContext(
                             target.level(), target.hit(), stack, target.context());
@@ -94,8 +108,8 @@ public final class Dispensers {
             }
 
             if (mode == BucketState.Mode.NONE) {
-                if (SBFluidLogic.tryMilkDispenser(target.level(), target.front(),
-                        target.face(), stack, target.context())) {
+                if (SBFluidLogic.tryMilkDispenser(
+                        target.level(), target.front(), target.face(), stack, target.context())) {
                     return true;
                 }
                 return SBFluidLogic.tryTakeWithContext(
@@ -104,5 +118,4 @@ public final class Dispensers {
             return false;
         }
     }
-
 }

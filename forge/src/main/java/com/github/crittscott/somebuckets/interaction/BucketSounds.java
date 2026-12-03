@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.fluid.FluidPlacement;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -31,7 +32,8 @@ public final class BucketSounds {
     public static SoundEvent resolveFillSound(FluidStack fluid) {
         return resolveBucketSound(
                 fluid.getFluid().getFluidType().getSound(fluid, SoundActions.BUCKET_FILL),
-                fluid.getFluid().defaultFluidState().is(FluidTags.LAVA), true);
+                fluid.getFluid().defaultFluidState().is(FluidTags.LAVA),
+                true);
     }
 
     /**
@@ -41,18 +43,19 @@ public final class BucketSounds {
     public static SoundEvent resolveEmptySound(FluidStack fluid) {
         return resolveBucketSound(
                 fluid.getFluid().getFluidType().getSound(fluid, SoundActions.BUCKET_EMPTY),
-                fluid.getFluid().defaultFluidState().is(FluidTags.LAVA), false);
+                fluid.getFluid().defaultFluidState().is(FluidTags.LAVA),
+                false);
     }
 
     /** Broadcasts one server-authoritative bucket sound, including the acting player. */
-    public static void playBucketSound(Level level, ProtectionContext context, BlockPos pos,
-                                       SoundEvent sound) {
+    public static void playBucketSound(
+            Level level, ProtectionContext context, BlockPos pos, SoundEvent sound) {
         playBucketSound(level, context.player(), pos, sound);
     }
 
     /** Broadcasts one server-authoritative bucket sound for a nullable player identity. */
-    public static void playBucketSound(Level level, @Nullable Player player, BlockPos pos,
-                                       SoundEvent sound) {
+    public static void playBucketSound(
+            Level level, @Nullable Player player, BlockPos pos, SoundEvent sound) {
         if (level.isClientSide) return;
         level.playSound(player, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
         notifyActor(player, sound);
@@ -69,8 +72,8 @@ public final class BucketSounds {
      * Selects a bucket sound using the common registered-sound, lava-fallback, and direction
      * precedence contract.
      */
-    public static SoundEvent resolveBucketSound(@Nullable SoundEvent registeredSound,
-                                                boolean lava, boolean filling) {
+    public static SoundEvent resolveBucketSound(
+            @Nullable SoundEvent registeredSound, boolean lava, boolean filling) {
         return FluidPlacement.resolveBucketSound(registeredSound, lava, filling);
     }
 

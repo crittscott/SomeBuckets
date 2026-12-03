@@ -4,8 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 
-import javax.annotation.Nullable;
 import java.util.Objects;
+
+import javax.annotation.Nullable;
 
 /**
  * Identity attached to an authorized mutation.
@@ -18,14 +19,18 @@ import java.util.Objects;
  * @param player acting player, or {@code null} for automation
  * @param hand player's actual interaction hand, required exactly when {@code player} is non-null
  * @param automationSource dispenser or other owned automation source, or {@code null} for a player
- *                         or deliberately unowned automation
+ *     or deliberately unowned automation
  */
-public record ProtectionContext(@Nullable Player player, @Nullable InteractionHand hand,
-                                @Nullable BlockPos automationSource) {
+public record ProtectionContext(
+        @Nullable Player player,
+        @Nullable InteractionHand hand,
+        @Nullable BlockPos automationSource) {
     /** Creates a context for a real player using the specified hand. */
     public static ProtectionContext player(Player player, InteractionHand hand) {
-        return new ProtectionContext(Objects.requireNonNull(player, "player"),
-                Objects.requireNonNull(hand, "hand"), null);
+        return new ProtectionContext(
+                Objects.requireNonNull(player, "player"),
+                Objects.requireNonNull(hand, "hand"),
+                null);
     }
 
     /** Creates an automation context attributed to the dispenser at {@code source}. */

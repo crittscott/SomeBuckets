@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraftforge.api.distmarker.Dist;
@@ -21,8 +22,8 @@ final class JBModel extends BakedModelWrapper<BakedModel> {
 
     // Return this wrapper so the custom-renderer selection remains active after the transform.
     @Override
-    public BakedModel applyTransform(ItemDisplayContext context, PoseStack poseStack,
-                                     boolean leftHand) {
+    public BakedModel applyTransform(
+            ItemDisplayContext context, PoseStack poseStack, boolean leftHand) {
         originalModel.applyTransform(context, poseStack, leftHand);
         return this;
     }

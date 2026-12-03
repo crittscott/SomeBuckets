@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -12,21 +13,26 @@ import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
 import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import javax.annotation.Nullable;
 import java.util.stream.Stream;
+
+import javax.annotation.Nullable;
 
 /**
  * Matches one of this mod's buckets only while it is empty.
- * <p>
- * A bucket holding content returns itself as a crafting remainder, so a recipe that consumes a bucket as
- * material must reject filled ones or the ingredient would survive the craft.
+ *
+ * <p>A bucket holding content returns itself as a crafting remainder, so a recipe that consumes a
+ * bucket as material must reject filled ones or the ingredient would survive the craft.
  */
 public final class EmptyBucketIngredient extends AbstractIngredient {
 
-    public static final MapCodec<EmptyBucketIngredient> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                    ForgeRegistries.ITEMS.getCodec().fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY).forGetter(ingredient -> ingredient.item)
-            ).apply(instance, EmptyBucketIngredient::new));
+    public static final MapCodec<EmptyBucketIngredient> CODEC =
+            RecordCodecBuilder.mapCodec(instance ->
+                    instance.group(
+                                    ForgeRegistries.ITEMS
+                                            .getCodec()
+                                            .fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
+                                            .forGetter(ingredient -> ingredient.item))
+                            .apply(instance, EmptyBucketIngredient::new));
     public static final IIngredientSerializer<EmptyBucketIngredient> SERIALIZER = new Serializer();
 
     private final Item item;
@@ -41,7 +47,10 @@ public final class EmptyBucketIngredient extends AbstractIngredient {
         return input != null && input.is(this.item) && BucketState.isEmptyBucket(input);
     }
 
-    /** NBT-sensitive, so the recipe system must call {@link #test} rather than match by item id alone. */
+    /**
+     * NBT-sensitive, so the recipe system must call {@link #test} rather than match by item id
+     * alone.
+     */
     @Override
     public boolean isSimple() {
         return false;
@@ -66,6 +75,9 @@ public final class EmptyBucketIngredient extends AbstractIngredient {
         }
 
         @Override
+        // The 1.21.1 item stream codec serializes the registered ingredient holder through this
+        // native API.
+        @SuppressWarnings("deprecation")
         public void write(RegistryFriendlyByteBuf buffer, EmptyBucketIngredient ingredient) {
             Item.STREAM_CODEC.encode(buffer, ingredient.item.builtInRegistryHolder());
         }

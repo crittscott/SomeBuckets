@@ -2,37 +2,45 @@ package com.github.crittscott.somebuckets.client;
 
 import com.github.crittscott.somebuckets.register.ModDataComponentTypes.JunkContents;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
-import javax.annotation.Nullable;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
 /**
  * Per-frame cache of a Junk Bucket's decoded contents and icon layout. {@link JunkBucketRenderer}
  * calls {@link #get} once per rendered bucket; the stack deserialization and arrangement are reused
- * until the stored items or layout seed change, or {@link #clearCache()} runs after a resource reload.
+ * until the stored items or layout seed change, or {@link #clearCache()} runs after a resource
+ * reload.
  */
 @Environment(EnvType.CLIENT)
 public final class JunkBucketRenderData {
 
-    /** A bucket's decoded stored stacks and the placements drawn for them, oldest entry in front. */
-    public record Frame(@Nullable JunkContents source, List<ItemStack> contents,
-                        List<JunkBucketIcons.Placement> placements) {
+    /**
+     * A bucket's decoded stored stacks and the placements drawn for them, oldest entry in front.
+     */
+    public record Frame(
+            @Nullable JunkContents source,
+            List<ItemStack> contents,
+            List<JunkBucketIcons.Placement> placements) {
         private static final Frame EMPTY = new Frame(null, List.of(), List.of());
     }
 
     private static final int MAX_ENTRIES = 8;
-    private static final Map<Integer, Frame> CACHE = new LinkedHashMap<>(16, 0.75F, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<Integer, Frame> eldest) {
-            return size() > MAX_ENTRIES;
-        }
-    };
+    private static final Map<Integer, Frame> CACHE =
+            new LinkedHashMap<>(16, 0.75F, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<Integer, Frame> eldest) {
+                    return size() > MAX_ENTRIES;
+                }
+            };
 
     private JunkBucketRenderData() {}
 
@@ -62,8 +70,11 @@ public final class JunkBucketRenderData {
         List<ItemStack> contents = BucketState.getStoredItems(bucket);
         if (contents.isEmpty()) return Frame.EMPTY;
 
-        Frame frame = new Frame(junk, List.copyOf(contents),
-                JunkBucketIcons.arrange(contents, junk.layoutSeed()));
+        Frame frame =
+                new Frame(
+                        junk,
+                        List.copyOf(contents),
+                        JunkBucketIcons.arrange(contents, junk.layoutSeed()));
         CACHE.put(key, frame);
         return frame;
     }

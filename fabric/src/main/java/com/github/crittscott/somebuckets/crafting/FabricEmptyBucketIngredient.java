@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredient;
 import net.fabricmc.fabric.api.recipe.v1.ingredient.CustomIngredientSerializer;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -21,28 +22,56 @@ import java.util.List;
 public record FabricEmptyBucketIngredient(Item item) implements CustomIngredient {
     public static final Serializer SERIALIZER = new Serializer();
 
-    @Override public boolean test(ItemStack stack) { return stack.is(item) && BucketState.isEmptyBucket(stack); }
-    @Override public List<ItemStack> getMatchingStacks() { return List.of(new ItemStack(item)); }
-    @Override public boolean requiresTesting() { return true; }
-    @Override public CustomIngredientSerializer<?> getSerializer() { return SERIALIZER; }
+    @Override
+    public boolean test(ItemStack stack) {
+        return stack.is(item) && BucketState.isEmptyBucket(stack);
+    }
+
+    @Override
+    public List<ItemStack> getMatchingStacks() {
+        return List.of(new ItemStack(item));
+    }
+
+    @Override
+    public boolean requiresTesting() {
+        return true;
+    }
+
+    @Override
+    public CustomIngredientSerializer<?> getSerializer() {
+        return SERIALIZER;
+    }
 
     public static void register() {
         CustomIngredientSerializer.register(SERIALIZER);
     }
 
-    public static final class Serializer implements CustomIngredientSerializer<FabricEmptyBucketIngredient> {
-        private static final MapCodec<FabricEmptyBucketIngredient> CODEC = RecordCodecBuilder.mapCodec(instance ->
-                instance.group(
-                        BuiltInRegistries.ITEM.byNameCodec().fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
-                                .forGetter(FabricEmptyBucketIngredient::item)
-                ).apply(instance, FabricEmptyBucketIngredient::new));
-        private static final StreamCodec<RegistryFriendlyByteBuf, FabricEmptyBucketIngredient> PACKET_CODEC =
-                ByteBufCodecs.registry(Registries.ITEM)
-                        .map(FabricEmptyBucketIngredient::new, FabricEmptyBucketIngredient::item);
+    public static final class Serializer
+            implements CustomIngredientSerializer<FabricEmptyBucketIngredient> {
+        private static final MapCodec<FabricEmptyBucketIngredient> CODEC =
+                RecordCodecBuilder.mapCodec(instance ->
+                        instance.group(
+                                        BuiltInRegistries.ITEM
+                                                .byNameCodec()
+                                                .fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
+                                                .forGetter(FabricEmptyBucketIngredient::item))
+                                .apply(instance, FabricEmptyBucketIngredient::new));
+        private static final StreamCodec<RegistryFriendlyByteBuf, FabricEmptyBucketIngredient>
+                PACKET_CODEC =
+                        ByteBufCodecs.registry(Registries.ITEM)
+                                .map(
+                                        FabricEmptyBucketIngredient::new,
+                                        FabricEmptyBucketIngredient::item);
 
-        @Override public ResourceLocation getIdentifier() { return BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID; }
+        @Override
+        public ResourceLocation getIdentifier() {
+            return BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID;
+        }
 
-        @Override public MapCodec<FabricEmptyBucketIngredient> getCodec(boolean allowEmpty) { return CODEC; }
+        @Override
+        public MapCodec<FabricEmptyBucketIngredient> getCodec(boolean allowEmpty) {
+            return CODEC;
+        }
 
         @Override
         public StreamCodec<RegistryFriendlyByteBuf, FabricEmptyBucketIngredient> getPacketCodec() {

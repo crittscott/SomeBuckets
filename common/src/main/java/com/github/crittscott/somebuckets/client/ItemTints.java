@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.github.crittscott.somebuckets.item.MobEggColors;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.color.item.ItemColor;
@@ -28,8 +29,8 @@ import java.util.function.ToIntFunction;
 @Environment(EnvType.CLIENT)
 public final class ItemTints {
     /**
-     * The tint index of the bucket item models' {@code layer1} content mask: a fluid bucket's content
-     * and the Trash Bucket's void.
+     * The tint index of the bucket item models' {@code layer1} content mask: a fluid bucket's
+     * content and the Trash Bucket's void.
      */
     public static final int CONTENT_TINT_INDEX = 1;
 
@@ -41,8 +42,10 @@ public final class ItemTints {
 
     private ItemTints() {}
 
-    private static int fluidBucketTint(ItemStack stack, int tintIndex, ToIntFunction<StoredFluid> fluidTint) {
-        if (tintIndex != CONTENT_TINT_INDEX || BucketState.getMode(stack) != BucketState.Mode.FLUID) return NO_TINT;
+    private static int fluidBucketTint(
+            ItemStack stack, int tintIndex, ToIntFunction<StoredFluid> fluidTint) {
+        if (tintIndex != CONTENT_TINT_INDEX || BucketState.getMode(stack) != BucketState.Mode.FLUID)
+            return NO_TINT;
         StoredFluid stored = BucketState.getStoredFluid(stack);
         return stored.isEmpty() ? NO_TINT : fluidTint.applyAsInt(stored);
     }
@@ -56,7 +59,9 @@ public final class ItemTints {
         EntityType<?> type = BucketState.getCurrentEntityType(stack);
         if (type == null) return MISSING_EGG_COLOR;
         int[] colors = MobEggColors.resolve(type, DiagnosticsSupport.get().spawnEggFor(type));
-        return colors == null ? MISSING_EGG_COLOR : colors[tintIndex - MOB_BUCKET_FIRST_OVERLAY_INDEX];
+        return colors == null
+                ? MISSING_EGG_COLOR
+                : colors[tintIndex - MOB_BUCKET_FIRST_OVERLAY_INDEX];
     }
 
     /**
@@ -65,14 +70,22 @@ public final class ItemTints {
      * @param registrar the loader's item color registration for one item
      * @param fluidTint the loader's stack-aware ARGB tint for a non-empty stored fluid
      */
-    public static void register(BiConsumer<ItemColor, Item> registrar, ToIntFunction<StoredFluid> fluidTint) {
+    public static void register(
+            BiConsumer<ItemColor, Item> registrar, ToIntFunction<StoredFluid> fluidTint) {
         ItemColor fluidBuckets = (stack, tintIndex) -> fluidBucketTint(stack, tintIndex, fluidTint);
-        for (ResourceLocation id : List.of(BucketDefinitions.BIG_BUCKET_ID, BucketDefinitions.HUGE_BUCKET_ID,
-                BucketDefinitions.SOURCE_BUCKET_ID)) {
+        for (ResourceLocation id :
+                List.of(
+                        BucketDefinitions.BIG_BUCKET_ID,
+                        BucketDefinitions.HUGE_BUCKET_ID,
+                        BucketDefinitions.SOURCE_BUCKET_ID)) {
             registrar.accept(fluidBuckets, BuiltInRegistries.ITEM.get(id));
         }
-        registrar.accept(ItemTints::mobBucketTint, BuiltInRegistries.ITEM.get(BucketDefinitions.MOB_BUCKET_ID));
-        registrar.accept(ItemTints::trashBucketTint, BuiltInRegistries.ITEM.get(BucketDefinitions.TRASH_BUCKET_ID));
+        registrar.accept(
+                ItemTints::mobBucketTint,
+                BuiltInRegistries.ITEM.get(BucketDefinitions.MOB_BUCKET_ID));
+        registrar.accept(
+                ItemTints::trashBucketTint,
+                BuiltInRegistries.ITEM.get(BucketDefinitions.TRASH_BUCKET_ID));
     }
 
     private static int trashBucketTint(ItemStack stack, int tintIndex) {

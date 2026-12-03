@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -20,7 +21,8 @@ public final class RecipeAndFuelGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(GameTestHelper helper) {
+    public static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
+            GameTestHelper helper) {
         RecipeScenarios.mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(helper);
     }
 
@@ -30,7 +32,8 @@ public final class RecipeAndFuelGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void source_bucket_recipe_accepts_only_empty_trash_buckets(GameTestHelper helper) {
+    public static void source_bucket_recipe_accepts_only_empty_trash_buckets(
+            GameTestHelper helper) {
         RecipeScenarios.source_bucket_recipe_accepts_only_empty_trash_buckets(helper);
     }
 
@@ -48,6 +51,4 @@ public final class RecipeAndFuelGameTests {
     public static void non_lava_buckets_do_not_fuel_a_furnace(GameTestHelper helper) {
         StateScenarios.non_lava_buckets_do_not_fuel_a_furnace(helper);
     }
-
 }
-

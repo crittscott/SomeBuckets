@@ -4,8 +4,9 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.SpawnEggItem;
 
-import javax.annotation.Nullable;
 import java.nio.file.Path;
+
+import javax.annotation.Nullable;
 
 /** Fabric {@link DiagnosticsSupport}: config path and spawn-egg lookup. */
 public final class FabricDiagnosticsSupport implements DiagnosticsSupport {

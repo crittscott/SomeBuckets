@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.register;
 
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvent;
@@ -13,6 +14,9 @@ public final class FabricSounds {
     private FabricSounds() {}
 
     public static void register() {
-        Registry.register(BuiltInRegistries.SOUND_EVENT, BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID, TB_EJECT);
+        Registry.register(
+                BuiltInRegistries.SOUND_EVENT,
+                BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID,
+                TB_EJECT);
     }
 }

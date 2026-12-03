@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.crafting;
 
 import com.mojang.serialization.MapCodec;
+
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
@@ -9,9 +10,10 @@ import net.minecraftforge.common.crafting.ingredients.AbstractIngredient;
 import net.minecraftforge.common.crafting.ingredients.IIngredientSerializer;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.stream.Stream;
+
+import javax.annotation.Nullable;
 
 /** Matches every loaded item that participates in Minecraft's standard spawn-egg system. */
 public final class SpawnEggIngredient extends AbstractIngredient {
@@ -48,7 +50,6 @@ public final class SpawnEggIngredient extends AbstractIngredient {
                     .map(ItemStack::new)
                     .toList();
         }
-
     }
 
     private static final class Serializer implements IIngredientSerializer<SpawnEggIngredient> {

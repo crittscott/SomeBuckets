@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.MBItem;
 import com.mojang.datafixers.DataFixer;
 import com.mojang.serialization.Dynamic;
+
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -38,7 +39,9 @@ import java.util.List;
  */
 public final class LegacyBucketMigration {
 
-    /** Minecraft 1.20.1's data version; the mod's last pre-components release only ever targeted it. */
+    /**
+     * Minecraft 1.20.1's data version; the mod's last pre-components release only ever targeted it.
+     */
     private static final int LEGACY_DATA_VERSION = 3465;
 
     private static final String MODE = "Mode";
@@ -75,8 +78,10 @@ public final class LegacyBucketMigration {
             migrateContent(stack, tag);
             migrateJunkItems(stack, tag, registries);
         } catch (RuntimeException e) {
-            SomeBuckets.LOGGER.warn("Failed to migrate legacy 1.20.1 bucket data on {}: {}",
-                    stack.getItem(), e.toString());
+            SomeBuckets.LOGGER.warn(
+                    "Failed to migrate legacy 1.20.1 bucket data on {}: {}",
+                    stack.getItem(),
+                    e.toString());
             return;
         }
 
@@ -113,8 +118,10 @@ public final class LegacyBucketMigration {
         if (id == null || !BuiltInRegistries.FLUID.containsKey(id)) return;
         Fluid fluid = BuiltInRegistries.FLUID.get(id);
         int amount = fluidTag.getInt(AMOUNT);
-        CompoundTag variant = fluidTag.contains(FLUID_TAG, Tag.TAG_COMPOUND)
-                ? fluidTag.getCompound(FLUID_TAG) : null;
+        CompoundTag variant =
+                fluidTag.contains(FLUID_TAG, Tag.TAG_COMPOUND)
+                        ? fluidTag.getCompound(FLUID_TAG)
+                        : null;
         BucketState.setStoredFluid(stack, new StoredFluid(fluid, amount, variant));
     }
 
@@ -126,8 +133,11 @@ public final class LegacyBucketMigration {
         ListTag entities = tag.getList(ENTITIES, Tag.TAG_COMPOUND);
         if (entities.isEmpty()) return;
         if (entities.size() > MBItem.MAX_MOBS) {
-            SomeBuckets.LOGGER.warn("Dropped {} legacy captured mobs on {}: exceeds capacity {}",
-                    entities.size(), stack.getItem(), MBItem.MAX_MOBS);
+            SomeBuckets.LOGGER.warn(
+                    "Dropped {} legacy captured mobs on {}: exceeds capacity {}",
+                    entities.size(),
+                    stack.getItem(),
+                    MBItem.MAX_MOBS);
             return;
         }
 
@@ -135,9 +145,12 @@ public final class LegacyBucketMigration {
         int currentVersion = currentDataVersion();
         List<CompoundTag> fixed = new ArrayList<>();
         for (int i = 0; i < entities.size(); i++) {
-            Dynamic<Tag> result = fixer.update(References.ENTITY,
-                    new Dynamic<>(NbtOps.INSTANCE, entities.getCompound(i)),
-                    LEGACY_DATA_VERSION, currentVersion);
+            Dynamic<Tag> result =
+                    fixer.update(
+                            References.ENTITY,
+                            new Dynamic<>(NbtOps.INSTANCE, entities.getCompound(i)),
+                            LEGACY_DATA_VERSION,
+                            currentVersion);
             fixed.add((CompoundTag) result.getValue());
         }
 
@@ -151,19 +164,27 @@ public final class LegacyBucketMigration {
      * Runs every stored stack through the vanilla item-stack data fixer and decodes it with the
      * current codec, collecting the results before writing any of them.
      */
-    private static void migrateJunkItems(ItemStack stack, CompoundTag tag, HolderLookup.Provider registries) {
+    private static void migrateJunkItems(
+            ItemStack stack, CompoundTag tag, HolderLookup.Provider registries) {
         if (!tag.contains(JUNK_ITEMS, Tag.TAG_LIST)) return;
         ListTag items = tag.getList(JUNK_ITEMS, Tag.TAG_COMPOUND);
         DataFixer fixer = DataFixers.getDataFixer();
         int currentVersion = currentDataVersion();
         List<ItemStack> migrated = new ArrayList<>();
         for (int i = 0; i < items.size(); i++) {
-            Dynamic<Tag> fixed = fixer.update(References.ITEM_STACK,
-                    new Dynamic<>(NbtOps.INSTANCE, items.getCompound(i)),
-                    LEGACY_DATA_VERSION, currentVersion);
-            ItemStack.parse(registries, fixed.getValue()).ifPresentOrElse(migrated::add,
-                    () -> SomeBuckets.LOGGER.warn(
-                            "Dropped an unreadable legacy junk-bucket entry on {}", stack.getItem()));
+            Dynamic<Tag> fixed =
+                    fixer.update(
+                            References.ITEM_STACK,
+                            new Dynamic<>(NbtOps.INSTANCE, items.getCompound(i)),
+                            LEGACY_DATA_VERSION,
+                            currentVersion);
+            ItemStack.parse(registries, fixed.getValue())
+                    .ifPresentOrElse(
+                            migrated::add,
+                            () ->
+                                    SomeBuckets.LOGGER.warn(
+                                            "Dropped an unreadable legacy junk-bucket entry on {}",
+                                            stack.getItem()));
         }
         if (!migrated.isEmpty()) {
             BucketState.setStoredItems(stack, migrated);

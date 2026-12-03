@@ -5,7 +5,9 @@ import com.github.crittscott.somebuckets.register.ModDataComponentTypes;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
 import com.mojang.authlib.GameProfile;
+
 import io.netty.channel.embedded.EmbeddedChannel;
+
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -57,17 +59,21 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
+
+import javax.annotation.Nullable;
 
 /** Supplies vanilla and loader-neutral setup and assertions to both GameTest suites. */
 abstract class SharedGameTestSupport {
     static final int SHORT_TIMEOUT = 20;
+
     /** A full stack of empty Some Buckets, the most a player can hold in one slot. */
     static final int STACKED_EMPTIES = 16;
+
     static final int WORLD_TIMEOUT = 40;
 
     protected SharedGameTestSupport() {}
@@ -93,14 +99,16 @@ abstract class SharedGameTestSupport {
 
     static void assertEmpty(ItemStack stack) {
         check(BucketState.isEmptyBucket(stack), "Expected empty bucket, got " + stack);
-        check(BucketState.getMode(stack) == BucketState.Mode.NONE,
+        check(
+                BucketState.getMode(stack) == BucketState.Mode.NONE,
                 "Expected mode none, got " + BucketState.getMode(stack));
     }
 
     /** Asserts the stack carries no bucket-state component and reports as an empty bucket. */
     static void assertNoBucketState(ItemStack stack, String context) {
         check(BucketState.isEmptyBucket(stack), context + ": expected empty bucket, got " + stack);
-        check(!stack.has(ModDataComponentTypes.FLUID_CONTENT)
+        check(
+                !stack.has(ModDataComponentTypes.FLUID_CONTENT)
                         && !stack.has(ModDataComponentTypes.MILK_AMOUNT)
                         && !stack.has(ModDataComponentTypes.POWDER_UNITS)
                         && !stack.has(ModDataComponentTypes.CAPTURED_MOBS)
@@ -110,7 +118,8 @@ abstract class SharedGameTestSupport {
 
     static void assertFluid(ItemStack stack, Fluid fluid, int amount) {
         StoredFluid stored = BucketState.getStoredFluid(stack);
-        check(BucketState.getMode(stack) == BucketState.Mode.FLUID,
+        check(
+                BucketState.getMode(stack) == BucketState.Mode.FLUID,
                 "Expected fluid mode, got " + BucketState.getMode(stack));
         check(!stored.isEmpty(), "Expected fluid, got empty StoredFluid");
         check(stored.fluid() == fluid, "Expected fluid " + fluid + ", got " + stored.fluid());
@@ -118,25 +127,31 @@ abstract class SharedGameTestSupport {
     }
 
     static void assertMilk(ItemStack stack, int amount) {
-        check(BucketState.getMode(stack) == BucketState.Mode.MILK,
+        check(
+                BucketState.getMode(stack) == BucketState.Mode.MILK,
                 "Expected milk mode, got " + BucketState.getMode(stack));
-        check(BucketState.getAmount(stack) == amount,
+        check(
+                BucketState.getAmount(stack) == amount,
                 "Expected " + amount + " mB of milk, got " + BucketState.getAmount(stack));
     }
 
     static void assertPowder(ItemStack stack, int units) {
-        check(BucketState.getMode(stack) == BucketState.Mode.POWDER_SNOW,
+        check(
+                BucketState.getMode(stack) == BucketState.Mode.POWDER_SNOW,
                 "Expected powder_snow mode, got " + BucketState.getMode(stack));
-        check(BucketState.getPowderUnits(stack) == units,
+        check(
+                BucketState.getPowderUnits(stack) == units,
                 "Expected " + units + " powder units, got " + BucketState.getPowderUnits(stack));
     }
 
     static void assertSameStack(ItemStack expected, ItemStack actual, String message) {
-        boolean same = expected.getCount() == actual.getCount()
-                && ItemStack.isSameItemSameComponents(expected, actual);
+        boolean same =
+                expected.getCount() == actual.getCount()
+                        && ItemStack.isSameItemSameComponents(expected, actual);
         check(same, message + "; expected=" + expected + ", actual=" + actual);
     }
 
+    @Nullable
     static CompoundTag copyCustomData(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         return data == null ? null : data.copyTag();
@@ -154,30 +169,48 @@ abstract class SharedGameTestSupport {
     }
 
     /**
-     * Asserts that the stack of {@link #STACKED_EMPTIES} empty {@code item} buckets the player held in
-     * {@code hand} filled exactly one: the hand keeps the other empties, and the inventory holds
+     * Asserts that the stack of {@link #STACKED_EMPTIES} empty {@code item} buckets the player held
+     * in {@code hand} filled exactly one: the hand keeps the other empties, and the inventory holds
      * exactly one {@code item} with content, a single bucket, which is returned.
      */
     static ItemStack assertOneFilledFromStack(Player player, InteractionHand hand, Item item) {
         ItemStack held = player.getItemInHand(hand);
-        check(held.is(item) && BucketState.isEmptyBucket(held) && held.getCount() == STACKED_EMPTIES - 1,
-                "Expected " + (STACKED_EMPTIES - 1) + " empty " + item + " left in hand, got " + held);
+        check(
+                held.is(item)
+                        && BucketState.isEmptyBucket(held)
+                        && held.getCount() == STACKED_EMPTIES - 1,
+                "Expected "
+                        + (STACKED_EMPTIES - 1)
+                        + " empty "
+                        + item
+                        + " left in hand, got "
+                        + held);
         ItemStack filled = ItemStack.EMPTY;
         Inventory inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
             ItemStack candidate = inventory.getItem(slot);
             if (!candidate.is(item) || BucketState.isEmptyBucket(candidate)) continue;
-            check(filled.isEmpty(), "More than one filled " + item + " in inventory: " + filled + ", " + candidate);
+            check(
+                    filled.isEmpty(),
+                    "More than one filled " + item + " in inventory: " + filled + ", " + candidate);
             filled = candidate;
         }
-        check(filled.getCount() == 1, "Expected one filled " + item + " in inventory, got " + filled);
+        check(
+                filled.getCount() == 1,
+                "Expected one filled " + item + " in inventory, got " + filled);
         return filled;
     }
 
     static void assertStored(GameTestHelper helper, ItemStack bucket, ItemStack... expected) {
         List<ItemStack> actual = BucketState.getStoredItems(bucket);
-        check(actual.size() == expected.length,
-                "Expected " + expected.length + " stored stacks, got " + actual.size() + ": " + actual);
+        check(
+                actual.size() == expected.length,
+                "Expected "
+                        + expected.length
+                        + " stored stacks, got "
+                        + actual.size()
+                        + ": "
+                        + actual);
         for (int i = 0; i < expected.length; i++) {
             assertSameStack(expected[i], actual.get(i), "Stored stack mismatch at index " + i);
         }
@@ -194,9 +227,12 @@ abstract class SharedGameTestSupport {
 
     static ServerPlayer serverPlayer(GameTestHelper helper, BlockPos relative) {
         ServerLevel level = helper.getLevel();
-        ServerPlayer player = new ServerPlayer(level.getServer(), level,
-                new GameProfile(UUID.randomUUID(), "sb-gametest"),
-                ClientInformation.createDefault());
+        ServerPlayer player =
+                new ServerPlayer(
+                        level.getServer(),
+                        level,
+                        new GameProfile(UUID.randomUUID(), "sb-gametest"),
+                        ClientInformation.createDefault());
         // Feet on the block floor, as a standing player; centered vertically, a player two blocks
         // above the floor of the test area would have its eye inside the barrier ceiling.
         Vec3 position = Vec3.atBottomCenterOf(helper.absolutePos(relative));
@@ -205,19 +241,26 @@ abstract class SharedGameTestSupport {
     }
 
     /** A synthetic player with the minimal packet connection needed by effect synchronization. */
+    // This 1.21.1 registry-aware packet fixture preserves the registry context required by its
+    // component codec.
+    @SuppressWarnings("deprecation")
     static ServerPlayer connectedServerPlayer(GameTestHelper helper, BlockPos relative) {
         ServerLevel level = helper.getLevel();
-        CommonListenerCookie cookie = CommonListenerCookie.createInitial(
-                new GameProfile(UUID.randomUUID(), "sb-connected-gametest"), false);
-        ServerPlayer player = new ServerPlayer(level.getServer(), level,
-                cookie.gameProfile(), cookie.clientInformation());
+        CommonListenerCookie cookie =
+                CommonListenerCookie.createInitial(
+                        new GameProfile(UUID.randomUUID(), "sb-connected-gametest"), false);
+        ServerPlayer player =
+                new ServerPlayer(
+                        level.getServer(), level, cookie.gameProfile(), cookie.clientInformation());
 
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         new EmbeddedChannel(connection);
-        ServerGamePacketListenerImpl listener = new ServerGamePacketListenerImpl(
-                level.getServer(), connection, player, cookie);
-        connection.setupInboundProtocol(GameProtocols.SERVERBOUND_TEMPLATE.bind(
-                RegistryFriendlyByteBuf.decorator(level.getServer().registryAccess())), listener);
+        ServerGamePacketListenerImpl listener =
+                new ServerGamePacketListenerImpl(level.getServer(), connection, player, cookie);
+        connection.setupInboundProtocol(
+                GameProtocols.SERVERBOUND_TEMPLATE.bind(
+                        RegistryFriendlyByteBuf.decorator(level.getServer().registryAccess())),
+                listener);
 
         Vec3 position = Vec3.atBottomCenterOf(helper.absolutePos(relative));
         player.setPos(position.x, position.y, position.z);
@@ -232,13 +275,15 @@ abstract class SharedGameTestSupport {
     }
 
     /** A synthetic player aimed at a known block, with the resulting ray trace checked up front. */
-    static Player survivalPlayerLookingAt(GameTestHelper helper, BlockPos playerPosition,
-                                          BlockPos target) {
+    static Player survivalPlayerLookingAt(
+            GameTestHelper helper, BlockPos playerPosition, BlockPos target) {
         Player player = survivalPlayer(helper, playerPosition);
         BlockPos absoluteTarget = helper.absolutePos(target);
         aimAt(player, Vec3.atCenterOf(absoluteTarget));
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
-        check(hit instanceof BlockHitResult blockHit && blockHit.getBlockPos().equals(absoluteTarget),
+        check(
+                hit instanceof BlockHitResult blockHit
+                        && blockHit.getBlockPos().equals(absoluteTarget),
                 "Player ray trace hit " + describe(player, hit) + " instead of " + absoluteTarget);
         return player;
     }
@@ -251,15 +296,20 @@ abstract class SharedGameTestSupport {
         Player player = survivalPlayer(helper, playerPosition);
         aimAt(player, Vec3.atCenterOf(helper.absolutePos(playerPosition.above(8))));
         HitResult hit = player.pick(player.blockInteractionRange(), 1.0F, false);
-        check(hit.getType() == HitResult.Type.MISS,
+        check(
+                hit.getType() == HitResult.Type.MISS,
                 "Air-use player ray trace unexpectedly hit " + hit);
         return player;
     }
 
     private static String describe(Player player, HitResult hit) {
-        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() == HitResult.Type.MISS) return hit.getType().toString();
-        return player.level().getBlockState(blockHit.getBlockPos()) + " at " + blockHit.getBlockPos()
-                + " face " + blockHit.getDirection();
+        if (!(hit instanceof BlockHitResult blockHit) || hit.getType() == HitResult.Type.MISS)
+            return hit.getType().toString();
+        return player.level().getBlockState(blockHit.getBlockPos())
+                + " at "
+                + blockHit.getBlockPos()
+                + " face "
+                + blockHit.getDirection();
     }
 
     private static void aimAt(Player player, Vec3 target) {
@@ -276,10 +326,10 @@ abstract class SharedGameTestSupport {
         player.setXRot((float) -(Math.atan2(deltaY, horizontal) * degrees));
     }
 
-    static <T extends Entity> T spawn(GameTestHelper helper, EntityType<T> type, BlockPos relative) {
+    static <T extends Entity> T spawn(
+            GameTestHelper helper, EntityType<T> type, BlockPos relative) {
         ServerLevel level = helper.getLevel();
-        T entity = type.create(level);
-        check(entity != null, "Could not create entity " + type);
+        T entity = Objects.requireNonNull(type.create(level), "Could not create entity " + type);
         Vec3 position = Vec3.atCenterOf(helper.absolutePos(relative));
         entity.moveTo(position.x, position.y, position.z, 0.0F, 0.0F);
         check(level.addFreshEntity(entity), "Could not add entity " + type);
@@ -288,24 +338,29 @@ abstract class SharedGameTestSupport {
 
     static ItemEntity spawnItem(GameTestHelper helper, ItemStack stack, BlockPos relative) {
         Vec3 position = Vec3.atCenterOf(helper.absolutePos(relative));
-        ItemEntity entity = new ItemEntity(helper.getLevel(), position.x, position.y, position.z, stack);
+        ItemEntity entity =
+                new ItemEntity(helper.getLevel(), position.x, position.y, position.z, stack);
         check(helper.getLevel().addFreshEntity(entity), "Could not add item entity " + stack);
         return entity;
     }
 
-    static <T extends Entity> List<T> entities(GameTestHelper helper, Class<T> type,
-                                               BlockPos relative, double radius) {
+    static <T extends Entity> List<T> entities(
+            GameTestHelper helper, Class<T> type, BlockPos relative, double radius) {
         Vec3 center = Vec3.atCenterOf(helper.absolutePos(relative));
-        return helper.getLevel().getEntitiesOfClass(type,
-                new AABB(center, center).inflate(radius), Entity::isAlive);
+        return helper.getLevel()
+                .getEntitiesOfClass(
+                        type, new AABB(center, center).inflate(radius), Entity::isAlive);
     }
 
-    static DispenserBlockEntity dispenser(GameTestHelper helper, BlockPos relative,
-                                           Direction facing, ItemStack stack) {
-        helper.setBlock(relative,
+    static DispenserBlockEntity dispenser(
+            GameTestHelper helper, BlockPos relative, Direction facing, ItemStack stack) {
+        helper.setBlock(
+                relative,
                 Blocks.DISPENSER.defaultBlockState().setValue(DispenserBlock.FACING, facing));
-        DispenserBlockEntity dispenser = (DispenserBlockEntity) helper.getBlockEntity(relative);
-        check(dispenser != null, "Dispenser block entity was not created");
+        DispenserBlockEntity dispenser =
+                Objects.requireNonNull(
+                        (DispenserBlockEntity) helper.getBlockEntity(relative),
+                        "Dispenser block entity was not created");
         dispenser.setItem(0, stack);
         return dispenser;
     }
@@ -333,11 +388,12 @@ abstract class SharedGameTestSupport {
     /**
      * Dispatches a player's right-click on a block as vanilla does for a player whose block use is
      * skipped (sneaking with an item in hand, or a block that does nothing on use): the held item's
-     * {@code useOn}, then, when that passes, {@link GameTestSupport#useItem}. The loader's block-use
-     * event and the block's own use do not run.
+     * {@code useOn}, then, when that passes, {@link GameTestSupport#useItem}. The loader's
+     * block-use event and the block's own use do not run.
      */
     static InteractionResult clickBlock(Player player, InteractionHand hand, BlockHitResult hit) {
-        InteractionResult result = player.getItemInHand(hand).useOn(new UseOnContext(player, hand, hit));
+        InteractionResult result =
+                player.getItemInHand(hand).useOn(new UseOnContext(player, hand, hit));
         return result != InteractionResult.PASS ? result : GameTestSupport.useItem(player, hand);
     }
 
@@ -348,9 +404,12 @@ abstract class SharedGameTestSupport {
     static boolean firesFilledBucket(ServerPlayer player, Runnable action) {
         Criterion<FilledBucketTrigger.TriggerInstance> criterion =
                 FilledBucketTrigger.TriggerInstance.filledBucket(ItemPredicate.Builder.item());
-        AdvancementHolder advancement = Advancement.Builder.advancement()
-                .addCriterion("filled", criterion)
-                .build(ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "gametest/filled_bucket"));
+        AdvancementHolder advancement =
+                Advancement.Builder.advancement()
+                        .addCriterion("filled", criterion)
+                        .build(
+                                ResourceLocation.fromNamespaceAndPath(
+                                        SomeBuckets.MODID, "gametest/filled_bucket"));
         CriterionTrigger.Listener<FilledBucketTrigger.TriggerInstance> listener =
                 new CriterionTrigger.Listener<>(criterion.triggerInstance(), advancement, "filled");
         CriteriaTriggers.FILLED_BUCKET.addPlayerListener(player.getAdvancements(), listener);
@@ -362,10 +421,14 @@ abstract class SharedGameTestSupport {
         return player.getAdvancements().getOrStartProgress(advancement).isDone();
     }
 
-    /** A freshly created {@code type} mob's saved data, tagged {@code TestMarker} when {@code marker} is given. */
+    /**
+     * A freshly created {@code type} mob's saved data, tagged {@code TestMarker} when {@code
+     * marker} is given.
+     */
     static CompoundTag mobSnapshot(Level level, EntityType<?> type, @Nullable String marker) {
-        Entity entity = type.create(level);
-        check(entity != null, "Could not create " + type + " snapshot fixture");
+        Entity entity =
+                Objects.requireNonNull(
+                        type.create(level), "Could not create " + type + " snapshot fixture");
         CompoundTag snapshot = new CompoundTag();
         entity.saveWithoutId(snapshot);
         if (marker != null) snapshot.putString("TestMarker", marker);
@@ -374,19 +437,24 @@ abstract class SharedGameTestSupport {
 
     /** Stores one freshly created {@code type} mob in {@code bucket}. */
     static void addSnapshot(ItemStack bucket, Level level, EntityType<?> type) {
-        BucketState.addEntitySnapshot(bucket, EntityType.getKey(type).toString(), mobSnapshot(level, type, null));
+        BucketState.addEntitySnapshot(
+                bucket, EntityType.getKey(type).toString(), mobSnapshot(level, type, null));
     }
 
-    /** A Mob Bucket holding one freshly created {@code type} mob, tagged as {@link #mobSnapshot} does. */
+    /**
+     * A Mob Bucket holding one freshly created {@code type} mob, tagged as {@link #mobSnapshot}
+     * does.
+     */
     static ItemStack storedMob(Level level, EntityType<?> type, @Nullable String marker) {
         ItemStack bucket = GameTestSupport.mob();
-        BucketState.addEntitySnapshot(bucket, EntityType.getKey(type).toString(), mobSnapshot(level, type, marker));
+        BucketState.addEntitySnapshot(
+                bucket, EntityType.getKey(type).toString(), mobSnapshot(level, type, marker));
         return bucket;
     }
 
     /**
-     * Records the game events emitted at one block position, with their contexts, between
-     * {@link #add} and {@link #remove}.
+     * Records the game events emitted at one block position, with their contexts, between {@link
+     * #add} and {@link #remove}.
      */
     static final class GameEventRecorder implements GameEventListener {
         private final BlockPos absoluteTarget;
@@ -415,7 +483,8 @@ abstract class SharedGameTestSupport {
         boolean affected(Holder<GameEvent> event, Block block) {
             for (int i = 0; i < events.size(); i++) {
                 GameEvent.Context context = contexts.get(i);
-                if (events.get(i) == event && context.affectedState() != null
+                if (events.get(i) == event
+                        && context.affectedState() != null
                         && context.affectedState().is(block)) {
                     return true;
                 }
@@ -434,8 +503,11 @@ abstract class SharedGameTestSupport {
         }
 
         @Override
-        public boolean handleGameEvent(ServerLevel level, Holder<GameEvent> event,
-                                       GameEvent.Context context, Vec3 position) {
+        public boolean handleGameEvent(
+                ServerLevel level,
+                Holder<GameEvent> event,
+                GameEvent.Context context,
+                Vec3 position) {
             if (BlockPos.containing(position).equals(absoluteTarget)) {
                 events.add(event);
                 contexts.add(context);

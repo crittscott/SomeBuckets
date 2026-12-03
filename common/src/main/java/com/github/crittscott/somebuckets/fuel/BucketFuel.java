@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.item.SBItem;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 
@@ -18,7 +19,6 @@ public final class BucketFuel {
 
         StoredFluid fluid = BucketState.getStoredFluid(stack);
         if (stack.getItem() instanceof SBItem && !SBPolicy.allows(fluid.fluid())) return false;
-        return fluid.fluid() == Fluids.LAVA
-                && fluid.amount() >= FluidBucketItem.BUCKET_VOLUME_MB;
+        return fluid.fluid() == Fluids.LAVA && fluid.amount() >= FluidBucketItem.BUCKET_VOLUME_MB;
     }
 }

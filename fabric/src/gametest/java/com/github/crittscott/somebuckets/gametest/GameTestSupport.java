@@ -7,8 +7,9 @@ import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.register.FabricItems;
 import com.github.crittscott.somebuckets.util.StoredFluid;
-import net.fabricmc.fabric.api.item.v1.FabricItem;
+
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.fabricmc.fabric.api.item.v1.FabricItem;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -31,6 +32,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
+
+import java.util.Objects;
 
 final class GameTestSupport extends SharedGameTestSupport {
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
@@ -62,68 +65,96 @@ final class GameTestSupport extends SharedGameTestSupport {
         return new ItemStack(FabricItems.MOB_BUCKET);
     }
 
-    /** The stack a recipe that consumes {@code stack} leaves in the crafting grid, as the loader reports it. */
+    /**
+     * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as the loader
+     * reports it.
+     */
     static ItemStack craftingRemainder(ItemStack stack) {
         return ((FabricItem) stack.getItem()).getRecipeRemainder(stack);
     }
 
     /**
-     * Dispatches a player's right-click in air as the server does: Fabric's {@link UseItemCallback},
-     * then, when every listener passes, the held item's own {@code use}.
+     * Dispatches a player's right-click in air as the server does: Fabric's {@link
+     * UseItemCallback}, then, when every listener passes, the held item's own {@code use}.
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
-        InteractionResult event = UseItemCallback.EVENT.invoker().interact(player, player.level(), hand).getResult();
+        InteractionResult event =
+                UseItemCallback.EVENT.invoker().interact(player, player.level(), hand).getResult();
         return event != InteractionResult.PASS ? event : useHeldItem(player, hand);
     }
 
-    static boolean tryBigTakeWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                         ProtectionContext context) {
+    static boolean tryBigTakeWithContext(
+            ServerLevel level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
         return BBFluidLogic.tryTakeWithContext(level, hit, stack, context);
     }
 
-    static boolean tryBigPlaceWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                          ProtectionContext context, boolean allowFaceOffset) {
+    static boolean tryBigPlaceWithContext(
+            ServerLevel level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean allowFaceOffset) {
         return BBFluidLogic.tryPlace(level, hit, stack, context, allowFaceOffset);
     }
 
-    static boolean trySourceTakeWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                            ProtectionContext context) {
+    static boolean trySourceTakeWithContext(
+            ServerLevel level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
         return SBFluidLogic.tryTakeWithContext(level, hit, stack, context);
     }
 
-    static boolean trySourcePlaceWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                             ProtectionContext context, boolean allowFaceOffset) {
+    static boolean trySourcePlaceWithContext(
+            ServerLevel level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean allowFaceOffset) {
         return SBFluidLogic.tryPlace(level, hit, stack, context, allowFaceOffset);
     }
 
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative,
-                                           Direction exposedFace, int capacityMb, StoredFluid contents) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacityMb,
+            StoredFluid contents) {
         helper.setBlock(relative, Blocks.STRUCTURE_BLOCK);
         BlockPos absolute = helper.absolutePos(relative);
-        SidedFluidBlockEntity blockEntity = new SidedFluidBlockEntity(
-                absolute, helper.getBlockState(relative), exposedFace, capacityMb, contents);
+        SidedFluidBlockEntity blockEntity =
+                new SidedFluidBlockEntity(
+                        absolute,
+                        helper.getBlockState(relative),
+                        exposedFace,
+                        capacityMb,
+                        contents);
         helper.getLevel().setBlockEntity(blockEntity);
-        check(helper.getLevel().getBlockEntity(absolute) == blockEntity,
+        check(
+                helper.getLevel().getBlockEntity(absolute) == blockEntity,
                 "Test fluid block entity was not installed");
         return blockEntity;
     }
 
     /**
-     * A single-slot container holding one bucket stack, standing in for a player inventory slot so a
-     * bare {@link ItemStack} can expose its {@code FluidStorage.ITEM} the way production code only ever
-     * does through a real container context.
+     * A single-slot container holding one bucket stack, standing in for a player inventory slot so
+     * a bare {@link ItemStack} can expose its {@code FluidStorage.ITEM} the way production code
+     * only ever does through a real container context.
      */
     static SimpleContainer containerOf(ItemStack stack) {
         return new SimpleContainer(stack);
     }
 
     static Storage<FluidVariant> fluidStorage(SimpleContainer container) {
-        ContainerItemContext context = ContainerItemContext.ofSingleSlot(
-                InventoryStorage.of(container, null).getSlot(0));
-        return FluidStorage.ITEM.find(container.getItem(0), context);
+        ContainerItemContext context =
+                ContainerItemContext.ofSingleSlot(InventoryStorage.of(container, null).getSlot(0));
+        return Objects.requireNonNull(
+                FluidStorage.ITEM.find(container.getItem(0), context),
+                "Fixture item has no fluid storage");
     }
 
-    static long insert(Storage<FluidVariant> storage, FluidVariant variant, long amountDroplets, boolean execute) {
+    static long insert(
+            Storage<FluidVariant> storage,
+            FluidVariant variant,
+            long amountDroplets,
+            boolean execute) {
         try (Transaction transaction = Transaction.openOuter()) {
             long moved = storage.insert(variant, amountDroplets, transaction);
             if (execute) transaction.commit();
@@ -131,8 +162,11 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
     }
 
-    static long extract(Storage<FluidVariant> storage, FluidVariant variant,
-                        long amountDroplets, boolean execute) {
+    static long extract(
+            Storage<FluidVariant> storage,
+            FluidVariant variant,
+            long amountDroplets,
+            boolean execute) {
         try (Transaction transaction = Transaction.openOuter()) {
             long moved = storage.extract(variant, amountDroplets, transaction);
             if (execute) transaction.commit();
@@ -153,8 +187,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         private final Direction exposedFace;
         private final SingleFluidStorage storage;
 
-        private SidedFluidBlockEntity(BlockPos pos, BlockState state, Direction exposedFace,
-                                      int capacityMb, StoredFluid contents) {
+        private SidedFluidBlockEntity(
+                BlockPos pos,
+                BlockState state,
+                Direction exposedFace,
+                int capacityMb,
+                StoredFluid contents) {
             super(BlockEntityType.STRUCTURE_BLOCK, pos, state);
             ensureRegistered();
             this.exposedFace = exposedFace;
@@ -174,21 +212,23 @@ final class GameTestSupport extends SharedGameTestSupport {
             FluidVariant variant = storage.getResource();
             if (variant.isBlank() || storage.getAmount() == 0) return StoredFluid.EMPTY;
             int amountMb = (int) (storage.getAmount() / DROPLETS_PER_MB);
-            return new StoredFluid(variant.getFluid(), amountMb, FabricFluidVariants.variantTag(variant));
+            return new StoredFluid(
+                    variant.getFluid(), amountMb, FabricFluidVariants.variantTag(variant));
         }
 
         /**
-         * {@code registerForBlockEntity} binds its provider's parameter type to the passed
-         * {@link BlockEntityType}'s own declared Java type ({@code StructureBlockEntity} for
-         * {@link BlockEntityType#STRUCTURE_BLOCK}), which this fixture doesn't extend. A fallback
-         * provider takes a plain {@link BlockEntity} instead, matching how Fabric API itself wires
-         * {@code SidedStorageBlockEntity} support in {@code FluidStorage}'s own static initializer.
+         * {@code registerForBlockEntity} binds its provider's parameter type to the passed {@link
+         * BlockEntityType}'s own declared Java type ({@code StructureBlockEntity} for {@link
+         * BlockEntityType#STRUCTURE_BLOCK}), which this fixture doesn't extend. A fallback provider
+         * takes a plain {@link BlockEntity} instead, matching how Fabric API itself wires {@code
+         * SidedStorageBlockEntity} support in {@code FluidStorage}'s own static initializer.
          */
         private static synchronized void ensureRegistered() {
             if (registered) return;
             registered = true;
             FluidStorage.SIDED.registerFallback((level, pos, state, blockEntity, direction) -> {
-                if (blockEntity instanceof SidedFluidBlockEntity sided && direction == sided.exposedFace) {
+                if (blockEntity instanceof SidedFluidBlockEntity sided
+                        && direction == sided.exposedFace) {
                     return sided.storage;
                 }
                 return null;

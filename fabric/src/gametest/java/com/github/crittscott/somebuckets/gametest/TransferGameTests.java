@@ -13,8 +13,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 
 /**
- * Held-item transfer coverage. The loader-neutral cases live in {@link TransferScenarios}; this class
- * adds the {@link UseItemCallback} case that yields a held transfer to a targeted block.
+ * Held-item transfer coverage. The loader-neutral cases live in {@link TransferScenarios}; this
+ * class adds the {@link UseItemCallback} case that yields a held transfer to a targeted block.
  */
 public final class TransferGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
@@ -90,10 +90,10 @@ public final class TransferGameTests {
     }
 
     /**
-     * In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in the
-     * off hand, look at a stone block within reach, and right-click; nothing transfers. Look at the
-     * sky instead and right-click; the empty bucket becomes a water bucket and the Big Bucket has one
-     * unit left.
+     * In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
+     * the off hand, look at a stone block within reach, and right-click; nothing transfers. Look at
+     * the sky instead and right-click; the empty bucket becomes a water bucket and the Big Bucket
+     * has one unit left.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void offhand_held_transfer_yields_to_targeted_block(GameTestHelper helper) {
@@ -105,26 +105,41 @@ public final class TransferGameTests {
         ItemStack blockedOffBefore = blockedOff.copy();
         setHands(blocked, new ItemStack(Items.BUCKET), blockedOff);
 
-        InteractionResult blockedResult = UseItemCallback.EVENT.invoker()
-                .interact(blocked, helper.getLevel(), InteractionHand.MAIN_HAND).getResult();
+        InteractionResult blockedResult =
+                UseItemCallback.EVENT
+                        .invoker()
+                        .interact(blocked, helper.getLevel(), InteractionHand.MAIN_HAND)
+                        .getResult();
 
-        GameTestSupport.check(blockedResult == InteractionResult.PASS,
+        GameTestSupport.check(
+                blockedResult == InteractionResult.PASS,
                 "Held transfer did not yield to the targeted block");
-        GameTestSupport.check(blocked.getMainHandItem().is(Items.BUCKET),
+        GameTestSupport.check(
+                blocked.getMainHandItem().is(Items.BUCKET),
                 "Yielded interaction still emptied the foreign bucket");
-        GameTestSupport.assertSameStack(blockedOffBefore, blocked.getOffhandItem(),
+        GameTestSupport.assertSameStack(
+                blockedOffBefore,
+                blocked.getOffhandItem(),
                 "Yielded interaction still drained the offhand Big Bucket");
 
-        Player airPlayer = GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(2, 3, 4));
-        setHands(airPlayer, new ItemStack(Items.BUCKET),
+        Player airPlayer =
+                GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(2, 3, 4));
+        setHands(
+                airPlayer,
+                new ItemStack(Items.BUCKET),
                 GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000));
 
-        InteractionResult airResult = UseItemCallback.EVENT.invoker()
-                .interact(airPlayer, helper.getLevel(), InteractionHand.MAIN_HAND).getResult();
+        InteractionResult airResult =
+                UseItemCallback.EVENT
+                        .invoker()
+                        .interact(airPlayer, helper.getLevel(), InteractionHand.MAIN_HAND)
+                        .getResult();
 
-        GameTestSupport.check(airResult.consumesAction(),
+        GameTestSupport.check(
+                airResult.consumesAction(),
                 "Air-targeted held transfer did not consume the interaction");
-        GameTestSupport.check(airPlayer.getMainHandItem().is(Items.WATER_BUCKET),
+        GameTestSupport.check(
+                airPlayer.getMainHandItem().is(Items.WATER_BUCKET),
                 "Air-targeted held transfer did not fill the foreign bucket");
         GameTestSupport.assertFluid(airPlayer.getOffhandItem(), Fluids.WATER, 1000);
         helper.succeed();

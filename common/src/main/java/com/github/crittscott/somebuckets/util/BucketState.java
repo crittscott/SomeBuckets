@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.register.ModDataComponentTypes;
 import com.github.crittscott.somebuckets.register.ModDataComponentTypes.CapturedMobs;
 import com.github.crittscott.somebuckets.register.ModDataComponentTypes.FluidContent;
 import com.github.crittscott.somebuckets.register.ModDataComponentTypes.JunkContents;
+
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -13,17 +14,19 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluids;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 
+import javax.annotation.Nullable;
+
 /**
- * Serializes, deserializes, and normalizes the persistent state of all bucket families. Every payload
- * lives in a registered data component from {@link ModDataComponentTypes}, and this class is the sole
- * reader and writer of that state. Mutators edit the supplied stack in place, leave canonical empty
- * state behind (an exhausted payload's component removed), and never touch unrelated components.
+ * Serializes, deserializes, and normalizes the persistent state of all bucket families. Every
+ * payload lives in a registered data component from {@link ModDataComponentTypes}, and this class
+ * is the sole reader and writer of that state. Mutators edit the supplied stack in place, leave
+ * canonical empty state behind (an exhausted payload's component removed), and never touch
+ * unrelated components.
  */
 public final class BucketState {
 
@@ -62,9 +65,11 @@ public final class BucketState {
     /** Keeps a {@link VariableStackItem}'s max stack size in step with its fill state. */
     private static void afterMutation(ItemStack stack) {
         if (stack.getItem() instanceof VariableStackItem) {
-            stack.set(DataComponents.MAX_STACK_SIZE, isEmptyBucket(stack)
-                    ? VariableStackItem.EMPTY_STACK_SIZE
-                    : VariableStackItem.FILLED_STACK_SIZE);
+            stack.set(
+                    DataComponents.MAX_STACK_SIZE,
+                    isEmptyBucket(stack)
+                            ? VariableStackItem.EMPTY_STACK_SIZE
+                            : VariableStackItem.FILLED_STACK_SIZE);
         }
     }
 
@@ -106,7 +111,7 @@ public final class BucketState {
      *
      * @param stack bucket stack to inspect
      * @return the stored fluid, or {@link StoredFluid#EMPTY} when fluid state is missing, empty, or
-     *         unregistered
+     *     unregistered
      */
     public static StoredFluid getStoredFluid(ItemStack stack) {
         FluidContent fluid = stack.get(ModDataComponentTypes.FLUID_CONTENT);
@@ -130,9 +135,12 @@ public final class BucketState {
         }
         clearContent(stack);
         CompoundTag variant = fluid.variantTag();
-        Optional<CompoundTag> variantPayload = variant == null || variant.isEmpty()
-                ? Optional.empty() : Optional.of(variant.copy());
-        stack.set(ModDataComponentTypes.FLUID_CONTENT,
+        Optional<CompoundTag> variantPayload =
+                variant == null || variant.isEmpty()
+                        ? Optional.empty()
+                        : Optional.of(variant.copy());
+        stack.set(
+                ModDataComponentTypes.FLUID_CONTENT,
                 new FluidContent(fluid.fluid(), fluid.amount(), variantPayload));
         afterMutation(stack);
     }
@@ -177,13 +185,13 @@ public final class BucketState {
     }
 
     /**
-     * Removes up to {@code requestedAmount} millibuckets from fluid or milk mode. Removing the final
-     * amount clears the content payload while preserving stored-item state.
+     * Removes up to {@code requestedAmount} millibuckets from fluid or milk mode. Removing the
+     * final amount clears the content payload while preserving stored-item state.
      *
      * @param stack bucket stack to mutate in place
      * @param requestedAmount millibuckets to remove; a nonpositive value is a no-op
      * @return the amount actually removed in millibuckets; zero for any other mode or a nonpositive
-     *         request, with no mutation
+     *     request, with no mutation
      */
     public static int drainFiniteContent(ItemStack stack, int requestedAmount) {
         if (requestedAmount <= 0) return 0;
@@ -225,13 +233,15 @@ public final class BucketState {
      * @param entityTypeId registry id of the captured entity type
      * @param bucketTag the snapshot compound, stored directly rather than copied
      */
-    public static void addEntitySnapshot(ItemStack stack, String entityTypeId, CompoundTag bucketTag) {
+    public static void addEntitySnapshot(
+            ItemStack stack, String entityTypeId, CompoundTag bucketTag) {
         CapturedMobs current = stack.get(ModDataComponentTypes.CAPTURED_MOBS);
-        List<CompoundTag> entities = current == null
-                ? new ArrayList<>() : new ArrayList<>(current.entities());
+        List<CompoundTag> entities =
+                current == null ? new ArrayList<>() : new ArrayList<>(current.entities());
         clearContent(stack);
         entities.add(bucketTag);
-        stack.set(ModDataComponentTypes.CAPTURED_MOBS,
+        stack.set(
+                ModDataComponentTypes.CAPTURED_MOBS,
                 new CapturedMobs(ResourceLocation.parse(entityTypeId), List.copyOf(entities)));
         afterMutation(stack);
     }
@@ -245,7 +255,8 @@ public final class BucketState {
     public static CompoundTag copyFirstEntitySnapshot(ItemStack stack) {
         CapturedMobs mobs = stack.get(ModDataComponentTypes.CAPTURED_MOBS);
         return mobs == null || mobs.entities().isEmpty()
-                ? new CompoundTag() : mobs.entities().get(0).copy();
+                ? new CompoundTag()
+                : mobs.entities().get(0).copy();
     }
 
     /**
@@ -261,7 +272,8 @@ public final class BucketState {
         if (remaining.isEmpty()) {
             clearContent(stack);
         } else {
-            stack.set(ModDataComponentTypes.CAPTURED_MOBS,
+            stack.set(
+                    ModDataComponentTypes.CAPTURED_MOBS,
                     new CapturedMobs(mobs.entityType(), List.copyOf(remaining)));
         }
         afterMutation(stack);
@@ -276,7 +288,8 @@ public final class BucketState {
     @Nullable
     public static EntityType<?> getCurrentEntityType(ItemStack stack) {
         CapturedMobs mobs = stack.get(ModDataComponentTypes.CAPTURED_MOBS);
-        return mobs == null ? null
+        return mobs == null
+                ? null
                 : BuiltInRegistries.ENTITY_TYPE.getOptional(mobs.entityType()).orElse(null);
     }
 
@@ -284,7 +297,8 @@ public final class BucketState {
      * Deserializes stored junk contents into a detached, mutable list of detached stacks.
      *
      * @param container storage-bucket stack to read
-     * @return a new list holding a copy of every nonempty stored stack; empty when nothing is stored
+     * @return a new list holding a copy of every nonempty stored stack; empty when nothing is
+     *     stored
      */
     public static List<ItemStack> getStoredItems(ItemStack container) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
@@ -321,12 +335,12 @@ public final class BucketState {
     }
 
     /**
-     * Replaces stored junk contents with the nonempty entries in {@code items}, keeping the existing
-     * layout seed.
+     * Replaces stored junk contents with the nonempty entries in {@code items}, keeping the
+     * existing layout seed.
      *
      * @param container storage-bucket stack to mutate in place
      * @param items new contents; each nonempty entry is stored as a copy, and an empty list removes
-     *              the junk payload entirely
+     *     the junk payload entirely
      */
     public static void setStoredItems(ItemStack container, List<ItemStack> items) {
         List<ItemStack> kept = new ArrayList<>();
@@ -337,8 +351,10 @@ public final class BucketState {
             container.remove(ModDataComponentTypes.JUNK_CONTENTS);
         } else {
             JunkContents existing = container.get(ModDataComponentTypes.JUNK_CONTENTS);
-            container.set(ModDataComponentTypes.JUNK_CONTENTS,
-                    new JunkContents(List.copyOf(kept), existing == null ? 0L : existing.layoutSeed()));
+            container.set(
+                    ModDataComponentTypes.JUNK_CONTENTS,
+                    new JunkContents(
+                            List.copyOf(kept), existing == null ? 0L : existing.layoutSeed()));
         }
         afterMutation(container);
     }
@@ -351,7 +367,8 @@ public final class BucketState {
     public static void rerollJunkLayout(ItemStack container) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
         if (junk == null) return;
-        container.set(ModDataComponentTypes.JUNK_CONTENTS,
+        container.set(
+                ModDataComponentTypes.JUNK_CONTENTS,
                 new JunkContents(junk.items(), ThreadLocalRandom.current().nextLong()));
     }
 

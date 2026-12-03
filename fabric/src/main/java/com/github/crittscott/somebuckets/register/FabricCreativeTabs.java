@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.register;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,12 +15,14 @@ public final class FabricCreativeTabs {
     private FabricCreativeTabs() {}
 
     public static void register() {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, SomeBuckets.MODID);
-        CreativeModeTab tab = FabricItemGroup.builder()
-                .title(Component.translatable(CreativeBucketCatalog.TAB_TITLE_KEY))
-                .icon(() -> new ItemStack(FabricItems.BIG_BUCKET_8))
-                .displayItems((parameters, output) -> addItems(output))
-                .build();
+        ResourceLocation id =
+                ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, SomeBuckets.MODID);
+        CreativeModeTab tab =
+                FabricItemGroup.builder()
+                        .title(Component.translatable(CreativeBucketCatalog.TAB_TITLE_KEY))
+                        .icon(() -> new ItemStack(FabricItems.BIG_BUCKET_8))
+                        .displayItems((parameters, output) -> addItems(output))
+                        .build();
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id, tab);
     }
 

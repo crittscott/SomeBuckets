@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.material.Fluid;
@@ -28,7 +29,8 @@ public final class ForgeFluidStacks {
      */
     public static FluidStack get(ItemStack stack) {
         StoredFluid stored = BucketState.getStoredFluid(stack);
-        return stored.isEmpty() ? FluidStack.EMPTY
+        return stored.isEmpty()
+                ? FluidStack.EMPTY
                 : of(stored.fluid(), stored.amount(), stored.variantTag());
     }
 
@@ -39,8 +41,14 @@ public final class ForgeFluidStacks {
      * @param fluidStack the fluid to store; an empty stack clears the persisted fluid
      */
     public static void set(ItemStack stack, FluidStack fluidStack) {
-        BucketState.setStoredFluid(stack, fluidStack.isEmpty() ? StoredFluid.EMPTY
-                : new StoredFluid(fluidStack.getFluid(), fluidStack.getAmount(), variantTag(fluidStack)));
+        BucketState.setStoredFluid(
+                stack,
+                fluidStack.isEmpty()
+                        ? StoredFluid.EMPTY
+                        : new StoredFluid(
+                                fluidStack.getFluid(),
+                                fluidStack.getAmount(),
+                                variantTag(fluidStack)));
     }
 
     /**

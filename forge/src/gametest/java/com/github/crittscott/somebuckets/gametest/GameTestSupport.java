@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.fluid.BBFluidLogic;
 import com.github.crittscott.somebuckets.fluid.SBFluidLogic;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.register.ModItems;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -59,45 +60,59 @@ final class GameTestSupport extends SharedGameTestSupport {
         return new ItemStack(ModItems.MOB_BUCKET.get());
     }
 
-    /** The stack a recipe that consumes {@code stack} leaves in the crafting grid, as the loader reports it. */
+    /**
+     * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as the loader
+     * reports it.
+     */
     static ItemStack craftingRemainder(ItemStack stack) {
         return stack.getCraftingRemainingItem();
     }
 
     /**
-     * Dispatches a player's right-click in air as the server does: Forge's
-     * {@link PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
+     * Dispatches a player's right-click in air as the server does: Forge's {@link
+     * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
      * held item's own {@code use}.
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
-        PlayerInteractEvent.RightClickItem event = new PlayerInteractEvent.RightClickItem(player, hand);
+        PlayerInteractEvent.RightClickItem event =
+                new PlayerInteractEvent.RightClickItem(player, hand);
         MinecraftForge.EVENT_BUS.post(event);
         return event.isCanceled() ? event.getCancellationResult() : useHeldItem(player, hand);
     }
 
-    static boolean tryBigTakeWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                         ProtectionContext context) {
+    static boolean tryBigTakeWithContext(
+            ServerLevel level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
         return BBFluidLogic.tryTakeWithContext(level, hit, stack, context);
     }
 
-    static boolean trySourceTakeWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                            ProtectionContext context) {
+    static boolean trySourceTakeWithContext(
+            ServerLevel level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
         return SBFluidLogic.tryTakeWithContext(level, hit, stack, context);
     }
 
-    static boolean trySourcePlaceWithContext(ServerLevel level, BlockHitResult hit, ItemStack stack,
-                                             ProtectionContext context, boolean allowFaceOffset) {
+    static boolean trySourcePlaceWithContext(
+            ServerLevel level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            boolean allowFaceOffset) {
         return SBFluidLogic.tryPlace(level, hit, stack, context, allowFaceOffset);
     }
 
-    static SidedFluidBlockEntity fluidTank(GameTestHelper helper, BlockPos relative,
-                                           Direction exposedFace, int capacity, FluidStack contents) {
+    static SidedFluidBlockEntity fluidTank(
+            GameTestHelper helper,
+            BlockPos relative,
+            Direction exposedFace,
+            int capacity,
+            FluidStack contents) {
         helper.setBlock(relative, Blocks.STRUCTURE_BLOCK);
         BlockPos absolute = helper.absolutePos(relative);
-        SidedFluidBlockEntity blockEntity = new SidedFluidBlockEntity(
-                absolute, helper.getBlockState(relative), exposedFace, capacity, contents);
+        SidedFluidBlockEntity blockEntity =
+                new SidedFluidBlockEntity(
+                        absolute, helper.getBlockState(relative), exposedFace, capacity, contents);
         helper.getLevel().setBlockEntity(blockEntity);
-        check(helper.getLevel().getBlockEntity(absolute) == blockEntity,
+        check(
+                helper.getLevel().getBlockEntity(absolute) == blockEntity,
                 "Test fluid block entity was not installed");
         return blockEntity;
     }
@@ -107,8 +122,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         private final FluidTank tank;
         private final LazyOptional<IFluidHandler> capability;
 
-        private SidedFluidBlockEntity(BlockPos pos, BlockState state, Direction exposedFace,
-                                      int capacity, FluidStack contents) {
+        private SidedFluidBlockEntity(
+                BlockPos pos,
+                BlockState state,
+                Direction exposedFace,
+                int capacity,
+                FluidStack contents) {
             super(BlockEntityType.STRUCTURE_BLOCK, pos, state);
             this.exposedFace = exposedFace;
             this.tank = new FluidTank(capacity);
@@ -122,8 +141,8 @@ final class GameTestSupport extends SharedGameTestSupport {
 
         @Nonnull
         @Override
-        public <T> LazyOptional<T> getCapability(@Nonnull Capability<T> requested,
-                                                 @Nullable Direction side) {
+        public <T> LazyOptional<T> getCapability(
+                @Nonnull Capability<T> requested, @Nullable Direction side) {
             if (requested == ForgeCapabilities.FLUID_HANDLER && side == exposedFace) {
                 return capability.cast();
             }

@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
+
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -25,18 +26,20 @@ import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
 import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-import javax.annotation.Nullable;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
+import javax.annotation.Nullable;
+
 /**
  * NeoForge's dynamic fluid-container geometry with item-state discovery supplied directly from the
- * bucket's persisted fluid value. The native model cannot discover capability-backed contents on its
- * own for an item that only carries persisted state.
+ * bucket's persisted fluid value. The native model cannot discover capability-backed contents on
+ * its own for an item that only carries persisted state.
  */
 @OnlyIn(Dist.CLIENT)
-public final class StoredFluidContainerModel implements IUnbakedGeometry<StoredFluidContainerModel> {
+public final class StoredFluidContainerModel
+        implements IUnbakedGeometry<StoredFluidContainerModel> {
     private final DynamicFluidContainerModel delegate;
 
     private StoredFluidContainerModel(DynamicFluidContainerModel delegate) {
@@ -44,13 +47,16 @@ public final class StoredFluidContainerModel implements IUnbakedGeometry<StoredF
     }
 
     @Override
-    public BakedModel bake(IGeometryBakingContext context, ModelBaker baker,
-                           Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState,
-                           ItemOverrides overrides) {
-        BakedModel emptyModel = delegate.bake(
-                context, baker, spriteGetter, modelState, ItemOverrides.EMPTY);
-        ItemOverrides directOverrides = new StoredFluidOverrides(
-                overrides, delegate, context, baker);
+    public BakedModel bake(
+            IGeometryBakingContext context,
+            ModelBaker baker,
+            Function<Material, TextureAtlasSprite> spriteGetter,
+            ModelState modelState,
+            ItemOverrides overrides) {
+        BakedModel emptyModel =
+                delegate.bake(context, baker, spriteGetter, modelState, ItemOverrides.EMPTY);
+        ItemOverrides directOverrides =
+                new StoredFluidOverrides(overrides, delegate, context, baker);
         return new OverrideSwap(emptyModel, directOverrides);
     }
 
@@ -62,8 +68,8 @@ public final class StoredFluidContainerModel implements IUnbakedGeometry<StoredF
         private Loader() {}
 
         @Override
-        public StoredFluidContainerModel read(JsonObject modelContents,
-                                              JsonDeserializationContext context) {
+        public StoredFluidContainerModel read(
+                JsonObject modelContents, JsonDeserializationContext context) {
             DynamicFluidContainerModel delegate =
                     DynamicFluidContainerModel.Loader.INSTANCE.read(modelContents, context);
             return new StoredFluidContainerModel(delegate);
@@ -91,8 +97,11 @@ public final class StoredFluidContainerModel implements IUnbakedGeometry<StoredF
         private final ModelBaker baker;
         private final Map<Fluid, BakedModel> models = new ConcurrentHashMap<>();
 
-        private StoredFluidOverrides(ItemOverrides nested, DynamicFluidContainerModel template,
-                                     IGeometryBakingContext context, ModelBaker baker) {
+        private StoredFluidOverrides(
+                ItemOverrides nested,
+                DynamicFluidContainerModel template,
+                IGeometryBakingContext context,
+                ModelBaker baker) {
             this.nested = nested;
             this.template = template;
             this.context = context;
@@ -101,17 +110,28 @@ public final class StoredFluidContainerModel implements IUnbakedGeometry<StoredF
 
         @Nullable
         @Override
-        public BakedModel resolve(BakedModel model, ItemStack stack, @Nullable ClientLevel level,
-                                  @Nullable LivingEntity entity, int seed) {
+        public BakedModel resolve(
+                BakedModel model,
+                ItemStack stack,
+                @Nullable ClientLevel level,
+                @Nullable LivingEntity entity,
+                int seed) {
             BakedModel overridden = nested.resolve(model, stack, level, entity, seed);
             if (overridden != model) return overridden;
 
             FluidStack contents = NeoForgeFluidStacks.get(stack);
             if (contents.isEmpty()) return model;
 
-            return models.computeIfAbsent(contents.getFluid(), fluid -> template.withFluid(fluid)
-                    .bake(context, baker, Material::sprite, BlockModelRotation.X0_Y0,
-                            ItemOverrides.EMPTY));
+            return models.computeIfAbsent(
+                    contents.getFluid(),
+                    fluid ->
+                            template.withFluid(fluid)
+                                    .bake(
+                                            context,
+                                            baker,
+                                            Material::sprite,
+                                            BlockModelRotation.X0_Y0,
+                                            ItemOverrides.EMPTY));
         }
     }
 }

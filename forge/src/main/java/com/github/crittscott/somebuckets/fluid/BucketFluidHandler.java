@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.config.SBPolicy;
 import com.github.crittscott.somebuckets.item.BBItem;
 import com.github.crittscott.somebuckets.item.SBItem;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
@@ -13,10 +14,11 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
  * Single-tank item fluid capability for both Some Buckets fluid items, exposing content only in
  * fluid mode and dispatching on container mode and fluid equality.
  *
- * <p>A finite Big or Huge Bucket reports its tier capacity and persists executed fills and drains in
- * the container's shared component format. A Source Bucket reports one bucket-volume, admits only
- * fluids the {@link SBPolicy} allowlist permits, stores nothing beyond the assigned identity, and
- * acts as an infinite source and sink without depletion. Simulated actions never mutate the stack.
+ * <p>A finite Big or Huge Bucket reports its tier capacity and persists executed fills and drains
+ * in the container's shared component format. A Source Bucket reports one bucket-volume, admits
+ * only fluids the {@link SBPolicy} allowlist permits, stores nothing beyond the assigned identity,
+ * and acts as an infinite source and sink without depletion. Simulated actions never mutate the
+ * stack.
  */
 public final class BucketFluidHandler implements IFluidHandlerItem {
     private final ItemStack container;
@@ -81,7 +83,8 @@ public final class BucketFluidHandler implements IFluidHandlerItem {
     public FluidStack drain(FluidStack resource, FluidAction action) {
         if (resource.isEmpty()) return FluidStack.EMPTY;
         FluidStack current = getFluidInTank(0);
-        if (current.isEmpty() || !ForgeFluidStacks.sameFluid(current, resource)) return FluidStack.EMPTY;
+        if (current.isEmpty() || !ForgeFluidStacks.sameFluid(current, resource))
+            return FluidStack.EMPTY;
         return performDrain(resource, action);
     }
 
@@ -109,7 +112,8 @@ public final class BucketFluidHandler implements IFluidHandlerItem {
         int currentAmount = current.getAmount();
         int toFill = Math.min(getTankCapacity(0) - currentAmount, resource.getAmount());
         if (toFill > 0 && action.execute()) {
-            ForgeFluidStacks.set(container, ForgeFluidStacks.resized(current, currentAmount + toFill));
+            ForgeFluidStacks.set(
+                    container, ForgeFluidStacks.resized(current, currentAmount + toFill));
         }
         return toFill;
     }
@@ -118,7 +122,8 @@ public final class BucketFluidHandler implements IFluidHandlerItem {
         FluidStack current = ForgeFluidStacks.get(container);
         if (source) {
             if (!SBPolicy.allows(current.getFluid())) return FluidStack.EMPTY;
-            return ForgeFluidStacks.resized(current, Math.min(FluidType.BUCKET_VOLUME, resource.getAmount()));
+            return ForgeFluidStacks.resized(
+                    current, Math.min(FluidType.BUCKET_VOLUME, resource.getAmount()));
         }
         if (current.isEmpty()) return FluidStack.EMPTY;
         ItemStack drainTarget = action.execute() ? container : container.copy();

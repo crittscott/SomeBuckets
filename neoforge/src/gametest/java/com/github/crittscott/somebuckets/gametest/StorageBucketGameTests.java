@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -17,12 +18,14 @@ public final class StorageBucketGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper helper) {
+    public static void junk_bucket_absorbs_multiple_entities_in_one_activation(
+            GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_absorbs_multiple_entities_in_one_activation(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void junk_bucket_world_collect_is_bounded_by_pickup_radius(GameTestHelper helper) {
+    public static void junk_bucket_world_collect_is_bounded_by_pickup_radius(
+            GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_world_collect_is_bounded_by_pickup_radius(helper);
     }
 
@@ -37,7 +40,8 @@ public final class StorageBucketGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper helper) {
+    public static void full_junk_bucket_still_merges_compatible_partial_entry(
+            GameTestHelper helper) {
         StorageBucketScenarios.full_junk_bucket_still_merges_compatible_partial_entry(helper);
     }
 
@@ -62,17 +66,22 @@ public final class StorageBucketGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
+    public static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
+            GameTestHelper helper) {
+        StorageBucketScenarios
+                .trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper helper) {
-        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(helper);
+    public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+            GameTestHelper helper) {
+        StorageBucketScenarios.trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper helper) {
+    public static void trash_bucket_world_intake_preserves_excess_entity_items(
+            GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_world_intake_preserves_excess_entity_items(helper);
     }
 
@@ -87,8 +96,10 @@ public final class StorageBucketGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(GameTestHelper helper) {
-        StorageBucketScenarios.storage_eligibility_rule_accepts_buckets_and_refuses_containers(helper);
+    public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
+            GameTestHelper helper) {
+        StorageBucketScenarios.storage_eligibility_rule_accepts_buckets_and_refuses_containers(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)

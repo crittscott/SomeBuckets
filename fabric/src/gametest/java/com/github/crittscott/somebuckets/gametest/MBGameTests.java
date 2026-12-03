@@ -15,7 +15,8 @@ public final class MBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper helper) {
+    public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
+            GameTestHelper helper) {
         MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(helper);
     }
 

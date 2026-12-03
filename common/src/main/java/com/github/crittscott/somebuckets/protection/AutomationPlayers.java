@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.protection;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.mojang.authlib.GameProfile;
+
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -12,10 +13,14 @@ import java.util.function.Function;
 /** Loader-installed access to the stable fake player used for dispenser-owned actions. */
 public final class AutomationPlayers {
     /** The stable identity of the fake player dispensers act as, so claim mods can recognize it. */
-    public static final GameProfile DISPENSER_PROFILE = new GameProfile(
-            UUID.nameUUIDFromBytes((SomeBuckets.MODID + ":dispenser").getBytes(StandardCharsets.UTF_8)),
-            "[SomeBuckets]");
+    public static final GameProfile DISPENSER_PROFILE =
+            new GameProfile(
+                    UUID.nameUUIDFromBytes(
+                            (SomeBuckets.MODID + ":dispenser").getBytes(StandardCharsets.UTF_8)),
+                    "[SomeBuckets]");
 
+    // Loader bootstrap installs automation-player lookup before dispenser behavior is registered.
+    @SuppressWarnings("NullAway.Init")
     private static Function<ServerLevel, ServerPlayer> provider;
 
     private AutomationPlayers() {}

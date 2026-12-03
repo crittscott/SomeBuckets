@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -16,11 +17,11 @@ import javax.annotation.Nullable;
  * Boundary conversions between NeoForge's fluid value and the loader-neutral persisted
  * representation.
  *
- * <p>NeoForge's {@link FluidStack} is component-based: it carries a {@link DataComponentPatch}, not a
- * {@link CompoundTag}. {@link StoredFluid} carries an optional variant payload as a
- * {@link CompoundTag}. The two are bridged with {@link DataComponentPatch#CODEC} over
- * {@link NbtOps}, mirroring {@code forge/.../util/ForgeFluidStacks} and
- * {@code fabric/.../fluid/FabricFluidVariants}. Without registry context a component that needs it to
+ * <p>NeoForge's {@link FluidStack} is component-based: it carries a {@link DataComponentPatch}, not
+ * a {@link CompoundTag}. {@link StoredFluid} carries an optional variant payload as a {@link
+ * CompoundTag}. The two are bridged with {@link DataComponentPatch#CODEC} over {@link NbtOps},
+ * mirroring {@code forge/.../util/ForgeFluidStacks} and {@code
+ * fabric/.../fluid/FabricFluidVariants}. Without registry context a component that needs it to
  * serialize is dropped, yielding a blank patch; water, lava, milk, and virtually every registered
  * modded fluid carry no variant components and are unaffected.
  */
@@ -35,7 +36,8 @@ public final class NeoForgeFluidStacks {
      */
     public static FluidStack get(ItemStack stack) {
         StoredFluid stored = BucketState.getStoredFluid(stack);
-        return stored.isEmpty() ? FluidStack.EMPTY
+        return stored.isEmpty()
+                ? FluidStack.EMPTY
                 : of(stored.fluid(), stored.amount(), stored.variantTag());
     }
 
@@ -46,8 +48,14 @@ public final class NeoForgeFluidStacks {
      * @param fluidStack the fluid to store; an empty stack clears the persisted fluid
      */
     public static void set(ItemStack stack, FluidStack fluidStack) {
-        BucketState.setStoredFluid(stack, fluidStack.isEmpty() ? StoredFluid.EMPTY
-                : new StoredFluid(fluidStack.getFluid(), fluidStack.getAmount(), variantTag(fluidStack)));
+        BucketState.setStoredFluid(
+                stack,
+                fluidStack.isEmpty()
+                        ? StoredFluid.EMPTY
+                        : new StoredFluid(
+                                fluidStack.getFluid(),
+                                fluidStack.getAmount(),
+                                variantTag(fluidStack)));
     }
 
     /**
@@ -103,13 +111,17 @@ public final class NeoForgeFluidStacks {
 
     private static DataComponentPatch toPatch(@Nullable CompoundTag tag) {
         if (tag == null || tag.isEmpty()) return DataComponentPatch.EMPTY;
-        return DataComponentPatch.CODEC.parse(NbtOps.INSTANCE, tag).result().orElse(DataComponentPatch.EMPTY);
+        return DataComponentPatch.CODEC
+                .parse(NbtOps.INSTANCE, tag)
+                .result()
+                .orElse(DataComponentPatch.EMPTY);
     }
 
     @Nullable
     private static CompoundTag fromPatch(DataComponentPatch patch) {
         if (patch.isEmpty()) return null;
-        Tag encoded = DataComponentPatch.CODEC.encodeStart(NbtOps.INSTANCE, patch).result().orElse(null);
+        Tag encoded =
+                DataComponentPatch.CODEC.encodeStart(NbtOps.INSTANCE, patch).result().orElse(null);
         return encoded instanceof CompoundTag compound ? compound : null;
     }
 }

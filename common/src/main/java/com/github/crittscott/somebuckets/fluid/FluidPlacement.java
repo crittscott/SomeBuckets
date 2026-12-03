@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,17 +21,18 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 
-import javax.annotation.Nullable;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+
+import javax.annotation.Nullable;
 
 /**
  * Vanilla-style placement retained for the fixed water output required by aquatic Mob Bucket
@@ -40,14 +42,15 @@ import java.util.function.Function;
  * <p>The position that would actually be changed is checked as a fluid edit, so a neighbor reached
  * by fall-through is authorized in its own right rather than on the strength of the clicked block.
  *
- * <p>This owns the world transaction only. A {@code true} return means the world accepted one
- * unit; the caller decides whether to charge the bucket for it.
+ * <p>This owns the world transaction only. A {@code true} return means the world accepted one unit;
+ * the caller decides whether to charge the bucket for it.
  */
 public final class FluidPlacement {
     private static final int EVAPORATION_PARTICLE_COUNT = 8;
 
     private static final float HISS_PITCH_BASE = 2.6F;
     private static final float HISS_PITCH_VARIANCE = 0.8F;
+
     /** Volume of the evaporation hiss, which the Trash Bucket also plays. */
     public static final float HISS_VOLUME = 0.5F;
 
@@ -77,26 +80,35 @@ public final class FluidPlacement {
      * @param face clicked face, used for fall-through to the neighbor
      * @param mayFallThrough whether an invalid clicked position may resolve to the neighbor
      * @param fluid fluid being placed
-     * @return {@code pos} itself when it is air, replaceable, or a liquid-container block that accepts
-     *         the fluid; the neighbor along {@code face} when fall-through is allowed and the neighbor
-     *         qualifies; otherwise {@code pos} unchanged, so the caller always gets a single position
-     *         to report even when the eventual placement attempt will fail there
+     * @return {@code pos} itself when it is air, replaceable, or a liquid-container block that
+     *     accepts the fluid; the neighbor along {@code face} when fall-through is allowed and the
+     *     neighbor qualifies; otherwise {@code pos} unchanged, so the caller always gets a single
+     *     position to report even when the eventual placement attempt will fail there
      */
-    public static BlockPos resolveTarget(Level level, @Nullable Player player, BlockPos pos,
-                                         Direction face, boolean mayFallThrough, Fluid fluid) {
+    public static BlockPos resolveTarget(
+            Level level,
+            @Nullable Player player,
+            BlockPos pos,
+            Direction face,
+            boolean mayFallThrough,
+            Fluid fluid) {
         BlockState state = level.getBlockState(pos);
         boolean replaceable = state.canBeReplaced(fluid);
-        boolean container = state.getBlock() instanceof LiquidBlockContainer lbc
-                && lbc.canPlaceLiquid(player, level, pos, state, fluid);
+        boolean container =
+                state.getBlock() instanceof LiquidBlockContainer lbc
+                        && lbc.canPlaceLiquid(player, level, pos, state, fluid);
 
         if (!state.isAir() && !replaceable && !container) {
             if (!mayFallThrough) return pos;
             BlockPos neighbor = pos.relative(face);
             BlockState neighborState = level.getBlockState(neighbor);
             boolean neighborReplaceable = neighborState.canBeReplaced(fluid);
-            boolean neighborContainer = neighborState.getBlock() instanceof LiquidBlockContainer nlbc
-                    && nlbc.canPlaceLiquid(player, level, neighbor, neighborState, fluid);
-            return neighborState.isAir() || neighborReplaceable || neighborContainer ? neighbor : pos;
+            boolean neighborContainer =
+                    neighborState.getBlock() instanceof LiquidBlockContainer nlbc
+                            && nlbc.canPlaceLiquid(player, level, neighbor, neighborState, fluid);
+            return neighborState.isAir() || neighborReplaceable || neighborContainer
+                    ? neighbor
+                    : pos;
         }
         return pos;
     }
@@ -125,26 +137,38 @@ public final class FluidPlacement {
      * @param mayFallThrough whether an invalid clicked position may resolve once to the neighbor
      * @param fluid fluid to place; only {@link Fluids#WATER} is served
      * @return {@code true} when the world transaction completed; {@code false} leaves the world
-     *         unchanged
+     *     unchanged
      */
-    public static boolean emptyContents(Level level, ProtectionContext context, ItemStack stack, BlockPos pos,
-                                        Direction face, boolean mayFallThrough, Fluid fluid) {
+    // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
+    // not a waterlogging or collision test.
+    @SuppressWarnings("deprecation")
+    public static boolean emptyContents(
+            Level level,
+            ProtectionContext context,
+            ItemStack stack,
+            BlockPos pos,
+            Direction face,
+            boolean mayFallThrough,
+            Fluid fluid) {
         if (fluid != Fluids.WATER) return false;
 
         pos = resolveTarget(level, context.player(), pos, face, mayFallThrough, fluid);
         BlockState state = level.getBlockState(pos);
         boolean replaceable = state.canBeReplaced(fluid);
-        boolean container = state.getBlock() instanceof LiquidBlockContainer lbc
-                && lbc.canPlaceLiquid(context.player(), level, pos, state, fluid);
+        boolean container =
+                state.getBlock() instanceof LiquidBlockContainer lbc
+                        && lbc.canPlaceLiquid(context.player(), level, pos, state, fluid);
 
         if (!state.isAir() && !replaceable && !container) return false;
-        if (!Protections.mayAct(level, context, ProtectionAction.FLUID_EDIT, pos, face, stack, null)) return false;
+        if (!Protections.mayAct(
+                level, context, ProtectionAction.FLUID_EDIT, pos, face, stack, null)) return false;
 
         boolean evaporates = evaporatesInUltraWarm(level, fluid);
-        boolean destroysBlock = !container && !evaporates
-                && !state.isAir() && replaceable && !state.liquid();
+        boolean destroysBlock =
+                !container && !evaporates && !state.isAir() && replaceable && !state.liquid();
         if (destroysBlock
-                && !Protections.mayAct(level, context, ProtectionAction.BLOCK_EDIT, pos, face, stack, null)) {
+                && !Protections.mayAct(
+                        level, context, ProtectionAction.BLOCK_EDIT, pos, face, stack, null)) {
             return false;
         }
 
@@ -158,8 +182,16 @@ public final class FluidPlacement {
         }
 
         BlockPos target = pos;
-        if (!BucketOperations.get().placeFluidChecked(level, context, target, face, fluid,
-                () -> ((BucketItem) Items.WATER_BUCKET).emptyContents(context.player(), level, target, null))) {
+        if (!BucketOperations.get()
+                .placeFluidChecked(
+                        level,
+                        context,
+                        target,
+                        face,
+                        fluid,
+                        () ->
+                                ((BucketItem) Items.WATER_BUCKET)
+                                        .emptyContents(context.player(), level, target, null))) {
             return false;
         }
         level.gameEvent(context.player(), GameEvent.FLUID_PLACE, pos);
@@ -167,20 +199,35 @@ public final class FluidPlacement {
     }
 
     /** Defers drops from a replaced block until its replacement passes the native place check. */
-    public static boolean placeFluidChecked(Level level, ProtectionContext context, BlockPos pos,
-                                            Fluid fluid, Function<BooleanSupplier, Boolean> placeChecked,
-                                            BooleanSupplier place) {
+    // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
+    // not a waterlogging or collision test.
+    @SuppressWarnings("deprecation")
+    public static boolean placeFluidChecked(
+            Level level,
+            ProtectionContext context,
+            BlockPos pos,
+            Fluid fluid,
+            Function<BooleanSupplier, Boolean> placeChecked,
+            BooleanSupplier place) {
         BlockState replaced = level.getBlockState(pos);
-        boolean clears = !replaced.isAir() && !replaced.liquid()
-                && !(replaced.getBlock() instanceof LiquidBlockContainer container
-                && container.canPlaceLiquid(context.player(), level, pos, replaced, fluid));
+        boolean clears =
+                !replaced.isAir()
+                        && !replaced.liquid()
+                        && !(replaced.getBlock() instanceof LiquidBlockContainer container
+                                && container.canPlaceLiquid(
+                                        context.player(), level, pos, replaced, fluid));
         BlockEntity blockEntity = clears ? level.getBlockEntity(pos) : null;
-        boolean placed = placeChecked.apply(() -> {
-            if (clears && !level.setBlock(pos, replaced.getFluidState().createLegacyBlock(), Block.UPDATE_ALL)) {
-                return false;
-            }
-            return place.getAsBoolean();
-        });
+        boolean placed =
+                placeChecked.apply(() -> {
+                    if (clears
+                            && !level.setBlock(
+                                    pos,
+                                    replaced.getFluidState().createLegacyBlock(),
+                                    Block.UPDATE_ALL)) {
+                        return false;
+                    }
+                    return place.getAsBoolean();
+                });
         if (placed && clears) {
             if (!(replaced.getBlock() instanceof BaseFireBlock)) {
                 level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(replaced));
@@ -202,16 +249,26 @@ public final class FluidPlacement {
      */
     public static void evaporate(Level level, @Nullable Player player, BlockPos pos) {
         if (!level.isClientSide) {
-            level.playSound(player, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, HISS_VOLUME,
+            level.playSound(
+                    player,
+                    pos,
+                    SoundEvents.FIRE_EXTINGUISH,
+                    SoundSource.BLOCKS,
+                    HISS_VOLUME,
                     hissPitch(level.random));
         }
         if (level instanceof ServerLevel serverLevel) {
             for (int i = 0; i < EVAPORATION_PARTICLE_COUNT; i++) {
-                serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE,
+                serverLevel.sendParticles(
+                        ParticleTypes.LARGE_SMOKE,
                         pos.getX() + level.random.nextDouble(),
                         pos.getY() + level.random.nextDouble(),
                         pos.getZ() + level.random.nextDouble(),
-                        1, 0.0D, 0.0D, 0.0D, 0.0D);
+                        1,
+                        0.0D,
+                        0.0D,
+                        0.0D,
+                        0.0D);
             }
         }
     }
@@ -225,8 +282,8 @@ public final class FluidPlacement {
      * @param filling whether the operation fills rather than empties a bucket
      * @return {@code registeredSound} when present, otherwise the matching vanilla bucket sound
      */
-    public static SoundEvent resolveBucketSound(@Nullable SoundEvent registeredSound,
-                                                boolean lava, boolean filling) {
+    public static SoundEvent resolveBucketSound(
+            @Nullable SoundEvent registeredSound, boolean lava, boolean filling) {
         if (registeredSound != null) return registeredSound;
         if (filling) return lava ? SoundEvents.BUCKET_FILL_LAVA : SoundEvents.BUCKET_FILL;
         return lava ? SoundEvents.BUCKET_EMPTY_LAVA : SoundEvents.BUCKET_EMPTY;
@@ -239,6 +296,9 @@ public final class FluidPlacement {
      * @param random randomness source for the pitch variance
      * @return a randomized pitch around the evaporation-hiss base
      */
+    // The two random calls are independent draws whose difference preserves the triangular
+    // hiss-pitch variation.
+    @SuppressWarnings("IdentityBinaryExpression")
     public static float hissPitch(RandomSource random) {
         return HISS_PITCH_BASE + (random.nextFloat() - random.nextFloat()) * HISS_PITCH_VARIANCE;
     }

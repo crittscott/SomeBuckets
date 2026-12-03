@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.register.FabricItems;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 
@@ -8,7 +9,9 @@ public final class PresentationGameTests {
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void dynamic_bucket_names_match_registered_identity_and_language(GameTestHelper helper) {
         PresentationScenarios.dynamic_bucket_names_match_registered_identity_and_language(
-                helper, FabricItems.BIG_BUCKET_8, FabricItems.BIG_BUCKET_64,
+                helper,
+                FabricItems.BIG_BUCKET_8,
+                FabricItems.BIG_BUCKET_64,
                 FabricItems.SOURCE_BUCKET);
     }
 
@@ -26,8 +29,12 @@ public final class PresentationGameTests {
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void creative_catalog_has_shared_order_and_full_variants(GameTestHelper helper) {
         PresentationScenarios.creative_catalog_has_shared_order_and_full_variants(
-                helper, FabricItems.BIG_BUCKET_8, FabricItems.BIG_BUCKET_64,
-                FabricItems.SOURCE_BUCKET, FabricItems.JUNK_BUCKET,
-                FabricItems.MOB_BUCKET, FabricItems.TRASH_BUCKET);
+                helper,
+                FabricItems.BIG_BUCKET_8,
+                FabricItems.BIG_BUCKET_64,
+                FabricItems.SOURCE_BUCKET,
+                FabricItems.JUNK_BUCKET,
+                FabricItems.MOB_BUCKET,
+                FabricItems.TRASH_BUCKET);
     }
 }

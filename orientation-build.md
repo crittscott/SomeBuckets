@@ -22,4 +22,8 @@ Fabric and NeoForge compile against optional FTB Chunks from FTB Maven. Only tho
 
 ## Access rules and GameTests
 
-The owner runs all builds and validation. No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+
+## Native development modules
+
+Common and the Forge-family loader implementations share packages and use installed platform services rather than ExpectPlatform stubs. Each native loader therefore groups common's main source set into its main Loom development mod and removes common from its separate development configuration, retaining the common compile classpath and production Shadow transform. Shared client environment annotations are supplied compile-only; no Fabric runtime is bundled.

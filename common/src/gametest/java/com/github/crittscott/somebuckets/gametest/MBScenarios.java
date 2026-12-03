@@ -1,11 +1,12 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.item.MBItem;
-import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
+import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.mojang.authlib.GameProfile;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -34,8 +35,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SculkSensorBlock;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -44,13 +45,14 @@ import java.util.UUID;
 
 final class MBScenarios {
     private MBScenarios() {}
+
     private static final BlockPos PLAYER_POS = new BlockPos(3, 2, 4);
     private static final BlockPos CLICKED = new BlockPos(5, 2, 4);
     private static final BlockPos SPAWN = CLICKED.east();
 
     /**
-     * In game: right-click a named, injured pig with an empty Mob Bucket; the pig disappears and the
-     * bucket holds one pig.
+     * In game: right-click a named, injured pig with an empty Mob Bucket; the pig disappears and
+     * the bucket holds one pig.
      */
     static void eligible_mob_capture_stores_snapshot_and_discards_entity(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -59,13 +61,16 @@ final class MBScenarios {
         pig.setCustomName(Component.literal("Captured Pig"));
         pig.setHealth(7.0F);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).interactLivingEntity(
-                bucket, player, pig, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .interactLivingEntity(bucket, player, pig, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(result.consumesAction(), "Eligible pig capture did not succeed");
         GameTestSupport.check(!pig.isAlive(), "Captured pig remained alive");
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 1, "Mob Bucket did not store one snapshot");
-        GameTestSupport.check(BucketState.getCurrentEntityType(bucket) == EntityType.PIG,
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 1, "Mob Bucket did not store one snapshot");
+        GameTestSupport.check(
+                BucketState.getCurrentEntityType(bucket) == EntityType.PIG,
                 "Mob Bucket stored the wrong entity type");
         helper.succeed();
     }
@@ -82,12 +87,14 @@ final class MBScenarios {
         ItemStack bucket = GameTestSupport.mob();
         Player player = playerWith(helper, bucket);
 
-        GameTestSupport.GameEventRecorder recorder = new GameTestSupport.GameEventRecorder(helper, target);
+        SharedGameTestSupport.GameEventRecorder recorder =
+                new SharedGameTestSupport.GameEventRecorder(helper, target);
         recorder.add(helper.getLevel());
         InteractionResult result;
         try {
-            result = ((MBItem) bucket.getItem()).interactLivingEntity(
-                    bucket, player, cod, InteractionHand.MAIN_HAND);
+            result =
+                    ((MBItem) bucket.getItem())
+                            .interactLivingEntity(bucket, player, cod, InteractionHand.MAIN_HAND);
         } finally {
             recorder.remove(helper.getLevel());
         }
@@ -95,9 +102,11 @@ final class MBScenarios {
         GameTestSupport.check(result.consumesAction(), "Aquatic Mob Bucket capture failed");
         GameTestSupport.check(!cod.isAlive(), "Captured cod remained alive");
         GameTestSupport.assertBlock(helper, target, Blocks.AIR);
-        GameTestSupport.check(recorder.count(GameEvent.FLUID_PICKUP) == 1,
+        GameTestSupport.check(
+                recorder.count(GameEvent.FLUID_PICKUP) == 1,
                 "Aquatic capture did not emit exactly one fluid-pickup game event");
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 1,
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 1,
                 "Aquatic capture did not store the cod snapshot");
         helper.succeed();
     }
@@ -114,33 +123,59 @@ final class MBScenarios {
         player.setItemInHand(InteractionHand.MAIN_HAND, playerBucket);
         Pig playerPig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(4, 2, 4));
 
-        GameTestSupport.check(GameTestSupport.firesFilledBucket(player, () ->
-                        GameTestSupport.check(((MBItem) playerBucket.getItem()).interactLivingEntity(
-                                        playerBucket, player, playerPig, InteractionHand.MAIN_HAND).consumesAction(),
-                                "Player Mob Bucket capture failed")),
+        GameTestSupport.check(
+                GameTestSupport.firesFilledBucket(
+                        player,
+                        () ->
+                                GameTestSupport.check(
+                                        ((MBItem) playerBucket.getItem())
+                                                .interactLivingEntity(
+                                                        playerBucket,
+                                                        player,
+                                                        playerPig,
+                                                        InteractionHand.MAIN_HAND)
+                                                .consumesAction(),
+                                        "Player Mob Bucket capture failed")),
                 "Player capture did not fire the filled-bucket criterion");
 
         ServerPlayer observer = GameTestSupport.serverPlayer(helper, PLAYER_POS.above());
         ItemStack automationBucket = GameTestSupport.mob();
         Pig automationPig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(4, 2, 5));
-        GameTestSupport.check(!GameTestSupport.firesFilledBucket(observer, () ->
-                        GameTestSupport.check(MBItem.capture(automationBucket, automationPig,
-                                        ProtectionContext.dispenser(helper.absolutePos(new BlockPos(3, 2, 5))),
-                                        Direction.UP),
-                                "Automation Mob Bucket capture failed")),
+        GameTestSupport.check(
+                !GameTestSupport.firesFilledBucket(
+                        observer,
+                        () ->
+                                GameTestSupport.check(
+                                        MBItem.capture(
+                                                automationBucket,
+                                                automationPig,
+                                                ProtectionContext.dispenser(
+                                                        helper.absolutePos(new BlockPos(3, 2, 5))),
+                                                Direction.UP),
+                                        "Automation Mob Bucket capture failed")),
                 "Automation capture fired a player filled-bucket criterion");
 
         ServerPlayer failedPlayer = GameTestSupport.serverPlayer(helper, PLAYER_POS.above(2));
-        ItemStack incompatibleBucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, null);
+        ItemStack incompatibleBucket =
+                GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, null);
         failedPlayer.setItemInHand(InteractionHand.MAIN_HAND, incompatibleBucket);
         Cow incompatibleCow = GameTestSupport.spawn(helper, EntityType.COW, new BlockPos(5, 2, 5));
-        GameTestSupport.check(!GameTestSupport.firesFilledBucket(failedPlayer, () ->
-                        GameTestSupport.check(!((MBItem) incompatibleBucket.getItem()).interactLivingEntity(
-                                        incompatibleBucket, failedPlayer, incompatibleCow, InteractionHand.MAIN_HAND)
-                                        .consumesAction(),
-                                "Incompatible Mob Bucket capture unexpectedly succeeded")),
+        GameTestSupport.check(
+                !GameTestSupport.firesFilledBucket(
+                        failedPlayer,
+                        () ->
+                                GameTestSupport.check(
+                                        !((MBItem) incompatibleBucket.getItem())
+                                                .interactLivingEntity(
+                                                        incompatibleBucket,
+                                                        failedPlayer,
+                                                        incompatibleCow,
+                                                        InteractionHand.MAIN_HAND)
+                                                .consumesAction(),
+                                        "Incompatible Mob Bucket capture unexpectedly succeeded")),
                 "Failed capture fired the filled-bucket criterion");
-        GameTestSupport.check(incompatibleCow.isAlive(), "Failed capture removed the incompatible cow");
+        GameTestSupport.check(
+                incompatibleCow.isAlive(), "Failed capture removed the incompatible cow");
         helper.succeed();
     }
 
@@ -154,8 +189,9 @@ final class MBScenarios {
         WitherBoss wither = GameTestSupport.spawn(helper, EntityType.WITHER, new BlockPos(4, 2, 4));
         wither.setNoAi(true);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).interactLivingEntity(
-                bucket, player, wither, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .interactLivingEntity(bucket, player, wither, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(!result.consumesAction(), "Mob Bucket took the Wither interaction");
         GameTestSupport.check(wither.isAlive(), "Wither was captured despite the blacklist tag");
@@ -173,15 +209,18 @@ final class MBScenarios {
         Player player = playerWith(helper, bucket);
         Pig passenger = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(4, 2, 4));
         Cow vehicle = GameTestSupport.spawn(helper, EntityType.COW, new BlockPos(4, 2, 4));
-        GameTestSupport.check(passenger.startRiding(vehicle, true), "Could not establish riding fixture");
+        GameTestSupport.check(
+                passenger.startRiding(vehicle, true), "Could not establish riding fixture");
 
-        InteractionResult passengerResult = item.interactLivingEntity(
-                bucket, player, passenger, InteractionHand.MAIN_HAND);
-        InteractionResult vehicleResult = item.interactLivingEntity(
-                bucket, player, vehicle, InteractionHand.MAIN_HAND);
+        InteractionResult passengerResult =
+                item.interactLivingEntity(bucket, player, passenger, InteractionHand.MAIN_HAND);
+        InteractionResult vehicleResult =
+                item.interactLivingEntity(bucket, player, vehicle, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(!passengerResult.consumesAction() && passenger.isAlive(), "Passenger was captured");
-        GameTestSupport.check(!vehicleResult.consumesAction() && vehicle.isAlive(), "Vehicle was captured");
+        GameTestSupport.check(
+                !passengerResult.consumesAction() && passenger.isAlive(), "Passenger was captured");
+        GameTestSupport.check(
+                !vehicleResult.consumesAction() && vehicle.isAlive(), "Vehicle was captured");
         GameTestSupport.assertEmpty(bucket);
         helper.succeed();
     }
@@ -194,24 +233,32 @@ final class MBScenarios {
         ItemStack bucket = GameTestSupport.mob();
         MBItem item = (MBItem) bucket.getItem();
         Player player = playerWith(helper, bucket);
-        GameTestSupport.check(MBItem.canAccept(bucket, EntityType.PIG),
+        GameTestSupport.check(
+                MBItem.canAccept(bucket, EntityType.PIG),
                 "Empty Mob Bucket rejected its first entity type");
 
         for (int i = 0; i <= MBItem.MAX_MOBS; i++) {
             Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(4, 2, 4));
-            InteractionResult result = item.interactLivingEntity(bucket, player, pig, InteractionHand.MAIN_HAND);
+            InteractionResult result =
+                    item.interactLivingEntity(bucket, player, pig, InteractionHand.MAIN_HAND);
             if (i < MBItem.MAX_MOBS) {
-                GameTestSupport.check(result.consumesAction(), "Capture " + (i + 1) + " did not succeed");
-                GameTestSupport.check(!pig.isAlive(), "Captured pig " + (i + 1) + " remained alive");
+                GameTestSupport.check(
+                        result.consumesAction(), "Capture " + (i + 1) + " did not succeed");
+                GameTestSupport.check(
+                        !pig.isAlive(), "Captured pig " + (i + 1) + " remained alive");
                 if (i == MBItem.MAX_MOBS - 2) {
-                    GameTestSupport.check(BucketState.getEntityCount(bucket) == MBItem.MAX_MOBS - 1,
+                    GameTestSupport.check(
+                            BucketState.getEntityCount(bucket) == MBItem.MAX_MOBS - 1,
                             "Seventh capture did not establish the seven-mob boundary");
-                    GameTestSupport.check(MBItem.canAccept(bucket, EntityType.PIG),
+                    GameTestSupport.check(
+                            MBItem.canAccept(bucket, EntityType.PIG),
                             "Seven-mob bucket rejected its eighth matching mob");
                 } else if (i == MBItem.MAX_MOBS - 1) {
-                    GameTestSupport.check(BucketState.getEntityCount(bucket) == MBItem.MAX_MOBS,
+                    GameTestSupport.check(
+                            BucketState.getEntityCount(bucket) == MBItem.MAX_MOBS,
                             "Eighth capture did not fill the Mob Bucket");
-                    GameTestSupport.check(!MBItem.canAccept(bucket, EntityType.PIG),
+                    GameTestSupport.check(
+                            !MBItem.canAccept(bucket, EntityType.PIG),
                             "Full Mob Bucket accepted a ninth matching mob");
                 }
             } else {
@@ -220,7 +267,8 @@ final class MBScenarios {
             }
         }
 
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == MBItem.MAX_MOBS,
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == MBItem.MAX_MOBS,
                 "Expected eight stored pigs, got " + BucketState.getEntityCount(bucket));
         helper.succeed();
     }
@@ -238,18 +286,20 @@ final class MBScenarios {
         item.interactLivingEntity(bucket, player, pig, InteractionHand.MAIN_HAND);
         ItemStack before = bucket.copy();
 
-        InteractionResult result = item.interactLivingEntity(bucket, player, cow, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                item.interactLivingEntity(bucket, player, cow, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(!result.consumesAction(), "Mob Bucket mixed entity types");
         GameTestSupport.check(cow.isAlive(), "Rejected cow was removed");
-        GameTestSupport.assertSameStack(before, bucket, "Rejected different-type capture mutated bucket");
+        GameTestSupport.assertSameStack(
+                before, bucket, "Rejected different-type capture mutated bucket");
         helper.succeed();
     }
 
     /**
      * In game: capture a pig named "Remember Me" that has lost some health, then sneak-use the Mob
-     * Bucket on the side of a block; the same pig, with its name and health, appears in front of that
-     * face, and the bucket is empty again.
+     * Bucket on the side of a block; the same pig, with its name and health, appears in front of
+     * that face, and the bucket is empty again.
      */
     static void release_restores_state_and_uuid_and_normalizes(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -263,51 +313,72 @@ final class MBScenarios {
         helper.setBlock(CLICKED, Blocks.STONE);
         player.setShiftKeyDown(true);
 
-        InteractionResult result = item.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                item.useOn(
+                        new UseOnContext(
+                                player,
+                                InteractionHand.MAIN_HAND,
+                                GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(result.consumesAction(), "Mob Bucket release did not succeed");
         List<Pig> pigs = GameTestSupport.entities(helper, Pig.class, SPAWN, 0.75D);
         GameTestSupport.check(pigs.size() == 1, "Expected one released pig, got " + pigs.size());
         Pig released = pigs.get(0);
-        GameTestSupport.check(originalUuid.equals(released.getUUID()), "Released pig lost captured UUID");
-        GameTestSupport.check(released.hasCustomName()
+        GameTestSupport.check(
+                originalUuid.equals(released.getUUID()), "Released pig lost captured UUID");
+        GameTestSupport.check(
+                released.getCustomName() != null
                         && "Remember Me".equals(released.getCustomName().getString()),
                 "Released pig lost custom name");
-        GameTestSupport.check(Math.abs(released.getHealth() - 6.0F) < 0.001F,
-                "Released pig lost saved health");
+        GameTestSupport.check(
+                Math.abs(released.getHealth() - 6.0F) < 0.001F, "Released pig lost saved health");
         GameTestSupport.assertEmpty(bucket);
         helper.succeed();
     }
 
     /**
-     * In game: with statistics open, sneak-use a Mob Bucket holding a pig on the side of a block; its
-     * "Times Used" rises by one. A release blocked by a solid block in front, or refused by a claim,
-     * releases nothing and does not count.
+     * In game: with statistics open, sneak-use a Mob Bucket holding a pig on the side of a block;
+     * its "Times Used" rises by one. A release blocked by a solid block in front, or refused by a
+     * claim, releases nothing and does not count.
      */
     static void player_release_stat_is_awarded_only_after_success(GameTestHelper helper) {
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
-        ItemStack successfulBucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, null);
+        ItemStack successfulBucket =
+                GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, null);
         player.setItemInHand(InteractionHand.MAIN_HAND, successfulBucket);
         player.setShiftKeyDown(true);
         helper.setBlock(CLICKED, Blocks.STONE);
-        int statBefore = player.getStats().getValue(Stats.ITEM_USED.get(successfulBucket.getItem()));
+        int statBefore =
+                player.getStats().getValue(Stats.ITEM_USED.get(successfulBucket.getItem()));
 
-        InteractionResult success = ((MBItem) successfulBucket.getItem()).useOn(new UseOnContext(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult success =
+                ((MBItem) successfulBucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
         GameTestSupport.check(success.consumesAction(), "Valid player Mob Bucket release failed");
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(successfulBucket.getItem()))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(successfulBucket.getItem()))
                         == statBefore + 1,
                 "Successful player release did not award exactly one Mob Bucket use");
         GameTestSupport.entities(helper, Pig.class, SPAWN, 0.75D).forEach(Entity::discard);
 
-        ItemStack collisionBucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, null);
+        ItemStack collisionBucket =
+                GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, null);
         player.setItemInHand(InteractionHand.MAIN_HAND, collisionBucket);
         helper.setBlock(SPAWN, Blocks.STONE);
-        InteractionResult collision = ((MBItem) collisionBucket.getItem()).useOn(new UseOnContext(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult collision =
+                ((MBItem) collisionBucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
         GameTestSupport.check(!collision.consumesAction(), "Colliding player release succeeded");
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(collisionBucket.getItem()))
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(collisionBucket.getItem()))
                         == statBefore + 1,
                 "Collision failure awarded a Mob Bucket use");
 
@@ -315,14 +386,21 @@ final class MBScenarios {
         player.setItemInHand(InteractionHand.MAIN_HAND, deniedBucket);
         helper.setBlock(SPAWN, Blocks.AIR);
         InteractionResult denied;
-        try (Protections.Registration ignored = Protections.register(
-                (level, actor, action, target, face, held, entity) ->
+        try (Protections.Registration ignored =
+                Protections.register((level, actor, action, target, face, held, entity) ->
                         action != ProtectionAction.ENTITY_RELEASE)) {
-            denied = ((MBItem) deniedBucket.getItem()).useOn(new UseOnContext(
-                    player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+            denied =
+                    ((MBItem) deniedBucket.getItem())
+                            .useOn(
+                                    new UseOnContext(
+                                            player,
+                                            InteractionHand.MAIN_HAND,
+                                            GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
         }
-        GameTestSupport.check(!denied.consumesAction(), "Protection-denied player release succeeded");
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(deniedBucket.getItem()))
+        GameTestSupport.check(
+                !denied.consumesAction(), "Protection-denied player release succeeded");
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(deniedBucket.getItem()))
                         == statBefore + 1,
                 "Protection denial awarded a Mob Bucket use");
         helper.succeed();
@@ -330,8 +408,8 @@ final class MBScenarios {
 
     /**
      * No in-game form: a player cannot copy a stored mob while its original is still in the world.
-     * Guards that releasing a snapshot whose UUID is already in use gives the released mob a new UUID
-     * and leaves the existing mob alone.
+     * Guards that releasing a snapshot whose UUID is already in use gives the released mob a new
+     * UUID and leaves the existing mob alone.
      */
     static void release_replaces_uuid_that_is_already_in_use(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -344,15 +422,22 @@ final class MBScenarios {
         player.setShiftKeyDown(true);
         helper.setBlock(CLICKED, Blocks.STONE);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(result.consumesAction(), "Mob Bucket release did not succeed");
-        GameTestSupport.check(existing.isAlive(), "Existing pig was disturbed by UUID collision handling");
+        GameTestSupport.check(
+                existing.isAlive(), "Existing pig was disturbed by UUID collision handling");
         List<Pig> releasedPigs = GameTestSupport.entities(helper, Pig.class, SPAWN, 0.75D);
-        GameTestSupport.check(releasedPigs.size() == 1,
-                "Expected one released pig, got " + releasedPigs.size());
-        GameTestSupport.check(!duplicateUuid.equals(releasedPigs.get(0).getUUID()),
+        GameTestSupport.check(
+                releasedPigs.size() == 1, "Expected one released pig, got " + releasedPigs.size());
+        GameTestSupport.check(
+                !duplicateUuid.equals(releasedPigs.get(0).getUUID()),
                 "Released pig retained a UUID that was already in use");
         GameTestSupport.assertEmpty(bucket);
         helper.succeed();
@@ -366,7 +451,8 @@ final class MBScenarios {
     static void failed_collision_preserves_snapshot_and_fifo_order(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
         CompoundTag first = GameTestSupport.mobSnapshot(helper.getLevel(), EntityType.PIG, "first");
-        CompoundTag second = GameTestSupport.mobSnapshot(helper.getLevel(), EntityType.PIG, "second");
+        CompoundTag second =
+                GameTestSupport.mobSnapshot(helper.getLevel(), EntityType.PIG, "second");
         BucketState.addEntitySnapshot(bucket, "minecraft:pig", first);
         BucketState.addEntitySnapshot(bucket, "minecraft:pig", second);
         Player player = playerWith(helper, bucket);
@@ -374,13 +460,20 @@ final class MBScenarios {
         helper.setBlock(CLICKED, Blocks.STONE);
         helper.setBlock(SPAWN, Blocks.STONE);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(!result.consumesAction(), "Mob released into colliding block");
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 2, "Failed release lost a snapshot");
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 2, "Failed release lost a snapshot");
         String firstMarker = BucketState.copyFirstEntitySnapshot(bucket).getString("TestMarker");
-        GameTestSupport.check("first".equals(firstMarker),
+        GameTestSupport.check(
+                "first".equals(firstMarker),
                 "Failed release changed FIFO order; first marker is " + firstMarker);
         helper.succeed();
     }
@@ -396,12 +489,17 @@ final class MBScenarios {
         helper.setBlock(CLICKED, Blocks.STONE);
         player.setShiftKeyDown(true);
 
-        InteractionResult result = item.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                item.useOn(
+                        new UseOnContext(
+                                player,
+                                InteractionHand.MAIN_HAND,
+                                GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(result.consumesAction(), "Aquatic mob release did not succeed");
         GameTestSupport.assertBlock(helper, SPAWN, Blocks.WATER);
-        GameTestSupport.check(GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).size() == 1,
+        GameTestSupport.check(
+                GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).size() == 1,
                 "Released cod was not present in created water");
         GameTestSupport.assertEmpty(bucket);
         helper.succeed();
@@ -418,14 +516,22 @@ final class MBScenarios {
         helper.setBlock(SPAWN, Blocks.STONE);
         player.setShiftKeyDown(true);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
-        GameTestSupport.check(!result.consumesAction(), "Aquatic mob released into a colliding block");
+        GameTestSupport.check(
+                !result.consumesAction(), "Aquatic mob released into a colliding block");
         GameTestSupport.assertBlock(helper, SPAWN, Blocks.STONE);
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 1,
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 1,
                 "Aquatic collision failure consumed the stored snapshot");
-        GameTestSupport.check(GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).isEmpty(),
+        GameTestSupport.check(
+                GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).isEmpty(),
                 "Aquatic collision failure added the cod");
         helper.succeed();
     }
@@ -441,14 +547,21 @@ final class MBScenarios {
         helper.setBlock(SPAWN, Blocks.OAK_SLAB);
         player.setShiftKeyDown(true);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(result.consumesAction(), "Aquatic release did not waterlog the slab");
         GameTestSupport.assertBlock(helper, SPAWN, Blocks.OAK_SLAB);
-        GameTestSupport.check(helper.getBlockState(SPAWN).getValue(BlockStateProperties.WATERLOGGED),
+        GameTestSupport.check(
+                helper.getBlockState(SPAWN).getValue(BlockStateProperties.WATERLOGGED),
                 "Aquatic release left the slab dry");
-        GameTestSupport.check(GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).size() == 1,
+        GameTestSupport.check(
+                GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).size() == 1,
                 "Released cod was not present at the waterlogged target");
         GameTestSupport.assertEmpty(bucket);
         helper.succeed();
@@ -466,21 +579,30 @@ final class MBScenarios {
         helper.setBlock(SPAWN, Blocks.WATER);
         player.setShiftKeyDown(true);
 
-        GameTestSupport.GameEventRecorder recorder = new GameTestSupport.GameEventRecorder(helper, SPAWN);
+        SharedGameTestSupport.GameEventRecorder recorder =
+                new SharedGameTestSupport.GameEventRecorder(helper, SPAWN);
         recorder.add(helper.getLevel());
         InteractionResult result;
         try {
-            result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                    player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+            result =
+                    ((MBItem) bucket.getItem())
+                            .useOn(
+                                    new UseOnContext(
+                                            player,
+                                            InteractionHand.MAIN_HAND,
+                                            GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
         } finally {
             recorder.remove(helper.getLevel());
         }
 
-        GameTestSupport.check(result.consumesAction(), "Aquatic release into existing water failed");
+        GameTestSupport.check(
+                result.consumesAction(), "Aquatic release into existing water failed");
         GameTestSupport.assertBlock(helper, SPAWN, Blocks.WATER);
-        GameTestSupport.check(recorder.count(GameEvent.FLUID_PLACE) == 0,
+        GameTestSupport.check(
+                recorder.count(GameEvent.FLUID_PLACE) == 0,
                 "Existing water produced a redundant fluid-place game event");
-        GameTestSupport.check(recorder.count(GameEvent.ENTITY_PLACE) == 1,
+        GameTestSupport.check(
+                recorder.count(GameEvent.ENTITY_PLACE) == 1,
                 "Successful aquatic release did not emit exactly one entity-place game event");
         GameTestSupport.assertEmpty(bucket);
         helper.succeed();
@@ -501,14 +623,21 @@ final class MBScenarios {
         helper.setBlock(sensorPos, Blocks.SCULK_SENSOR);
         player.setShiftKeyDown(true);
 
-        InteractionResult result = item.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
-                GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                item.useOn(
+                        new UseOnContext(
+                                player,
+                                InteractionHand.MAIN_HAND,
+                                GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(result.consumesAction(), "Aquatic mob release did not succeed");
-        helper.runAfterDelay(6L, () -> {
-            helper.assertBlockProperty(sensorPos, SculkSensorBlock.PHASE, SculkSensorPhase.ACTIVE);
-            helper.succeed();
-        });
+        helper.runAfterDelay(
+                6L,
+                () -> {
+                    helper.assertBlockProperty(
+                            sensorPos, SculkSensorBlock.PHASE, SculkSensorPhase.ACTIVE);
+                    helper.succeed();
+                });
     }
 
     /**
@@ -517,8 +646,10 @@ final class MBScenarios {
      * blocks away and back: it is still there.
      */
     static void released_non_bucketable_mob_does_not_despawn(GameTestHelper helper) {
-        CompoundTag snapshot = GameTestSupport.mobSnapshot(helper.getLevel(), EntityType.ZOMBIE, null);
-        GameTestSupport.check(!snapshot.getBoolean("PersistenceRequired"),
+        CompoundTag snapshot =
+                GameTestSupport.mobSnapshot(helper.getLevel(), EntityType.ZOMBIE, null);
+        GameTestSupport.check(
+                !snapshot.getBoolean("PersistenceRequired"),
                 "Zombie fixture was already persistent");
         ItemStack bucket = GameTestSupport.mob();
         BucketState.addEntitySnapshot(bucket, "minecraft:zombie", snapshot);
@@ -526,13 +657,20 @@ final class MBScenarios {
         player.setShiftKeyDown(true);
         helper.setBlock(CLICKED, Blocks.STONE);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(player,
-                InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .useOn(
+                                new UseOnContext(
+                                        player,
+                                        InteractionHand.MAIN_HAND,
+                                        GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
 
         GameTestSupport.check(result.consumesAction(), "Zombie release did not succeed");
         List<Zombie> zombies = GameTestSupport.entities(helper, Zombie.class, SPAWN, 0.75D);
-        GameTestSupport.check(zombies.size() == 1, "Expected one released zombie, got " + zombies.size());
-        GameTestSupport.check(zombies.get(0).isPersistenceRequired(), "Released zombie can despawn");
+        GameTestSupport.check(
+                zombies.size() == 1, "Expected one released zombie, got " + zombies.size());
+        GameTestSupport.check(
+                zombies.get(0).isPersistenceRequired(), "Released zombie can despawn");
         helper.succeed();
     }
 
@@ -553,22 +691,26 @@ final class MBScenarios {
         ballast.set(DataComponents.CUSTOM_DATA, CustomData.of(data));
         pig.setItemSlot(EquipmentSlot.MAINHAND, ballast);
 
-        InteractionResult result = ((MBItem) bucket.getItem()).interactLivingEntity(
-                bucket, player, pig, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .interactLivingEntity(bucket, player, pig, InteractionHand.MAIN_HAND);
 
         GameTestSupport.check(!result.consumesAction(), "Oversized pig capture succeeded");
         GameTestSupport.check(pig.isAlive() && !pig.isRemoved(), "Oversized pig was captured");
         GameTestSupport.assertEmpty(bucket);
-        GameTestSupport.check(player.actionBar.stream().anyMatch(message ->
-                        message.getContents() instanceof TranslatableContents contents
-                                && "message.somebuckets.mob_bucket.too_large".equals(contents.getKey())),
+        GameTestSupport.check(
+                player.actionBar.stream()
+                        .anyMatch(message ->
+                                message.getContents() instanceof TranslatableContents contents
+                                        && "message.somebuckets.mob_bucket.too_large"
+                                                .equals(contents.getKey())),
                 "Oversized capture did not report its size: " + player.actionBar);
         helper.succeed();
     }
 
     /**
-     * Control for {@link #oversized_mob_is_not_captured}: a pig holding an ordinary item is captured.
-     * In game: a chested donkey carrying a few stacks of dirt goes into a Mob Bucket.
+     * Control for {@link #oversized_mob_is_not_captured}: a pig holding an ordinary item is
+     * captured. In game: a chested donkey carrying a few stacks of dirt goes into a Mob Bucket.
      */
     static void lightly_loaded_mob_is_captured(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -576,11 +718,14 @@ final class MBScenarios {
         Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(4, 2, 4));
         pig.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.DIRT, 64));
 
-        InteractionResult result = ((MBItem) bucket.getItem()).interactLivingEntity(
-                bucket, player, pig, InteractionHand.MAIN_HAND);
+        InteractionResult result =
+                ((MBItem) bucket.getItem())
+                        .interactLivingEntity(bucket, player, pig, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(result.consumesAction() && !pig.isAlive(), "Lightly loaded pig was not captured");
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 1, "Mob Bucket did not store the pig");
+        GameTestSupport.check(
+                result.consumesAction() && !pig.isAlive(), "Lightly loaded pig was not captured");
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 1, "Mob Bucket did not store the pig");
         helper.succeed();
     }
 
@@ -589,16 +734,22 @@ final class MBScenarios {
      * empty Mob Buckets stay in hand, and one Mob Bucket holding the pig appears in the inventory.
      */
     static void stacked_empty_mob_buckets_capture_into_one(GameTestHelper helper) {
-        Player player = playerWith(helper, GameTestSupport.mob().copyWithCount(GameTestSupport.STACKED_EMPTIES));
+        Player player =
+                playerWith(
+                        helper,
+                        GameTestSupport.mob().copyWithCount(GameTestSupport.STACKED_EMPTIES));
         Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(4, 2, 4));
 
         InteractionResult result = player.interactOn(pig, InteractionHand.MAIN_HAND);
 
-        GameTestSupport.check(result.consumesAction(), "Stacked empty Mob Buckets did not capture the pig");
+        GameTestSupport.check(
+                result.consumesAction(), "Stacked empty Mob Buckets did not capture the pig");
         GameTestSupport.check(!pig.isAlive(), "Captured pig remained alive");
-        ItemStack filled = GameTestSupport.assertOneFilledFromStack(
-                player, InteractionHand.MAIN_HAND, GameTestSupport.mob().getItem());
-        GameTestSupport.check(BucketState.getEntityCount(filled) == 1, "Filled Mob Bucket did not hold one pig");
+        ItemStack filled =
+                GameTestSupport.assertOneFilledFromStack(
+                        player, InteractionHand.MAIN_HAND, GameTestSupport.mob().getItem());
+        GameTestSupport.check(
+                BucketState.getEntityCount(filled) == 1, "Filled Mob Bucket did not hold one pig");
         helper.succeed();
     }
 
@@ -607,7 +758,9 @@ final class MBScenarios {
         private final List<Component> actionBar = new ArrayList<>();
 
         private RecordingPlayer(GameTestHelper helper) {
-            super(helper.getLevel().getServer(), helper.getLevel(),
+            super(
+                    helper.getLevel().getServer(),
+                    helper.getLevel(),
                     new GameProfile(UUID.randomUUID(), "sb-recording-gametest"),
                     ClientInformation.createDefault());
             Vec3 position = Vec3.atCenterOf(helper.absolutePos(PLAYER_POS));

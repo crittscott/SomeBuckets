@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -36,16 +37,22 @@ public final class ForgeFluidPlacement {
      * Resolves the same direct-or-neighbor target later passed to {@link FluidUtil}.
      *
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
-     *                        the hit face
+     *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
-     *         cannot be targeted
+     *     cannot be targeted
      */
-    public static BlockPos resolveTarget(Level level, BlockHitResult hit, ItemStack stack,
-                                         @Nullable Player player, InteractionHand hand,
-                                         FluidStack stored, boolean allowFaceOffset) {
+    public static BlockPos resolveTarget(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            @Nullable Player player,
+            InteractionHand hand,
+            FluidStack stored,
+            boolean allowFaceOffset) {
         FluidStack unit = unit(stored);
         BlockPos clicked = hit.getBlockPos();
-        if (canTargetAt(level, clicked, stack, player, hand, unit) || !allowFaceOffset) return clicked;
+        if (canTargetAt(level, clicked, stack, player, hand, unit) || !allowFaceOffset)
+            return clicked;
 
         BlockPos neighbor = clicked.relative(hit.getDirection());
         return canTargetAt(level, neighbor, stack, player, hand, unit) ? neighbor : clicked;
@@ -61,11 +68,19 @@ public final class ForgeFluidPlacement {
      * @param stored the bucket's current fluid; only a full bucket-volume is placed
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a completed server placement;
-     *         {@code false} leaves the world unchanged
+     *     {@code false} leaves the world unchanged
      */
-    public static boolean place(Level level, BlockHitResult hit, ItemStack stack,
-                                IFluidHandlerItem source, ProtectionContext context,
-                                FluidStack stored, boolean allowFaceOffset) {
+    // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
+    // not a waterlogging or collision test.
+    @SuppressWarnings("deprecation")
+    public static boolean place(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            IFluidHandlerItem source,
+            ProtectionContext context,
+            FluidStack stored,
+            boolean allowFaceOffset) {
         FluidStack unit = unit(stored);
         if (unit.isEmpty()) return false;
 
@@ -73,17 +88,37 @@ public final class ForgeFluidPlacement {
         InteractionHand hand = context.interactionHand();
         BlockPos target = resolveTarget(level, hit, stack, player, hand, unit, allowFaceOffset);
         if (!canPlaceAt(level, target, stack, player, hand, unit)) return false;
-        if (!Protections.mayAct(level, context, ProtectionAction.FLUID_EDIT, target,
-                hit.getDirection(), stack, null)) return false;
+        if (!Protections.mayAct(
+                level,
+                context,
+                ProtectionAction.FLUID_EDIT,
+                target,
+                hit.getDirection(),
+                stack,
+                null)) return false;
 
-        boolean vaporizes = unit.getFluid().getFluidType().isVaporizedOnPlacement(level, target, unit);
+        boolean vaporizes =
+                unit.getFluid().getFluidType().isVaporizedOnPlacement(level, target, unit);
         BlockState targetState = level.getBlockState(target);
-        boolean container = targetState.getBlock() instanceof LiquidBlockContainer liquidContainer
-                && liquidContainer.canPlaceLiquid(player, level, target, targetState, unit.getFluid());
-        boolean destroysBlock = !container && !vaporizes && !targetState.isAir()
-                && targetState.canBeReplaced(unit.getFluid()) && !targetState.liquid();
-        if (destroysBlock && !Protections.mayAct(level, context, ProtectionAction.BLOCK_EDIT, target,
-                hit.getDirection(), stack, null)) return false;
+        boolean container =
+                targetState.getBlock() instanceof LiquidBlockContainer liquidContainer
+                        && liquidContainer.canPlaceLiquid(
+                                player, level, target, targetState, unit.getFluid());
+        boolean destroysBlock =
+                !container
+                        && !vaporizes
+                        && !targetState.isAir()
+                        && targetState.canBeReplaced(unit.getFluid())
+                        && !targetState.liquid();
+        if (destroysBlock
+                && !Protections.mayAct(
+                        level,
+                        context,
+                        ProtectionAction.BLOCK_EDIT,
+                        target,
+                        hit.getDirection(),
+                        stack,
+                        null)) return false;
 
         if (level.isClientSide) {
             if (vaporizes) {
@@ -94,13 +129,23 @@ public final class ForgeFluidPlacement {
         if (vaporizes || context.isAutomation()) {
             if (!FluidUtil.tryPlaceFluid(player, level, hand, target, source, unit)) return false;
         } else {
-            if (source.drain(unit, IFluidHandler.FluidAction.SIMULATE).getAmount() != unit.getAmount()) {
+            if (source.drain(unit, IFluidHandler.FluidAction.SIMULATE).getAmount()
+                    != unit.getAmount()) {
                 return false;
             }
             FluidTank unitSource = new FluidTank(FluidType.BUCKET_VOLUME);
             unitSource.fill(unit, IFluidHandler.FluidAction.EXECUTE);
-            if (!BucketOperations.get().placeFluidChecked(level, context, target, hit.getDirection(), unit.getFluid(),
-                    () -> FluidUtil.tryPlaceFluid(player, level, hand, target, unitSource, unit))) return false;
+            if (!BucketOperations.get()
+                    .placeFluidChecked(
+                            level,
+                            context,
+                            target,
+                            hit.getDirection(),
+                            unit.getFluid(),
+                            () ->
+                                    FluidUtil.tryPlaceFluid(
+                                            player, level, hand, target, unitSource, unit)))
+                return false;
             source.drain(unit, IFluidHandler.FluidAction.EXECUTE);
         }
         if (!vaporizes) {
@@ -110,46 +155,74 @@ public final class ForgeFluidPlacement {
         return true;
     }
 
-    private static boolean canPlaceAt(Level level, BlockPos pos, ItemStack stack,
-                                      @Nullable Player player, InteractionHand hand,
-                                      FluidStack resource) {
+    // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
+    // not a waterlogging or collision test.
+    @SuppressWarnings("deprecation")
+    private static boolean canPlaceAt(
+            Level level,
+            BlockPos pos,
+            ItemStack stack,
+            @Nullable Player player,
+            InteractionHand hand,
+            FluidStack resource) {
         Fluid fluid = resource.getFluid();
-        if (fluid == Fluids.EMPTY
-                || !fluid.getFluidType().canBePlacedInLevel(level, pos, resource)) return false;
+        if (fluid == Fluids.EMPTY || !fluid.getFluidType().canBePlacedInLevel(level, pos, resource))
+            return false;
 
         ItemStack held = player == null ? ItemStack.EMPTY : stack;
-        BlockPlaceContext context = new BlockPlaceContext(level, player, hand, held,
-                new BlockHitResult(Vec3.ZERO, Direction.UP, pos, false));
+        BlockPlaceContext context =
+                new BlockPlaceContext(
+                        level,
+                        player,
+                        hand,
+                        held,
+                        new BlockHitResult(Vec3.ZERO, Direction.UP, pos, false));
         BlockState state = level.getBlockState(pos);
-        boolean container = state.getBlock() instanceof LiquidBlockContainer liquidContainer
-                && liquidContainer.canPlaceLiquid(player, level, pos, state, fluid);
-        return level.isEmptyBlock(pos) || !state.isSolid() || state.canBeReplaced(context) || container;
+        boolean container =
+                state.getBlock() instanceof LiquidBlockContainer liquidContainer
+                        && liquidContainer.canPlaceLiquid(player, level, pos, state, fluid);
+        return level.isEmptyBlock(pos)
+                || !state.isSolid()
+                || state.canBeReplaced(context)
+                || container;
     }
 
     /**
      * Reports whether {@code pos} is a bucket-like placement target. {@link FluidUtil} performs its
      * broader final admission check.
      *
-     * @return {@code true} when the position is empty, replaceable, or a compatible liquid container
+     * @return {@code true} when the position is empty, replaceable, or a compatible liquid
+     *     container
      */
-    private static boolean canTargetAt(Level level, BlockPos pos, ItemStack stack,
-                                       @Nullable Player player, InteractionHand hand,
-                                       FluidStack resource) {
+    private static boolean canTargetAt(
+            Level level,
+            BlockPos pos,
+            ItemStack stack,
+            @Nullable Player player,
+            InteractionHand hand,
+            FluidStack resource) {
         Fluid fluid = resource.getFluid();
-        if (fluid == Fluids.EMPTY
-                || !fluid.getFluidType().canBePlacedInLevel(level, pos, resource)) return false;
+        if (fluid == Fluids.EMPTY || !fluid.getFluidType().canBePlacedInLevel(level, pos, resource))
+            return false;
 
         ItemStack held = player == null ? ItemStack.EMPTY : stack;
-        BlockPlaceContext context = new BlockPlaceContext(level, player, hand, held,
-                new BlockHitResult(Vec3.ZERO, Direction.UP, pos, false));
+        BlockPlaceContext context =
+                new BlockPlaceContext(
+                        level,
+                        player,
+                        hand,
+                        held,
+                        new BlockHitResult(Vec3.ZERO, Direction.UP, pos, false));
         BlockState state = level.getBlockState(pos);
-        return level.isEmptyBlock(pos) || state.canBeReplaced(context)
-                || state.getBlock() instanceof LiquidBlockContainer liquidContainer
-                && liquidContainer.canPlaceLiquid(player, level, pos, state, fluid);
+        return level.isEmptyBlock(pos)
+                || state.canBeReplaced(context)
+                || (state.getBlock() instanceof LiquidBlockContainer liquidContainer
+                        && liquidContainer.canPlaceLiquid(player, level, pos, state, fluid));
     }
 
     private static FluidStack unit(FluidStack stored) {
-        if (stored.isEmpty() || stored.getAmount() < FluidType.BUCKET_VOLUME) return FluidStack.EMPTY;
+        if (stored.isEmpty() || stored.getAmount() < FluidType.BUCKET_VOLUME)
+            return FluidStack.EMPTY;
         return ForgeFluidStacks.resized(stored, FluidType.BUCKET_VOLUME);
     }
 }

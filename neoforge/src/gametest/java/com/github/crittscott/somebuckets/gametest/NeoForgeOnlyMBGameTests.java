@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.MBItem;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -25,8 +26,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * NeoForge-only Mob Bucket coverage: an aquatic spawn vetoed through NeoForge's
- * {@link EntityJoinLevelEvent} leaves the committed water and the stored snapshot intact.
+ * NeoForge-only Mob Bucket coverage: an aquatic spawn vetoed through NeoForge's {@link
+ * EntityJoinLevelEvent} leaves the committed water and the stored snapshot intact.
  */
 @GameTestHolder(SomeBuckets.MODID)
 @PrefixGameTestTemplate(false)
@@ -43,7 +44,8 @@ public final class NeoForgeOnlyMBGameTests {
      * bucket, leaves the water it placed, and awards no Mob Bucket use.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
-    public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(GameTestHelper helper) {
+    public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(
+            GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.COD, null);
         UUID storedUuid = BucketState.copyFirstEntitySnapshot(bucket).getUUID("UUID");
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
@@ -52,29 +54,38 @@ public final class NeoForgeOnlyMBGameTests {
         player.setShiftKeyDown(true);
         int statBefore = player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem()));
 
-        Consumer<EntityJoinLevelEvent> listener = event -> {
-            if (event.getLevel() == helper.getLevel()
-                    && event.getEntity() instanceof Cod
-                    && event.getEntity().getUUID().equals(storedUuid)) {
-                event.setCanceled(true);
-            }
-        };
+        Consumer<EntityJoinLevelEvent> listener =
+                event -> {
+                    if (event.getLevel() == helper.getLevel()
+                            && event.getEntity() instanceof Cod
+                            && event.getEntity().getUUID().equals(storedUuid)) {
+                        event.setCanceled(true);
+                    }
+                };
         InteractionResult result;
         NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, listener);
         try {
-            result = ((MBItem) bucket.getItem()).useOn(new UseOnContext(
-                    player, InteractionHand.MAIN_HAND, GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
+            result =
+                    ((MBItem) bucket.getItem())
+                            .useOn(
+                                    new UseOnContext(
+                                            player,
+                                            InteractionHand.MAIN_HAND,
+                                            GameTestSupport.hit(helper, CLICKED, Direction.EAST)));
         } finally {
             NeoForge.EVENT_BUS.unregister(listener);
         }
 
         GameTestSupport.check(!result.consumesAction(), "Rejected cod insertion reported success");
         GameTestSupport.assertBlock(helper, SPAWN, Blocks.WATER);
-        GameTestSupport.check(BucketState.getEntityCount(bucket) == 1,
+        GameTestSupport.check(
+                BucketState.getEntityCount(bucket) == 1,
                 "Rejected cod insertion consumed the stored snapshot");
-        GameTestSupport.check(GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).isEmpty(),
+        GameTestSupport.check(
+                GameTestSupport.entities(helper, Cod.class, SPAWN, 0.75D).isEmpty(),
                 "Entity-join cancellation still added the cod");
-        GameTestSupport.check(player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem())) == statBefore,
+        GameTestSupport.check(
+                player.getStats().getValue(Stats.ITEM_USED.get(bucket.getItem())) == statBefore,
                 "Rejected entity insertion awarded a Mob Bucket use");
         helper.succeed();
     }

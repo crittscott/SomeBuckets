@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -15,7 +16,8 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper helper) {
+    public static void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(
+            GameTestHelper helper) {
         BBScenarios.player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
 
@@ -45,7 +47,8 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void placement_consumes_one_unit_and_final_unit_normalizes(GameTestHelper helper) {
+    public static void placement_consumes_one_unit_and_final_unit_normalizes(
+            GameTestHelper helper) {
         BBScenarios.placement_consumes_one_unit_and_final_unit_normalizes(helper);
     }
 
@@ -65,12 +68,14 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void powder_snow_protection_denial_precedes_native_placement(GameTestHelper helper) {
+    public static void powder_snow_protection_denial_precedes_native_placement(
+            GameTestHelper helper) {
         BBScenarios.powder_snow_protection_denial_precedes_native_placement(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void powder_snow_player_placement_emits_native_observability(GameTestHelper helper) {
+    public static void powder_snow_player_placement_emits_native_observability(
+            GameTestHelper helper) {
         BBScenarios.powder_snow_player_placement_emits_native_observability(helper);
     }
 
@@ -100,7 +105,8 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void big_bucket_use_on_partial_water_cauldron_pours_nothing(GameTestHelper helper) {
+    public static void big_bucket_use_on_partial_water_cauldron_pours_nothing(
+            GameTestHelper helper) {
         BBScenarios.big_bucket_use_on_partial_water_cauldron_pours_nothing(helper);
     }
 
@@ -110,7 +116,8 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void powder_big_bucket_use_on_water_cauldron_places_nothing(GameTestHelper helper) {
+    public static void powder_big_bucket_use_on_water_cauldron_places_nothing(
+            GameTestHelper helper) {
         BBScenarios.powder_big_bucket_use_on_water_cauldron_places_nothing(helper);
     }
 
@@ -125,7 +132,8 @@ public final class BBGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void stacked_empty_big_buckets_take_one_powder_from_cauldron(GameTestHelper helper) {
+    public static void stacked_empty_big_buckets_take_one_powder_from_cauldron(
+            GameTestHelper helper) {
         BBScenarios.stacked_empty_big_buckets_take_one_powder_from_cauldron(helper);
     }
 }

@@ -16,7 +16,8 @@ public final class SidedFluidColors {
      * dedicated server, null stack, or empty stack returns {@code fallbackRgb} without loading
      * client implementation classes.
      *
-     * @return the client-resolved RGB color, or the exact fallback when client resolution does not run
+     * @return the client-resolved RGB color, or the exact fallback when client resolution does not
+     *     run
      */
     public static int getColorRgb(@Nullable FluidStack stack, int fallbackRgb) {
         if (stack == null || stack.isEmpty()) return fallbackRgb;
@@ -26,8 +27,10 @@ public final class SidedFluidColors {
         return fallbackRgb;
     }
 
-    /** Loaded only when {@link #getColorRgb} takes the client branch, so a dedicated server never
-     *  classloads {@link ClientFluidColors}. */
+    /**
+     * Loaded only when {@link #getColorRgb} takes the client branch, so a dedicated server never
+     * classloads {@link ClientFluidColors}.
+     */
     private static final class ClientHolder {
         private ClientHolder() {}
 

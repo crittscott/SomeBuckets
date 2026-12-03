@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.fluid;
 
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -40,8 +41,8 @@ public final class WorldFluidPickup {
      *
      * @param level level to query
      * @param pos block position to inspect
-     * @return one bucket volume of the source fluid at {@code pos}, or {@link StoredFluid#EMPTY} when
-     *         the block is not a {@link BucketPickup} source
+     * @return one bucket volume of the source fluid at {@code pos}, or {@link StoredFluid#EMPTY}
+     *     when the block is not a {@link BucketPickup} source
      */
     public static StoredFluid sourceAt(Level level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
@@ -49,14 +50,16 @@ public final class WorldFluidPickup {
             return StoredFluid.EMPTY;
         }
         Fluid fluid = state.getFluidState().getType();
-        return fluid == Fluids.EMPTY ? StoredFluid.EMPTY
+        return fluid == Fluids.EMPTY
+                ? StoredFluid.EMPTY
                 : new StoredFluid(fluid, FluidBucketItem.BUCKET_VOLUME_MB, null);
     }
 
     /**
      * Removes one bucket volume of {@code expected} from the block at {@code pos} through its own
      * {@link BucketPickup#pickupBlock} contract, then plays {@code fillSound} and emits the
-     * fluid-pickup game event. The world changes on the server only; the client predicts acceptance.
+     * fluid-pickup game event. The world changes on the server only; the client predicts
+     * acceptance.
      *
      * @param level acting level
      * @param pos block position to draw from
@@ -64,14 +67,20 @@ public final class WorldFluidPickup {
      * @param player acting player, or {@code null} for automation
      * @param fillSound loader-resolved fill sound to play on success
      * @return {@code true} when the block gave up a unit, or the client predicted it; {@code false}
-     *         leaves the world unchanged
+     *     leaves the world unchanged
      */
-    public static boolean take(Level level, BlockPos pos, StoredFluid expected, @Nullable Player player,
-                               SoundEvent fillSound) {
+    public static boolean take(
+            Level level,
+            BlockPos pos,
+            StoredFluid expected,
+            @Nullable Player player,
+            SoundEvent fillSound) {
         BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() instanceof BucketPickup pickup) || !state.getFluidState().isSource()
+        if (!(state.getBlock() instanceof BucketPickup pickup)
+                || !state.getFluidState().isSource()
                 || !state.getFluidState().getType().isSame(expected.fluid())) return false;
-        if (!level.isClientSide && pickup.pickupBlock(player, level, pos, state).isEmpty()) return false;
+        if (!level.isClientSide && pickup.pickupBlock(player, level, pos, state).isEmpty())
+            return false;
         if (!level.isClientSide) {
             level.playSound(null, pos, fillSound, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
@@ -80,23 +89,25 @@ public final class WorldFluidPickup {
     }
 
     /**
-     * Removes the {@link BucketPickup} block at {@code pos} through its own
-     * {@link BucketPickup#pickupBlock} contract, then plays {@code fillSound} and emits the
-     * fluid-pickup game event. This is the non-fluid counterpart of {@link #take}: powder snow is a
-     * {@code BucketPickup} block with no fluid state. The block is removed on the server only; the
-     * client predicts acceptance and still plays the predicted sound and game event.
+     * Removes the {@link BucketPickup} block at {@code pos} through its own {@link
+     * BucketPickup#pickupBlock} contract, then plays {@code fillSound} and emits the fluid-pickup
+     * game event. This is the non-fluid counterpart of {@link #take}: powder snow is a {@code
+     * BucketPickup} block with no fluid state. The block is removed on the server only; the client
+     * predicts acceptance and still plays the predicted sound and game event.
      *
      * @param level acting level
      * @param pos block position to remove
      * @param player acting player, or {@code null} for automation
      * @param fillSound fill sound to play on success
      * @return {@code true} when the block gave up its pickup stack, or the client predicted it;
-     *         {@code false} leaves the world unchanged
+     *     {@code false} leaves the world unchanged
      */
-    public static boolean takeBlock(Level level, BlockPos pos, @Nullable Player player, SoundEvent fillSound) {
+    public static boolean takeBlock(
+            Level level, BlockPos pos, @Nullable Player player, SoundEvent fillSound) {
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof BucketPickup pickup)) return false;
-        if (!level.isClientSide && pickup.pickupBlock(player, level, pos, state).isEmpty()) return false;
+        if (!level.isClientSide && pickup.pickupBlock(player, level, pos, state).isEmpty())
+            return false;
         level.playSound(player, pos, fillSound, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
         return true;
@@ -110,7 +121,8 @@ public final class WorldFluidPickup {
      * @param player acting player; a {@code null} player (automation) is a no-op
      * @param filledStack the now-filled bucket stack, used to key the statistic and criterion
      */
-    public static void completePlayerPickup(Level level, @Nullable Player player, ItemStack filledStack) {
+    public static void completePlayerPickup(
+            Level level, @Nullable Player player, ItemStack filledStack) {
         if (level.isClientSide || player == null) return;
         player.awardStat(Stats.ITEM_USED.get(filledStack.getItem()));
         if (player instanceof ServerPlayer serverPlayer) {

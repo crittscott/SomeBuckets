@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -11,14 +12,20 @@ import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
+import javax.annotation.Nullable;
+
 /** The Junk Bucket's custom item renderer: hands the baked vessel to {@link JunkBucketRenderer}. */
 @OnlyIn(Dist.CLIENT)
 public final class JBRenderer extends BlockEntityWithoutLevelRenderer {
-    private static JBRenderer instance;
+    @Nullable private static JBRenderer instance;
+
+    // Model baking installs the vessel before the item custom renderer can be used.
+    @SuppressWarnings("NullAway.Init")
     private static volatile BakedModel vesselModel;
 
     private JBRenderer() {
-        super(Minecraft.getInstance().getBlockEntityRenderDispatcher(),
+        super(
+                Minecraft.getInstance().getBlockEntityRenderDispatcher(),
                 Minecraft.getInstance().getEntityModels());
     }
 
@@ -44,10 +51,20 @@ public final class JBRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     @Override
-    public void renderByItem(ItemStack bucket, ItemDisplayContext context, PoseStack poseStack,
-                             MultiBufferSource bufferSource, int combinedLight,
-                             int combinedOverlay) {
-        JunkBucketRenderer.render(vesselModel, bucket, context, poseStack, bufferSource,
-                combinedLight, combinedOverlay);
+    public void renderByItem(
+            ItemStack bucket,
+            ItemDisplayContext context,
+            PoseStack poseStack,
+            MultiBufferSource bufferSource,
+            int combinedLight,
+            int combinedOverlay) {
+        JunkBucketRenderer.render(
+                vesselModel,
+                bucket,
+                context,
+                poseStack,
+                bufferSource,
+                combinedLight,
+                combinedOverlay);
     }
 }

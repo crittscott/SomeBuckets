@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -26,19 +27,38 @@ public final class FabricCauldronInteractions {
         CauldronInteraction.POWDER_SNOW.map().put(item, FabricCauldronInteractions::takePowder);
     }
 
-    private static ItemInteractionResult placePowder(BlockState state, Level level, BlockPos pos,
-                                                     Player player, InteractionHand hand, ItemStack stack) {
-        return PowderSnowCauldrons.place(level, pos, Direction.UP, stack,
-                ProtectionContext.player(player, hand))
+    private static ItemInteractionResult placePowder(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack) {
+        return PowderSnowCauldrons.place(
+                        level, pos, Direction.UP, stack, ProtectionContext.player(player, hand))
                 ? ItemInteractionResult.sidedSuccess(level.isClientSide())
                 : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
-    private static ItemInteractionResult takePowder(BlockState state, Level level, BlockPos pos,
-                                                    Player player, InteractionHand hand, ItemStack stack) {
-        return HeldTransferSettlement.fillFromHand(level, player, hand, stack,
-                bucket -> PowderSnowCauldrons.take(level, pos, Direction.UP, bucket,
-                        ProtectionContext.player(player, hand)))
+    private static ItemInteractionResult takePowder(
+            BlockState state,
+            Level level,
+            BlockPos pos,
+            Player player,
+            InteractionHand hand,
+            ItemStack stack) {
+        return HeldTransferSettlement.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        stack,
+                        bucket ->
+                                PowderSnowCauldrons.take(
+                                        level,
+                                        pos,
+                                        Direction.UP,
+                                        bucket,
+                                        ProtectionContext.player(player, hand)))
                 ? ItemInteractionResult.sidedSuccess(level.isClientSide())
                 : ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }

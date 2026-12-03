@@ -15,7 +15,8 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void registered_provider_denies_storage_absorption_without_mutation(GameTestHelper helper) {
+    public void registered_provider_denies_storage_absorption_without_mutation(
+            GameTestHelper helper) {
         ProtectionScenarios.registered_provider_denies_storage_absorption_without_mutation(helper);
     }
 
@@ -40,7 +41,8 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void adventure_player_without_placement_permission_cannot_collect(GameTestHelper helper) {
+    public void adventure_player_without_placement_permission_cannot_collect(
+            GameTestHelper helper) {
         ProtectionScenarios.adventure_player_without_placement_permission_cannot_collect(helper);
     }
 
@@ -50,13 +52,17 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void registered_provider_denies_player_storage_absorption_without_mutation(GameTestHelper helper) {
-        ProtectionScenarios.registered_provider_denies_player_storage_absorption_without_mutation(helper);
+    public void registered_provider_denies_player_storage_absorption_without_mutation(
+            GameTestHelper helper) {
+        ProtectionScenarios.registered_provider_denies_player_storage_absorption_without_mutation(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void registered_provider_denies_player_trash_absorption_without_mutation(GameTestHelper helper) {
-        ProtectionScenarios.registered_provider_denies_player_trash_absorption_without_mutation(helper);
+    public void registered_provider_denies_player_trash_absorption_without_mutation(
+            GameTestHelper helper) {
+        ProtectionScenarios.registered_provider_denies_player_trash_absorption_without_mutation(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
@@ -68,6 +74,4 @@ public final class ProtectionGameTests {
     public void registered_provider_denies_player_feeding_without_mutation(GameTestHelper helper) {
         ProtectionScenarios.registered_provider_denies_player_feeding_without_mutation(helper);
     }
-
 }
-

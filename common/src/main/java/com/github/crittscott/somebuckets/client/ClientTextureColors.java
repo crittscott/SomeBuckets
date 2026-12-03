@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.mojang.blaze3d.platform.NativeImage;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -11,12 +12,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.util.FastColor;
 
-import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+
+import javax.annotation.Nullable;
 
 /** Loads, averages, caches, and tints client texture colors. */
 @Environment(EnvType.CLIENT)
@@ -42,7 +44,8 @@ final class ClientTextureColors {
     /**
      * Averaged opaque color of a sprite's first animation frame, or why there is none.
      *
-     * @param rgb the average color; meaningful only when {@code outcome} is {@link Outcome#OK}, 0 otherwise
+     * @param rgb the average color; meaningful only when {@code outcome} is {@link Outcome#OK}, 0
+     *     otherwise
      */
     record SpriteAverage(Outcome outcome, int rgb) {
         boolean hasColor() {
@@ -54,14 +57,15 @@ final class ClientTextureColors {
      * Multiplies the average opaque color of {@code sprite}'s first animation frame by a tint.
      *
      * @param sprite the resolved atlas sprite whose source image is averaged, or {@code null} to
-     *               skip straight to {@code fallbackRgb}
+     *     skip straight to {@code fallbackRgb}
      * @param argbTint the ARGB tint to multiply the base color by
      * @param fallbackRgb the color to use when the sprite is missing or fully transparent
      * @return the tinted RGB color
      */
     static int color(@Nullable TextureAtlasSprite sprite, int argbTint, int fallbackRgb) {
         SpriteAverage average = average(sprite);
-        return FastColor.ARGB32.multiply(average.hasColor() ? average.rgb() : fallbackRgb, argbTint) & 0xFFFFFF;
+        return FastColor.ARGB32.multiply(average.hasColor() ? average.rgb() : fallbackRgb, argbTint)
+                & 0xFFFFFF;
     }
 
     /**
@@ -95,10 +99,12 @@ final class ClientTextureColors {
     private static SpriteAverage readAverage(TextureAtlasSprite sprite) {
         ResourceLocation name = sprite.contents().name();
         ResourceLocation file = SpriteSource.TEXTURE_ID_CONVERTER.idToFile(name);
-        Optional<Resource> resource = Minecraft.getInstance().getResourceManager().getResource(file);
+        Optional<Resource> resource =
+                Minecraft.getInstance().getResourceManager().getResource(file);
         if (resource.isEmpty()) return new SpriteAverage(Outcome.NO_IMAGE, 0);
 
-        try (InputStream input = resource.get().open(); NativeImage image = NativeImage.read(input)) {
+        try (InputStream input = resource.get().open();
+                NativeImage image = NativeImage.read(input)) {
             int width = Math.min(sprite.contents().width(), image.getWidth());
             int height = Math.min(sprite.contents().height(), image.getHeight());
             long red = 0;
@@ -117,7 +123,9 @@ final class ClientTextureColors {
                 }
             }
             if (weight == 0) return new SpriteAverage(Outcome.FULLY_TRANSPARENT, 0);
-            int rgb = FastColor.ARGB32.color(0, (int) (red / weight), (int) (green / weight), (int) (blue / weight));
+            int rgb =
+                    FastColor.ARGB32.color(
+                            0, (int) (red / weight), (int) (green / weight), (int) (blue / weight));
             return new SpriteAverage(Outcome.OK, rgb);
         } catch (IOException ignored) {
             return new SpriteAverage(Outcome.READ_ERROR, 0);

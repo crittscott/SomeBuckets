@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -22,12 +23,14 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void registered_provider_denies_storage_absorption_without_mutation(GameTestHelper helper) {
+    public static void registered_provider_denies_storage_absorption_without_mutation(
+            GameTestHelper helper) {
         ProtectionScenarios.registered_provider_denies_storage_absorption_without_mutation(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void aquatic_release_requires_entity_and_fluid_permissions(GameTestHelper helper) {
+    public static void aquatic_release_requires_entity_and_fluid_permissions(
+            GameTestHelper helper) {
         ProtectionScenarios.aquatic_release_requires_entity_and_fluid_permissions(helper);
     }
 
@@ -47,7 +50,8 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void adventure_player_without_placement_permission_cannot_collect(GameTestHelper helper) {
+    public static void adventure_player_without_placement_permission_cannot_collect(
+            GameTestHelper helper) {
         ProtectionScenarios.adventure_player_without_placement_permission_cannot_collect(helper);
     }
 
@@ -57,23 +61,28 @@ public final class ProtectionGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void registered_provider_denies_player_storage_absorption_without_mutation(GameTestHelper helper) {
-        ProtectionScenarios.registered_provider_denies_player_storage_absorption_without_mutation(helper);
+    public static void registered_provider_denies_player_storage_absorption_without_mutation(
+            GameTestHelper helper) {
+        ProtectionScenarios.registered_provider_denies_player_storage_absorption_without_mutation(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void registered_provider_denies_player_trash_absorption_without_mutation(GameTestHelper helper) {
-        ProtectionScenarios.registered_provider_denies_player_trash_absorption_without_mutation(helper);
+    public static void registered_provider_denies_player_trash_absorption_without_mutation(
+            GameTestHelper helper) {
+        ProtectionScenarios.registered_provider_denies_player_trash_absorption_without_mutation(
+                helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void registered_provider_denies_player_ejection_at_drop_pos(GameTestHelper helper) {
+    public static void registered_provider_denies_player_ejection_at_drop_pos(
+            GameTestHelper helper) {
         ProtectionScenarios.registered_provider_denies_player_ejection_at_drop_pos(helper);
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void registered_provider_denies_player_feeding_without_mutation(GameTestHelper helper) {
+    public static void registered_provider_denies_player_feeding_without_mutation(
+            GameTestHelper helper) {
         ProtectionScenarios.registered_provider_denies_player_feeding_without_mutation(helper);
     }
-
 }

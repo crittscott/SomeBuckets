@@ -1,7 +1,8 @@
 package com.github.crittscott.somebuckets.client;
 
-import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
+import com.github.crittscott.somebuckets.item.FluidBucketItem;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
@@ -24,8 +25,12 @@ final class ClientFluidColors {
     static int getColorRgb(FluidStack stack, int fallbackRgb) {
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(stack.getFluid());
         ResourceLocation stillTexture = extensions.getStillTexture(stack);
-        TextureAtlasSprite sprite = stillTexture == null ? null : Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(stillTexture);
+        TextureAtlasSprite sprite =
+                stillTexture == null
+                        ? null
+                        : Minecraft.getInstance()
+                                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                                .apply(stillTexture);
         return ClientTextureColors.color(sprite, extensions.getTintColor(stack), fallbackRgb);
     }
 
@@ -33,10 +38,14 @@ final class ClientFluidColors {
         FluidStack stack = ForgeFluidStacks.of(fluid, FluidBucketItem.BUCKET_VOLUME_MB, null);
         IClientFluidTypeExtensions extensions = IClientFluidTypeExtensions.of(fluid);
         ResourceLocation stillTexture = extensions.getStillTexture(stack);
-        TextureAtlasSprite sprite = stillTexture == null ? null : Minecraft.getInstance()
-                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(stillTexture);
-        return new FluidDiagnostics.FluidColorSample(stillTexture, ClientTextureColors.average(sprite),
-                extensions.getTintColor(stack));
+        TextureAtlasSprite sprite =
+                stillTexture == null
+                        ? null
+                        : Minecraft.getInstance()
+                                .getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                                .apply(stillTexture);
+        return new FluidDiagnostics.FluidColorSample(
+                stillTexture, ClientTextureColors.average(sprite), extensions.getTintColor(stack));
     }
 
     static void clearCache() {

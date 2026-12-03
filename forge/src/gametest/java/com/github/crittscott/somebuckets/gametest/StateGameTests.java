@@ -1,18 +1,11 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
-import com.github.crittscott.somebuckets.interaction.Transfers;
-import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
+
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.fluids.FluidStack;
@@ -20,15 +13,15 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.gametest.GameTestHolder;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 
 @GameTestHolder(SomeBuckets.MODID)
 public final class StateGameTests {
     private StateGameTests() {}
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void fluid_sound_resolution_prefers_registered_sound_then_fallback(GameTestHelper helper) {
+    public static void fluid_sound_resolution_prefers_registered_sound_then_fallback(
+            GameTestHelper helper) {
         StateScenarios.fluid_sound_resolution_prefers_registered_sound_then_fallback(helper);
     }
 
@@ -38,7 +31,8 @@ public final class StateGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void clear_removes_all_content_and_preserves_unrelated_nbt(GameTestHelper helper) {
+    public static void clear_removes_all_content_and_preserves_unrelated_nbt(
+            GameTestHelper helper) {
         StateScenarios.clear_removes_all_content_and_preserves_unrelated_nbt(helper);
     }
 
@@ -53,7 +47,8 @@ public final class StateGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void stored_item_reads_are_detached_and_empty_writes_clean_tags(GameTestHelper helper) {
+    public static void stored_item_reads_are_detached_and_empty_writes_clean_tags(
+            GameTestHelper helper) {
         StateScenarios.stored_item_reads_are_detached_and_empty_writes_clean_tags(helper);
     }
 
@@ -63,7 +58,8 @@ public final class StateGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void entity_snapshots_are_fifo_and_final_removal_is_canonical(GameTestHelper helper) {
+    public static void entity_snapshots_are_fifo_and_final_removal_is_canonical(
+            GameTestHelper helper) {
         StateScenarios.entity_snapshots_are_fifo_and_final_removal_is_canonical(helper);
     }
 
@@ -83,7 +79,8 @@ public final class StateGameTests {
     }
 
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void empty_finite_and_source_buckets_have_no_crafting_remainder(GameTestHelper helper) {
+    public static void empty_finite_and_source_buckets_have_no_crafting_remainder(
+            GameTestHelper helper) {
         StateScenarios.empty_finite_and_source_buckets_have_no_crafting_remainder(helper);
     }
 
@@ -96,20 +93,24 @@ public final class StateGameTests {
         ItemStack stack = GameTestSupport.big8();
         IFluidHandlerItem handler = fluidHandler(stack);
 
-        int filled = handler.fill(new FluidStack(Fluids.WATER, 3000), IFluidHandler.FluidAction.SIMULATE);
+        int filled =
+                handler.fill(
+                        new FluidStack(Fluids.WATER, 3000), IFluidHandler.FluidAction.SIMULATE);
 
-        GameTestSupport.check(filled == 3000, "Simulated fill reported " + filled + " instead of 3000");
+        GameTestSupport.check(
+                filled == 3000, "Simulated fill reported " + filled + " instead of 3000");
         GameTestSupport.assertEmpty(stack);
         helper.succeed();
     }
 
     /**
      * No in-game form: guards that a simulated partial drain through the item fluid handler changes
-     * nothing, and an executed one removes exactly the amount drained and keeps custom data the mod does
-     * not own.
+     * nothing, and an executed one removes exactly the amount drained and keeps custom data the mod
+     * does not own.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void big_bucket_capability_partial_drain_and_simulation_preserve_state(GameTestHelper helper) {
+    public static void big_bucket_capability_partial_drain_and_simulation_preserve_state(
+            GameTestHelper helper) {
         ItemStack stack = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2500);
         GameTestSupport.updateCustomData(stack, tag -> tag.putString("Unrelated", "preserve-me"));
         ItemStack beforeSimulation = stack.copy();
@@ -117,41 +118,57 @@ public final class StateGameTests {
 
         FluidStack simulated = handler.drain(750, IFluidHandler.FluidAction.SIMULATE);
 
-        GameTestSupport.check(simulated.getFluid() == Fluids.WATER && simulated.getAmount() == 750,
+        GameTestSupport.check(
+                simulated.getFluid() == Fluids.WATER && simulated.getAmount() == 750,
                 "Simulated partial drain returned " + simulated);
-        GameTestSupport.assertSameStack(beforeSimulation, stack, "Simulated drain mutated Big Bucket");
+        GameTestSupport.assertSameStack(
+                beforeSimulation, stack, "Simulated drain mutated Big Bucket");
 
         FluidStack executed = handler.drain(750, IFluidHandler.FluidAction.EXECUTE);
 
-        GameTestSupport.check(executed.getFluid() == Fluids.WATER && executed.getAmount() == 750,
+        GameTestSupport.check(
+                executed.getFluid() == Fluids.WATER && executed.getAmount() == 750,
                 "Executed partial drain returned " + executed);
         GameTestSupport.assertFluid(stack, Fluids.WATER, 1750);
-        GameTestSupport.check("preserve-me".equals(
-                        GameTestSupport.copyCustomData(stack).getString("Unrelated")),
+        GameTestSupport.check(
+                "preserve-me"
+                        .equals(
+                                Objects.requireNonNull(
+                                                GameTestSupport.copyCustomData(stack),
+                                                "Required custom-data fixture is absent")
+                                        .getString("Unrelated")),
                 "Partial drain removed unrelated NBT");
         helper.succeed();
     }
 
     /**
      * No in-game form: guards that filling a Big Bucket through the item fluid handler stops at
-     * eight units, and draining all of it leaves an empty bucket that keeps custom data the mod does not
-     * own.
+     * eight units, and draining all of it leaves an empty bucket that keeps custom data the mod
+     * does not own.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
-    public static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(GameTestHelper helper) {
+    public static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
+            GameTestHelper helper) {
         ItemStack stack = GameTestSupport.big8();
         GameTestSupport.updateCustomData(stack, tag -> tag.putString("Unrelated", "preserve-me"));
         IFluidHandlerItem handler = fluidHandler(stack);
 
-        int filled = handler.fill(new FluidStack(Fluids.WATER, 9000), IFluidHandler.FluidAction.EXECUTE);
+        int filled =
+                handler.fill(new FluidStack(Fluids.WATER, 9000), IFluidHandler.FluidAction.EXECUTE);
         FluidStack drained = handler.drain(8000, IFluidHandler.FluidAction.EXECUTE);
 
         GameTestSupport.check(filled == 8000, "8-unit bucket accepted " + filled + " mB");
-        GameTestSupport.check(drained.getFluid() == Fluids.WATER && drained.getAmount() == 8000,
+        GameTestSupport.check(
+                drained.getFluid() == Fluids.WATER && drained.getAmount() == 8000,
                 "Final drain returned " + drained);
         GameTestSupport.assertEmpty(stack);
-        GameTestSupport.check("preserve-me".equals(
-                        GameTestSupport.copyCustomData(stack).getString("Unrelated")),
+        GameTestSupport.check(
+                "preserve-me"
+                        .equals(
+                                Objects.requireNonNull(
+                                                GameTestSupport.copyCustomData(stack),
+                                                "Required custom-data fixture is absent")
+                                        .getString("Unrelated")),
                 "Final drain removed unrelated NBT");
         helper.succeed();
     }
@@ -171,7 +188,8 @@ public final class StateGameTests {
         ItemStack before = stack.copy();
         IFluidHandlerItem handler = fluidHandler(stack);
 
-        int filled = handler.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE);
+        int filled =
+                handler.fill(new FluidStack(Fluids.LAVA, 1000), IFluidHandler.FluidAction.EXECUTE);
 
         GameTestSupport.check(filled == 0, "Incompatible fluid fill reported " + filled);
         GameTestSupport.assertSameStack(before, stack, "Incompatible fill mutated Big Bucket");
@@ -187,30 +205,34 @@ public final class StateGameTests {
         ItemStack milk = GameTestSupport.milk(GameTestSupport.big8(), 1000);
         ItemStack powder = GameTestSupport.powder(GameTestSupport.big8(), 1);
 
-        GameTestSupport.check(fluidHandler(milk).getFluidInTank(0).isEmpty(),
-                "Milk appeared as a Forge fluid");
-        GameTestSupport.check(fluidHandler(powder).getFluidInTank(0).isEmpty(),
+        GameTestSupport.check(
+                fluidHandler(milk).getFluidInTank(0).isEmpty(), "Milk appeared as a Forge fluid");
+        GameTestSupport.check(
+                fluidHandler(powder).getFluidInTank(0).isEmpty(),
                 "Powder snow appeared as a Forge fluid");
         helper.succeed();
     }
 
     /**
      * No in-game form: guards that an empty Source Bucket filled through the item fluid handler is
-     * assigned from a partial amount, then accepts and supplies one unit per call without changing its
-     * assignment.
+     * assigned from a partial amount, then accepts and supplies one unit per call without changing
+     * its assignment.
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_capability_is_an_infinite_source_and_sink(GameTestHelper helper) {
         ItemStack stack = GameTestSupport.source();
         IFluidHandlerItem handler = fluidHandler(stack);
 
-        int assigned = handler.fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE);
-        int accepted = handler.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
+        int assigned =
+                handler.fill(new FluidStack(Fluids.WATER, 500), IFluidHandler.FluidAction.EXECUTE);
+        int accepted =
+                handler.fill(new FluidStack(Fluids.WATER, 4000), IFluidHandler.FluidAction.EXECUTE);
         FluidStack drained = handler.drain(1000, IFluidHandler.FluidAction.EXECUTE);
 
         GameTestSupport.check(assigned == 500, "Initial Source fill reported " + assigned);
         GameTestSupport.check(accepted == 1000, "Assigned Source accepted " + accepted + " mB");
-        GameTestSupport.check(drained.getFluid() == Fluids.WATER && drained.getAmount() == 1000,
+        GameTestSupport.check(
+                drained.getFluid() == Fluids.WATER && drained.getAmount() == 1000,
                 "Source drain returned " + drained);
         GameTestSupport.assertFluid(stack, Fluids.WATER, 1000);
         helper.succeed();
@@ -223,7 +245,7 @@ public final class StateGameTests {
 
     private static IFluidHandlerItem fluidHandler(ItemStack stack) {
         return stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM)
-                .orElseThrow(() -> new GameTestAssertException("Bucket exposed no fluid capability"));
+                .orElseThrow(
+                        () -> new GameTestAssertException("Bucket exposed no fluid capability"));
     }
-
 }

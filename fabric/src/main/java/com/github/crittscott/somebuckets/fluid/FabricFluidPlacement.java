@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
 import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariantAttributes;
 import net.minecraft.core.BlockPos;
@@ -23,36 +24,67 @@ import net.minecraft.world.phys.BlockHitResult;
 public final class FabricFluidPlacement {
     private FabricFluidPlacement() {}
 
-    public static BlockPos resolveTarget(Level level, BlockHitResult hit, StoredFluid stored,
-                                         boolean allowFaceOffset) {
-        return FluidPlacement.resolveTarget(level, null, hit.getBlockPos(), hit.getDirection(),
-                allowFaceOffset, stored.fluid());
+    public static BlockPos resolveTarget(
+            Level level, BlockHitResult hit, StoredFluid stored, boolean allowFaceOffset) {
+        return FluidPlacement.resolveTarget(
+                level,
+                null,
+                hit.getBlockPos(),
+                hit.getDirection(),
+                allowFaceOffset,
+                stored.fluid());
     }
 
-    public static boolean place(Level level, BlockHitResult hit, ItemStack stack,
-                                ProtectionContext context, StoredFluid stored,
-                                boolean allowFaceOffset) {
+    // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
+    // not a waterlogging or collision test.
+    @SuppressWarnings("deprecation")
+    public static boolean place(
+            Level level,
+            BlockHitResult hit,
+            ItemStack stack,
+            ProtectionContext context,
+            StoredFluid stored,
+            boolean allowFaceOffset) {
         Fluid fluid = stored.fluid();
         if (fluid.defaultFluidState().createLegacyBlock().isAir()) return false;
 
         BlockPos target = resolveTarget(level, hit, stored, allowFaceOffset);
         BlockState state = level.getBlockState(target);
-        LiquidBlockContainer container = state.getBlock() instanceof LiquidBlockContainer candidate
-                && candidate.canPlaceLiquid(null, level, target, state, fluid) ? candidate : null;
+        LiquidBlockContainer container =
+                state.getBlock() instanceof LiquidBlockContainer candidate
+                                && candidate.canPlaceLiquid(null, level, target, state, fluid)
+                        ? candidate
+                        : null;
         if (!state.isAir() && !state.canBeReplaced(fluid) && container == null) return false;
-        if (!Protections.mayAct(level, context, ProtectionAction.FLUID_EDIT, target,
-                hit.getDirection(), stack, null)) return false;
+        if (!Protections.mayAct(
+                level,
+                context,
+                ProtectionAction.FLUID_EDIT,
+                target,
+                hit.getDirection(),
+                stack,
+                null)) return false;
 
         boolean evaporates = FluidPlacement.evaporatesInUltraWarm(level, fluid);
-        boolean destroysBlock = container == null && !evaporates
-                && !state.isAir() && state.canBeReplaced(fluid) && !state.liquid();
+        boolean destroysBlock =
+                container == null
+                        && !evaporates
+                        && !state.isAir()
+                        && state.canBeReplaced(fluid)
+                        && !state.liquid();
         if (destroysBlock
-                && !Protections.mayAct(level, context, ProtectionAction.BLOCK_EDIT, target,
-                hit.getDirection(), stack, null)) return false;
+                && !Protections.mayAct(
+                        level,
+                        context,
+                        ProtectionAction.BLOCK_EDIT,
+                        target,
+                        hit.getDirection(),
+                        stack,
+                        null)) return false;
 
-        // Evaporate here rather than through the bucket's emptyContents: vanilla's evaporation there
-        // excludes the player from the sound and adds client-only particles, so run on the server it
-        // would show nothing.
+        // Evaporate here rather than through the bucket's emptyContents: vanilla's evaporation
+        // there excludes the player from the sound and adds client-only particles, so run on the
+        // server it would show nothing.
         if (evaporates) {
             FluidPlacement.evaporate(level, null, target);
             return true;
@@ -62,7 +94,8 @@ public final class FabricFluidPlacement {
         // destruction, empty-sound selection, and any modded emptyContents override apply. Its
         // internal sound and game event run with a null actor, matching the fallback path below.
         if (fluid.getBucket() instanceof BucketItem bucketItem) {
-            if (!level.isClientSide && !bucketItem.emptyContents(null, level, target, null)) return false;
+            if (!level.isClientSide && !bucketItem.emptyContents(null, level, target, null))
+                return false;
             level.gameEvent(context.player(), GameEvent.FLUID_PLACE, target);
             return true;
         }
@@ -75,14 +108,22 @@ public final class FabricFluidPlacement {
             }
         } else if (!level.isClientSide) {
             if (state.canBeReplaced(fluid) && !state.liquid()) level.destroyBlock(target, true);
-            if (!level.setBlock(target, fluid.defaultFluidState().createLegacyBlock(),
-                    Block.UPDATE_ALL_IMMEDIATE) && !state.getFluidState().isSource()) return false;
+            if (!level.setBlock(
+                            target,
+                            fluid.defaultFluidState().createLegacyBlock(),
+                            Block.UPDATE_ALL_IMMEDIATE)
+                    && !state.getFluidState().isSource()) return false;
         }
 
         FluidVariant variant = FabricFluidVariants.toVariant(fluid, stored.variantTag());
         if (!level.isClientSide) {
-            level.playSound(null, target, FluidVariantAttributes.getEmptySound(variant),
-                    SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(
+                    null,
+                    target,
+                    FluidVariantAttributes.getEmptySound(variant),
+                    SoundSource.BLOCKS,
+                    1.0F,
+                    1.0F);
         }
         level.gameEvent(context.player(), GameEvent.FLUID_PLACE, target);
         return true;

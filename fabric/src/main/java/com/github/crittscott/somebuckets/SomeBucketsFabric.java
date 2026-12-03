@@ -1,29 +1,30 @@
 package com.github.crittscott.somebuckets;
 
-import com.github.crittscott.somebuckets.config.FabricServerConfig;
 import com.github.crittscott.somebuckets.compat.ftbchunks.FtbChunksProtection;
+import com.github.crittscott.somebuckets.config.FabricServerConfig;
 import com.github.crittscott.somebuckets.crafting.FabricEmptyBucketIngredient;
 import com.github.crittscott.somebuckets.crafting.FabricSpawnEggIngredient;
 import com.github.crittscott.somebuckets.diagnostic.DiagnosticsSupport;
 import com.github.crittscott.somebuckets.diagnostic.EggDiagnostics;
 import com.github.crittscott.somebuckets.diagnostic.FabricDiagnosticsSupport;
-import com.github.crittscott.somebuckets.interaction.NonFluidDispensers;
+import com.github.crittscott.somebuckets.fluid.FabricFluidStorages;
+import com.github.crittscott.somebuckets.interaction.FabricCauldronInteractions;
 import com.github.crittscott.somebuckets.interaction.FabricFluidDispensers;
 import com.github.crittscott.somebuckets.interaction.FabricHeldTransferEvents;
-import com.github.crittscott.somebuckets.interaction.FabricCauldronInteractions;
-import com.github.crittscott.somebuckets.fluid.FabricFluidStorages;
+import com.github.crittscott.somebuckets.interaction.NonFluidDispensers;
 import com.github.crittscott.somebuckets.loot.FabricBucketLoot;
-import com.github.crittscott.somebuckets.protection.AutomationPlayers;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.platform.FabricBucketOperations;
+import com.github.crittscott.somebuckets.protection.AutomationPlayers;
 import com.github.crittscott.somebuckets.register.FabricCreativeTabs;
 import com.github.crittscott.somebuckets.register.FabricDataComponents;
 import com.github.crittscott.somebuckets.register.FabricItems;
 import com.github.crittscott.somebuckets.register.FabricSounds;
+
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -34,13 +35,14 @@ import net.fabricmc.loader.api.FabricLoader;
 public final class SomeBucketsFabric implements ModInitializer {
     @Override
     public void onInitialize() {
-        AutomationPlayers.install(level -> FakePlayer.get(level, AutomationPlayers.DISPENSER_PROFILE));
+        AutomationPlayers.install(
+                level -> FakePlayer.get(level, AutomationPlayers.DISPENSER_PROFILE));
         FabricBucketOperations bucketOperations = new FabricBucketOperations();
         BucketOperations.install(bucketOperations);
         DiagnosticsSupport.install(new FabricDiagnosticsSupport());
-        // On a physical client the whole /sb tree is a client command (see SomeBucketsFabricClient);
-        // a server-side /sb of the same name would shadow it entirely on Fabric, so only a dedicated
-        // server registers the server-side /sb eggs.
+        // On a physical client the whole /sb tree is a client command (see
+        // SomeBucketsFabricClient); a server-side /sb of the same name would shadow it entirely on
+        // Fabric, so only a dedicated server registers the server-side /sb eggs.
         if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
             CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
                     EggDiagnostics.registerCommand(dispatcher));
@@ -54,8 +56,8 @@ public final class SomeBucketsFabric implements ModInitializer {
         FabricFluidStorages.register();
         FabricCreativeTabs.register();
         NonFluidDispensers.register();
-        FabricFluidDispensers.register(FabricItems.BIG_BUCKET_8, FabricItems.BIG_BUCKET_64,
-                FabricItems.SOURCE_BUCKET);
+        FabricFluidDispensers.register(
+                FabricItems.BIG_BUCKET_8, FabricItems.BIG_BUCKET_64, FabricItems.SOURCE_BUCKET);
         FabricCauldronInteractions.register(FabricItems.BIG_BUCKET_8, FabricItems.BIG_BUCKET_64);
         FabricHeldTransferEvents.register();
         if (FabricLoader.getInstance().isModLoaded("ftbchunks")) {
@@ -66,7 +68,13 @@ public final class SomeBucketsFabric implements ModInitializer {
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
                 (server, resourceManager, success) -> FabricServerConfig.load(true));
 
-        SomeBuckets.logStarted("Fabric", FabricLoader.getInstance().getModContainer(SomeBuckets.MODID)
-                .orElseThrow().getMetadata().getVersion().getFriendlyString());
+        SomeBuckets.logStarted(
+                "Fabric",
+                FabricLoader.getInstance()
+                        .getModContainer(SomeBuckets.MODID)
+                        .orElseThrow()
+                        .getMetadata()
+                        .getVersion()
+                        .getFriendlyString());
     }
 }

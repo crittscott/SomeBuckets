@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.client;
 
 import com.github.crittscott.somebuckets.fluid.FabricFluidVariants;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -22,7 +23,9 @@ final class FabricClientFluidColors {
         FluidVariant variant = FabricFluidVariants.toVariant(fluid, null);
         TextureAtlasSprite sprite = FluidVariantRendering.getSprite(variant);
         ResourceLocation stillTexture = sprite == null ? null : sprite.contents().name();
-        return new FluidDiagnostics.FluidColorSample(stillTexture, ClientTextureColors.average(sprite),
+        return new FluidDiagnostics.FluidColorSample(
+                stillTexture,
+                ClientTextureColors.average(sprite),
                 FluidVariantRendering.getColor(variant));
     }
 

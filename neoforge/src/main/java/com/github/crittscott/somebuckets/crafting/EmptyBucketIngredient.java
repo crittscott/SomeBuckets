@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -29,11 +30,14 @@ import java.util.stream.Stream;
  * calls {@link #test}.
  */
 public record EmptyBucketIngredient(Item item) implements ICustomIngredient {
-    public static final MapCodec<EmptyBucketIngredient> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            instance.group(
-                    BuiltInRegistries.ITEM.byNameCodec().fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
-                            .forGetter(EmptyBucketIngredient::item)
-            ).apply(instance, EmptyBucketIngredient::new));
+    public static final MapCodec<EmptyBucketIngredient> CODEC =
+            RecordCodecBuilder.mapCodec(instance ->
+                    instance.group(
+                                    BuiltInRegistries.ITEM
+                                            .byNameCodec()
+                                            .fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
+                                            .forGetter(EmptyBucketIngredient::item))
+                            .apply(instance, EmptyBucketIngredient::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, EmptyBucketIngredient> STREAM_CODEC =
             ByteBufCodecs.registry(Registries.ITEM)

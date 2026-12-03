@@ -2,10 +2,10 @@ package com.github.crittscott.somebuckets.item;
 
 import com.github.crittscott.somebuckets.fluid.FluidPlacement;
 import com.github.crittscott.somebuckets.interaction.HeldTransferSettlement;
-import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
-import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.protection.Protections;
+import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.sounds.SoundEvents;
@@ -26,14 +26,15 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.annotation.Nullable;
+
 /**
- * One-entry storage bucket whose intake merges only when the complete incoming stack fits.
- * Every other accepted input destroys the old entry and replaces it with one legal stack, leaving
- * any oversized incoming remainder at its source.
+ * One-entry storage bucket whose intake merges only when the complete incoming stack fits. Every
+ * other accepted input destroys the old entry and replaces it with one legal stack, leaving any
+ * oversized incoming remainder at its source.
  */
 public class TBItem extends JBItem {
     private static final int ENTITIES_PER_USE = 1;
@@ -56,10 +57,11 @@ public class TBItem extends JBItem {
      * @param action click action; only {@link ClickAction#SECONDARY} acts
      * @param player interacting player
      * @return {@code true} iff at least one incoming item was consumed and both storages were set
-     *         to the computed result
+     *     to the computed result
      */
     @Override
-    public boolean overrideStackedOnOther(ItemStack mine, Slot other, ClickAction action, Player player) {
+    public boolean overrideStackedOnOther(
+            ItemStack mine, Slot other, ClickAction action, Player player) {
         if (action != ClickAction.SECONDARY) return false;
         if (mine.getCount() > 1) return false;
         if (!other.hasItem()) return false;
@@ -87,8 +89,13 @@ public class TBItem extends JBItem {
      * @return {@code true} iff extraction was accepted or at least one incoming item was consumed
      */
     @Override
-    public boolean overrideOtherStackedOnMe(ItemStack mine, ItemStack other, Slot slot, ClickAction action,
-                                            Player player, SlotAccess access) {
+    public boolean overrideOtherStackedOnMe(
+            ItemStack mine,
+            ItemStack other,
+            Slot slot,
+            ClickAction action,
+            Player player,
+            SlotAccess access) {
         if (action != ClickAction.SECONDARY) return false;
         if (mine.getCount() > 1) return false;
 
@@ -114,7 +121,8 @@ public class TBItem extends JBItem {
      * the stored stack when sneaking. A miss is a plain pass; the client mirrors the server result.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, InteractionHand hand) {
         ItemStack mine = player.getItemInHand(hand);
 
         if (player.isShiftKeyDown()) return trySneakEject(level, player, hand, mine);
@@ -131,7 +139,8 @@ public class TBItem extends JBItem {
      * Process at most one nearby item entity. The server mutates on success; the client only checks
      * for a candidate so its interaction result predicts the server path.
      */
-    private boolean tryAbsorbOneNearby(Level level, Player player, InteractionHand hand, ItemStack mine) {
+    private boolean tryAbsorbOneNearby(
+            Level level, Player player, InteractionHand hand, ItemStack mine) {
         AABB box = player.getBoundingBox().inflate(PICKUP_RADIUS);
         ItemEntity found = findFirstNearby(level, box);
         if (found == null) return false;
@@ -142,8 +151,15 @@ public class TBItem extends JBItem {
         }
 
         ProtectionContext context = ProtectionContext.player(player, hand);
-        boolean absorbed = HeldTransferSettlement.fillFromHand(level, player, hand, mine,
-                working -> absorbItemEntities(level, working, List.of(found), context, Direction.UP));
+        boolean absorbed =
+                HeldTransferSettlement.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        mine,
+                        working ->
+                                absorbItemEntities(
+                                        level, working, List.of(found), context, Direction.UP));
         if (absorbed) playIntakeSound(level, player);
         return absorbed;
     }
@@ -155,23 +171,37 @@ public class TBItem extends JBItem {
     /** The vanilla water-evaporating-in-the-nether sound, reused for Trash Bucket intake. */
     @Override
     protected void playIntakeSound(Level level, Player player) {
-        level.playSound(player, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, FluidPlacement.HISS_VOLUME,
+        level.playSound(
+                player,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.FIRE_EXTINGUISH,
+                SoundSource.BLOCKS,
+                FluidPlacement.HISS_VOLUME,
                 FluidPlacement.hissPitch(level.random));
     }
 
-    /** That same evaporation sound, reversed, for the destructive-replacement ejection it mirrors. */
+    /**
+     * That same evaporation sound, reversed, for the destructive-replacement ejection it mirrors.
+     */
     @Override
     protected void playEjectSound(Level level, Player player, Vec3 pos) {
-        level.playSound(player, pos.x, pos.y, pos.z,
+        level.playSound(
+                player,
+                pos.x,
+                pos.y,
+                pos.z,
                 BuiltInRegistries.SOUND_EVENT.get(BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID),
-                SoundSource.BLOCKS, FluidPlacement.HISS_VOLUME, FluidPlacement.hissPitch(level.random));
+                SoundSource.BLOCKS,
+                FluidPlacement.HISS_VOLUME,
+                FluidPlacement.hissPitch(level.random));
     }
 
     /**
      * Finds the first eligible {@link ItemEntity} in {@code box}. This is iteration order, not a
-     * nearest-entity guarantee; the query stops after one match because a Trash Bucket processes only
-     * one entity per interaction.
+     * nearest-entity guarantee; the query stops after one match because a Trash Bucket processes
+     * only one entity per interaction.
      *
      * @param level level to query
      * @param box search volume
@@ -180,7 +210,11 @@ public class TBItem extends JBItem {
     @Nullable
     public static ItemEntity findFirstNearby(Level level, AABB box) {
         List<ItemEntity> result = new ArrayList<>(ENTITIES_PER_USE);
-        level.getEntities(EntityTypeTest.forClass(ItemEntity.class), box, JBItem::isIntakeCandidate, result,
+        level.getEntities(
+                EntityTypeTest.forClass(ItemEntity.class),
+                box,
+                JBItem::isIntakeCandidate,
+                result,
                 ENTITIES_PER_USE);
         return result.isEmpty() ? null : result.get(0);
     }
@@ -196,13 +230,17 @@ public class TBItem extends JBItem {
      * @return {@code true} iff some of that entity's stack was merged or installed as replacement
      */
     @Override
-    public boolean absorbItemEntities(Level level, ItemStack bucket, List<ItemEntity> entities,
-                                      ProtectionContext context, Direction face) {
+    public boolean absorbItemEntities(
+            Level level,
+            ItemStack bucket,
+            List<ItemEntity> entities,
+            ProtectionContext context,
+            Direction face) {
         if (entities.isEmpty()) return false;
 
         List<ItemStack> storedItems = BucketState.getStoredItems(bucket);
-        boolean absorbed = absorbItemEntity(
-                level, bucket, storedItems, entities.get(0), context, face);
+        boolean absorbed =
+                absorbItemEntity(level, bucket, storedItems, entities.get(0), context, face);
         if (absorbed) {
             BucketState.setStoredItems(bucket, storedItems);
         }
@@ -210,10 +248,15 @@ public class TBItem extends JBItem {
     }
 
     @Override
-    protected boolean absorbItemEntity(Level level, ItemStack mine, List<ItemStack> storedItems,
-                                       ItemEntity entity,
-                                       ProtectionContext context, Direction face) {
-        if (!Protections.mayPickUp(level, context, entity, face, mine) || !isIntakeCandidate(entity)) {
+    protected boolean absorbItemEntity(
+            Level level,
+            ItemStack mine,
+            List<ItemStack> storedItems,
+            ItemEntity entity,
+            ProtectionContext context,
+            Direction face) {
+        if (!Protections.mayPickUp(level, context, entity, face, mine)
+                || !isIntakeCandidate(entity)) {
             return false;
         }
 
@@ -262,7 +305,8 @@ public class TBItem extends JBItem {
     private static StorageResult mergeOrReplace(ItemStack stored, ItemStack incoming) {
         if (!canStore(incoming)) return new StorageResult(stored.copy(), incoming.copy());
 
-        if (!stored.isEmpty() && ItemStack.isSameItemSameComponents(stored, incoming)
+        if (!stored.isEmpty()
+                && ItemStack.isSameItemSameComponents(stored, incoming)
                 && stored.getCount() + incoming.getCount() <= stored.getMaxStackSize()) {
             ItemStack merged = stored.copy();
             merged.grow(incoming.getCount());

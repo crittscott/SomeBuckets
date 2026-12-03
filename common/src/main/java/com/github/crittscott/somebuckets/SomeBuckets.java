@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets;
 
 import com.mojang.logging.LogUtils;
+
 import org.slf4j.Logger;
 
 /** Shared mod identity used by both loader entrypoints and by common code. */

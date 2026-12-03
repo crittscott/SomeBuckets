@@ -4,9 +4,10 @@ import com.github.crittscott.somebuckets.interaction.HeldTransferSettlement;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
 import com.github.crittscott.somebuckets.protection.ProtectionAction;
 import com.github.crittscott.somebuckets.protection.ProtectionContext;
+import com.github.crittscott.somebuckets.protection.Protections;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.LegacyBucketMigration;
-import com.github.crittscott.somebuckets.protection.Protections;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -39,13 +40,14 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import javax.annotation.Nullable;
 import java.util.List;
+
+import javax.annotation.Nullable;
 
 /**
  * FIFO storage for item-stack entries and the shared interaction base for Junk and Trash Buckets.
- * Contents live on the bucket stack, compatible entries merge before new entries are allocated,
- * and every intake path applies {@link #canStore(ItemStack)} before mutation.
+ * Contents live on the bucket stack, compatible entries merge before new entries are allocated, and
+ * every intake path applies {@link #canStore(ItemStack)} before mutation.
  */
 public class JBItem extends Item implements VariableStackItem {
     private static final double PICKUP_RADIUS = 1.5D;
@@ -57,16 +59,21 @@ public class JBItem extends Item implements VariableStackItem {
         this.capacity = capacity;
     }
 
-    public int getCapacity() { return capacity; }
+    public int getCapacity() {
+        return capacity;
+    }
 
     @Override
     public boolean isEmpty(ItemStack stack) {
         return getCount(stack) == 0;
     }
 
-    /** Converts a pre-1.21.1 bucket payload the first tick it's carried after loading an old save. */
+    /**
+     * Converts a pre-1.21.1 bucket payload the first tick it's carried after loading an old save.
+     */
     @Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+    public void inventoryTick(
+            ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (!level.isClientSide) {
             LegacyBucketMigration.migrate(stack, level.registryAccess());
         }
@@ -81,16 +88,15 @@ public class JBItem extends Item implements VariableStackItem {
     /**
      * The single gate on what these buckets accept.
      *
-     * <p>Content is not inspected: a container item is refused whether it is empty or full. Junk and
-     * Trash Buckets opt out of container nesting (see {@link #canFitInsideContainerItems()}) so
+     * <p>Content is not inspected: a container item is refused whether it is empty or full. Junk
+     * and Trash Buckets opt out of container nesting (see {@link #canFitInsideContainerItems()}) so
      * storage never recurses, and portable containers from other mods stay out even when they leave
      * the vanilla flag set.
      *
      * @param stack candidate stack
-     * @return {@code false} when the stack is empty, opts out of container nesting via
-     *         {@link Item#canFitInsideContainerItems()}, is a bundle or shulker box, carries a
-     *         vanilla inventory component, or exposes a loader item-inventory handler; {@code true}
-     *         otherwise
+     * @return {@code false} when the stack is empty, opts out of container nesting via {@link
+     *     Item#canFitInsideContainerItems()}, is a bundle or shulker box, carries a vanilla
+     *     inventory component, or exposes a loader item-inventory handler; {@code true} otherwise
      */
     public static boolean canStore(ItemStack stack) {
         if (stack.isEmpty() || !stack.getItem().canFitInsideContainerItems()) return false;
@@ -126,10 +132,14 @@ public class JBItem extends Item implements VariableStackItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, Item.TooltipContext context,
-                                List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable(
-                "tooltip.somebuckets.storage_bucket.stacks", getCount(stack), capacity));
+    public void appendHoverText(
+            ItemStack stack,
+            Item.TooltipContext context,
+            List<Component> tooltip,
+            TooltipFlag flag) {
+        tooltip.add(
+                Component.translatable(
+                        "tooltip.somebuckets.storage_bucket.stacks", getCount(stack), capacity));
     }
 
     // ----- Sound feedback -----
@@ -138,15 +148,22 @@ public class JBItem extends Item implements VariableStackItem {
      * Plays this bucket's intake feedback at the acting player's position.
      *
      * <p>Called unconditionally on both sides so the acting player hears their own client-predicted
-     * result, matching the pattern fluid pickup and placement use; the server broadcasts to everyone
-     * else.
+     * result, matching the pattern fluid pickup and placement use; the server broadcasts to
+     * everyone else.
      *
      * @param level level to play the sound in
      * @param player acting player and sound origin
      */
     protected void playIntakeSound(Level level, Player player) {
-        level.playSound(player, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.BUNDLE_INSERT, SoundSource.PLAYERS, 0.8F, 1.0F);
+        level.playSound(
+                player,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.BUNDLE_INSERT,
+                SoundSource.PLAYERS,
+                0.8F,
+                1.0F);
     }
 
     /**
@@ -158,39 +175,54 @@ public class JBItem extends Item implements VariableStackItem {
      * @param pos world position the sound originates from
      */
     protected void playEjectSound(Level level, Player player, Vec3 pos) {
-        level.playSound(player, pos.x, pos.y, pos.z,
-                SoundEvents.BUNDLE_REMOVE_ONE, SoundSource.PLAYERS, 0.8F, 1.0F);
+        level.playSound(
+                player,
+                pos.x,
+                pos.y,
+                pos.z,
+                SoundEvents.BUNDLE_REMOVE_ONE,
+                SoundSource.PLAYERS,
+                0.8F,
+                1.0F);
     }
 
     // ----- World interactions -----
 
     /**
      * Collects nearby eligible item entities into the bucket, a stack of empty buckets filling one,
-     * or throws the oldest stored stack from the player when sneaking. Runs on both sides so the acting player hears predicted feedback; the
-     * server performs the authorized mutation.
+     * or throws the oldest stored stack from the player when sneaking. Runs on both sides so the
+     * acting player hears predicted feedback; the server performs the authorized mutation.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(
+            Level level, Player player, InteractionHand hand) {
         ItemStack bucket = player.getItemInHand(hand);
 
         if (player.isShiftKeyDown()) return trySneakEject(level, player, hand, bucket);
 
         AABB box = player.getBoundingBox().inflate(PICKUP_RADIUS);
-        List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, box,
-                JBItem::isIntakeCandidate);
+        List<ItemEntity> items =
+                level.getEntitiesOfClass(ItemEntity.class, box, JBItem::isIntakeCandidate);
         if (items.isEmpty()) return InteractionResultHolder.pass(bucket);
 
         if (level.isClientSide) {
             List<ItemStack> stored = BucketState.getStoredItems(bucket);
-            boolean canAbsorb = items.stream().anyMatch(entity -> canAddStack(stored, entity.getItem()));
+            boolean canAbsorb =
+                    items.stream().anyMatch(entity -> canAddStack(stored, entity.getItem()));
             if (!canAbsorb) return InteractionResultHolder.pass(bucket);
             playIntakeSound(level, player);
             return InteractionResultHolder.sidedSuccess(bucket, true);
         }
 
         ProtectionContext context = ProtectionContext.player(player, hand);
-        boolean absorbedAny = HeldTransferSettlement.fillFromHand(level, player, hand, bucket,
-                working -> absorbItemEntities(level, working, items, context, Direction.UP));
+        boolean absorbedAny =
+                HeldTransferSettlement.fillFromHand(
+                        level,
+                        player,
+                        hand,
+                        bucket,
+                        working ->
+                                absorbItemEntities(level, working, items, context, Direction.UP));
 
         if (absorbedAny) {
             playIntakeSound(level, player);
@@ -209,8 +241,8 @@ public class JBItem extends Item implements VariableStackItem {
      * @param bucket the bucket stack
      * @return a success result when a stack was thrown, otherwise a pass result
      */
-    protected final InteractionResultHolder<ItemStack> trySneakEject(Level level, Player player,
-                                                                      InteractionHand hand, ItemStack bucket) {
+    protected final InteractionResultHolder<ItemStack> trySneakEject(
+            Level level, Player player, InteractionHand hand, ItemStack bucket) {
         List<ItemStack> stored = BucketState.getStoredItems(bucket);
         if (stored.isEmpty()) return InteractionResultHolder.pass(bucket);
 
@@ -223,8 +255,14 @@ public class JBItem extends Item implements VariableStackItem {
 
         ItemEntity probe = new ItemEntity(level, pos.x, pos.y, pos.z, stored.get(0).copy());
         ProtectionContext context = ProtectionContext.player(player, hand);
-        if (!Protections.mayAct(level, context, ProtectionAction.ENTITY_RELEASE,
-                player.blockPosition(), Direction.UP, bucket, probe)) {
+        if (!Protections.mayAct(
+                level,
+                context,
+                ProtectionAction.ENTITY_RELEASE,
+                player.blockPosition(),
+                Direction.UP,
+                bucket,
+                probe)) {
             return InteractionResultHolder.pass(bucket);
         }
 
@@ -236,8 +274,8 @@ public class JBItem extends Item implements VariableStackItem {
 
     /**
      * On a sneak-use against a block, ejects the oldest stored stack into the space adjacent to the
-     * clicked face. A non-sneaking use passes so the block's own interaction still runs. Client-side
-     * play is prediction; the server authorizes the release and adds the dropped item.
+     * clicked face. A non-sneaking use passes so the block's own interaction still runs.
+     * Client-side play is prediction; the server authorizes the release and adds the dropped item.
      */
     @Override
     public InteractionResult useOn(UseOnContext context) {
@@ -263,8 +301,14 @@ public class JBItem extends Item implements VariableStackItem {
 
         ItemEntity probe = new ItemEntity(level, v.x, v.y + 0.1D, v.z, stored.get(0).copy());
         ProtectionContext protectionContext = ProtectionContext.player(player, context.getHand());
-        if (!Protections.mayAct(level, protectionContext, ProtectionAction.ENTITY_RELEASE,
-                dropPos, context.getClickedFace(), bucket, probe)) {
+        if (!Protections.mayAct(
+                level,
+                protectionContext,
+                ProtectionAction.ENTITY_RELEASE,
+                dropPos,
+                context.getClickedFace(),
+                bucket,
+                probe)) {
             return InteractionResult.PASS;
         }
 
@@ -281,12 +325,12 @@ public class JBItem extends Item implements VariableStackItem {
     /**
      * Feeds a target animal from stored food. The client swaps a one-count probe of the stored food
      * into the hand so vanilla interaction predicts the feedback without touching bucket contents;
-     * the server runs the authorized feeding and consumes one stored item when the interaction takes
-     * it.
+     * the server runs the authorized feeding and consumes one stored item when the interaction
+     * takes it.
      */
     @Override
-    public InteractionResult interactLivingEntity(ItemStack bucket, Player player, LivingEntity target,
-                                                  InteractionHand hand) {
+    public InteractionResult interactLivingEntity(
+            ItemStack bucket, Player player, LivingEntity target, InteractionHand hand) {
         if (!(target instanceof Animal animal)) return InteractionResult.PASS;
         if (!canFeed(bucket, animal)) return InteractionResult.PASS;
 
@@ -319,27 +363,32 @@ public class JBItem extends Item implements VariableStackItem {
      * Reports whether an item entity is a legal, currently collectible storage-bucket input.
      *
      * @param entity item entity to test
-     * @return {@code true} when the entity is alive, past its pickup delay, and holds a storable stack
+     * @return {@code true} when the entity is alive, past its pickup delay, and holds a storable
+     *     stack
      */
     public static boolean isIntakeCandidate(ItemEntity entity) {
         return entity.isAlive() && !entity.hasPickUpDelay() && canStore(entity.getItem());
     }
 
     /**
-     * Absorbs as much as capacity permits from the supplied item entities. Each entity is authorized
-     * immediately before that entity and the bucket are changed; rejected, protected, delayed, or
-     * incompatible entities remain untouched.
+     * Absorbs as much as capacity permits from the supplied item entities. Each entity is
+     * authorized immediately before that entity and the bucket are changed; rejected, protected,
+     * delayed, or incompatible entities remain untouched.
      *
      * @param level acting level
      * @param bucket the bucket stack, mutated in place when anything is absorbed
-     * @param entities candidate item entities, found with {@link #isIntakeCandidate}; each is checked
-     *                 again after authorization, since a protection hook may change it
+     * @param entities candidate item entities, found with {@link #isIntakeCandidate}; each is
+     *     checked again after authorization, since a protection hook may change it
      * @param context authorization identity applied per entity
      * @param face face associated with the interaction
      * @return {@code true} iff at least one item count moved into the bucket
      */
-    public boolean absorbItemEntities(Level level, ItemStack bucket, List<ItemEntity> entities,
-                                      ProtectionContext context, Direction face) {
+    public boolean absorbItemEntities(
+            Level level,
+            ItemStack bucket,
+            List<ItemEntity> entities,
+            ProtectionContext context,
+            Direction face) {
         List<ItemStack> stored = BucketState.getStoredItems(bucket);
         boolean absorbedAny = false;
         for (ItemEntity entity : entities) {
@@ -363,11 +412,16 @@ public class JBItem extends Item implements VariableStackItem {
      * @param face face associated with the interaction
      * @return {@code true} iff at least one item count moved; on failure neither input changes
      */
-    protected boolean absorbItemEntity(Level level, ItemStack bucket, List<ItemStack> stored,
-                                       ItemEntity entity,
-                                       ProtectionContext context, Direction face) {
+    protected boolean absorbItemEntity(
+            Level level,
+            ItemStack bucket,
+            List<ItemStack> stored,
+            ItemEntity entity,
+            ProtectionContext context,
+            Direction face) {
         if (!canAddStack(stored, entity.getItem())) return false;
-        if (!Protections.mayPickUp(level, context, entity, face, bucket) || !isIntakeCandidate(entity)) {
+        if (!Protections.mayPickUp(level, context, entity, face, bucket)
+                || !isIntakeCandidate(entity)) {
             return false;
         }
 
@@ -428,15 +482,26 @@ public class JBItem extends Item implements VariableStackItem {
      * @param context authorization identity
      * @param face face associated with the interaction
      * @return {@code true} iff the animal interaction consumed the action, not merely because a
-     *         food candidate existed
+     *     food candidate existed
      */
-    public boolean feedAnimal(ItemStack bucket, Animal animal, @Nullable Player feeder, InteractionHand hand,
-                              ProtectionContext context, Direction face) {
+    public boolean feedAnimal(
+            ItemStack bucket,
+            Animal animal,
+            @Nullable Player feeder,
+            InteractionHand hand,
+            ProtectionContext context,
+            Direction face) {
         List<ItemStack> list = BucketState.getStoredItems(bucket);
         int foodIdx = findFoodIndex(animal, list);
         if (foodIdx < 0 || !canBenefitFromFood(animal)) return false;
-        if (!Protections.mayAct(animal.level(), context, ProtectionAction.ENTITY_INTERACT,
-                animal.blockPosition(), face, bucket, animal)) {
+        if (!Protections.mayAct(
+                animal.level(),
+                context,
+                ProtectionAction.ENTITY_INTERACT,
+                animal.blockPosition(),
+                face,
+                bucket,
+                animal)) {
             return false;
         }
 
@@ -478,7 +543,9 @@ public class JBItem extends Item implements VariableStackItem {
     }
 
     private static boolean canBenefitFromFood(Animal animal) {
-        return animal.isBaby() ? animal.getAge() < 0 : animal.getAge() == 0 && animal.canFallInLove();
+        return animal.isBaby()
+                ? animal.getAge() < 0
+                : animal.getAge() == 0 && animal.canFallInLove();
     }
 
     /**
@@ -498,8 +565,8 @@ public class JBItem extends Item implements VariableStackItem {
     // ----- Inventory stack-on overrides -----
 
     /**
-     * On a secondary click with the bucket on the cursor, moves as much as possible from
-     * {@code other} into storage. A stack of empty buckets must be split to one first.
+     * On a secondary click with the bucket on the cursor, moves as much as possible from {@code
+     * other} into storage. A stack of empty buckets must be split to one first.
      *
      * @param mine the bucket stack on the cursor
      * @param other the clicked slot
@@ -508,7 +575,8 @@ public class JBItem extends Item implements VariableStackItem {
      * @return {@code true} iff at least one item moved and both slot states were updated
      */
     @Override
-    public boolean overrideStackedOnOther(ItemStack mine, Slot other, ClickAction action, Player player) {
+    public boolean overrideStackedOnOther(
+            ItemStack mine, Slot other, ClickAction action, Player player) {
         if (action != ClickAction.SECONDARY) return false;
         if (mine.getCount() > 1) return false;
         if (!other.hasItem()) return false;
@@ -528,8 +596,8 @@ public class JBItem extends Item implements VariableStackItem {
     }
 
     /**
-     * On a secondary click with the bucket in a slot, inserts from a nonempty cursor or extracts the
-     * oldest stored entry to an empty cursor. A stack of empty buckets is left alone.
+     * On a secondary click with the bucket in a slot, inserts from a nonempty cursor or extracts
+     * the oldest stored entry to an empty cursor. A stack of empty buckets is left alone.
      *
      * @param mine the bucket stack in the slot
      * @param other the cursor stack
@@ -538,11 +606,16 @@ public class JBItem extends Item implements VariableStackItem {
      * @param player interacting player
      * @param access accessor for the cursor stack
      * @return {@code true} iff an insertion moved items or an extraction was accepted; client-side
-     *         empty-cursor extraction is prediction and the server performs the mutation
+     *     empty-cursor extraction is prediction and the server performs the mutation
      */
     @Override
-    public boolean overrideOtherStackedOnMe(ItemStack mine, ItemStack other, Slot slot, ClickAction action,
-                                            Player player, SlotAccess access) {
+    public boolean overrideOtherStackedOnMe(
+            ItemStack mine,
+            ItemStack other,
+            Slot slot,
+            ClickAction action,
+            Player player,
+            SlotAccess access) {
         if (action != ClickAction.SECONDARY) return false;
         if (mine.getCount() > 1) return false;
 
@@ -551,9 +624,12 @@ public class JBItem extends Item implements VariableStackItem {
             List<ItemStack> list = BucketState.getStoredItems(mine);
             if (list.isEmpty()) return false;
 
-            if (player.level().isClientSide) return true; // server performs the mutation and syncs it back
+            if (player.level().isClientSide)
+                return true; // server performs the mutation and syncs it back
 
-            ItemStack out = list.remove(0); // FIFO: oldest stored entry first, matching Mob Bucket release order
+            ItemStack out =
+                    list.remove(0); // FIFO: oldest stored entry first, matching Mob Bucket release
+            // order
             BucketState.setStoredItems(mine, list);
 
             access.set(out); // put into cursor
@@ -588,8 +664,8 @@ public class JBItem extends Item implements VariableStackItem {
     }
 
     /**
-     * Merges as much of {@code incoming} as capacity permits, persisting the new bucket contents and
-     * shrinking {@code incoming} by the same amount.
+     * Merges as much of {@code incoming} as capacity permits, persisting the new bucket contents
+     * and shrinking {@code incoming} by the same amount.
      *
      * @param bucket storage-bucket stack to mutate in place
      * @param incoming source stack, shrunk by the number of items moved

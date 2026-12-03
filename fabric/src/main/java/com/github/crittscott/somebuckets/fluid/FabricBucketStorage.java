@@ -6,6 +6,7 @@ import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.util.BucketStackState;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -90,8 +91,15 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
         return droplets - droplets % DROPLETS_PER_MB;
     }
 
-    @Override public boolean isResourceBlank() { return variant().isBlank(); }
-    @Override public FluidVariant getResource() { return variant(); }
+    @Override
+    public boolean isResourceBlank() {
+        return variant().isBlank();
+    }
+
+    @Override
+    public FluidVariant getResource() {
+        return variant();
+    }
 
     private static final class Finite extends FabricBucketStorage {
         private final int capacityMb;
@@ -110,18 +118,24 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
             ItemStack currentStack = stack();
             BucketState.Mode mode = BucketState.getMode(currentStack);
             StoredFluid current = BucketState.getStoredFluid(currentStack);
-            StoredFluid incoming = new StoredFluid(resource.getFluid(), 1,
-                    FabricFluidVariants.variantTag(resource));
+            StoredFluid incoming =
+                    new StoredFluid(
+                            resource.getFluid(), 1, FabricFluidVariants.variantTag(resource));
             if (mode != BucketState.Mode.NONE
-                    && (mode != BucketState.Mode.FLUID || !current.isSameVariant(incoming))) return 0;
+                    && (mode != BucketState.Mode.FLUID || !current.isSameVariant(incoming)))
+                return 0;
 
             int roomMb = capacityMb - current.amount();
             int insertedMb = (int) Math.min(roomMb, requested / DROPLETS_PER_MB);
             if (insertedMb <= 0) return 0;
 
             ItemStack updated = currentStack.copy();
-            BucketState.setStoredFluid(updated, new StoredFluid(resource.getFluid(),
-                    current.amount() + insertedMb, FabricFluidVariants.variantTag(resource)));
+            BucketState.setStoredFluid(
+                    updated,
+                    new StoredFluid(
+                            resource.getFluid(),
+                            current.amount() + insertedMb,
+                            FabricFluidVariants.variantTag(resource)));
             return replace(updated, transaction) ? insertedMb * DROPLETS_PER_MB : 0;
         }
 
@@ -139,8 +153,15 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
             return replace(updated, transaction) ? extractedMb * DROPLETS_PER_MB : 0;
         }
 
-        @Override public long getAmount() { return stored().amount() * DROPLETS_PER_MB; }
-        @Override public long getCapacity() { return capacityMb * DROPLETS_PER_MB; }
+        @Override
+        public long getAmount() {
+            return stored().amount() * DROPLETS_PER_MB;
+        }
+
+        @Override
+        public long getCapacity() {
+            return capacityMb * DROPLETS_PER_MB;
+        }
     }
 
     private static final class Source extends FabricBucketStorage {
@@ -161,8 +182,12 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
             if (BucketState.getMode(currentStack) != BucketState.Mode.NONE) return 0;
 
             ItemStack updated = currentStack.copy();
-            BucketState.setStoredFluid(updated, new StoredFluid(resource.getFluid(),
-                    FluidBucketItem.BUCKET_VOLUME_MB, FabricFluidVariants.variantTag(resource)));
+            BucketState.setStoredFluid(
+                    updated,
+                    new StoredFluid(
+                            resource.getFluid(),
+                            FluidBucketItem.BUCKET_VOLUME_MB,
+                            FabricFluidVariants.variantTag(resource)));
             return replace(updated, transaction) ? accepted : 0;
         }
 
@@ -170,16 +195,26 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
         public long extract(FluidVariant resource, long maxAmount, TransactionContext transaction) {
             StoragePreconditions.notBlankNotNegative(resource, maxAmount);
             StoredFluid current = stored();
-            if (current.isEmpty() || !SBPolicy.allows(current.fluid()) || !resource.equals(variant())) return 0;
+            if (current.isEmpty()
+                    || !SBPolicy.allows(current.fluid())
+                    || !resource.equals(variant())) return 0;
             return Math.min(FluidConstants.BUCKET, wholeMbDroplets(maxAmount));
         }
 
-        @Override public long getAmount() { return stored().isEmpty() ? 0 : FluidConstants.BUCKET; }
-        @Override public long getCapacity() { return FluidConstants.BUCKET; }
+        @Override
+        public long getAmount() {
+            return stored().isEmpty() ? 0 : FluidConstants.BUCKET;
+        }
+
+        @Override
+        public long getCapacity() {
+            return FluidConstants.BUCKET;
+        }
     }
 
     private interface Backend {
         ItemStack stack();
+
         boolean replace(ItemStack updated, TransactionContext transaction);
     }
 
@@ -213,7 +248,8 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
     }
 
     /** Snapshots raw stack state so it can participate beside block storage in one transaction. */
-    private static final class StackBackend extends SnapshotParticipant<ItemStack> implements Backend {
+    private static final class StackBackend extends SnapshotParticipant<ItemStack>
+            implements Backend {
         private final ItemStack stack;
 
         private StackBackend(ItemStack stack) {
