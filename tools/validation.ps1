@@ -442,6 +442,41 @@ function Save-ValidationFindings {
     }
 }
 
+function Invoke-JavadocAudit {
+    param([string]$Root, [string]$Fingerprint, [string]$Reason, [switch]$Check)
+    $helper = Join-Path $Root 'tools/javadoc_audit.py'
+    if ($Check) {
+        $log = Join-Path $Root '.validation/javadoc-check.log'
+        $code = Invoke-ValidationTool $Root 'python' @($helper, 'check', '--root', $Root, '--fingerprint', $Fingerprint) $log
+        Get-Content -LiteralPath $log | Select-Object -Last 4 | Write-Host
+        if ($code -ne 0) { throw "Javadoc cleanup is incomplete; see $log" }
+        return
+    }
+    $prior = Join-Path $Root '.validation/javadoc'
+    if ((Test-Path -LiteralPath $prior) -and @(Get-ChildItem -LiteralPath $prior -Directory).Count -gt 0 -and [string]::IsNullOrWhiteSpace($Reason)) {
+        throw 'A Javadoc rerun requires -Reason identifying the complete correction batch or a specific diagnostic hypothesis. JavadocCheck reuses current evidence without Gradle.'
+    }
+    $id = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssfffZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6)
+    $directory = Join-Path $Root ('.validation/javadoc/' + $id)
+    [void](New-Item -ItemType Directory -Path $directory)
+    $log = Join-Path $directory 'docs.log'
+    $started = Get-Date
+    $arguments = @('generateDocs', '-PmodkitJavadocAudit=true', '-Pquality=nullaway', '--no-parallel', '--no-build-cache', '--continue', '--console=plain')
+    @{ run = $id; fingerprint = $Fingerprint; reason = $Reason; arguments = $arguments } | ConvertTo-Json -Depth 5 |
+        Set-Content -LiteralPath (Join-Path $directory 'invocation.json') -Encoding utf8
+    $code = Invoke-ValidationTool $Root (Join-Path $Root 'gradlew.bat') $arguments $log
+    $findings = Save-ValidationFindings $Root 'docs' $id $log $started $code $directory $null $Fingerprint $null
+    if ((Get-ValidationSnapshot $Root).Hash -ne $Fingerprint) { throw "Inputs changed during Javadoc; inspect $directory and rerun after the batch is complete." }
+    if ($code -ne 0 -or $findings.failed) { throw "Javadoc generation failed; see $directory" }
+    $inventory = Join-Path $directory 'inventory.json'
+    $summary = Join-Path $directory 'inventory.log'
+    $code = Invoke-ValidationTool $Root 'python' @($helper, 'prepare', '--root', $Root,
+        '--artifact', $findings.path, '--log', $log, '--output', $inventory, '--fingerprint', $Fingerprint) $summary
+    Get-Content -LiteralPath $summary | Select-Object -Last 4 | Write-Host
+    if ($code -ne 0) { throw "Javadoc inventory is incomplete; see $summary" }
+    Write-Host "Javadoc inventory: $inventory; run JavadocCheck to test cleanup completion."
+}
+
 function Invoke-ValidationStages {
     param([string]$Root, $Record, [string]$Phase, [string]$Fingerprint, [string]$Reason, [switch]$Clean)
     $previous = @($Record.attempts | Where-Object { $_.phase -eq $Phase })
@@ -450,12 +485,15 @@ function Invoke-ValidationStages {
     }
     if ($Clean -and [string]::IsNullOrWhiteSpace($Reason)) { throw '-Clean requires a specific -Reason.' }
     if ($Phase -eq 'Analyze') {
-        $compile = @('build', 'compileGametestJava')
+        $compile = @('modkitCompile')
         if ($Clean) { $compile = @('clean') + $compile }
         $stages = @(@{ name = 'compile'; tasks = $compile }, @{ name = 'analysis'; tasks = @('analysisReview') })
     } else {
         $stages = @(
+            @{ name = 'checks'; tasks = @('modkitChecks') },
+            @{ name = 'data'; tasks = @('modkitData') },
             @{ name = 'gametests'; tasks = @('runGameTestServer') },
+            @{ name = 'package'; tasks = @('modkitPackage') },
             @{ name = 'docs'; tasks = @('generateDocs') },
             @{ name = 'jars'; tasks = @('collectJars') }
         )
@@ -478,6 +516,25 @@ function Invoke-ValidationStages {
     $Record.attempts = @($Record.attempts) + $attempt
     if ($Phase -eq 'Analyze') { $Record.analysis = $null; $Record.assessment = $null }
     $Record.status = 'validating'
+    Save-ValidationRecord $Root $Record
+    # Inspect known configuration contracts before Gradle. A package-only blocker
+    # does not prevent independent compilation/analysis; Finish cannot cross it.
+    $preflightPath = Join-Path $directory 'preflight.json'
+    $preflightCode = Invoke-ValidationTool $Root 'python' @((Join-Path $Root 'tools/build_preflight.py'),
+        '--root', $Root, '--output', $preflightPath) (Join-Path $directory 'preflight.log')
+    if ($preflightCode -ne 0) {
+        $attempt.status = 'failed'; $Record.status = 'corrections-required'
+        Save-ValidationRecord $Root $Record
+        throw "Preflight could not inspect the build configuration; see $directory/preflight.log"
+    }
+    $preflight = Get-Content -LiteralPath $preflightPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $attempt | Add-Member -NotePropertyName preflight -NotePropertyValue (Get-ValidationBinding $Root ([IO.Path]::GetRelativePath($Root, $preflightPath)))
+    foreach ($blocker in $preflight.blockers) { Write-Host ('BLOCK package: ' + $blocker.message) }
+    if ($Phase -eq 'Finish' -and @($preflight.blockers).Count -gt 0) {
+        $attempt.status = 'failed'; $Record.status = 'corrections-required'
+        Save-ValidationRecord $Root $Record
+        throw "Packaging prerequisite is blocked; compilation/analysis evidence is preserved. See $preflightPath"
+    }
     Save-ValidationRecord $Root $Record
     foreach ($stage in $stages) {
         $receipt = @($previous | Where-Object { $_.fingerprint -eq $Fingerprint -and $_.epoch -eq $epoch } |
@@ -603,6 +660,10 @@ function Invoke-ChangeValidation {
             throw 'Begin a change with its scope and ownership before validation.'
         }
         $snapshot = Get-ValidationSnapshot $Root
+        if ($Action -eq 'Javadoc' -or $Action -eq 'JavadocCheck') {
+            Invoke-JavadocAudit $Root $snapshot.Hash $Reason -Check:($Action -eq 'JavadocCheck')
+            return
+        }
         if ($Action -eq 'Status') {
             Write-Host ('Change: ' + $record.id + '; ' + $record.scope)
             $status = $record.status
@@ -678,7 +739,7 @@ function Invoke-ChangeValidation {
             } catch { $record.assessment = $previousAssessment; throw }
             $record.status = 'ready-for-gametests'
             Save-ValidationRecord $Root $record
-            Write-Host 'Analysis assessed; Finish may run GameTests, documentation and jar collection.'
+            Write-Host 'Analysis assessed; Finish may run data generation, GameTests, packaging, documentation and jar collection.'
             return
         }
         if ($Clean) { throw '-Clean is only available for Analyze.' }

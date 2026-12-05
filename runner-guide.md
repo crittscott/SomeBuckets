@@ -17,6 +17,8 @@ Git and GitHub stay with the owner. The runner never commits. Run the runner and
 
 ## Starting a change
 
+For a complete documentation cleanup, invoke `/fix-javadoc` (or ask the agent to fix all Javadocs in this checkout). It follows the ordinary change workflow but adds two runner actions. `Javadoc` runs `generateDocs` with a high warning limit, fresh documentation tasks, serial task logging and no build cache; it writes `.validation/javadoc/<run>/inventory.json` with unique source issues and all loader observations. The discovery action may compile prerequisites and requires Begin, but neither Ready nor Assess. It grants no approval and does not alter the change state or the diagnostic baseline. `JavadocCheck` runs no Gradle: it verifies current, unmodified evidence, complete task coverage and zero source-documentation issues. Missing Fabric client-annotation metadata and prerequisite diagnostics are listed separately. Ordinary Finish still permits Javadoc warnings. See `.claude/skills/fix-javadoc/SKILL.md` for batching, review and completion requirements.
+
 In a Claude Code session opened in `1.21.1/`, type:
 
 ```
@@ -57,7 +59,7 @@ In words:
 5. **Ready** binds that review to the exact files reviewed.
 6. **Analyze** compiles and runs the code checkers.
 7. The agent writes `review-Analysis.md` and records **Assess**.
-8. **Finish** runs GameTests, generates Javadoc and copies the jars.
+8. **Finish** runs module checks/unit tests, generates native data, runs GameTests, assembles archives, generates Javadoc and copies the jars.
 9. The owner play-tests.
 
 A failure goes one of two ways:
@@ -76,9 +78,9 @@ Run each as `./change.ps1 <Action> [parameters]` from `1.21.1/`. Every action ex
 | `Begin -Scope '...' -Ownership '...'` | No active change, or one at `ready-for-manual-testing`; otherwise also `-Reason` to replace it | Starts a new change record: scope, ownership, a hash of every input file, and a copy of the diagnostic baseline. | `draft` |
 | `Format` | An active change | Runs `spotlessApply`, then `python ../reflow-comments.py .`, then `spotlessApply` again only if the reflow changed a file. Records the resulting fingerprint. Compiles nothing; may be repeated. | unchanged |
 | `Ready -Reviewer '...' -Report review-Change.md` | Format current for the present files; the report has a line reading exactly `Verdict: Ready` | Binds the review report (by hash) and the reviewed fingerprint. | `ready-for-analysis` |
-| `Analyze [-Reason '...'] [-Clean]` | Ready current | Stage `compile` (`build compileGametestJava`), then stage `analysis` (`analysisReview`: PMD and CPD). Compares diagnostics with the baseline. | `analysis-assessment-required`, or `corrections-required` |
+| `Analyze [-Reason '...'] [-Clean]` | Ready current | Stage `compile` (`modkitCompile`), then stage `analysis` (`analysisReview`: PMD and CPD). Compares diagnostics with the baseline. | `analysis-assessment-required`, or `corrections-required` |
 | `Assess [-Decisions <json>] [-Report review-Analysis.md] -Reason '...'` | Ready current; passing Analyze; complete nonblocking decisions for every new/changed finding | Validates exact evidence/decision binding, generates the report/receipt and merges the accepted findings into the next baseline. | `ready-for-gametests` |
-| `Finish [-Reason '...']` | Ready current; Analyze on the present files; Assess of that Analyze, report unchanged | Stage `gametests` (`runGameTestServer`, both loaders), then `docs` (`generateDocs`), then `jars` (`collectJars`). | `ready-for-manual-testing`, or `corrections-required` |
+| `Finish [-Reason '...']` | Ready current; Analyze on the present files; Assess of that Analyze, report unchanged | Stage `checks` (`modkitChecks`), then `data` (`modkitData`), then `gametests` (`runGameTestServer`, enabled loaders), then `package` (`modkitPackage`), then `docs` (`generateDocs`), then `jars` (`collectJars`). | `ready-for-manual-testing`, or `corrections-required` |
 
 All Gradle stages run with `-Pquality=nullaway --continue --console=plain`. A stage that fails stops the rest. For each stage the console shows a pass or fail line, up to six previews of the non-warning diagnostics, and the paths to the full log and index. Analyze also prints structured new/changed/known/resolved/not-observed counts and the review-queue path. Legacy diagnostic counts remain compatibility output.
 
@@ -149,7 +151,7 @@ The legacy `.validation/analysis-baseline.json`, `<stage>-diagnostics.json` and 
 | `.validation/changes/<change id>.json` | A copy of every change record, rewritten on each save. | Permanently (ignored by Git) |
 | `.validation/runs/<run id>/` | One directory per Format run and per Analyze or Finish attempt. | Permanently |
 | `runs/<id>/format-spotless.log`, `format-reflow.log`, `format-spotless-2.log` | Format's three steps; the last exists only when the reflow changed files. | |
-| `runs/<id>/<stage>.log` | Complete Gradle output for `compile`, `analysis`, `gametests`, `docs` or `jars`. | |
+| `runs/<id>/<stage>.log` | Complete Gradle output for `compile`, `analysis`, `checks`, `data`, `gametests`, `package`, `docs` or `jars`. | |
 | `runs/<id>/<stage>-diagnostics.json` | The deduplicated index of that log: kind (`warning`, `error`, `detail`, `summary`, `test-failure`, `report-error`), line, message, source. | |
 | `runs/<id>/<stage>-new.json` | For `compile` and `analysis`: the entries beyond the baseline. Absent when the change has no baseline. | |
 | `.validation/finding-baseline.json` | Accepted structured finding identities, content, context and occurrence counts. | Atomically merged at Assess |
@@ -205,3 +207,19 @@ Begin captures actual input bytes under `.validation/review-objects`, indexed by
 Ready requires a complete current packet and the report's last standalone Ready verdict. It preserves the report in the object store and binds both packet and live report. Status/Analyze/Finish reject stale packet evidence. Packet generation and hashes do not judge correctness or authorize a build.
 
 For old active changes, missing original bytes appear explicitly and block Ready. Import exact originals via `-BeforeDirectory`; only files matching Begin's recorded hashes are accepted. Unchanged current files and already-captured objects may supply matching bytes. Imports do not reset Begin or attempts, and a missing before state cannot be waived with a fabricated patch. `tools/review-packet-schema.md` documents the protocol; `python tests/review-packet.tests.py` checks it without Git or Gradle.
+
+## Separate build stages and known prerequisites
+
+Analyze requests `modkitCompile`, which compiles every Java source set, followed by `analysisReview`. Neither requests production assembly or native data generation. Gradle retains genuine project dependencies: a common development JAR can still be needed for a loader's compiler or run classpath. Mod-owned task dependencies also remain authoritative; stage names are not a claim that arbitrary build additions cannot add prerequisites.
+
+Finish requests `modkitChecks` (module `check` tasks), `modkitData` (configured `runData` tasks), `runGameTestServer`, `modkitPackage` (module `assemble` tasks), `generateDocs`, then `collectJars`. Unit-test execution is recorded under checks, not inferred from compilation. An empty native-data task collection is a no-op. A failure stops dependent Finish stages and preserves passing Analyze evidence. A same-input, same-analysis-session Finish retry with a specific reason reuses its earlier successful stages. Data generation that changes fingerprinted source/resources requires review and fresh Analyze rather than silently accepting changed inputs.
+
+Before Gradle, each attempt writes `preflight.json` and `preflight.log`. The standard-library checker recognizes the known task-based Forge widener conversion forms and detects a supplied-transformer collision with exact configuration/file evidence. A packaging-only blocker is reported during Analyze, allowing compiler/static-analysis results; it blocks Finish before Gradle. Missing required configuration or a checker failure blocks either phase. Unrecognized/custom Groovy and remapping Loom's different conversion API are explicitly unknown, never certified compatible by this narrow check.
+
+At the workspace root, `python build-report.py --workspace --root . --output .validation/build-report.json` checks the configured release list without running builds or modifying checkout records. Repeat `--release <version>` to select specific releases. The report groups matching known blockers and leaves every release's verification pending. It does not transfer a successful result between releases.
+
+Native no-remap Forge and NeoForge `runData` tasks retain the common development JAR prerequisite, just like the client/server/GameTest launches. The mod still owns its `loom.mods` source-set membership: compiling a common resource does not establish that the loader sees it as a resource of the declaring mod.
+
+## Worker profiles
+
+`model-profiles.md` defines the two explicit local worker profiles and `tools/model_dispatch.py` prepares/records bounded work. Dispatch receipts are separate from source-review and assessment receipts and cannot satisfy validation gates. Model selection does not change Gradle stages. The implementing agent applies proposals and follows the normal workflow; independent source review uses `default`.

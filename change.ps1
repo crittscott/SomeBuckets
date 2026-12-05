@@ -1,7 +1,7 @@
 #requires -Version 7.0
 [CmdletBinding()]
 param(
-    [ValidateSet('Begin', 'Format', 'Ready', 'Analyze', 'Assess', 'Finish', 'Status', 'ReviewPacket')]
+    [ValidateSet('Begin', 'Format', 'Ready', 'Analyze', 'Assess', 'Finish', 'Status', 'ReviewPacket', 'Javadoc', 'JavadocCheck')]
     [string]$Action = 'Status',
     [string]$Scope,
     [string]$Ownership,

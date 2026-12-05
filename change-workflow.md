@@ -1,6 +1,6 @@
 # Completing a coherent change
 
-Implementation work in this checkout proceeds autonomously through source review, compiler analysis, PMD/CPD, GameTests, documentation generation and jar collection. The owner then play-tests in MultiMC. Provisional edits in the current checkout are authorized. Discussion and read-only reviews do not launch validation. The `/change` skill (`.claude/skills/change/SKILL.md`) starts an implementation request on this workflow.
+Implementation work in this checkout proceeds autonomously through source review, compiler analysis, PMD/CPD, native data generation, GameTests, packaging, documentation generation and jar collection. The owner then play-tests in MultiMC. Provisional edits in the current checkout are authorized. Discussion and read-only reviews do not launch validation. The `/change` skill (`.claude/skills/change/SKILL.md`) starts an implementation request on this workflow.
 
 ## Ownership before editing
 
@@ -11,6 +11,8 @@ Start `./change.ps1 Begin -Scope 'behavior and verification intent' -Ownership '
 Complete the entire coherent batch across callers, loaders, tests, resources and documentation. Remove superseded paths. Finish source-only checks, then run `./change.ps1 Format`: spotlessApply, `python ../reflow-comments.py .`, and spotlessApply again when the reflow changed files, each logged under `.validation/runs/<run>/`. Format compiles nothing and may be repeated; on failure, inspect a bounded excerpt of the named log. Ready refuses inputs Format has not processed, so run it again after every edit, review corrections included, before the reviewer examines the result. Do not compile an unfinished intermediate state, including through compiler-analysis or PMD tasks.
 
 ## Independent focused review
+
+For an explicitly requested complete Javadoc cleanup, use `/fix-javadoc`. After Begin, `Javadoc` may generate an initial documentation inventory before edits, and another after the complete source batch/review. These discovery runs may compile classpath prerequisites but do not grant source review, Analyze assessment or Finish approval. Batch drafting/corrections instead of running the full validation suite per worker. `JavadocCheck` is an additional completion requirement for that cleanup only; ordinary Finish remains nonblocking for Javadoc warnings.
 
 After Format, read the generated `.validation/review-packets/<id>/packet.md`. `change.patch` contains the full change from Begin; `since-review.patch` exists only when a verified prior review snapshot supplies an actual comparison. The packet includes the scope/ownership record, all available required policy/orientation inputs, declared caller/reference evidence, previous report snapshots and available diagnostic artifacts, labelled with their source fingerprints. Use the correction delta to focus re-review while preserving the original findings and verdicts. Required instructions still apply; a packet does not prove that every semantic caller has been discovered.
 
@@ -26,7 +28,7 @@ Record `./change.ps1 Ready -Reviewer 'agent identity or implementer, trivial che
 
 ## Validation and diagnostic decisions
 
-Run `./change.ps1 Analyze`. It runs `build compileGametestJava`, then `analysisReview`, always with `-Pquality=nullaway --continue --console=plain`. The compiler mode stays consistent across all stages. Independent task failures within a stage are collected where possible; a failing stage prevents downstream stages. Analysis is advisory and compilation may succeed with warnings. There is no automatic source rewriting.
+Run `./change.ps1 Analyze`. It runs `modkitCompile`, then `analysisReview`, always with `-Pquality=nullaway --continue --console=plain`. The compiler mode stays consistent across all stages. Independent task failures within a stage are collected where possible; a failing stage prevents downstream stages. Analysis is advisory and compilation may succeed with warnings. There is no automatic source rewriting.
 
 Full logs, the compatibility text index, and structured findings are saved under `.validation/runs/<attempt>/`. Read `<stage>-brief.txt` and `<stage>-finding-new.json` first. The latter contains only new or changed compiler/runtime/PMD/CPD observations; `<stage>-finding-delta.json` also records known, resolved and not-observed findings. Retrieve bounded evidence excerpts for the findings requiring assessment, not the entire log or every accepted analyzer finding. A native failure with no recognized error remains an unclassified failure. Missing, stale, malformed or incomplete required analyzer reports fail the stage; absent optional test reports and compiler-unit coverage remain unknown. See `tools/diagnostics-schema.md` for identity and coverage details.
 
@@ -36,7 +38,7 @@ After Analyze passes, the runner creates `.validation/runs/<attempt>/assessment-
 
 Run `./change.ps1 Assess -Reason 'summary of dispositions'` after completing the decisions. `-Decisions` can select another JSON file under `.validation`; `-Report` selects a root-level `review-*.md` output and defaults to `review-Analysis.md`. Assess validates exact decision coverage and hashes binding the change, attempt, fingerprint, full stage artifacts and frozen baseline. It recomputes the review queue from full evidence rather than trusting editable `*-finding-new.json` sidecars. Missing, duplicate, unknown, stale, unexplained or blocking decisions fail before approval/baseline updates. The helper generates the readable report and an Accepted receipt; a free-form Markdown verdict no longer authorizes assessment. `tools/assessment-schema.md` defines the data contract. Status/Finish invalidate an assessment when its decisions, report, receipt, context or evidence changes. Source review's `review-Change.md` remains separate and unchanged.
 
-Run `./change.ps1 Finish` to execute GameTests, generateDocs and collectJars in order. It requires accepted analysis for the same input state. Do not generate docs or collect jars after a failed test stage. Reports, generated Javadoc, logs, run directories and build outputs do not alter the source fingerprint; source, resources, manual docs, instructions, tools, tests and Gradle inputs do. No separate version-control actions are authorized by validation.
+Run `./change.ps1 Finish` to execute modkitChecks, modkitData, runGameTestServer, modkitPackage, generateDocs and collectJars in order. It requires accepted analysis for the same input state. Do not generate docs or collect jars after a failed test stage. Reports, generated Javadoc, logs, run directories and build outputs do not alter the source fingerprint; source, resources, manual docs, instructions, tools, tests and Gradle inputs do. No separate version-control actions are authorized by validation.
 
 ## Failure and retry discipline
 
@@ -53,3 +55,13 @@ The change record retains scope, ownership, baseline inputs, reviewed fingerprin
 ## Runner verification
 
 After changing the runner, use `./tests/validation-runner.tests.ps1` before Format or any actual project build, and update `runner-guide.md` in the same change. It copies the scripts into isolated fixtures with a fake gradlew.bat and exercises gating, sequencing, errors, stale reviews, retry reasons, log bounds and output fingerprints. Fixtures stay under ignored `tmp`; no Minecraft process or real Gradle distribution is involved. Only after these checks and focused review pass should the implementing agent run the actual staged workflow.
+
+## Compilation, packaging and shared prerequisites
+
+Analyze requests all Java compilation through `modkitCompile`, then independent `analysisReview`; it does not request `build` or production assembly. Required common development artifacts and mod-owned dependency wiring remain intact. Finish runs module checks/unit tests, native data generation, GameTests, production assembly, documentation and collection as separately logged stages. A packaging failure preserves prior compiler/analysis evidence. Native data that changes reviewed source inputs requires the normal correction/review cycle.
+
+Read each attempt's `preflight.json` before diagnosing a known configuration blocker. The checker runs before Gradle; a proven package-only configuration conflict does not prevent Analyze, but blocks Finish. Unknown configuration means no compatibility determination. A workspace blocker report is configuration evidence, not validation of any release; retain each checkout's pending checks and history.
+
+## Worker selection
+
+Apply `model-profiles.md` to delegated work. Use the locally configured `default` profile for substantive implementation, diagnosis and independent source review; use `low` only for bounded documentation drafts, evidence summaries and explicit-checklist inspection. Prepare a source-bound packet, pass both model and effort to the host, and record the dispatch/result. Preserve escalations and unsupported-host blockers; do not silently substitute a model or infer actual settings from a worker self-report. Workers supply proposals; all existing ownership, review and validation gates remain in force.

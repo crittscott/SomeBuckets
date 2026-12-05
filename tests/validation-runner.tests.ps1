@@ -44,6 +44,8 @@ function New-Case {
     Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/finding_baseline.py') -Destination (Join-Path $root 'tools/finding_baseline.py')
     Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/assessment.py') -Destination (Join-Path $root 'tools/assessment.py')
     Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/review_packet.py') -Destination (Join-Path $root 'tools/review_packet.py')
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/build_preflight.py') -Destination (Join-Path $root 'tools/build_preflight.py')
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/javadoc_audit.py') -Destination (Join-Path $root 'tools/javadoc_audit.py')
     Set-Content -LiteralPath (Join-Path $root 'gradle/platform.properties') -Value 'enabled_platforms = commonfixture'
     Set-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value 'class Example {}'
     Set-Content -LiteralPath (Join-Path $root 'review-Change.md') -Value "Verdict: Ready`nFixture source review."
@@ -65,8 +67,19 @@ if ($args -contains 'spotlessApply') {
     Write-Output 'BUILD SUCCESSFUL'
     exit 0
 }
-$stage = if ($args -contains 'build') { 'compile' } elseif ($args -contains 'analysisReview') { 'analysis' } elseif ($args -contains 'runGameTestServer') { 'gametests' } elseif ($args -contains 'generateDocs') { 'docs' } else { 'jars' }
+$stage = if ($args -contains 'modkitCompile') { 'compile' } elseif ($args -contains 'analysisReview') { 'analysis' } elseif ($args -contains 'modkitChecks') { 'checks' } elseif ($args -contains 'modkitData') { 'data' } elseif ($args -contains 'modkitPackage') { 'package' } elseif ($args -contains 'runGameTestServer') { 'gametests' } elseif ($args -contains 'generateDocs') { 'docs' } else { 'jars' }
 Add-Content -LiteralPath (Join-Path $PSScriptRoot '.validation/calls.log') -Value ($stage + ' ' + ($args -join ' '))
+if ($args -contains '-PmodkitJavadocAudit=true') {
+    Write-Output '> Task :common:javadoc'
+    if ($null -ne $plan -and $plan.docsWarning) {
+        Write-Output ((Join-Path $PSScriptRoot 'common/src/main/java/Example.java') + ':1: warning: no comment')
+        Write-Output 'class Example {}'
+        Write-Output '^'
+        Write-Output '1 warning'
+    }
+    Write-Output '> Task :fabric:javadoc NO-SOURCE'
+    Write-Output '> Task :fabric:gametestJavadoc NO-SOURCE'
+}
 if ($null -ne $plan -and $plan.noise) { 1..500 | ForEach-Object { Write-Output "ordinary output $_" } }
 if ($null -ne $plan -and $plan.mutate -eq $stage) { Add-Content -LiteralPath (Join-Path $PSScriptRoot 'common/src/main/java/Example.java') -Value '// changed during execution' }
 if ($null -ne $plan -and $plan.raw -and $stage -eq 'compile') { $plan.raw | ForEach-Object { Write-Output $_ } }
@@ -173,18 +186,18 @@ Assert-True (@(Calls $root).Count -eq 2) 'Successful identical analysis is reuse
 Accept-Analysis $root
 Assert-True (Test-Path -LiteralPath (Join-Path $root '.validation/analysis-baseline.json')) 'Assess sets the next change''s baseline'
 [void](Invoke-Action $root Finish)
-Assert-True (((Calls $root | ForEach-Object { ($_ -split ' ')[0] }) -join ',') -eq 'compile,analysis,gametests,docs,jars') 'Stages execute in order'
+Assert-True (((Calls $root | ForEach-Object { ($_ -split ' ')[0] }) -join ',') -eq 'compile,analysis,checks,data,gametests,package,docs,jars') 'Stages execute in order'
 Assert-True (@(Calls $root | Where-Object { $_ -notmatch '-Pquality=nullaway --continue --console=plain' }).Count -eq 0) 'Compiler mode is consistent'
 Assert-True (@(Get-Content -LiteralPath (Join-Path $root '.validation/shell-calls.log') | Where-Object { $_ -ne $PSVersionTable.PSVersion.ToString() }).Count -eq 0) 'Every fake-wrapper child uses the same PowerShell 7 version as the test runner'
 Assert-True (@(Calls $root | Where-Object { $_ -match '\bclean\b' }).Count -eq 0) 'Ordinary validation never cleans'
 Assert-True ((Read-State $root).status -eq 'ready-for-manual-testing') 'Generated docs do not invalidate readiness'
 [void](Invoke-Action $root Finish)
-Assert-True (@(Calls $root).Count -eq 5) 'Completed validation is reused'
+Assert-True (@(Calls $root).Count -eq 8) 'Completed validation is reused'
 Add-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value '// later source edit'
 $output = Invoke-Action $root Status
 Assert-True ($output -match 'State: review-required') 'Status reports current source review as stale'
 [void](Invoke-Action $root Finish @{} $false)
-Assert-True (@(Calls $root).Count -eq 5) 'Source edits reject stale validation'
+Assert-True (@(Calls $root).Count -eq 8) 'Source edits reject stale validation'
 
 $root = New-Case 'compiler failure'
 Prepare-Case $root
@@ -211,8 +224,8 @@ Prepare-Case $root
 Accept-Analysis $root
 '{"junit":true}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
 [void](Invoke-Action $root Finish @{} $false)
-Assert-True (@(Calls $root).Count -eq 3) 'Fresh JUnit failures stop docs and jars despite zero native exit'
-$stage = (Read-State $root).attempts[-1].stages[0]
+Assert-True (@(Calls $root).Count -eq 5) 'Fresh JUnit failures stop docs and jars despite zero native exit'
+$stage = (Read-State $root).attempts[-1].stages[-1]
 $diagnostics = @((Get-Content -LiteralPath $stage.diagnostics -Raw | ConvertFrom-Json) | ForEach-Object { $_ })
 Assert-True (@($diagnostics | Where-Object { $_.kind -eq 'test-failure' }).Count -eq 2) 'Both failed test names are retained'
 '{}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
@@ -225,7 +238,7 @@ Prepare-Case $root
 Accept-Analysis $root
 '{"fail":"docs"}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
 [void](Invoke-Action $root Finish @{} $false)
-Assert-True (@(Calls $root).Count -eq 4) 'Docs failure prevents jar collection'
+Assert-True (@(Calls $root).Count -eq 7) 'Docs failure prevents jar collection'
 '{}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
 [void](Invoke-Action $root Finish @{ Reason = 'Documentation output destination restored; inputs unchanged.' })
 Assert-True (@(Calls $root | Where-Object { $_ -like 'gametests *' }).Count -eq 1) 'Same-input successful GameTests are reused after a docs failure'
@@ -245,7 +258,7 @@ Add-Content -LiteralPath (Join-Path $root 'review-Change.md') -Value 'Revised re
 [void](Invoke-Action $root Ready @{ Reviewer = 'reviewer'; Report = 'review-Change.md' })
 [void](Invoke-Action $root Analyze @{ Clean = $true } $false)
 [void](Invoke-Action $root Analyze @{ Clean = $true; Reason = 'Explicit stale-output diagnostic.' })
-Assert-True ((Calls $root)[0] -match '^compile clean build ') 'Explicit Clean reaches only the requested compile stage'
+Assert-True ((Calls $root)[0] -match '^compile clean modkitCompile ') 'Explicit Clean reaches only the requested compile stage'
 Accept-Analysis $root
 Add-Content -LiteralPath (Join-Path $root 'review-Analysis.md') -Value 'Changed disposition.'
 $output = Invoke-Action $root Status
@@ -509,6 +522,62 @@ $beforeFile = Join-Path $beforeDir 'common/src/main/java/Example.java'
 [void](Invoke-Action $root ReviewPacket @{ BeforeDirectory = @($beforeDir) })
 [void](Invoke-Action $root Ready @{ Reviewer = 'fixture reviewer'; Report = 'review-Change.md' })
 Assert-True ((Invoke-Action $root Status) -notmatch 'State: review-required') 'Verified original bytes recover a legacy packet without resetting the change'
+
+# Stage 5 preserves Analyze while isolating data and archive failures.
+foreach ($failedStage in @('data', 'package')) {
+    $root = New-Case ($failedStage + ' isolation')
+    Prepare-Case $root
+    [void](Invoke-Action $root Analyze)
+    Accept-Analysis $root
+    $analysisAttempt = (Read-State $root).analysis.attempt
+    @{ fail = $failedStage } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+    [void](Invoke-Action $root Finish @{} $false)
+    Assert-True ((Read-State $root).analysis.attempt -eq $analysisAttempt) 'Finish failure preserves successful compiler and analyzer evidence'
+    Assert-True (@(Calls $root | Where-Object { $_ -like 'docs *' -or $_ -like 'jars *' }).Count -eq 0) 'No docs or collection after a data/package failure'
+    if ($failedStage -eq 'data') {
+        Assert-True (@(Calls $root | Where-Object { $_ -like 'gametests *' -or $_ -like 'package *' }).Count -eq 0) 'Data failure prevents dependent stages'
+    }
+    Remove-Item -LiteralPath (Join-Path $root '.validation/plan.json')
+    [void](Invoke-Action $root Finish @{ Reason = 'Fixture prerequisite restored; same-input passed stages remain valid.' })
+    Assert-True (@(Calls $root | Where-Object { $_ -like 'compile *' -or $_ -like 'analysis *' }).Count -eq 2) 'Finish retry does not rerun independent Analyze stages'
+}
+$root = New-Case 'known package preflight'
+[void](New-Item -ItemType Directory -Path (Join-Path $root 'forge/src/main/resources/META-INF') -Force)
+[void](New-Item -ItemType Directory -Path (Join-Path $root 'common/src/main/resources') -Force)
+Set-Content -LiteralPath (Join-Path $root 'gradle/platform.properties') -Value 'enabled_platforms = forge'
+Set-Content -LiteralPath (Join-Path $root 'common/src/main/resources/testmod.accesswidener') -Value 'accessWidener v2 named'
+Set-Content -LiteralPath (Join-Path $root 'forge/src/main/resources/META-INF/accesstransformer.cfg') -Value '# fixture supplied rules'
+Set-Content -LiteralPath (Join-Path $root 'forge/build.gradle') -Value "if (loom.accessWidenerPath.isPresent()) { loom.getForge().convertAccessWideners(tasks.named('shadowJar'), 'testmod.accesswidener') }"
+Prepare-Case $root
+$output = Invoke-Action $root Analyze
+Assert-True ($output -match 'BLOCK package:') 'Analyze reports the known packaging prerequisite'
+Assert-True (@(Calls $root).Count -eq 2) 'A package-only preflight blocker permits compilation and analysis'
+Accept-Analysis $root
+[void](Invoke-Action $root Finish @{} $false)
+Assert-True (@(Calls $root).Count -eq 2) 'Known package preflight blocks Finish before any Gradle launch'
+Assert-True ($null -ne (Read-State $root).analysis) 'Preflight blocker preserves Analyze evidence'
+
+$root = New-Case 'separate Javadoc cleanup'
+Set-Content -LiteralPath (Join-Path $root 'gradle/platform.properties') -Value 'enabled_platforms = fabric'
+[void](Invoke-Action $root Javadoc @{} $false)
+[void](Invoke-Action $root Begin @{ Scope = 'Fix all Javadocs'; Ownership = 'Fixture source owns documentation.' })
+$before = Get-Content -LiteralPath (Join-Path $root '.validation/change.json') -Raw
+[void](Invoke-Action $root Javadoc)
+[void](Invoke-Action $root JavadocCheck)
+Assert-True ((Get-Content -LiteralPath (Join-Path $root '.validation/change.json') -Raw) -eq $before) 'Javadoc actions grant no source review, assessment or Finish approval'
+$call = @(Calls $root)[0]
+Assert-True ($call -match '-PmodkitJavadocAudit=true' -and $call -match '--no-parallel' -and $call -match '--no-build-cache') 'Audit requests uncapped, serial, fresh docs only'
+Assert-True (@(Calls $root).Count -eq 1) 'JavadocCheck launches no Gradle'
+@{ docsWarning = $true } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Javadoc @{} $false)
+[void](Invoke-Action $root Javadoc @{ Reason = 'Fixture hypothesis: document missing comment.' })
+[void](Invoke-Action $root JavadocCheck @{} $false)
+Remove-Item -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Javadoc @{ Reason = 'Fixture correction: comment restored.' })
+Add-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value '// documentation edit'
+[void](Invoke-Action $root JavadocCheck @{} $false)
+[void](Invoke-Action $root Finish @{} $false)
+Assert-True ($null -eq (Read-State $root).analysis) 'Documentation completion cannot bypass ordinary Finish gates'
 
 Write-Output ("PASS {0} assertions; fake Gradle only. Fixtures: {1}" -f $script:assertions, $fixtureRoot)
 exit 0
