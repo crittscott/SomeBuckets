@@ -16,7 +16,11 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 public final class NeoForgeFluidProvider {
     private NeoForgeFluidProvider() {}
 
-    /** Subscribes the capability registration to the mod event bus. */
+    /**
+     * Subscribes the capability registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus
+     */
     public static void register(IEventBus modEventBus) {
         modEventBus.addListener(NeoForgeFluidProvider::registerCapabilities);
     }

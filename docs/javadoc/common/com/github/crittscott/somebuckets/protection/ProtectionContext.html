@@ -237,6 +237,13 @@ automation.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">player</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Creates a context for a real player using the specified hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the real player</dd>
+<dd><code>hand</code> - the hand the player is using</dd>
+<dt>Returns:</dt>
+<dd>the context for the player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -246,6 +253,12 @@ automation.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">dispenser</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;automationPlayer)</span></div>
 <div class="block">Creates an automation context for a dispenser acting as <code>automationPlayer</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>automationPlayer</code> - the automation player the dispenser acts as</dd>
+<dt>Returns:</dt>
+<dd>the context for the dispenser</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -256,6 +269,10 @@ automation.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionHand</span>&nbsp;<span class="element-name">interactionHand</span>()</div>
 <div class="block">Returns the hand the action is performed with: the player's hand, or the main hand for
 automation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the hand the action is performed with</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -265,6 +282,10 @@ automation.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAutomation</span>()</div>
 <div class="block">Returns whether this context represents automation rather than a real player.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> when the context is automation</dd>
+</dl>
 </div>
 </section>
 </li>

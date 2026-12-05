@@ -44,6 +44,8 @@ final class GameTestSupport extends SharedGameTestSupport {
      * position; the provider returns {@code null} unless a {@link SidedFluidBlockEntity} is
      * installed there and the queried side matches its exposed face. Wired from {@link
      * SomeBucketsGameTestMod}.
+     *
+     * @param event the capability registration event
      */
     static void registerTestCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlock(
@@ -59,6 +61,9 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as NeoForge
      * reports it.
+     *
+     * @param stack the stack being consumed
+     * @return the remainder stack, or empty when there is none
      */
     static ItemStack craftingRemainder(ItemStack stack) {
         ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
@@ -69,6 +74,10 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click in air as the server does: NeoForge's {@link
      * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
      * held item's own {@code use}.
+     *
+     * @param player the player using the item
+     * @param hand the hand holding the item
+     * @return the interaction result
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         PlayerInteractEvent.RightClickItem event =
@@ -81,6 +90,11 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click on an entity as the server does: NeoForge's {@link
      * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn}.
+     *
+     * @param player the interacting player
+     * @param entity the entity to interact with
+     * @param hand the interacting hand
+     * @return the interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -92,6 +106,16 @@ final class GameTestSupport extends SharedGameTestSupport {
                 : player.interactOn(entity, hand, Vec3.ZERO);
     }
 
+    /**
+     * A sided tank whose executed fills and drains are unlimited.
+     *
+     * @param helper the game test helper
+     * @param relative the structure-relative position of the tank
+     * @param exposedFace the face that exposes the tank
+     * @param capacity the tank capacity in millibuckets
+     * @param contents the tank's initial contents
+     * @return the installed tank block entity
+     */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
             BlockPos relative,
@@ -104,6 +128,14 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * A sided tank whose executed fills and drains move at most {@code executeLimitMb}, while its
      * simulations promise the full amount.
+     *
+     * @param helper the game test helper
+     * @param relative the structure-relative position of the tank
+     * @param exposedFace the face that exposes the tank
+     * @param capacity the tank capacity in millibuckets
+     * @param contents the tank's initial contents
+     * @param executeLimitMb the most millibuckets an executed operation moves
+     * @return the installed tank block entity
      */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -129,6 +161,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         return blockEntity;
     }
 
+    /**
+     * Returns the stack's fluid handler, failing when it exposes none.
+     *
+     * @param stack the bucket stack
+     * @return the stack's fluid handler
+     */
     static ResourceHandler<FluidResource> fluidHandler(ItemStack stack) {
         ResourceHandler<FluidResource> handler =
                 ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
@@ -136,6 +174,14 @@ final class GameTestSupport extends SharedGameTestSupport {
         return handler;
     }
 
+    /**
+     * Fills the stack's fluid handler with {@code offered}, committing only when {@code execute}.
+     *
+     * @param stack the bucket stack
+     * @param offered the fluid to insert
+     * @param execute whether to commit the insertion
+     * @return the millibuckets accepted
+     */
     static int fill(ItemStack stack, StoredFluid offered, boolean execute) {
         try (Transaction transaction = Transaction.open(null)) {
             int moved =
@@ -149,6 +195,14 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
     }
 
+    /**
+     * Drains the stack's first fluid, committing only when {@code execute}.
+     *
+     * @param stack the bucket stack
+     * @param amount the millibuckets to drain
+     * @param execute whether to commit the removal
+     * @return the fluid removed, or empty
+     */
     static StoredFluid drain(ItemStack stack, int amount, boolean execute) {
         ResourceHandler<FluidResource> handler = fluidHandler(stack);
         for (int index = 0; index < handler.size(); index++) {
@@ -165,7 +219,13 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     /** Structure-block fixture exposing a native transactional tank through one face. */
     static final class SidedFluidBlockEntity extends BlockEntity {
+        /**
+         * The face that exposes the tank handler.
+         */
         final Direction exposedFace;
+        /**
+         * The native transactional tank.
+         */
         final Tank handler;
 
         private SidedFluidBlockEntity(
@@ -180,6 +240,11 @@ final class GameTestSupport extends SharedGameTestSupport {
             this.handler = new Tank(capacity, contents, executeLimitMb);
         }
 
+        /**
+         * Returns the tank's current contents.
+         *
+         * @return the tank's contents
+         */
         StoredFluid contents() {
             return handler.contents;
         }

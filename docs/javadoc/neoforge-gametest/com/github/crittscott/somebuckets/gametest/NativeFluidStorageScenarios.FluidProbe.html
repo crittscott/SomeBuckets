@@ -78,6 +78,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">static interface </span><span class="element-name type-name-label">NativeFluidStorageScenarios.FluidProbe</span></div>
+<div class="block">A handle on a bucket stack's fluid storage, as the loader exposes it.</div>
 </div>
 </section>
 <section class="summary">
@@ -96,17 +97,25 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>com.github.crittscott.somebuckets.util.StoredFluid</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#drain(int,boolean)" class="member-name-link">drain</a><wbr>(int&nbsp;amountMb,
  boolean&nbsp;execute)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Removes up to <code>amountMb</code>, committing only when <code>execute</code>.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#fill(com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">fill</a><wbr>(com.github.crittscott.somebuckets.util.StoredFluid&nbsp;offered,
  boolean&nbsp;execute)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Inserts <code>offered</code>, committing only when <code>execute</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#isEmpty()" class="member-name-link">isEmpty</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns whether the probe holds no fluid.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#stack()" class="member-name-link">stack</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Returns the probed stack.</div>
+</div>
 </div>
 </div>
 </div>
@@ -126,6 +135,11 @@ loadScripts(document, 'script');</script>
 <h3>stack</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">stack</span>()</div>
+<div class="block">Returns the probed stack.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the probed stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -135,6 +149,14 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">fill</span><wbr><span class="parameters">(com.github.crittscott.somebuckets.util.StoredFluid&nbsp;offered,
  boolean&nbsp;execute)</span></div>
+<div class="block">Inserts <code>offered</code>, committing only when <code>execute</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>offered</code> - the fluid to insert</dd>
+<dd><code>execute</code> - whether to commit the insertion</dd>
+<dt>Returns:</dt>
+<dd>the millibuckets accepted</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -144,6 +166,14 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">com.github.crittscott.somebuckets.util.StoredFluid</span>&nbsp;<span class="element-name">drain</span><wbr><span class="parameters">(int&nbsp;amountMb,
  boolean&nbsp;execute)</span></div>
+<div class="block">Removes up to <code>amountMb</code>, committing only when <code>execute</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>amountMb</code> - the millibuckets to remove</dd>
+<dd><code>execute</code> - whether to commit the removal</dd>
+<dt>Returns:</dt>
+<dd>the fluid removed</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -152,6 +182,11 @@ loadScripts(document, 'script');</script>
 <h3>isEmpty</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span>()</div>
+<div class="block">Returns whether the probe holds no fluid.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> when it holds no fluid</dd>
+</dl>
 </div>
 </section>
 </li>

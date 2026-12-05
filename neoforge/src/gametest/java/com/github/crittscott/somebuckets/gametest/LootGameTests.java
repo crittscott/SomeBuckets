@@ -28,12 +28,20 @@ public final class LootGameTests {
 
     private LootGameTests() {}
 
-    /** See {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps}. */
+    /**
+     * See {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         LootScenarios.loot_manifest_has_intended_targets_and_overlaps(helper);
     }
 
-    /** See {@link LootScenarios#loot_injection_reaches_target_tables}. */
+    /**
+     * See {@link LootScenarios#loot_injection_reaches_target_tables}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void loot_injection_reaches_target_tables(GameTestHelper helper) {
         LootScenarios.loot_injection_reaches_target_tables(helper);
     }
@@ -41,6 +49,8 @@ public final class LootGameTests {
     /**
      * No in-game form: decodes NeoForge global-loot-modifier resources and compares their targets
      * and inject tables with the shared manifest.
+     *
+     * @param helper the GameTest helper
      */
     public static void neoforge_loot_modifier_resources_match_shared_manifest(
             GameTestHelper helper) {

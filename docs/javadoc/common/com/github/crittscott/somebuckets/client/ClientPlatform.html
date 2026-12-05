@@ -193,6 +193,10 @@ client bootstrap.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">configDir</span>()</div>
 <div class="block">The loader config directory.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the loader's configuration directory</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -202,6 +206,10 @@ client bootstrap.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">loaderName</span>()</div>
 <div class="block">Short loader name for report headers.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the name of the active mod loader</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -213,6 +221,13 @@ client bootstrap.</div>
  int&nbsp;fallbackRgb)</span></div>
 <div class="block">The still texture's average opaque color, or <code>fallbackRgb</code> when it has none, multiplied
 by the stack-aware tint.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the stored fluid</dd>
+<dd><code>fallbackRgb</code> - the RGB color used when the texture has no opaque color</dd>
+<dt>Returns:</dt>
+<dd>the tinted bar color</dd>
+</dl>
 </div>
 </section>
 </li>

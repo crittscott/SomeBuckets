@@ -36,6 +36,12 @@ public final class ForgeFluidPlacement {
      *
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
      *     the hit face
+     * @param level the level of the click
+     * @param hit the block hit
+     * @param stack the bucket stack
+     * @param player the acting player
+     * @param hand the hand holding the bucket
+     * @param stored the bucket's stored fluid
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
      *     cannot be targeted
      */
@@ -68,6 +74,8 @@ public final class ForgeFluidPlacement {
      * @param context authorization identity
      * @param stored the bucket's current fluid, at least one bucket volume; exactly one is placed
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
+     * @param level the level to place into
+     * @param hit the block hit
      * @return {@code true} for an accepted client prediction or a completed server placement;
      *     {@code false} leaves the world unchanged
      */

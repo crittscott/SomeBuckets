@@ -51,8 +51,17 @@ final class ProtectionScenarios {
      */
     private static final int DISTANT_BORDER_OFFSET = 1024;
 
+    /**
+     * Runs an action while recording block-break denials.
+     */
     @FunctionalInterface
     interface ScopedDenial {
+        /**
+         * Runs {@code action} while denying block breaks and recording each denied position.
+         *
+         * @param denied list that receives each denied position
+         * @param action the action to run
+         */
         void run(List<BlockPos> denied, Runnable action);
     }
 
@@ -61,6 +70,9 @@ final class ProtectionScenarios {
      * there with an empty Big Bucket; the water stays and the bucket stays empty, while a dispenser
      * holding an empty Big Bucket in the same area still collects water. Automation: cancels the
      * loader's break event and verifies it was posted once, at the player's target only.
+     *
+     * @param helper the game test helper
+     * @param denyingBreaks runs an action with block breaks denied
      */
     static void cancelled_break_check_denies_player_but_not_automation(
             GameTestHelper helper, ScopedDenial denyingBreaks) {
@@ -97,11 +109,25 @@ final class ProtectionScenarios {
         helper.succeed();
     }
 
-    /** A refused loader place event: its absolute position and the block it reported as placed. */
+    /**
+     * A refused loader place event: its absolute position and the block it reported as placed.
+     *
+     * @param pos the denied position
+     * @param placed the block state reported as placed
+     */
     record DeniedPlacement(BlockPos pos, BlockState placed) {}
 
+    /**
+     * Runs an action while recording block-place denials.
+     */
     @FunctionalInterface
     interface ScopedPlaceDenial {
+        /**
+         * Runs {@code action} while denying block placements and recording each denial.
+         *
+         * @param denied list that receives each denied placement
+         * @param action the action to run
+         */
         void run(List<DeniedPlacement> denied, Runnable action);
     }
 
@@ -110,6 +136,9 @@ final class ProtectionScenarios {
      * stone block there with a full Big Bucket of water; no water appears and the bucket is
      * unchanged. Automation: cancels the loader's place event and verifies one event reporting
      * water above the stone.
+     *
+     * @param helper the game test helper
+     * @param denyingPlacements runs an action with block placements denied
      */
     static void cancelled_place_check_denies_player_fluid_place(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -157,6 +186,9 @@ final class ProtectionScenarios {
      * Bucket onto short grass there; the grass stays, nothing drops, and the bucket is unchanged.
      * Automation: cancels the loader's place event and verifies the replaced grass is restored
      * without drops.
+     *
+     * @param helper the game test helper
+     * @param denyingPlacements runs an action with block placements denied
      */
     static void cancelled_place_check_restores_replaced_plant_without_drops(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -209,6 +241,9 @@ final class ProtectionScenarios {
      * empties; no extra bucket appears. Automation: drives the server's block-use dispatch while
      * the loader's place event is cancelled, and verifies the cauldron take is judged as block use,
      * not as a placement.
+     *
+     * @param helper the game test helper
+     * @param denyingPlacements runs an action with block placements denied
      */
     static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -258,6 +293,8 @@ final class ProtectionScenarios {
      * No in-game form: fires a dispenser holding an empty Big Bucket at source water while the
      * automation player's build permission is withdrawn, and verifies the pickup still completes,
      * as a vanilla dispenser ignores player build permission.
+     *
+     * @param helper the game test helper
      */
     static void automation_ignores_build_permission(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -282,6 +319,8 @@ final class ProtectionScenarios {
      * In game: build a dispenser aimed at source water, move the world border so both are outside
      * it, and pulse the dispenser; the water and empty Big Bucket remain unchanged. After restoring
      * the border, the next pulse collects the water.
+     *
+     * @param helper the game test helper
      */
     static void automation_outside_world_border_cannot_take_fluid(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -307,6 +346,8 @@ final class ProtectionScenarios {
      * the world border so both are outside it, and pulse it; cauldron and bucket remain unchanged.
      * After restoring the border, the next pulse assigns the bucket to water and empties the
      * cauldron.
+     *
+     * @param helper the game test helper
      */
     static void automation_outside_world_border_cannot_use_cauldron(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -341,6 +382,8 @@ final class ProtectionScenarios {
      * their targets are outside it, and pulse them; neither mob is released, no water appears, and
      * both buckets remain filled. After restoring the border, the next pulses release the pig and
      * the cod with its water.
+     *
+     * @param helper the game test helper
      */
     static void automation_outside_world_border_cannot_release(GameTestHelper helper) {
         BlockPos codTarget = TARGET.east(2);
@@ -386,6 +429,8 @@ final class ProtectionScenarios {
     /**
      * In game: in adventure mode, use a water-filled Big Bucket without an applicable {@code
      * can_place_on} component on short grass; the grass and bucket remain unchanged.
+     *
+     * @param helper the game test helper
      */
     static void player_without_build_permission_cannot_place_fluid(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.SHORT_GRASS);
@@ -417,6 +462,8 @@ final class ProtectionScenarios {
      * In game: in adventure mode, sneak-use a filled Junk Bucket without an applicable {@code
      * can_place_on} component on stone; no item is ejected beside the stone and the oldest entry
      * remains stored.
+     *
+     * @param helper the game test helper
      */
     static void player_without_build_permission_cannot_eject(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -451,6 +498,8 @@ final class ProtectionScenarios {
     /**
      * No in-game form: fires a dispenser at source water and verifies the pickup completes, the
      * level's automation player is stable and named, and it earns no statistic.
+     *
+     * @param helper the game test helper
      */
     static void dispenser_acts_as_stable_automation_player(GameTestHelper helper) {
         ServerPlayer automationPlayer = BucketOperations.get().automationPlayer(helper.getLevel());
@@ -484,6 +533,8 @@ final class ProtectionScenarios {
     /**
      * In game: in adventure mode, use an empty Big Bucket without an applicable {@code
      * can_place_on} component on source water; world and bucket remain unchanged.
+     *
+     * @param helper the game test helper
      */
     static void adventure_player_without_placement_permission_cannot_collect(
             GameTestHelper helper) {
@@ -507,6 +558,8 @@ final class ProtectionScenarios {
     /**
      * In game: move the world border so a nearby player and pig are outside it and use an empty Mob
      * Bucket on the pig; capture fails there but succeeds after restoring the border.
+     *
+     * @param helper the game test helper
      */
     static void player_outside_world_border_cannot_capture_mob(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, TARGET.west());
@@ -539,6 +592,8 @@ final class ProtectionScenarios {
      * In game: move the world border so a nearby player and adult cow are outside it; neither an
      * empty Big nor Source Bucket milks the cow there, while the Big Bucket does after restoring
      * the border.
+     *
+     * @param helper the game test helper
      */
     static void player_outside_world_border_cannot_milk(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, TARGET.west());
@@ -579,6 +634,8 @@ final class ProtectionScenarios {
      * In game: aim a dispenser containing an empty Source Bucket at an adult cow, move the world
      * border so they are outside it, and pulse it; the bucket stays empty there but assigns milk
      * after the border is restored.
+     *
+     * @param helper the game test helper
      */
     static void automation_outside_world_border_cannot_milk(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -599,6 +656,8 @@ final class ProtectionScenarios {
      * In game: move the world border so a player and dropped item are outside it and use Junk and
      * Trash Buckets nearby; neither collects there, while each collects after the border is
      * restored.
+     *
+     * @param helper the game test helper
      */
     static void player_outside_world_border_cannot_vacuum_items(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayerLookingAtAir(helper, TARGET);
@@ -632,6 +691,8 @@ final class ProtectionScenarios {
      * In game: move the world border so a player and adult pig are outside it and use a Junk Bucket
      * containing carrots on the pig; it is not fed there but enters love mode after the border is
      * restored.
+     *
+     * @param helper the game test helper
      */
     static void player_outside_world_border_cannot_feed_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -664,6 +725,8 @@ final class ProtectionScenarios {
      * In game: have player A tame a wolf, then have player B right-click it with an empty Mob
      * Bucket; nothing happens. The owner's control runs the bucket's own entity interaction rather
      * than a whole click, because a tamed wolf answers its owner's right-click itself.
+     *
+     * @param helper the game test helper
      */
     static void player_cannot_capture_another_players_pet(GameTestHelper helper) {
         Player owner = GameTestSupport.survivalPlayer(helper, TARGET.west());
@@ -691,6 +754,8 @@ final class ProtectionScenarios {
     /**
      * In game: aim a dispenser with an empty Mob Bucket at a tamed wolf and pulse it; the wolf is
      * not captured. With an untamed pig beside the wolf, the next pulse captures the pig.
+     *
+     * @param helper the game test helper
      */
     static void automation_cannot_capture_owned_pet(GameTestHelper helper) {
         Player owner = GameTestSupport.survivalPlayer(helper, TARGET.east());
@@ -719,6 +784,8 @@ final class ProtectionScenarios {
     /**
      * In game: aim a dispenser containing a Junk Bucket of cod at an untamed cat and pulse it; the
      * cat is not fed or tamed and the cod remains stored.
+     *
+     * @param helper the game test helper
      */
     static void automation_does_not_feed_untamed_cat(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -753,6 +820,10 @@ final class ProtectionScenarios {
      * Runs {@code action} with {@code actor}'s build permission withdrawn, restoring it before
      * returning. The automation player is shared by every test in the level, so the withdrawal must
      * never outlive one synchronous call.
+     *
+     * @param actor the player whose build permission is withdrawn
+     * @param action the action to run
+     * @return the action's result
      */
     static boolean withoutBuildPermission(Player actor, BooleanSupplier action) {
         boolean mayBuild = actor.getAbilities().mayBuild;
@@ -768,6 +839,11 @@ final class ProtectionScenarios {
      * Runs {@code action} with the level's world border moved far from every test structure,
      * restoring it before returning. The border is shared by every test in the level, so the change
      * must never outlive one synchronous call.
+     *
+     * @param <R> the action's result type
+     * @param helper the game test helper
+     * @param action the action to run outside the world border
+     * @return the action's result
      */
     static <R> R outsideWorldBorder(GameTestHelper helper, Supplier<R> action) {
         WorldBorder border = helper.getLevel().getWorldBorder();

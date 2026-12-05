@@ -15,7 +15,12 @@ import java.util.Objects;
 final class NativeFluidStorageScenarios {
     private NativeFluidStorageScenarios() {}
 
-    /** No in-game form: simulated native fluid fill leaves the Big Bucket unchanged. */
+    /**
+     * No in-game form: simulated native fluid fill leaves the Big Bucket unchanged.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
+     */
     static void big_bucket_capability_simulation_does_not_mutate(
             GameTestHelper helper, ProbeFactory probes) {
         FluidProbe probe = probes.open(GameTestSupport.big8());
@@ -31,6 +36,9 @@ final class NativeFluidStorageScenarios {
     /**
      * No in-game form: simulated and partial native drains preserve identity, components, and
      * state.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
      */
     static void big_bucket_capability_partial_drain_and_simulation_preserve_state(
             GameTestHelper helper, ProbeFactory probes) {
@@ -68,6 +76,9 @@ final class NativeFluidStorageScenarios {
     /**
      * No in-game form: native fill honors capacity and the final drain restores canonical
      * emptiness.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
      */
     static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
             GameTestHelper helper, ProbeFactory probes) {
@@ -95,7 +106,12 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: native item storage refuses a different fluid without mutation. */
+    /**
+     * No in-game form: native item storage refuses a different fluid without mutation.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
+     */
     static void big_bucket_capability_rejects_incompatible_fluid(
             GameTestHelper helper, ProbeFactory probes) {
         ItemStack stack = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1_000);
@@ -110,7 +126,12 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: powder-snow mode appears empty through the native fluid API. */
+    /**
+     * No in-game form: powder-snow mode appears empty through the native fluid API.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
+     */
     static void powder_snow_is_hidden_from_fluid_capability(
             GameTestHelper helper, ProbeFactory probes) {
         FluidProbe powder = probes.open(GameTestSupport.powder(GameTestSupport.big8(), 1));
@@ -122,6 +143,9 @@ final class NativeFluidStorageScenarios {
     /**
      * No in-game form: milk is exchanged through the native fluid API as the loader milk fluid and
      * stays drinkable milk in the bucket. Without a loader milk fluid, milk appears empty.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
      */
     static void milk_is_exchanged_as_the_loader_milk_fluid(
             GameTestHelper helper, ProbeFactory probes) {
@@ -164,7 +188,12 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: an assigned Source Bucket is an infinite native fluid source and sink. */
+    /**
+     * No in-game form: an assigned Source Bucket is an infinite native fluid source and sink.
+     *
+     * @param helper the game test helper
+     * @param probes opens fluid probes on bucket stacks
+     */
     static void source_capability_is_an_infinite_source_and_sink(
             GameTestHelper helper, ProbeFactory probes) {
         FluidProbe probe = probes.open(GameTestSupport.source());
@@ -182,18 +211,54 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
+    /**
+     * Opens a {@link FluidProbe} on a bucket stack.
+     */
     @FunctionalInterface
     interface ProbeFactory {
+        /**
+         * Opens a probe on a bucket stack.
+         *
+         * @param stack the bucket stack to probe
+         * @return the probe
+         */
         FluidProbe open(ItemStack stack);
     }
 
+    /**
+     * A handle on a bucket stack's fluid storage, as the loader exposes it.
+     */
     interface FluidProbe {
+        /**
+         * Returns the probed stack.
+         *
+         * @return the probed stack
+         */
         ItemStack stack();
 
+        /**
+         * Inserts {@code offered}, committing only when {@code execute}.
+         *
+         * @param offered the fluid to insert
+         * @param execute whether to commit the insertion
+         * @return the millibuckets accepted
+         */
         int fill(StoredFluid offered, boolean execute);
 
+        /**
+         * Removes up to {@code amountMb}, committing only when {@code execute}.
+         *
+         * @param amountMb the millibuckets to remove
+         * @param execute whether to commit the removal
+         * @return the fluid removed
+         */
         StoredFluid drain(int amountMb, boolean execute);
 
+        /**
+         * Returns whether the probe holds no fluid.
+         *
+         * @return {@code true} when it holds no fluid
+         */
         boolean isEmpty();
     }
 }

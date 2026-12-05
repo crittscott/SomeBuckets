@@ -18,7 +18,12 @@ public final class SomeBuckets {
 
     private SomeBuckets() {}
 
-    /** Creates an id in the Some Buckets namespace. */
+    /**
+     * Creates an id in the Some Buckets namespace.
+     *
+     * @param path the path within the mod namespace
+     * @return the identifier
+     */
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MODID, path);
     }
