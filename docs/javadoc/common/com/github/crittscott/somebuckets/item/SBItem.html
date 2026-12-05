@@ -106,8 +106,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Infinite source and sink assigned to one server-allowed fluid or to allowed milk. Stacks like a
 vanilla bucket: up to <a href="SomeBucketItem.html#EMPTY_STACK_SIZE">16</a> while unassigned, one once
 assigned. The allowlist is enforced at assignment and every later input or output boundary;
-disallowed existing assignments retain their state but remain inert until reset.
-Dynamic names append a content suffix to the registered description ID.</div>
+disallowed existing assignments retain their state but remain inert until reset. Dynamic names
+append a content suffix to the registered description ID.</div>
 </div>
 </section>
 <section class="summary">
@@ -169,9 +169,9 @@ Dynamic names append a content suffix to the registered description ID.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">acceptable</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;offered)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">An unassigned bucket takes an allowed fluid, or the loader milk fluid when milk is allowed, as
-its assignment; an assigned bucket sinks up to one bucket volume of its own content without
-storing it.</div>
+<div class="block">An unassigned bucket takes an allowed fluid, or the loader milk fluid when milk is allowed,
+as its assignment; an assigned bucket sinks up to one bucket volume of its own content
+without storing it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acceptsFluid(net.minecraft.world.level.material.Fluid)" class="member-name-link">acceptsFluid</a><wbr>(net.minecraft.world.level.material.Fluid&nbsp;fluid)</code></div>
@@ -220,7 +220,8 @@ storing it.</div>
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;offered,
  int&nbsp;amount)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Records the assignment of an unassigned bucket; an assigned bucket keeps its identity unchanged.</div>
+<div class="block">Records the assignment of an unassigned bucket; an assigned bucket keeps its identity
+unchanged.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.world.InteractionResult</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">use</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -232,10 +233,10 @@ storing it.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.world.InteractionResult</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#useOn(net.minecraft.world.item.context.UseOnContext)" class="member-name-link">useOn</a><wbr>(net.minecraft.world.item.context.UseOnContext&nbsp;context)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Handles a use against a clicked vanilla cauldron or loader fluid store, after vanilla dispatch
-posted the block-interaction event, with the same gestures <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(Level, Player, InteractionHand)</code></a> applies to world fluid:
-an unassigned bucket assigns itself from the block, and an assigned bucket places into it, or
-removes one matching unit when sneaking.</div>
+<div class="block">Handles a use against a clicked vanilla cauldron or loader fluid store, after vanilla
+dispatch posted the block-interaction event, with the same gestures <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(Level, Player, InteractionHand)</code></a> applies to
+world fluid: an unassigned bucket assigns itself from the block, and an assigned bucket
+places into it, or removes one matching unit when sneaking.</div>
 </div>
 </div>
 </div>
@@ -320,9 +321,9 @@ removes one matching unit when sneaking.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">acceptable</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;offered)</span></div>
-<div class="block">An unassigned bucket takes an allowed fluid, or the loader milk fluid when milk is allowed, as
-its assignment; an assigned bucket sinks up to one bucket volume of its own content without
-storing it.</div>
+<div class="block">An unassigned bucket takes an allowed fluid, or the loader milk fluid when milk is allowed,
+as its assignment; an assigned bucket sinks up to one bucket volume of its own content
+without storing it.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
@@ -339,7 +340,8 @@ storing it.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">insert</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;offered,
  int&nbsp;amount)</span></div>
-<div class="block">Records the assignment of an unassigned bucket; an assigned bucket keeps its identity unchanged.</div>
+<div class="block">Records the assignment of an unassigned bucket; an assigned bucket keeps its identity
+unchanged.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)">insert</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
@@ -386,10 +388,10 @@ storing it.</div>
 <h3>useOn</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useOn</span><wbr><span class="parameters">(net.minecraft.world.item.context.UseOnContext&nbsp;context)</span></div>
-<div class="block">Handles a use against a clicked vanilla cauldron or loader fluid store, after vanilla dispatch
-posted the block-interaction event, with the same gestures <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(Level, Player, InteractionHand)</code></a> applies to world fluid:
-an unassigned bucket assigns itself from the block, and an assigned bucket places into it, or
-removes one matching unit when sneaking. Every other use passes.</div>
+<div class="block">Handles a use against a clicked vanilla cauldron or loader fluid store, after vanilla
+dispatch posted the block-interaction event, with the same gestures <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(Level, Player, InteractionHand)</code></a> applies to
+world fluid: an unassigned bucket assigns itself from the block, and an assigned bucket
+places into it, or removes one matching unit when sneaking. Every other use passes.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>useOn</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -407,8 +409,8 @@ removes one matching unit when sneaking. Every other use passes.</div>
 <div class="block">Drives the Source Bucket gesture. A held-container transfer takes priority; then an assigned
 bucket places its fluid on a normal targeted use, removes one matching source unit on a
 sneak-targeted use, drinks assigned milk, or resets to empty on a sneak-use against air. An
-unassigned bucket assigns itself from an allowed targeted source. The assignment never changes
-on a take or place. Cauldrons and fluid stores are left to <a href="#useOn(net.minecraft.world.item.context.UseOnContext)"><code>useOn(UseOnContext)</code></a>.</div>
+unassigned bucket assigns itself from an allowed targeted source. The assignment never
+changes on a take or place. Cauldrons and fluid stores are left to <a href="#useOn(net.minecraft.world.item.context.UseOnContext)"><code>useOn(UseOnContext)</code></a>.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>use</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -468,8 +470,8 @@ on a take or place. Cauldrons and fluid stores are left to <a href="#useOn(net.m
 <dt>Parameters:</dt>
 <dd><code>stack</code> - the bucket stack consumed by the recipe</dd>
 <dt>Returns:</dt>
-<dd>a 1-count copy with its assignment intact, since a Source Bucket is an infinite source;
-        <code>ItemStack.EMPTY</code> for an unassigned bucket</dd>
+<dd>a 1-count copy with its assignment intact, since a Source Bucket is an infinite
+    source; <code>ItemStack.EMPTY</code> for an unassigned bucket</dd>
 </dl>
 </div>
 </section>

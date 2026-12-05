@@ -81,8 +81,9 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/ForgeBucketOperations.html#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,java.util.function.Supplier)" class="member-name-link">beforeWorldBucketUse(Player, Level, ItemStack, Supplier)</a> - Method in class com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/ForgeBucketOperations.html" title="class in com.github.crittscott.somebuckets.platform">ForgeBucketOperations</a></dt>
 <dd>
-<div class="block">Posts <code>FillBucketEvent</code> directly rather than through <code>ForgeEventFactory.onBucketUse</code>,
-whose ALLOW handling swaps one held bucket for the listener's filled bucket.</div>
+<div class="block">Posts <code>FillBucketEvent</code> directly rather than through <code>
+ForgeEventFactory.onBucketUse</code>, whose ALLOW handling swaps one held bucket for the listener's
+filled bucket.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/register/ForgeItems.html#BIG_BUCKET_64" class="member-name-link">BIG_BUCKET_64</a> - Static variable in class com.github.crittscott.somebuckets.register.<a href="com/github/crittscott/somebuckets/register/ForgeItems.html" title="class in com.github.crittscott.somebuckets.register">ForgeItems</a></dt>
 <dd>
@@ -205,9 +206,8 @@ burn time.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/client/ForgeClientSetup.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.client">ForgeClientSetup</a> - Class in <a href="com/github/crittscott/somebuckets/client/package-summary.html">com.github.crittscott.somebuckets.client</a></dt>
 <dd>
-<div class="block">Single client lifecycle bootstrap: registers the item-definition types from
-<code>ClientModelTypes</code>, installs the <code>ClientPlatform</code> seam and the client <code>/sb</code> tree,
-and clears client color caches on resource reload.</div>
+<div class="block">Single client lifecycle bootstrap: registers the item-definition types from <code>ClientModelTypes</code>, installs the <code>ClientPlatform</code> seam and the client <code>/sb</code> tree, and
+clears client color caches on resource reload.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/register/ForgeCreativeTabs.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.register">ForgeCreativeTabs</a> - Class in <a href="com/github/crittscott/somebuckets/register/package-summary.html">com.github.crittscott.somebuckets.register</a></dt>
 <dd>
@@ -241,7 +241,8 @@ and clears client color caches on resource reload.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/ForgeFuel.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.item">ForgeFuel</a> - Class in <a href="com/github/crittscott/somebuckets/item/package-summary.html">com.github.crittscott.somebuckets.item</a></dt>
 <dd>
-<div class="block">Forge-only fuel policy for fluid buckets; Forge's item hook provides no current fuel-values context.</div>
+<div class="block">Forge-only fuel policy for fluid buckets; Forge's item hook provides no current fuel-values
+context.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/ForgeHeldTransferEvents.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.interaction">ForgeHeldTransferEvents</a> - Class in <a href="com/github/crittscott/somebuckets/interaction/package-summary.html">com.github.crittscott.somebuckets.interaction</a></dt>
 <dd>
@@ -329,7 +330,8 @@ burn time.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/crafting/ForgeEmptyBucketIngredient.html#isSimple()" class="member-name-link">isSimple()</a> - Method in class com.github.crittscott.somebuckets.crafting.<a href="com/github/crittscott/somebuckets/crafting/ForgeEmptyBucketIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">ForgeEmptyBucketIngredient</a></dt>
 <dd>
-<div class="block">Component-sensitive, so the recipe system must call <a href="com/github/crittscott/somebuckets/crafting/ForgeEmptyBucketIngredient.html#test(net.minecraft.world.item.ItemStack)"><code>ForgeEmptyBucketIngredient.test(ItemStack)</code></a> rather than match by item id alone.</div>
+<div class="block">Component-sensitive, so the recipe system must call <a href="com/github/crittscott/somebuckets/crafting/ForgeEmptyBucketIngredient.html#test(net.minecraft.world.item.ItemStack)"><code>ForgeEmptyBucketIngredient.test(ItemStack)</code></a> rather than match by item
+id alone.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/crafting/ForgeSpawnEggIngredient.html#isSimple()" class="member-name-link">isSimple()</a> - Method in class com.github.crittscott.somebuckets.crafting.<a href="com/github/crittscott/somebuckets/crafting/ForgeSpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">ForgeSpawnEggIngredient</a></dt>
 <dd>&nbsp;</dd>
@@ -387,8 +389,8 @@ listeners that refuse the interaction, such as claim mods, and consumes the clic
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/client/ForgeClientSetup.html#onRegister(net.minecraftforge.registries.RegisterEvent)" class="member-name-link">onRegister(RegisterEvent)</a> - Static method in class com.github.crittscott.somebuckets.client.<a href="com/github/crittscott/somebuckets/client/ForgeClientSetup.html" title="class in com.github.crittscott.somebuckets.client">ForgeClientSetup</a></dt>
 <dd>
-<div class="block">Registers the item-definition types directly with vanilla's id mappers, which
-<code>META-INF/accesstransformer.cfg</code> makes public.</div>
+<div class="block">Registers the item-definition types directly with vanilla's id mappers, which <code>
+META-INF/accesstransformer.cfg</code> makes public.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/ForgeHeldTransferEvents.html#onRightClickItem(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem)" class="member-name-link">onRightClickItem(PlayerInteractEvent.RightClickItem)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/ForgeHeldTransferEvents.html" title="class in com.github.crittscott.somebuckets.interaction">ForgeHeldTransferEvents</a></dt>
 <dd>
@@ -405,16 +407,17 @@ Buckets container in the off hand, runs the held transfer and consumes the inter
 <dt><a href="com/github/crittscott/somebuckets/fluid/ForgeFluidPlacement.html#place(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraftforge.fluids.capability.IFluidHandlerItem,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraftforge.fluids.FluidStack,boolean)" class="member-name-link">place(Level, BlockHitResult, ItemStack, IFluidHandlerItem, ProtectionContext, FluidStack, boolean)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/ForgeFluidPlacement.html" title="class in com.github.crittscott.somebuckets.fluid">ForgeFluidPlacement</a></dt>
 <dd>
 <div class="block">Places exactly one bucket-volume through Forge's fluid type and placement helper, under
-<code>FluidTransactions.placeFluidChecked(Level, ProtectionContext, BlockPos, Direction, Fluid, BooleanSupplier)</code> unless it vaporizes, then drains it from the bucket.</div>
+<code>FluidTransactions.placeFluidChecked(Level, ProtectionContext, BlockPos, Direction, Fluid, BooleanSupplier)</code> unless it vaporizes, then drains it from the
+bucket.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/ForgeBucketOperations.html#placeArbitraryFluid(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">placeArbitraryFluid(Level, BlockHitResult, ItemStack, ProtectionContext, StoredFluid, boolean)</a> - Method in class com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/ForgeBucketOperations.html" title="class in com.github.crittscott.somebuckets.platform">ForgeBucketOperations</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/ForgeBucketOperations.html#placeChecked(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,java.util.function.BooleanSupplier)" class="member-name-link">placeChecked(Level, ProtectionContext, BlockPos, Direction, BooleanSupplier)</a> - Method in class com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/ForgeBucketOperations.html" title="class in com.github.crittscott.somebuckets.platform">ForgeBucketOperations</a></dt>
 <dd>
-<div class="block">Records a real player's placement with Forge's block-snapshot capture and posts
-<code>EntityPlaceEvent</code> for it, as <code>ForgeHooks.onPlaceItemIntoWorld</code> does around
-<code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
-block placement and neighbor updates that capture deferred.</div>
+<div class="block">Records a real player's placement with Forge's block-snapshot capture and posts <code>
+EntityPlaceEvent</code> for it, as <code>ForgeHooks.onPlaceItemIntoWorld</code> does around <code>
+useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+placement and neighbor updates that capture deferred.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:R">R</h2>
