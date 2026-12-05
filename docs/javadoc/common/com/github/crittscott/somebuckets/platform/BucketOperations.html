@@ -94,10 +94,10 @@ loadScripts(document, 'script');</script>
  placement finalization, fluid presentation, the milk cure, the aquatic Mob Bucket water pair,
  held-container transfer, and the Forge <code>FillBucketEvent</code> carve-out.
 
- <p>World-operation methods are called on both logical sides. Unless stated otherwise, a
- <code>true</code> result means an accepted client prediction or a completed server operation;
- <code>false</code> means the operation was rejected without changing bucket or world state. The server
- is authoritative. Keep signatures in vanilla and <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util"><code>StoredFluid</code></a> terms; convert loader-native
+ <p>World-operation methods are called on both logical sides. Unless stated otherwise, a <code>
+ true</code> result means an accepted client prediction or a completed server operation; <code>false</code>
+ means the operation was rejected without changing bucket or world state. The server is
+ authoritative. Keep signatures in vanilla and <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util"><code>StoredFluid</code></a> terms; convert loader-native
  fluid values at the loader boundary.</div>
 </section>
 <section class="summary">
@@ -161,8 +161,7 @@ loadScripts(document, 'script');</script>
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context,
  boolean&nbsp;asSource)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Attempts to place one bucket-volume from the bucket into a sided block store, checking
- <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, debiting a finite bucket while
+<div class="block">Attempts to place one bucket-volume from the bucket into a sided block store, checking <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, debiting a finite bucket while
  leaving a Source Bucket unchanged.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="BucketOperations.BlockFluidOutcome.html" title="enum class in com.github.crittscott.somebuckets.platform">BucketOperations.BlockFluidOutcome</a></code></div>
@@ -172,8 +171,7 @@ loadScripts(document, 'script');</script>
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context,
  boolean&nbsp;asSource)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Attempts to take one bucket-volume from a sided block store into the bucket, checking
- <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, crediting the bucket (a finite
+<div class="block">Attempts to take one bucket-volume from a sided block store into the bucket, checking <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, crediting the bucket (a finite
  bucket) or assigning it (an empty Source Bucket).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
@@ -230,8 +228,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#firesWorldBucketEvent()" class="member-name-link">firesWorldBucketEvent</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Whether this loader fires a world bucket-use event, so shared item code should pre-resolve the
- affected block and call <a href="#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)"><code>beforeWorldBucketUse(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult)</code></a>.</div>
+<div class="block">Whether this loader fires a world bucket-use event, so shared item code should pre-resolve
+ the affected block and call <a href="#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)"><code>beforeWorldBucketUse(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult)</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#fluidColor(com.github.crittscott.somebuckets.util.StoredFluid,int)" class="member-name-link">fluidColor</a><wbr>(<a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;fluid,
@@ -327,8 +325,8 @@ loadScripts(document, 'script');</script>
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;stored,
  boolean&nbsp;allowFaceOffset)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection or
- changing state.</div>
+<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection
+ or changing state.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#takeAquaticSourceWater(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,com.github.crittscott.somebuckets.util.StoredFluid,net.minecraft.world.entity.player.Player)" class="member-name-link">takeAquaticSourceWater</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -347,8 +345,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;otherHand,
  net.minecraft.world.item.ItemStack&nbsp;other)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
-<div class="block">Transfers compatible content between the two held stacks, trying <code>bucket</code> to
- <code>other</code> before the reverse direction.</div>
+<div class="block">Transfers compatible content between the two held stacks, trying <code>bucket</code> to <code>
+ other</code> before the reverse direction.</div>
 </div>
 </div>
 </div>
@@ -417,8 +415,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;bucket,
  net.minecraft.world.InteractionHand&nbsp;otherHand,
  net.minecraft.world.item.ItemStack&nbsp;other)</span></div>
-<div class="block">Transfers compatible content between the two held stacks, trying <code>bucket</code> to
- <code>other</code> before the reverse direction.</div>
+<div class="block">Transfers compatible content between the two held stacks, trying <code>bucket</code> to <code>
+ other</code> before the reverse direction.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> if at least one content transfer was accepted</dd>
@@ -455,9 +453,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="firesWorldBucketEvent()">
 <h3>firesWorldBucketEvent</h3>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">firesWorldBucketEvent</span>()</div>
-<div class="block">Whether this loader fires a world bucket-use event, so shared item code should pre-resolve the
- affected block and call <a href="#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)"><code>beforeWorldBucketUse(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult)</code></a>. Only Forge does; NeoForge and Fabric
- return <code>false</code>.</div>
+<div class="block">Whether this loader fires a world bucket-use event, so shared item code should pre-resolve
+ the affected block and call <a href="#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)"><code>beforeWorldBucketUse(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult)</code></a>. Only Forge does; NeoForge and
+ Fabric return <code>false</code>.</div>
 </section>
 </li>
 <li>
@@ -472,8 +470,8 @@ loadScripts(document, 'script');</script>
  <code>null</code>. Common code treats <code>null</code> as "continue normal bucket processing".</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the final interaction result when a Forge listener claimed the interaction, or
-         <code>null</code> to continue</dd>
+<dd>the final interaction result when a Forge listener claimed the interaction, or <code>
+     null</code> to continue</dd>
 </dl>
 </section>
 </li>
@@ -570,8 +568,7 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context,
  boolean&nbsp;asSource)</span></div>
-<div class="block">Attempts to take one bucket-volume from a sided block store into the bucket, checking
- <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, crediting the bucket (a finite
+<div class="block">Attempts to take one bucket-volume from a sided block store into the bucket, checking <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, crediting the bucket (a finite
  bucket) or assigning it (an empty Source Bucket). A present store owns dispatch even when it
  refuses.</div>
 <dl class="notes">
@@ -588,8 +585,7 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context,
  boolean&nbsp;asSource)</span></div>
-<div class="block">Attempts to place one bucket-volume from the bucket into a sided block store, checking
- <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, debiting a finite bucket while
+<div class="block">Attempts to place one bucket-volume from the bucket into a sided block store, checking <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, debiting a finite bucket while
  leaving a Source Bucket unchanged. A present store owns dispatch even when it refuses.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -644,8 +640,7 @@ loadScripts(document, 'script');</script>
 <div class="block">Fills an empty cauldron at <code>pos</code> to a full <code>fluid</code> (water or lava) cauldron from
  the bucket. Checks <a href="../protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a>, plays the empty sound, and on
  server success debits a finite bucket while leaving a Source Bucket unchanged. Loaders that
- expose vanilla cauldrons as sided fluid storage return <code>false</code> here and rely on
- <a href="#blockPlace(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,boolean)"><code>blockPlace(net.minecraft.world.level.Level, net.minecraft.world.phys.BlockHitResult, net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.protection.ProtectionContext, boolean)</code></a>.</div>
+ expose vanilla cauldrons as sided fluid storage return <code>false</code> here and rely on <a href="#blockPlace(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,boolean)"><code>blockPlace(net.minecraft.world.level.Level, net.minecraft.world.phys.BlockHitResult, net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.protection.ProtectionContext, boolean)</code></a>.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> when the transition happened</dd>
@@ -663,8 +658,7 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;asSource,
  boolean&nbsp;allowFaceOffset)</span></div>
 <div class="block">Places one bucket-volume of <code>stored</code> into the world honoring the loader's vaporization,
- block-state, and empty-sound rules. Checks <a href="../protection/ProtectionAction.html#FLUID_EDIT"><code>ProtectionAction.FLUID_EDIT</code></a> (and
- <a href="../protection/ProtectionAction.html#BLOCK_EDIT"><code>ProtectionAction.BLOCK_EDIT</code></a> when a replaceable block would be destroyed), emits the
+ block-state, and empty-sound rules. Checks <a href="../protection/ProtectionAction.html#FLUID_EDIT"><code>ProtectionAction.FLUID_EDIT</code></a> (and <a href="../protection/ProtectionAction.html#BLOCK_EDIT"><code>ProtectionAction.BLOCK_EDIT</code></a> when a replaceable block would be destroyed), emits the
  fluid-place game event, and on server success debits a finite bucket while leaving a Source
  Bucket unchanged.</div>
 <dl class="notes">
@@ -687,8 +681,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand,
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;stored,
  boolean&nbsp;allowFaceOffset)</span></div>
-<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection or
- changing state.</div>
+<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection
+ or changing state.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>allowFaceOffset</code> - whether placement may target the neighbor along the clicked face</dd>
@@ -706,10 +700,7 @@ loadScripts(document, 'script');</script>
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context,
  boolean&nbsp;allowFaceOffset)</span></div>
 <div class="block">Places one stored powder-snow block. The loader builds the <code>BlockPlaceContext</code> (whose
- constructor is not accessible to common), honors <code>allowFaceOffset</code>, checks
- <a href="../protection/ProtectionAction.html#BLOCK_EDIT"><code>ProtectionAction.BLOCK_EDIT</code></a> at the resolved position, runs
- <code>BlockItem.place(net.minecraft.world.item.context.BlockPlaceContext)</code> on
- <code>Items.POWDER_SNOW_BUCKET</code> with its own block-place-event and
+ constructor is not accessible to common), honors <code>allowFaceOffset</code>, checks <a href="../protection/ProtectionAction.html#BLOCK_EDIT"><code>ProtectionAction.BLOCK_EDIT</code></a> at the resolved position, runs <code>BlockItem.place(net.minecraft.world.item.context.BlockPlaceContext)</code> on <code>Items.POWDER_SNOW_BUCKET</code> with its own block-place-event and
  rollback behavior, and on server success debits one unit. The caller has already guarded mode
  and a positive unit count.</div>
 <dl class="notes">

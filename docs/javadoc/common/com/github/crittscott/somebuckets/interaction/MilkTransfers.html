@@ -119,15 +119,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Milks <code>cow</code> through its own <code>interaction</code>,
- so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any cooldown, a
- replaced drop — decides the outcome.</div>
+<div class="block">Milks <code>cow</code> through its own <code>interaction</code>, so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any
+ cooldown, a replaced drop — decides the outcome.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#milkRoomMb(net.minecraft.world.item.ItemStack)" class="member-name-link">milkRoomMb</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty, the
- unfilled part when it holds milk, and none when it holds anything else.</div>
+<div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty,
+ the unfilled part when it holds milk, and none when it holds anything else.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pourMilk(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack)" class="member-name-link">pourMilk</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -220,17 +219,17 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">milkCow</span><wbr><span class="parameters">(net.minecraft.world.entity.animal.Cow&nbsp;cow,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Milks <code>cow</code> through its own <code>interaction</code>,
- so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any cooldown, a
- replaced drop — decides the outcome. A one-count vanilla bucket stands in for the caller's
- bucket for the duration of the call and is swapped back afterward; the caller records the milk
- unit on its own stack. A milk bucket that <code>Cow.mobInteract</code> hands a creative player via
- <code>ItemUtils.createFilledResult</code> is removed again, since this helper only reports the
- milking.</div>
+<div class="block">Milks <code>cow</code> through its own <code>interaction</code>, so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any
+ cooldown, a replaced drop — decides the outcome. A one-count vanilla bucket stands in for the
+ caller's bucket for the duration of the call and is swapped back afterward; the caller
+ records the milk unit on its own stack. A milk bucket that <code>Cow.mobInteract</code> hands a
+ creative player via <code>ItemUtils.createFilledResult</code> is removed again, since this helper
+ only reports the milking.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>cow</code> - cow to milk</dd>
-<dd><code>player</code> - acting player; a one-count vanilla bucket is swapped into <code>hand</code> for the call</dd>
+<dd><code>player</code> - acting player; a one-count vanilla bucket is swapped into <code>hand</code> for the
+     call</dd>
 <dd><code>hand</code> - hand holding the caller's bucket</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff the cow interaction consumed the action</dd>
@@ -250,8 +249,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="milkRoomMb(net.minecraft.world.item.ItemStack)">
 <h3>milkRoomMb</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">milkRoomMb</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty, the
- unfilled part when it holds milk, and none when it holds anything else. A Source Bucket's
+<div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty,
+ the unfilled part when it holds milk, and none when it holds anything else. A Source Bucket's
  capacity is one bucket, so an assigned milk Source Bucket reports none.</div>
 </section>
 </li>

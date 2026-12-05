@@ -17,6 +17,8 @@ import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 import net.fabricmc.fabric.api.transfer.v1.transaction.base.SnapshotParticipant;
 import net.minecraft.world.item.ItemStack;
 
+import javax.annotation.Nullable;
+
 /** Transactional Fabric fluid storage backed directly by a bucket ItemStack's common NBT state. */
 public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVariant> {
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
@@ -224,8 +226,8 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
      */
     private static final class ContextBackend implements Backend {
         private final ContainerItemContext context;
-        private ItemVariant cachedVariant;
-        private ItemStack cachedStack;
+        @Nullable private ItemVariant cachedVariant;
+        @Nullable private ItemStack cachedStack;
 
         private ContextBackend(ContainerItemContext context) {
             this.context = context;
@@ -234,11 +236,13 @@ public abstract class FabricBucketStorage implements SingleSlotStorage<FluidVari
         @Override
         public ItemStack stack() {
             ItemVariant current = context.getItemVariant();
-            if (!current.equals(cachedVariant)) {
+            ItemStack cached = cachedStack;
+            if (!current.equals(cachedVariant) || cached == null) {
+                cached = current.toStack();
                 cachedVariant = current;
-                cachedStack = current.toStack();
+                cachedStack = cached;
             }
-            return cachedStack;
+            return cached;
         }
 
         @Override

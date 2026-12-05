@@ -94,9 +94,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Settles what a player's intake or held-item transfer leaves in hand. A player intake onto a held
  Some Buckets item goes through <a href="#fillFromHand(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,java.util.function.Predicate)"><code>fillFromHand(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, java.util.function.Predicate&lt;net.minecraft.world.item.ItemStack&gt;)</code></a>, so a stack of empty buckets fills one. A
  stack-wide transfer goes through <a href="#settle(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,java.util.List,int,java.util.function.Predicate)"><code>settle(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, java.util.List&lt;net.minecraft.world.item.ItemStack&gt;, int, java.util.function.Predicate&lt;net.minecraft.world.item.ItemStack&gt;)</code></a>: it piles same-item-and-tag results without
- exceeding any pile entry's stack limit, appends the untouched remainder of <code>original</code> as its
- own entry, keeps the first pile entry <code>holdsSomething</code> accepts in <code>hand</code>, and drops
- everything else at the player's feet on the server.</div>
+ exceeding any pile entry's stack limit, appends the untouched remainder of <code>original</code> as
+ its own entry, keeps the first pile entry <code>holdsSomething</code> accepts in <code>hand</code>, and
+ drops everything else at the player's feet on the server.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -161,17 +161,18 @@ loadScripts(document, 'script');</script>
  as a vanilla bucket does. A bucket with content, or a lone empty bucket of a survival player,
  is operated on in place; that matches what <code>ItemUtils.createFilledResult(net.minecraft.world.item.ItemStack, net.minecraft.world.entity.player.Player, net.minecraft.world.item.ItemStack, boolean)</code> would produce
  and keeps the held stack from emptying, which <code>Player.interactOn</code> would treat as a
- used-up item. Otherwise the intake runs on a one-count copy, and on success the server settles
- it through <code>createFilledResult</code>: survival takes one empty from the stack and puts the
- filled copy in the inventory, dropping it when nothing fits; creative keeps the empties and adds
- the filled copy unless an identical one is already there. The client only predicts.</div>
+ used-up item. Otherwise the intake runs on a one-count copy, and on success the server
+ settles it through <code>createFilledResult</code>: survival takes one empty from the stack and
+ puts the filled copy in the inventory, dropping it when nothing fits; creative keeps the
+ empties and adds the filled copy unless an identical one is already there. The client only
+ predicts.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level; the hand is settled on the server only</dd>
 <dd><code>player</code> - acting player</dd>
 <dd><code>hand</code> - hand holding <code>held</code></dd>
-<dd><code>held</code> - the stack the intake was aimed at; may be the copy <code>Player.interactOn</code> hands a
-             creative player, and is then placed back in <code>hand</code></dd>
+<dd><code>held</code> - the stack the intake was aimed at; may be the copy <code>Player.interactOn</code>
+     hands a creative player, and is then placed back in <code>hand</code></dd>
 <dd><code>fill</code> - the intake, applied to the stack it is given; returns whether it succeeded</dd>
 <dt>Returns:</dt>
 <dd>the intake's result</dd>
@@ -188,19 +189,19 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;results,
  int&nbsp;untouched,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;holdsSomething)</span></div>
-<div class="block">Rebuilds the <code>hand</code> contents after a stack-wide transfer. The first surviving pile entry
- <code>holdsSomething</code> accepts stays in <code>hand</code>; on the server every other entry is
- dropped at the player's feet. Runs on both sides for prediction.</div>
+<div class="block">Rebuilds the <code>hand</code> contents after a stack-wide transfer. The first surviving pile
+ entry <code>holdsSomething</code> accepts stays in <code>hand</code>; on the server every other entry
+ is dropped at the player's feet. Runs on both sides for prediction.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level; drops happen on the server only</dd>
 <dd><code>player</code> - player whose hand is rebuilt</dd>
 <dd><code>hand</code> - hand the settled stack is placed back into</dd>
 <dd><code>original</code> - the pre-transfer hand stack, copied for the untouched remainder</dd>
-<dd><code>results</code> - the containers the transfer produced, one per processed item; piled by matching
-                item and components without exceeding a pile entry's stack limit</dd>
-<dd><code>untouched</code> - count of the original stack the transfer never reached, re-added as a copy of
-                  <code>original</code></dd>
+<dd><code>results</code> - the containers the transfer produced, one per processed item; piled by
+     matching item and components without exceeding a pile entry's stack limit</dd>
+<dd><code>untouched</code> - count of the original stack the transfer never reached, re-added as a copy
+     of <code>original</code></dd>
 <dd><code>holdsSomething</code> - predicate selecting which pile entry is kept in hand</dd>
 </dl>
 </section>

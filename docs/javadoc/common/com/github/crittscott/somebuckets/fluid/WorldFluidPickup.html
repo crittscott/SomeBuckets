@@ -146,9 +146,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.sounds.SoundEvent&nbsp;fillSound)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Removes the <code>BucketPickup</code> block at <code>pos</code> through its own
- <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the
- fluid-pickup game event.</div>
+<div class="block">Removes the <code>BucketPickup</code> block at <code>pos</code> through its own <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the fluid-pickup
+ game event.</div>
 </div>
 </div>
 </div>
@@ -180,8 +179,8 @@ loadScripts(document, 'script');</script>
 <dd><code>level</code> - level to query</dd>
 <dd><code>pos</code> - block position to inspect</dd>
 <dt>Returns:</dt>
-<dd>one bucket volume of the source fluid at <code>pos</code>, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a> when
-         the block is not a <code>BucketPickup</code> source</dd>
+<dd>one bucket volume of the source fluid at <code>pos</code>, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a>
+     when the block is not a <code>BucketPickup</code> source</dd>
 </dl>
 </section>
 </li>
@@ -196,7 +195,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.sounds.SoundEvent&nbsp;fillSound)</span></div>
 <div class="block">Removes one bucket volume of <code>expected</code> from the block at <code>pos</code> through its own
  <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the
- fluid-pickup game event. The world changes on the server only; the client predicts acceptance.</div>
+ fluid-pickup game event. The world changes on the server only; the client predicts
+ acceptance.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level</dd>
@@ -206,7 +206,7 @@ loadScripts(document, 'script');</script>
 <dd><code>fillSound</code> - loader-resolved fill sound to play on success</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the block gave up a unit, or the client predicted it; <code>false</code>
-         leaves the world unchanged</dd>
+     leaves the world unchanged</dd>
 </dl>
 </section>
 </li>
@@ -218,11 +218,10 @@ loadScripts(document, 'script');</script>
  @Nullable
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.sounds.SoundEvent&nbsp;fillSound)</span></div>
-<div class="block">Removes the <code>BucketPickup</code> block at <code>pos</code> through its own
- <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the
- fluid-pickup game event. This is the non-fluid counterpart of <a href="#take(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,com.github.crittscott.somebuckets.util.StoredFluid,net.minecraft.world.entity.player.Player,net.minecraft.sounds.SoundEvent)"><code>take(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, com.github.crittscott.somebuckets.util.StoredFluid, net.minecraft.world.entity.player.Player, net.minecraft.sounds.SoundEvent)</code></a>: powder snow is a
- <code>BucketPickup</code> block with no fluid state. The block is removed on the server only; the
- client predicts acceptance and still plays the predicted sound and game event.</div>
+<div class="block">Removes the <code>BucketPickup</code> block at <code>pos</code> through its own <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the fluid-pickup
+ game event. This is the non-fluid counterpart of <a href="#take(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,com.github.crittscott.somebuckets.util.StoredFluid,net.minecraft.world.entity.player.Player,net.minecraft.sounds.SoundEvent)"><code>take(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, com.github.crittscott.somebuckets.util.StoredFluid, net.minecraft.world.entity.player.Player, net.minecraft.sounds.SoundEvent)</code></a>: powder snow is a <code>
+ BucketPickup</code> block with no fluid state. The block is removed on the server only; the client
+ predicts acceptance and still plays the predicted sound and game event.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level</dd>
@@ -231,7 +230,7 @@ loadScripts(document, 'script');</script>
 <dd><code>fillSound</code> - fill sound to play on success</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the block gave up its pickup stack, or the client predicted it;
-         <code>false</code> leaves the world unchanged</dd>
+     <code>false</code> leaves the world unchanged</dd>
 </dl>
 </section>
 </li>

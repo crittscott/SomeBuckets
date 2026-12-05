@@ -197,8 +197,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.HitResult&nbsp;airHit)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1">
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1"><code><a href="#tryShiftClear(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)" class="member-name-link">tryShiftClear</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -421,8 +422,8 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>stack</code> - bucket stack to inspect</dd>
 <dt>Returns:</dt>
-<dd>exactly one of <a href="#CONTENT_EMPTY"><code>CONTENT_EMPTY</code></a>, <a href="#CONTENT_FLUID"><code>CONTENT_FLUID</code></a>,
-         <a href="#CONTENT_MILK"><code>CONTENT_MILK</code></a>, or <a href="#CONTENT_POWDER_SNOW"><code>CONTENT_POWDER_SNOW</code></a></dd>
+<dd>exactly one of <a href="#CONTENT_EMPTY"><code>CONTENT_EMPTY</code></a>, <a href="#CONTENT_FLUID"><code>CONTENT_FLUID</code></a>, <a href="#CONTENT_MILK"><code>CONTENT_MILK</code></a>,
+     or <a href="#CONTENT_POWDER_SNOW"><code>CONTENT_POWDER_SNOW</code></a></dd>
 </dl>
 </section>
 </li>
@@ -449,7 +450,7 @@ loadScripts(document, 'script');</script>
 <dd><code>pos</code> - the position to re-target at</dd>
 <dt>Returns:</dt>
 <dd><code>base</code> re-targeted at <code>pos</code>, or <code>base</code> unchanged when <code>pos</code>
-         already matches it</dd>
+     already matches it</dd>
 </dl>
 </section>
 </li>
@@ -481,8 +482,7 @@ loadScripts(document, 'script');</script>
 <dd><code>level</code> - acting level; the mutation runs on the server only</dd>
 <dd><code>player</code> - acting player</dd>
 <dd><code>stack</code> - the bucket stack</dd>
-<dd><code>airHit</code> - the caller's own <code>ClipContext.Fluid.NONE</code> raytrace, shared with
-               <a href="#tryCrossHandTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)"><code>tryCrossHandTransfer(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.HitResult)</code></a></dd>
+<dd><code>airHit</code> - the caller's own <code>ClipContext.Fluid.NONE</code> raytrace, shared with <a href="#tryCrossHandTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)"><code>tryCrossHandTransfer(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.HitResult)</code></a></dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff the interaction was handled (the bucket had content to clear)</dd>
 </dl>
@@ -496,8 +496,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.HitResult&nbsp;airHit)</span></div>
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - acting level</dd>
@@ -520,17 +521,17 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;drain)</span></div>
 <div class="block">Applies the shared side effects of finishing a milk drink for one bucket volume: the
  consume-item criterion and use statistic for a server player, then curing effects as this
- loader's milk bucket does and optionally draining one unit on the server. Mirrors vanilla <code>MilkBucketItem</code> ordering;
- the <code>UseAnim.DRINK</code> completion path plays the drinking sound,
- so none is emitted here.</div>
+ loader's milk bucket does and optionally draining one unit on the server. Mirrors vanilla
+ <code>MilkBucketItem</code> ordering; the <code>UseAnim.DRINK</code>
+ completion path plays the drinking sound, so none is emitted here.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stack</code> - the milk-mode bucket, already confirmed to carry a full unit</dd>
 <dd><code>level</code> - acting level; state mutations run on the server only</dd>
 <dd><code>user</code> - the drinking entity</dd>
 <dd><code>item</code> - the bucket item, for the use statistic</dd>
-<dd><code>drain</code> - <code>true</code> to remove one bucket volume (finite Big or Huge Bucket),
-              <code>false</code> for an infinite Source Bucket</dd>
+<dd><code>drain</code> - <code>true</code> to remove one bucket volume (finite Big or Huge Bucket), <code>
+     false</code> for an infinite Source Bucket</dd>
 </dl>
 </section>
 </li>

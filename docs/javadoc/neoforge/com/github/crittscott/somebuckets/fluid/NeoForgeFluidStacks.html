@@ -94,11 +94,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Boundary conversions between NeoForge's fluid value and the loader-neutral persisted
  representation.
 
- <p>NeoForge's <code>FluidStack</code> is component-based: it carries a <code>DataComponentPatch</code>, not a
- <code>CompoundTag</code>. <code>StoredFluid</code> carries an optional variant payload as a
- <code>CompoundTag</code>. The two are bridged with <code>DataComponentPatch.CODEC</code> over
- <code>NbtOps</code>, mirroring <code>forge/.../util/ForgeFluidStacks</code> and
- <code>fabric/.../fluid/FabricFluidVariants</code>. Without registry context a component that needs it to
+ <p>NeoForge's <code>FluidStack</code> is component-based: it carries a <code>DataComponentPatch</code>, not
+ a <code>CompoundTag</code>. <code>StoredFluid</code> carries an optional variant payload as a <code>CompoundTag</code>. The two are bridged with <code>DataComponentPatch.CODEC</code> over <code>NbtOps</code>,
+ mirroring <code>forge/.../util/ForgeFluidStacks</code> and <code>
+ fabric/.../fluid/FabricFluidVariants</code>. Without registry context a component that needs it to
  serialize is dropped, yielding a blank patch; water, lava, milk, and virtually every registered
  modded fluid carry no variant components and are unaffected.</div>
 </section>

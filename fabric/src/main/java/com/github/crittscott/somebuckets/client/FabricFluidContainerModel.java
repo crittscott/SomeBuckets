@@ -49,7 +49,7 @@ final class FabricFluidContainerModel extends DelegatingBakedModel implements Fa
                     "item/" + BucketDefinitions.HUGE_BUCKET_ID.getPath() + "_fluid",
                     "item/" + BucketDefinitions.SOURCE_BUCKET_ID.getPath() + "_fluid");
 
-    private static volatile RenderMaterial fluidMaterial;
+    @Nullable private static volatile RenderMaterial fluidMaterial;
 
     @Nullable private final TextureAtlasSprite mask;
 
@@ -78,14 +78,14 @@ final class FabricFluidContainerModel extends DelegatingBakedModel implements Fa
     @Override
     public void emitItemQuads(
             ItemStack stack, Supplier<RandomSource> randomSupplier, RenderContext context) {
-        TextureAtlasSprite fluid = mask == null ? null : fluidSprite(stack);
-        if (fluid == null) {
+        TextureAtlasSprite from = mask;
+        TextureAtlasSprite fluid = from == null ? null : fluidSprite(stack);
+        if (from == null || fluid == null) {
             ((FabricBakedModel) delegate).emitItemQuads(stack, randomSupplier, context);
             return;
         }
 
         RenderMaterial material = getFluidMaterial();
-        TextureAtlasSprite from = mask;
         context.pushTransform(quad -> {
             if (quad.colorIndex() == ItemTints.CONTENT_TINT_INDEX)
                 retexture(quad, from, fluid, material);

@@ -101,9 +101,9 @@ loadScripts(document, 'script');</script>
  <p>Providers are composed by unanimous consent: the first denial vetoes the action and prevents
  later providers and the mod-owned mutation from running. Registration occurs during mod setup and
  interaction-time reads occur on the server thread; the registry is intentionally not safe for
- concurrent registration and lookup. Loader-specific optional-integration bootstrap (deciding which
- providers to register, such as FTB Chunks) is not this class's job; each loader entrypoint calls
- <a href="#register(com.github.crittscott.somebuckets.protection.ClaimProtectionProvider)"><code>register(com.github.crittscott.somebuckets.protection.ClaimProtectionProvider)</code></a> directly for whatever optional integrations it finds loaded.</div>
+ concurrent registration and lookup. Loader-specific optional-integration bootstrap (deciding
+ which providers to register, such as FTB Chunks) is not this class's job; each loader entrypoint
+ calls <a href="#register(com.github.crittscott.somebuckets.protection.ClaimProtectionProvider)"><code>register(com.github.crittscott.somebuckets.protection.ClaimProtectionProvider)</code></a> directly for whatever optional integrations it finds loaded.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -204,11 +204,11 @@ loadScripts(document, 'script');</script>
  and target.
 
  <p>The vanilla <code>Level.mayInteract(net.minecraft.world.entity.player.Player, net.minecraft.core.BlockPos)</code> spawn-protection and world-border gate is applied to
- every player action, including <a href="ProtectionAction.html#ENTITY_INTERACT"><code>ProtectionAction.ENTITY_INTERACT</code></a>, at the target entity's
- own position. The stricter <code>Player.mayUseItemAt(net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code> block-placement gate is skipped for
- <code>ENTITY_INTERACT</code>, since interacting with a mob neither places nor breaks a block. Claim
- providers receive every action, including automation contexts and the dispenser's source
- block.</div>
+ every player action, including <a href="ProtectionAction.html#ENTITY_INTERACT"><code>ProtectionAction.ENTITY_INTERACT</code></a>, at the target
+ entity's own position. The stricter <code>Player.mayUseItemAt(net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code> block-placement gate is
+ skipped for <code>ENTITY_INTERACT</code>, since interacting with a mob neither places nor breaks a
+ block. Claim providers receive every action, including automation contexts and the
+ dispenser's source block.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - level the action applies in</dd>
@@ -218,10 +218,10 @@ loadScripts(document, 'script');</script>
 <dd><code>face</code> - face or direction associated with the action</dd>
 <dd><code>stack</code> - bucket stack driving the action</dd>
 <dd><code>targetEntity</code> - entity being interacted with or released, or <code>null</code> when the action
-                     has no entity target</dd>
+     has no entity target</dd>
 <dt>Returns:</dt>
-<dd><code>true</code> when every gate and provider allows the action, <code>false</code> on the first
-         denial</dd>
+<dd><code>true</code> when every gate and provider allows the action, <code>false</code> on the
+     first denial</dd>
 </dl>
 </section>
 </li>

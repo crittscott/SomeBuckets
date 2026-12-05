@@ -90,11 +90,11 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NeoForgeFluidStacksGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">NeoForge-only conversion coverage for <code>NeoForgeFluidStacks</code>. NeoForge's <code>FluidStack</code> is
- component-based, so <code>StoredFluid</code>'s optional variant <code>CompoundTag</code> is bridged to and
- from a <code>DataComponentPatch</code> through <code>DataComponentPatch.CODEC</code> over plain
- <code>NbtOps</code>. A component that needs registry context to serialize degrades to a blank patch;
- this asserts that a registry-free component (<code>minecraft:custom_data</code>) survives the bridge in
+<div class="block">NeoForge-only conversion coverage for <code>NeoForgeFluidStacks</code>. NeoForge's <code>FluidStack</code>
+ is component-based, so <code>StoredFluid</code>'s optional variant <code>CompoundTag</code> is bridged to
+ and from a <code>DataComponentPatch</code> through <code>DataComponentPatch.CODEC</code> over plain <code>
+ NbtOps</code>. A component that needs registry context to serialize degrades to a blank patch; this
+ asserts that a registry-free component (<code>minecraft:custom_data</code>) survives the bridge in
  both directions, including through the item-stack storage path used by Big and Source Buckets.</div>
 </section>
 <section class="summary">
@@ -114,8 +114,8 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#custom_data_fluid_variant_survives_round_trip(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">custom_data_fluid_variant_survives_round_trip</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">No in-game form without a mod fluid that carries component data: guards that a fluid
- variant's custom data survives conversion to and from NeoForge's <code>FluidStack</code> and storage in a
- Big Bucket, while plain water stays variantless.</div>
+ variant's custom data survives conversion to and from NeoForge's <code>FluidStack</code> and
+ storage in a Big Bucket, while plain water stays variantless.</div>
 </div>
 </div>
 </div>
@@ -139,8 +139,8 @@ loadScripts(document, 'script');</script>
 <h3>custom_data_fluid_variant_survives_round_trip</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">custom_data_fluid_variant_survives_round_trip</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form without a mod fluid that carries component data: guards that a fluid
- variant's custom data survives conversion to and from NeoForge's <code>FluidStack</code> and storage in a
- Big Bucket, while plain water stays variantless.</div>
+ variant's custom data survives conversion to and from NeoForge's <code>FluidStack</code> and
+ storage in a Big Bucket, while plain water stays variantless.</div>
 </section>
 </li>
 </ul>

@@ -98,10 +98,10 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">MBItem</span>
 <span class="extends-implements">extends net.minecraft.world.item.Item
 implements <a href="VariableStackItem.html" title="interface in com.github.crittscott.somebuckets.item">VariableStackItem</a></span></div>
-<div class="block">FIFO storage for full mob snapshots, limited to one exact entity type per bucket.
- Capture appends an eligible live mob only after authorization; release recreates the oldest
- snapshot and removes it from storage only after the entity enters the world.
- <a href="#FILLED_PROPERTY"><code>FILLED_PROPERTY</code></a> exposes the empty-versus-occupied item-model state.</div>
+<div class="block">FIFO storage for full mob snapshots, limited to one exact entity type per bucket. Capture appends
+ an eligible live mob only after authorization; release recreates the oldest snapshot and removes
+ it from storage only after the entity enters the world. <a href="#FILLED_PROPERTY"><code>FILLED_PROPERTY</code></a> exposes the
+ empty-versus-occupied item-model state.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -191,8 +191,8 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canCapture(net.minecraft.world.entity.Entity)" class="member-name-link">canCapture</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Reports whether an entity may be stored in a Mob Bucket at all, independent of what the bucket
- already holds.</div>
+<div class="block">Reports whether an entity may be stored in a Mob Bucket at all, independent of what the
+ bucket already holds.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#capture(net.minecraft.world.item.ItemStack,net.minecraft.world.entity.Mob,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.Direction)" class="member-name-link">capture</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
@@ -219,8 +219,8 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Captures the target mob into the bucket with its full state, after the first capture accepting
- only the same entity type; a stack of empty buckets fills one.</div>
+<div class="block">Captures the target mob into the bucket with its full state, after the first capture
+ accepting only the same entity type; a stack of empty buckets fills one.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inventoryTick(net.minecraft.world.item.ItemStack,net.minecraft.world.level.Level,net.minecraft.world.entity.Entity,int,boolean)" class="member-name-link">inventoryTick</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
@@ -304,9 +304,9 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <section class="detail" id="MAX_SNAPSHOT_BYTES">
 <h3>MAX_SNAPSHOT_BYTES</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_SNAPSHOT_BYTES</span></div>
-<div class="block">Largest network encoding of one captured mob, in bytes. Keeps a full bucket, and a shulker box
- of full buckets, well below the client's per-tag NBT limit, and so also stops a mob carrying a
- filled Mob Bucket from nesting buckets without bound.</div>
+<div class="block">Largest network encoding of one captured mob, in bytes. Keeps a full bucket, and a shulker
+ box of full buckets, well below the client's per-tag NBT limit, and so also stops a mob
+ carrying a filled Mob Bucket from nesting buckets without bound.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -415,15 +415,15 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <section class="detail" id="canCapture(net.minecraft.world.entity.Entity)">
 <h3>canCapture</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canCapture</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
-<div class="block">Reports whether an entity may be stored in a Mob Bucket at all, independent of what the bucket
- already holds.</div>
+<div class="block">Reports whether an entity may be stored in a Mob Bucket at all, independent of what the
+ bucket already holds.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>entity</code> - candidate entity</dd>
 <dt>Returns:</dt>
-<dd><code>false</code> for players and other non-<code>Mob</code> living entities, types that cannot
-         be serialized, blacklisted types, and entities involved in a ride (the other half of
-         the pair is not part of the snapshot); <code>true</code> otherwise</dd>
+<dd><code>false</code> for players and other non-<code>Mob</code> living entities, types that
+     cannot be serialized, blacklisted types, and entities involved in a ride (the other half
+     of the pair is not part of the snapshot); <code>true</code> otherwise</dd>
 </dl>
 </section>
 </li>
@@ -439,7 +439,7 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <dd><code>entityType</code> - type the caller wants to add</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the bucket is below <a href="#MAX_MOBS"><code>MAX_MOBS</code></a> and either empty or already
-         holding <code>entityType</code></dd>
+     holding <code>entityType</code></dd>
 </dl>
 </section>
 </li>
@@ -452,9 +452,10 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
  net.minecraft.core.Direction&nbsp;face)</span></div>
 <div class="block">Captures one eligible, type-compatible mob after authorizing the supplied interaction face.
 
- <p>A water-dwelling mob also takes the water source block it occupies, so a release followed by
- a recapture cannot generate a free-standing water block. A mob whose saved data would exceed
- <a href="#MAX_SNAPSHOT_BYTES"><code>MAX_SNAPSHOT_BYTES</code></a> is refused, and an acting player is told on the action bar.</div>
+ <p>A water-dwelling mob also takes the water source block it occupies, so a release followed
+ by a recapture cannot generate a free-standing water block. A mob whose saved data would
+ exceed <a href="#MAX_SNAPSHOT_BYTES"><code>MAX_SNAPSHOT_BYTES</code></a> is refused, and an acting player is told on the action
+ bar.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stack</code> - bucket stack to mutate in place</dd>
@@ -463,7 +464,7 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <dd><code>face</code> - interaction face to authorize against</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> only after the snapshot is appended and the live mob is discarded;
-         <code>false</code> leaves the mob, bucket, and world unchanged</dd>
+     <code>false</code> leaves the mob, bucket, and world unchanged</dd>
 </dl>
 </section>
 </li>
@@ -491,7 +492,7 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <dd><code>entity</code> - entity to test</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the entity is <code>Bucketable</code> or in the aquatic entity-type
-         category</dd>
+     category</dd>
 </dl>
 </section>
 </li>
@@ -513,8 +514,8 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
  entity-release or required-fluid protection denial preserve the stored entry and destination.
  The entry is removed only after <code>ServerLevel.addFreshEntity(Entity)</code> succeeds. Required
  water is committed before that final insertion; if another mod rejects insertion afterward,
- the snapshot remains stored but the water is not rolled back. A released mob is marked as moved
- by the player, as from a vanilla mob bucket, so it does not despawn.</div>
+ the snapshot remains stored but the water is not rolled back. A released mob is marked as
+ moved by the player, as from a vanilla mob bucket, so it does not despawn.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>level</code> - server level to release into</dd>
@@ -523,7 +524,8 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <dd><code>context</code> - authorization identity</dd>
 <dd><code>face</code> - release direction to authorize against</dd>
 <dt>Returns:</dt>
-<dd><code>true</code> only after the entity enters the world and the oldest snapshot is removed</dd>
+<dd><code>true</code> only after the entity enters the world and the oldest snapshot is
+     removed</dd>
 </dl>
 </section>
 </li>
@@ -547,9 +549,10 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Captures the target mob into the bucket with its full state, after the first capture accepting
- only the same entity type; a stack of empty buckets fills one. The client reports predicted
- success; the server runs the authorized capture and writes the updated stack back to the hand.</div>
+<div class="block">Captures the target mob into the bucket with its full state, after the first capture
+ accepting only the same entity type; a stack of empty buckets fills one. The client reports
+ predicted success; the server runs the authorized capture and writes the updated stack back
+ to the hand.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>interactLivingEntity</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -591,8 +594,8 @@ implements <a href="VariableStackItem.html" title="interface in com.github.critt
 <h3>useOn</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useOn</span><wbr><span class="parameters">(net.minecraft.world.item.context.UseOnContext&nbsp;context)</span></div>
 <div class="block">On a sneak-use against a block, releases the oldest stored mob into the space adjacent to the
- clicked face. A non-sneaking use or an empty bucket passes. Client-side play is prediction; the
- server authorizes the release and recreates the entity.</div>
+ clicked face. A non-sneaking use or an empty bucket passes. Client-side play is prediction;
+ the server authorizes the release and recreates the entity.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>useOn</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>

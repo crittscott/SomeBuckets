@@ -99,11 +99,11 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends net.minecraft.world.item.Item
 implements <a href="FluidBucketItem.html" title="interface in com.github.crittscott.somebuckets.item">FluidBucketItem</a>, <a href="VariableStackItem.html" title="interface in com.github.crittscott.somebuckets.item">VariableStackItem</a></span></div>
 <div class="block">Finite, single-content container shared by the Big and Huge Bucket tiers. Stacks like a vanilla
- bucket: up to <a href="VariableStackItem.html#EMPTY_STACK_SIZE">16</a> while empty, one once filled.
- Capacity is expressed in whole bucket units, while loader fluid transfers retain mB
- precision; fluid, milk, and powder-snow modes remain mutually exclusive.
- Dynamic names append a content suffix to the registered description ID, and
- <a href="FluidBucketItem.html#CONTENT_PROPERTY"><code>FluidBucketItem.CONTENT_PROPERTY</code></a> exposes the shared item-model state protocol.</div>
+ bucket: up to <a href="VariableStackItem.html#EMPTY_STACK_SIZE">16</a> while empty, one once filled. Capacity
+ is expressed in whole bucket units, while loader fluid transfers retain mB precision; fluid,
+ milk, and powder-snow modes remain mutually exclusive. Dynamic names append a content suffix to
+ the registered description ID, and <a href="FluidBucketItem.html#CONTENT_PROPERTY"><code>FluidBucketItem.CONTENT_PROPERTY</code></a> exposes the shared
+ item-model state protocol.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -219,8 +219,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting milk
- mode on an empty bucket; a stack of empty buckets fills one.</div>
+<div class="block">Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting
+ milk mode on an empty bucket; a stack of empty buckets fills one.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inventoryTick(net.minecraft.world.item.ItemStack,net.minecraft.world.level.Level,net.minecraft.world.entity.Entity,int,boolean)" class="member-name-link">inventoryTick</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
@@ -338,8 +338,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <dd><code>stack</code> - candidate bucket stack</dd>
 <dd><code>incoming</code> - fluid the caller wants to add one unit of</dd>
 <dt>Returns:</dt>
-<dd><code>true</code> when the stack is a <a href="BBItem.html" title="class in com.github.crittscott.somebuckets.item"><code>BBItem</code></a> that carries no mode yet, or is already
-         in fluid mode holding a compatible variant with room for one more unit</dd>
+<dd><code>true</code> when the stack is a <a href="BBItem.html" title="class in com.github.crittscott.somebuckets.item"><code>BBItem</code></a> that carries no mode yet, or is
+     already in fluid mode holding a compatible variant with room for one more unit</dd>
 </dl>
 </section>
 </li>
@@ -352,7 +352,7 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> when the stack is a <a href="BBItem.html" title="class in com.github.crittscott.somebuckets.item"><code>BBItem</code></a> that carries no mode yet, or holds
-         powder snow below its capacity</dd>
+     powder snow below its capacity</dd>
 </dl>
 </section>
 </li>
@@ -423,8 +423,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useOn</span><wbr><span class="parameters">(net.minecraft.world.item.context.UseOnContext&nbsp;context)</span></div>
 <div class="block">Handles a use against a block for a powder-snow-filled bucket: sneaking, or a target that
  cannot be collected, places one block; otherwise the use passes so <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(net.minecraft.world.level.Level, net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand)</code></a> can run the
- take-then-place order. A non-sneaking use on a cauldron passes, since the cauldron interaction
- map already answered it. Buckets in any other mode pass.</div>
+ take-then-place order. A non-sneaking use on a cauldron passes, since the cauldron
+ interaction map already answered it. Buckets in any other mode pass.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>useOn</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -437,12 +437,12 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResultHolder&lt;net.minecraft.world.item.ItemStack&gt;</span>&nbsp;<span class="element-name">use</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority; then
- a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible and
- places one unit when not, resolving take and place targets with separate raytraces for vanilla
- parity and posting the fill-bucket event at the position dispatch will act on. A stack of empty
- buckets fills one. A non-sneaking use at a cauldron no loader fluid store serves does nothing
- here, since the cauldron interaction map already answered it.</div>
+<div class="block">Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority;
+ then a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible
+ and places one unit when not, resolving take and place targets with separate raytraces for
+ vanilla parity and posting the fill-bucket event at the position dispatch will act on. A
+ stack of empty buckets fills one. A non-sneaking use at a cauldron no loader fluid store
+ serves does nothing here, since the cauldron interaction map already answered it.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>use</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -489,10 +489,10 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting milk
- mode on an empty bucket; a stack of empty buckets fills one. Milking is routed through the
- cow's own interaction; the client predicts the vanilla feedback and the server records the
- unit only after an authorized interaction consumes the action.</div>
+<div class="block">Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting
+ milk mode on an empty bucket; a stack of empty buckets fills one. Milking is routed through
+ the cow's own interaction; the client predicts the vanilla feedback and the server records
+ the unit only after an authorized interaction consumes the action.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>interactLivingEntity</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -510,8 +510,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <dd><code>stack</code> - the bucket stack consumed by the recipe</dd>
 <dt>Returns:</dt>
 <dd>a 1-count copy with one bucket volume of fluid or milk, or one powder-snow block,
-         removed and its empty state canonicalized; <code>ItemStack.EMPTY</code> for an already-empty
-         bucket</dd>
+     removed and its empty state canonicalized; <code>ItemStack.EMPTY</code> for an already-empty
+     bucket</dd>
 </dl>
 </section>
 </li>

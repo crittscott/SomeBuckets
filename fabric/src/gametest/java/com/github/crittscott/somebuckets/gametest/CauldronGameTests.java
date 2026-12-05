@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.Fluids;
 
+import java.util.Objects;
+
 /**
  * Fabric cauldron coverage. Water and lava cauldrons reach a Big or Source Bucket through Fabric's
  * fluid Transfer API on the bucket's own use; powder snow cauldrons through the vanilla cauldron
@@ -295,9 +297,10 @@ public final class CauldronGameTests {
             ItemStack stack) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 2, 2));
         player.setItemInHand(InteractionHand.MAIN_HAND, stack);
-        CauldronInteraction interaction = interactions.map().get(stack.getItem());
-        GameTestSupport.check(
-                interaction != null, "No cauldron interaction registered for " + stack.getItem());
+        CauldronInteraction interaction =
+                Objects.requireNonNull(
+                        interactions.map().get(stack.getItem()),
+                        "No cauldron interaction registered for " + stack.getItem());
         return interaction.interact(
                 state,
                 helper.getLevel(),

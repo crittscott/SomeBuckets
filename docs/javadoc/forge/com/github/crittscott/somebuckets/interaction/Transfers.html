@@ -93,14 +93,13 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Hand-to-hand transfer between one of this mod's buckets and whatever the other hand holds.
 
- <p>Any item exposing <code>IFluidHandlerItem</code> is a valid partner. Forge's standard
- <code>FluidBucketWrapper</code> supplies the same contract for <code>BucketItem</code>s, including vanilla
+ <p>Any item exposing <code>IFluidHandlerItem</code> is a valid partner. Forge's standard <code>FluidBucketWrapper</code> supplies the same contract for <code>BucketItem</code>s, including vanilla
  buckets, which do not expose the capability directly on this Forge branch. Milk is not a Forge
  fluid here, so it has its own branch.
 
  <p>A held stack is worked through one item at a time, moving as much as each pair allows. The
- hand keeps one stack, preferring one that still holds something, and the remainder is dropped:
- a filled container and the empties it left behind cannot occupy the same slot.</div>
+ hand keeps one stack, preferring one that still holds something, and the remainder is dropped: a
+ filled container and the empties it left behind cannot occupy the same slot.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -181,7 +180,7 @@ loadScripts(document, 'script');</script>
 <dd><code>toStack</code> - stack filled into</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> only when content was accepted and transfer side effects were applied;
-         <code>false</code> means no stack, hand, sound, statistic, or world drop changed</dd>
+     <code>false</code> means no stack, hand, sound, statistic, or world drop changed</dd>
 </dl>
 </section>
 </li>

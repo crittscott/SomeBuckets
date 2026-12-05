@@ -101,9 +101,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="block">Infinite source and sink assigned to one server-allowed fluid or to allowed milk. Stacks like a
  vanilla bucket: up to <a href="VariableStackItem.html#EMPTY_STACK_SIZE">16</a> while unassigned, one once
  assigned. The allowlist is enforced at assignment and every later input or output boundary;
- disallowed existing assignments retain their state but remain inert until reset.
- Dynamic names append a content suffix to the registered description ID, and the model uses
- <a href="FluidBucketItem.html#CONTENT_PROPERTY"><code>FluidBucketItem.CONTENT_PROPERTY</code></a> for the shared content-state protocol.</div>
+ disallowed existing assignments retain their state but remain inert until reset. Dynamic names
+ append a content suffix to the registered description ID, and the model uses <a href="FluidBucketItem.html#CONTENT_PROPERTY"><code>FluidBucketItem.CONTENT_PROPERTY</code></a> for the shared content-state protocol.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -184,8 +183,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist permits
- milk; a stack of unassigned buckets assigns one.</div>
+<div class="block">Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist
+ permits milk; a stack of unassigned buckets assigns one.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inventoryTick(net.minecraft.world.item.ItemStack,net.minecraft.world.level.Level,net.minecraft.world.entity.Entity,int,boolean)" class="member-name-link">inventoryTick</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
@@ -277,8 +276,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="block">Drives the Source Bucket gesture. A held-container transfer takes priority; then an assigned
  bucket places its fluid on a normal targeted use, removes one matching source unit on a
  sneak-targeted use, drinks assigned milk, or resets to empty on a sneak-use against air. An
- unassigned bucket assigns itself from an allowed targeted source. The assignment never changes
- on a take or place. A stack of unassigned buckets assigns one.</div>
+ unassigned bucket assigns itself from an allowed targeted source. The assignment never
+ changes on a take or place. A stack of unassigned buckets assigns one.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>use</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -292,10 +291,10 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.LivingEntity&nbsp;target,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist permits
- milk; a stack of unassigned buckets assigns one. Milking is routed through the cow's own
- interaction; the client predicts the vanilla feedback and the server records the assignment
- only after an authorized interaction consumes the action.</div>
+<div class="block">Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist
+ permits milk; a stack of unassigned buckets assigns one. Milking is routed through the cow's
+ own interaction; the client predicts the vanilla feedback and the server records the
+ assignment only after an authorized interaction consumes the action.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>interactLivingEntity</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -355,8 +354,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <dt>Parameters:</dt>
 <dd><code>stack</code> - the bucket stack consumed by the recipe</dd>
 <dt>Returns:</dt>
-<dd>a 1-count copy with its assignment intact, since a Source Bucket is an infinite source;
-         <code>ItemStack.EMPTY</code> for an unassigned bucket</dd>
+<dd>a 1-count copy with its assignment intact, since a Source Bucket is an infinite
+     source; <code>ItemStack.EMPTY</code> for an unassigned bucket</dd>
 </dl>
 </section>
 </li>

@@ -85,15 +85,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/JBItem.html#addStack(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack)" class="member-name-link">addStack(ItemStack, ItemStack)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></dt>
 <dd>
-<div class="block">Merges as much of <code>incoming</code> as capacity permits, persisting the new bucket contents and
- shrinking <code>incoming</code> by the same amount.</div>
+<div class="block">Merges as much of <code>incoming</code> as capacity permits, persisting the new bucket contents
+ and shrinking <code>incoming</code> by the same amount.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/config/SBPolicy.html#ALLOWED_CONTENTS_KEY" class="member-name-link">ALLOWED_CONTENTS_KEY</a> - Static variable in class com.github.crittscott.somebuckets.config.<a href="com/github/crittscott/somebuckets/config/SBPolicy.html" title="class in com.github.crittscott.somebuckets.config">SBPolicy</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/config/SBPolicy.html#allows(net.minecraft.world.level.material.Fluid)" class="member-name-link">allows(Fluid)</a> - Static method in class com.github.crittscott.somebuckets.config.<a href="com/github/crittscott/somebuckets/config/SBPolicy.html" title="class in com.github.crittscott.somebuckets.config">SBPolicy</a></dt>
 <dd>
-<div class="block">Reports whether the current allowlist permits a fluid as Source Bucket content: the fluid, or a
- fluid <code>isSame</code> with it such as its flowing form, is on the list.</div>
+<div class="block">Reports whether the current allowlist permits a fluid as Source Bucket content: the fluid, or
+ a fluid <code>isSame</code> with it such as its flowing form, is on the list.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#allowsItemPickup(net.minecraft.world.entity.item.ItemEntity,net.minecraft.server.level.ServerPlayer)" class="member-name-link">allowsItemPickup(ItemEntity, ServerPlayer)</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
@@ -167,14 +167,12 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#blockPlace(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,boolean)" class="member-name-link">blockPlace(Level, BlockHitResult, ItemStack, ProtectionContext, boolean)</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
-<div class="block">Attempts to place one bucket-volume from the bucket into a sided block store, checking
- <a href="com/github/crittscott/somebuckets/protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, debiting a finite bucket while
+<div class="block">Attempts to place one bucket-volume from the bucket into a sided block store, checking <a href="com/github/crittscott/somebuckets/protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, debiting a finite bucket while
  leaving a Source Bucket unchanged.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#blockTake(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,boolean)" class="member-name-link">blockTake(Level, BlockHitResult, ItemStack, ProtectionContext, boolean)</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
-<div class="block">Attempts to take one bucket-volume from a sided block store into the bucket, checking
- <a href="com/github/crittscott/somebuckets/protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, crediting the bucket (a finite
+<div class="block">Attempts to take one bucket-volume from a sided block store into the bucket, checking <a href="com/github/crittscott/somebuckets/protection/ProtectionAction.html#BLOCK_INTERACT"><code>ProtectionAction.BLOCK_INTERACT</code></a> and, on server success, crediting the bucket (a finite
  bucket) or assigning it (an empty Source Bucket).</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/FluidBucketItem.html#BUCKET_VOLUME_MB" class="member-name-link">BUCKET_VOLUME_MB</a> - Static variable in interface com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/FluidBucketItem.html" title="interface in com.github.crittscott.somebuckets.item">FluidBucketItem</a></dt>
@@ -248,7 +246,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html#canAssignMilk(net.minecraft.world.item.ItemStack)" class="member-name-link">canAssignMilk(ItemStack)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html" title="class in com.github.crittscott.somebuckets.fluid">SBFluidLogic</a></dt>
 <dd>
-<div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits milk.</div>
+<div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits
+ milk.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/BBFluidLogic.html#canAttemptTakeAt(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack)" class="member-name-link">canAttemptTakeAt(Level, BlockHitResult, ItemStack)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/BBFluidLogic.html" title="class in com.github.crittscott.somebuckets.fluid">BBFluidLogic</a></dt>
 <dd>
@@ -260,8 +259,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/MBItem.html#canCapture(net.minecraft.world.entity.Entity)" class="member-name-link">canCapture(Entity)</a> - Static method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/MBItem.html" title="class in com.github.crittscott.somebuckets.item">MBItem</a></dt>
 <dd>
-<div class="block">Reports whether an entity may be stored in a Mob Bucket at all, independent of what the bucket
- already holds.</div>
+<div class="block">Reports whether an entity may be stored in a Mob Bucket at all, independent of what the
+ bucket already holds.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/JBItem.html#canFeed(net.minecraft.world.item.ItemStack,net.minecraft.world.entity.animal.Animal)" class="member-name-link">canFeed(ItemStack, Animal)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></dt>
 <dd>
@@ -387,8 +386,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/client/ItemTints.html#CONTENT_TINT_INDEX" class="member-name-link">CONTENT_TINT_INDEX</a> - Static variable in class com.github.crittscott.somebuckets.client.<a href="com/github/crittscott/somebuckets/client/ItemTints.html" title="class in com.github.crittscott.somebuckets.client">ItemTints</a></dt>
 <dd>
-<div class="block">The tint index of the bucket item models' <code>layer1</code> content mask: a fluid bucket's content
- and the Trash Bucket's void.</div>
+<div class="block">The tint index of the bucket item models' <code>layer1</code> content mask: a fluid bucket's
+ content and the Trash Bucket's void.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/client/JunkBucketRenderData.Frame.html#contents()" class="member-name-link">contents()</a> - Method in record class com.github.crittscott.somebuckets.client.<a href="com/github/crittscott/somebuckets/client/JunkBucketRenderData.Frame.html" title="class in com.github.crittscott.somebuckets.client">JunkBucketRenderData.Frame</a></dt>
 <dd>
@@ -445,9 +444,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somebuckets/diagnostic/DiagnosticsSupport.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.diagnostic">DiagnosticsSupport</a> - Interface in <a href="com/github/crittscott/somebuckets/diagnostic/package-summary.html">com.github.crittscott.somebuckets.diagnostic</a></dt>
 <dd>
 <div class="block">Loader environment the diagnostic commands need but common code cannot reach directly: the config
- directory to write reports into, the loader's spawn-egg-for-entity-type lookup (which the Mob Bucket
- tint also uses, so <code>/sb eggs</code> reports the colors drawn), and a display name for the report
- header.</div>
+ directory to write reports into, the loader's spawn-egg-for-entity-type lookup (which the Mob
+ Bucket tint also uses, so <code>/sb eggs</code> reports the colors drawn), and a display name for the
+ report header.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/diagnostic/DiagnosticsSupport.Holder.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.diagnostic">DiagnosticsSupport.Holder</a> - Class in <a href="com/github/crittscott/somebuckets/diagnostic/package-summary.html">com.github.crittscott.somebuckets.diagnostic</a></dt>
 <dd>
@@ -620,8 +619,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#firesWorldBucketEvent()" class="member-name-link">firesWorldBucketEvent()</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
-<div class="block">Whether this loader fires a world bucket-use event, so shared item code should pre-resolve the
- affected block and call <a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)"><code>BucketOperations.beforeWorldBucketUse(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult)</code></a>.</div>
+<div class="block">Whether this loader fires a world bucket-use event, so shared item code should pre-resolve
+ the affected block and call <a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)"><code>BucketOperations.beforeWorldBucketUse(net.minecraft.world.entity.player.Player, net.minecraft.world.level.Level, net.minecraft.world.item.ItemStack, net.minecraft.world.phys.BlockHitResult)</code></a>.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/register/ModDataComponentTypes.FluidContent.html#fluid()" class="member-name-link">fluid()</a> - Method in record class com.github.crittscott.somebuckets.register.<a href="com/github/crittscott/somebuckets/register/ModDataComponentTypes.FluidContent.html" title="class in com.github.crittscott.somebuckets.register">ModDataComponentTypes.FluidContent</a></dt>
 <dd>
@@ -683,8 +682,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somebuckets/interaction/DispenserTarget.html#from(net.minecraft.core.dispenser.BlockSource)" class="member-name-link">from(BlockSource)</a> - Static method in record class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/DispenserTarget.html" title="class in com.github.crittscott.somebuckets.interaction">DispenserTarget</a></dt>
 <dd>
 <div class="block">Derives the target geometry for a dispenser activation: the block directly in front along the
- dispenser's facing, the face pointing back at the dispenser, a centered <code>BlockHitResult</code>
- on that face, and a <a href="com/github/crittscott/somebuckets/protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection"><code>ProtectionContext</code></a> for the dispenser at <code>source.pos()</code>.</div>
+ dispenser's facing, the face pointing back at the dispenser, a centered <code>BlockHitResult</code> on that face, and a <a href="com/github/crittscott/somebuckets/protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection"><code>ProtectionContext</code></a> for the dispenser at <code>
+ source.pos()</code>.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/DispenserTarget.html#front()" class="member-name-link">front()</a> - Method in record class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/DispenserTarget.html" title="class in com.github.crittscott.somebuckets.interaction">DispenserTarget</a></dt>
 <dd>
@@ -906,8 +905,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/BBItem.html#interactLivingEntity(net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.entity.LivingEntity,net.minecraft.world.InteractionHand)" class="member-name-link">interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/BBItem.html" title="class in com.github.crittscott.somebuckets.item">BBItem</a></dt>
 <dd>
-<div class="block">Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting milk
- mode on an empty bucket; a stack of empty buckets fills one.</div>
+<div class="block">Milks an adult cow into the bucket, adding one bucket volume up to capacity and selecting
+ milk mode on an empty bucket; a stack of empty buckets fills one.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/JBItem.html#interactLivingEntity(net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.entity.LivingEntity,net.minecraft.world.InteractionHand)" class="member-name-link">interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></dt>
 <dd>
@@ -915,13 +914,13 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/MBItem.html#interactLivingEntity(net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.entity.LivingEntity,net.minecraft.world.InteractionHand)" class="member-name-link">interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/MBItem.html" title="class in com.github.crittscott.somebuckets.item">MBItem</a></dt>
 <dd>
-<div class="block">Captures the target mob into the bucket with its full state, after the first capture accepting
- only the same entity type; a stack of empty buckets fills one.</div>
+<div class="block">Captures the target mob into the bucket with its full state, after the first capture
+ accepting only the same entity type; a stack of empty buckets fills one.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/SBItem.html#interactLivingEntity(net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.entity.LivingEntity,net.minecraft.world.InteractionHand)" class="member-name-link">interactLivingEntity(ItemStack, Player, LivingEntity, InteractionHand)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/SBItem.html" title="class in com.github.crittscott.somebuckets.item">SBItem</a></dt>
 <dd>
-<div class="block">Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist permits
- milk; a stack of unassigned buckets assigns one.</div>
+<div class="block">Milks an adult cow with an unassigned bucket and assigns milk mode, when the allowlist
+ permits milk; a stack of unassigned buckets assigns one.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/BBItem.html#inventoryTick(net.minecraft.world.item.ItemStack,net.minecraft.world.level.Level,net.minecraft.world.entity.Entity,int,boolean)" class="member-name-link">inventoryTick(ItemStack, Level, Entity, int, boolean)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/BBItem.html" title="class in com.github.crittscott.somebuckets.item">BBItem</a></dt>
 <dd>
@@ -1118,14 +1117,13 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html#milkCow(net.minecraft.world.entity.animal.Cow,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">milkCow(Cow, Player, InteractionHand)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html" title="class in com.github.crittscott.somebuckets.interaction">MilkTransfers</a></dt>
 <dd>
-<div class="block">Milks <code>cow</code> through its own <code>interaction</code>,
- so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any cooldown, a
- replaced drop — decides the outcome.</div>
+<div class="block">Milks <code>cow</code> through its own <code>interaction</code>, so vanilla and modded <code>mobInteract</code> behavior — the milking sound, any
+ cooldown, a replaced drop — decides the outcome.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html#milkRoomMb(net.minecraft.world.item.ItemStack)" class="member-name-link">milkRoomMb(ItemStack)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html" title="class in com.github.crittscott.somebuckets.interaction">MilkTransfers</a></dt>
 <dd>
-<div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty, the
- unfilled part when it holds milk, and none when it holds anything else.</div>
+<div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty,
+ the unfilled part when it holds milk, and none when it holds anything else.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.interaction">MilkTransfers</a> - Class in <a href="com/github/crittscott/somebuckets/interaction/package-summary.html">com.github.crittscott.somebuckets.interaction</a></dt>
 <dd>
@@ -1243,8 +1241,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/JBItem.html#overrideOtherStackedOnMe(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,net.minecraft.world.inventory.Slot,net.minecraft.world.inventory.ClickAction,net.minecraft.world.entity.player.Player,net.minecraft.world.entity.SlotAccess)" class="member-name-link">overrideOtherStackedOnMe(ItemStack, ItemStack, Slot, ClickAction, Player, SlotAccess)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></dt>
 <dd>
-<div class="block">On a secondary click with the bucket in a slot, inserts from a nonempty cursor or extracts the
- oldest stored entry to an empty cursor.</div>
+<div class="block">On a secondary click with the bucket in a slot, inserts from a nonempty cursor or extracts
+ the oldest stored entry to an empty cursor.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/TBItem.html#overrideOtherStackedOnMe(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,net.minecraft.world.inventory.Slot,net.minecraft.world.inventory.ClickAction,net.minecraft.world.entity.player.Player,net.minecraft.world.entity.SlotAccess)" class="member-name-link">overrideOtherStackedOnMe(ItemStack, ItemStack, Slot, ClickAction, Player, SlotAccess)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/TBItem.html" title="class in com.github.crittscott.somebuckets.item">TBItem</a></dt>
 <dd>
@@ -1253,8 +1251,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/JBItem.html#overrideStackedOnOther(net.minecraft.world.item.ItemStack,net.minecraft.world.inventory.Slot,net.minecraft.world.inventory.ClickAction,net.minecraft.world.entity.player.Player)" class="member-name-link">overrideStackedOnOther(ItemStack, Slot, ClickAction, Player)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></dt>
 <dd>
-<div class="block">On a secondary click with the bucket on the cursor, moves as much as possible from
- <code>other</code> into storage.</div>
+<div class="block">On a secondary click with the bucket on the cursor, moves as much as possible from <code>
+ other</code> into storage.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/item/TBItem.html#overrideStackedOnOther(net.minecraft.world.item.ItemStack,net.minecraft.world.inventory.Slot,net.minecraft.world.inventory.ClickAction,net.minecraft.world.entity.player.Player)" class="member-name-link">overrideStackedOnOther(ItemStack, Slot, ClickAction, Player)</a> - Method in class com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/TBItem.html" title="class in com.github.crittscott.somebuckets.item">TBItem</a></dt>
 <dd>
@@ -1333,8 +1331,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="com/github/crittscott/somebuckets/register/CreativeBucketCatalog.html#populate(java.util.function.Consumer)" class="member-name-link">populate(Consumer&lt;ItemStack&gt;)</a> - Static method in class com.github.crittscott.somebuckets.register.<a href="com/github/crittscott/somebuckets/register/CreativeBucketCatalog.html" title="class in com.github.crittscott.somebuckets.register">CreativeBucketCatalog</a></dt>
 <dd>
 <div class="block">Emits the creative-tab entries in display order: the empty Big and Huge Buckets, then their
- water, lava, milk, and powder-snow prefilled variants; the empty Source Bucket, then its water,
- lava, and milk variants; and finally the empty Junk, Mob, and Trash Buckets.</div>
+ water, lava, milk, and powder-snow prefilled variants; the empty Source Bucket, then its
+ water, lava, and milk variants; and finally the empty Junk, Mob, and Trash Buckets.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html#pourMilk(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.item.ItemStack,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack)" class="member-name-link">pourMilk(Level, Player, ItemStack, InteractionHand, ItemStack)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html" title="class in com.github.crittscott.somebuckets.interaction">MilkTransfers</a></dt>
 <dd>
@@ -1351,8 +1349,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/PowderSnowCauldrons.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.interaction">PowderSnowCauldrons</a> - Class in <a href="com/github/crittscott/somebuckets/interaction/package-summary.html">com.github.crittscott.somebuckets.interaction</a></dt>
 <dd>
-<div class="block">Loader-neutral cauldron rules: powder-snow cauldron transitions for players and dispensers, and the
- vanilla cauldron state that holds one bucket of water or lava.</div>
+<div class="block">Loader-neutral cauldron rules: powder-snow cauldron transitions for players and dispensers, and
+ the vanilla cauldron state that holds one bucket of water or lava.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/loot/BucketLootTables.Reward.html#powderUnits()" class="member-name-link">powderUnits()</a> - Method in enum class com.github.crittscott.somebuckets.loot.<a href="com/github/crittscott/somebuckets/loot/BucketLootTables.Reward.html" title="enum class in com.github.crittscott.somebuckets.loot">BucketLootTables.Reward</a></dt>
 <dd>
@@ -1398,8 +1396,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/NonFluidDispensers.html#register()" class="member-name-link">register()</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/NonFluidDispensers.html" title="class in com.github.crittscott.somebuckets.interaction">NonFluidDispensers</a></dt>
 <dd>
-<div class="block">Installs the shared dispense behaviors for the non-fluid buckets, looked up by their
- <a href="com/github/crittscott/somebuckets/item/BucketDefinitions.html" title="class in com.github.crittscott.somebuckets.item"><code>BucketDefinitions</code></a> ids.</div>
+<div class="block">Installs the shared dispense behaviors for the non-fluid buckets, looked up by their <a href="com/github/crittscott/somebuckets/item/BucketDefinitions.html" title="class in com.github.crittscott.somebuckets.item"><code>BucketDefinitions</code></a> ids.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/protection/Protections.html#register(com.github.crittscott.somebuckets.protection.ClaimProtectionProvider)" class="member-name-link">register(ClaimProtectionProvider)</a> - Static method in class com.github.crittscott.somebuckets.protection.<a href="com/github/crittscott/somebuckets/protection/Protections.html" title="class in com.github.crittscott.somebuckets.protection">Protections</a></dt>
 <dd>
@@ -1443,8 +1440,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#resolveArbitraryPlaceTarget(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">resolveArbitraryPlaceTarget(Level, BlockHitResult, ItemStack, Player, InteractionHand, StoredFluid, boolean)</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
-<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection or
- changing state.</div>
+<div class="block">Resolves the position an arbitrary-fluid placement would target without checking protection
+ or changing state.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/FluidPlacement.html#resolveBucketSound(net.minecraft.sounds.SoundEvent,boolean,boolean)" class="member-name-link">resolveBucketSound(SoundEvent, boolean, boolean)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/FluidPlacement.html" title="class in com.github.crittscott.somebuckets.fluid">FluidPlacement</a></dt>
 <dd>
@@ -1457,8 +1454,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html#resolvePlaceTarget(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,boolean)" class="member-name-link">resolvePlaceTarget(Level, BlockHitResult, ItemStack, Player, InteractionHand, boolean)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html" title="class in com.github.crittscott.somebuckets.fluid">SBFluidLogic</a></dt>
 <dd>
-<div class="block">Resolves the position a Source Bucket world placement would target without checking protection
- or changing state.</div>
+<div class="block">Resolves the position a Source Bucket world placement would target without checking
+ protection or changing state.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/FluidPlacement.html#resolveTarget(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.core.BlockPos,net.minecraft.core.Direction,boolean,net.minecraft.world.level.material.Fluid)" class="member-name-link">resolveTarget(Level, Player, BlockPos, Direction, boolean, Fluid)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/FluidPlacement.html" title="class in com.github.crittscott.somebuckets.fluid">FluidPlacement</a></dt>
 <dd>
@@ -1480,8 +1477,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/diagnostic/EggDiagnostics.html#runReport(java.util.function.Consumer)" class="member-name-link">runReport(Consumer&lt;Component&gt;)</a> - Static method in class com.github.crittscott.somebuckets.diagnostic.<a href="com/github/crittscott/somebuckets/diagnostic/EggDiagnostics.html" title="class in com.github.crittscott.somebuckets.diagnostic">EggDiagnostics</a></dt>
 <dd>
-<div class="block">Runs the sweep, writes <code>config/somebuckets/eggs-report.txt</code>, and routes the summary lines
- to <code>feedback</code>.</div>
+<div class="block">Runs the sweep, writes <code>config/somebuckets/eggs-report.txt</code>, and routes the summary
+ lines to <code>feedback</code>.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:S">S</h2>
@@ -1499,8 +1496,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/config/SBPolicy.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.config">SBPolicy</a> - Class in <a href="com/github/crittscott/somebuckets/config/package-summary.html">com.github.crittscott.somebuckets.config</a></dt>
 <dd>
-<div class="block">Immutable, reloadable view of the server allowlist governing every Source Bucket input and
- output boundary, including the special non-fluid milk mode.</div>
+<div class="block">Immutable, reloadable view of the server allowlist governing every Source Bucket input and output
+ boundary, including the special non-fluid milk mode.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/util/BucketState.html#setMilkAmount(net.minecraft.world.item.ItemStack,int)" class="member-name-link">setMilkAmount(ItemStack, int)</a> - Static method in class com.github.crittscott.somebuckets.util.<a href="com/github/crittscott/somebuckets/util/BucketState.html" title="class in com.github.crittscott.somebuckets.util">BucketState</a></dt>
 <dd>
@@ -1519,8 +1516,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/util/BucketState.html#setStoredItems(net.minecraft.world.item.ItemStack,java.util.List)" class="member-name-link">setStoredItems(ItemStack, List&lt;ItemStack&gt;)</a> - Static method in class com.github.crittscott.somebuckets.util.<a href="com/github/crittscott/somebuckets/util/BucketState.html" title="class in com.github.crittscott.somebuckets.util">BucketState</a></dt>
 <dd>
-<div class="block">Replaces stored junk contents with the nonempty entries in <code>items</code>, keeping the existing
- layout seed.</div>
+<div class="block">Replaces stored junk contents with the nonempty entries in <code>items</code>, keeping the
+ existing layout seed.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/HeldTransferSettlement.html#settle(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,java.util.List,int,java.util.function.Predicate)" class="member-name-link">settle(Level, Player, InteractionHand, ItemStack, List&lt;ItemStack&gt;, int, Predicate&lt;ItemStack&gt;)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/HeldTransferSettlement.html" title="class in com.github.crittscott.somebuckets.interaction">HeldTransferSettlement</a></dt>
 <dd>
@@ -1600,8 +1597,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/PowderSnowCauldrons.html#take(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext)" class="member-name-link">take(Level, BlockPos, Direction, ItemStack, ProtectionContext)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/PowderSnowCauldrons.html" title="class in com.github.crittscott.somebuckets.interaction">PowderSnowCauldrons</a></dt>
 <dd>
-<div class="block">Moves one powder-snow block from a full powder-snow cauldron at <code>pos</code> into <code>stack</code>,
- leaving an empty cauldron.</div>
+<div class="block">Moves one powder-snow block from a full powder-snow cauldron at <code>pos</code> into <code>
+ stack</code>, leaving an empty cauldron.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#takeAquaticSourceWater(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,com.github.crittscott.somebuckets.util.StoredFluid,net.minecraft.world.entity.player.Player)" class="member-name-link">takeAquaticSourceWater(Level, BlockPos, StoredFluid, Player)</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
@@ -1610,9 +1607,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/WorldFluidPickup.html#takeBlock(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.world.entity.player.Player,net.minecraft.sounds.SoundEvent)" class="member-name-link">takeBlock(Level, BlockPos, Player, SoundEvent)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/WorldFluidPickup.html" title="class in com.github.crittscott.somebuckets.fluid">WorldFluidPickup</a></dt>
 <dd>
-<div class="block">Removes the <code>BucketPickup</code> block at <code>pos</code> through its own
- <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the
- fluid-pickup game event.</div>
+<div class="block">Removes the <code>BucketPickup</code> block at <code>pos</code> through its own <code>BucketPickup.pickupBlock(net.minecraft.world.entity.player.Player, net.minecraft.world.level.LevelAccessor, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState)</code> contract, then plays <code>fillSound</code> and emits the fluid-pickup
+ game event.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html#takeMilk(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack)" class="member-name-link">takeMilk(Level, Player, InteractionHand, ItemStack, InteractionHand, ItemStack)</a> - Static method in class com.github.crittscott.somebuckets.interaction.<a href="com/github/crittscott/somebuckets/interaction/MilkTransfers.html" title="class in com.github.crittscott.somebuckets.interaction">MilkTransfers</a></dt>
 <dd>
@@ -1673,13 +1669,14 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="com/github/crittscott/somebuckets/item/FluidBucketItem.html#tryCrossHandTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.HitResult)" class="member-name-link">tryCrossHandTransfer(Level, Player, InteractionHand, ItemStack, HitResult)</a> - Static method in interface com.github.crittscott.somebuckets.item.<a href="com/github/crittscott/somebuckets/item/FluidBucketItem.html" title="interface in com.github.crittscott.somebuckets.item">FluidBucketItem</a></dt>
 <dd>
-<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to right-clicking
- air: a targeted block means the player expects the bucket to act on that block instead.</div>
+<div class="block">Transfers content with whatever the other hand holds, deliberately restricted to
+ right-clicking air: a targeted block means the player expects the bucket to act on that block
+ instead.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/platform/BucketOperations.html#tryHeldTransfer(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack,net.minecraft.world.InteractionHand,net.minecraft.world.item.ItemStack)" class="member-name-link">tryHeldTransfer(Level, Player, InteractionHand, ItemStack, InteractionHand, ItemStack)</a> - Method in interface com.github.crittscott.somebuckets.platform.<a href="com/github/crittscott/somebuckets/platform/BucketOperations.html" title="interface in com.github.crittscott.somebuckets.platform">BucketOperations</a></dt>
 <dd>
-<div class="block">Transfers compatible content between the two held stacks, trying <code>bucket</code> to
- <code>other</code> before the reverse direction.</div>
+<div class="block">Transfers compatible content between the two held stacks, trying <code>bucket</code> to <code>
+ other</code> before the reverse direction.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html#tryMilkDispenser(net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext)" class="member-name-link">tryMilkDispenser(ServerLevel, BlockPos, Direction, ItemStack, ProtectionContext)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html" title="class in com.github.crittscott.somebuckets.fluid">SBFluidLogic</a></dt>
 <dd>
@@ -1696,7 +1693,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/BBFluidLogic.html#tryPlace(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">tryPlace(Level, BlockHitResult, ItemStack, Player, InteractionHand)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/BBFluidLogic.html" title="class in com.github.crittscott.somebuckets.fluid">BBFluidLogic</a></dt>
 <dd>
-<div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target selection.</div>
+<div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target
+ selection.</div>
 </dd>
 <dt><a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html#tryPlace(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">tryPlace(Level, BlockHitResult, ItemStack, Player, InteractionHand)</a> - Static method in class com.github.crittscott.somebuckets.fluid.<a href="com/github/crittscott/somebuckets/fluid/SBFluidLogic.html" title="class in com.github.crittscott.somebuckets.fluid">SBFluidLogic</a></dt>
 <dd>

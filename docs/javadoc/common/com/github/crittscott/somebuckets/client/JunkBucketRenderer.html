@@ -93,8 +93,8 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public final class </span><span class="element-name type-name-label">JunkBucketRenderer</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Draws a Junk Bucket: its vessel, a stable icon for each stored stack, and a foreground that
- repaints the vessel outside its opening so the icons appear to sit inside it. Each loader supplies
- the baked vessel from its own custom item renderer hook.</div>
+ repaints the vessel outside its opening so the icons appear to sit inside it. Each loader
+ supplies the baked vessel from its own custom item renderer hook.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -147,8 +147,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.client.renderer.MultiBufferSource&nbsp;buffers,
  int&nbsp;light,
  int&nbsp;overlay)</span></div>
-<div class="block">Draws the Junk Bucket. A left-hand view shows the vessel from behind, so the icons are mirrored
- through the vessel's depth and turned to face that side, and the foreground covers the back face.</div>
+<div class="block">Draws the Junk Bucket. A left-hand view shows the vessel from behind, so the icons are
+ mirrored through the vessel's depth and turned to face that side, and the foreground covers
+ the back face.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>vessel</code> - the baked vessel model, without the custom-renderer flag</dd>

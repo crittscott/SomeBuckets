@@ -352,8 +352,7 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <li>
 <section class="detail" id="permitsBlockBreak(net.minecraft.server.level.ServerLevel,net.minecraft.server.level.ServerPlayer,net.minecraft.core.BlockPos)">
 <h3>permitsBlockBreak</h3>
-<div class="member-signature"><span class="annotations">@Nullable
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">permitsBlockBreak</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">permitsBlockBreak</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level,
  net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.core.BlockPos&nbsp;pos)</span></div>
 <dl class="notes">
@@ -376,7 +375,8 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <li>
 <section class="detail" id="beforeWorldBucketUse(net.minecraft.world.entity.player.Player,net.minecraft.world.level.Level,net.minecraft.world.item.ItemStack,net.minecraft.world.phys.BlockHitResult)">
 <h3>beforeWorldBucketUse</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResultHolder&lt;net.minecraft.world.item.ItemStack&gt;</span>&nbsp;<span class="element-name">beforeWorldBucketUse</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResultHolder&lt;net.minecraft.world.item.ItemStack&gt;</span>&nbsp;<span class="element-name">beforeWorldBucketUse</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.phys.BlockHitResult&nbsp;hit)</span></div>
@@ -444,6 +444,7 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">takeAquaticSourceWater</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.core.BlockPos&nbsp;pos,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;expected,
+ @Nullable
  net.minecraft.world.entity.player.Player&nbsp;player)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>

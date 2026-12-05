@@ -112,7 +112,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#canAssignMilk(net.minecraft.world.item.ItemStack)" class="member-name-link">canAssignMilk</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits milk.</div>
+<div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits
+ milk.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../platform/BucketOperations.SourceTarget.html" title="enum class in com.github.crittscott.somebuckets.platform">BucketOperations.SourceTarget</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#classifyTarget(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack)" class="member-name-link">classifyTarget</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -129,8 +130,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand,
  boolean&nbsp;allowFaceOffset)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Resolves the position a Source Bucket world placement would target without checking protection
- or changing state.</div>
+<div class="block">Resolves the position a Source Bucket world placement would target without checking
+ protection or changing state.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryMilkDispenser(net.minecraft.server.level.ServerLevel,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext)" class="member-name-link">tryMilkDispenser</a><wbr>(net.minecraft.server.level.ServerLevel&nbsp;level,
@@ -220,9 +221,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Tries to assign an empty Source Bucket or sink matching fluid using explicit authorization.
 
  <p>A sided block store has priority, followed by supported cauldrons and the world block's
- pickup contract. Every acquired content is allowlist-checked and the exact target is protected
- before mutation. An empty bucket records the acquired identity; an assigned bucket accepts only
- matching input and retains its identity.</div>
+ pickup contract. Every acquired content is allowlist-checked and the exact target is
+ protected before mutation. An empty bucket records the acquired identity; an assigned bucket
+ accepts only matching input and retains its identity.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or completed server intake</dd>
@@ -286,8 +287,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand,
  boolean&nbsp;allowFaceOffset)</span></div>
-<div class="block">Resolves the position a Source Bucket world placement would target without checking protection
- or changing state. The caller has already routed sided block stores elsewhere.</div>
+<div class="block">Resolves the position a Source Bucket world placement would target without checking
+ protection or changing state. The caller has already routed sided block stores elsewhere.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>allowFaceOffset</code> - whether world placement may target the neighbor along the clicked face</dd>
@@ -300,7 +301,8 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="canAssignMilk(net.minecraft.world.item.ItemStack)">
 <h3>canAssignMilk</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canAssignMilk</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits milk.</div>
+<div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits
+ milk.</div>
 </section>
 </li>
 <li>
@@ -312,8 +314,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context)</span></div>
 <div class="block">Assigns an empty Source Bucket to allowed milk from the first adult cow in the dispenser's
- front block. Server-only; checks entity-interaction protection and plays the automated milking
- sound after assignment.</div>
+ front block. Server-only; checks entity-interaction protection and plays the automated
+ milking sound after assignment.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> only when the bucket was assigned</dd>

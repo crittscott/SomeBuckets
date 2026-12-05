@@ -94,8 +94,9 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block"><code>/sb fluids</code>: walks every registered source fluid and computes the color a Big or Huge
  Bucket's fill bar shows for it, so a modpack's fluids can be checked for ones that render as the
- fallback color or collapse to near-black. Client-only: the tint and still texture exist only on the physical client.
- On a dedicated server an operator runs this from a connected client and the report lands there.</div>
+ fallback color or collapse to near-black. Client-only: the tint and still texture exist only on
+ the physical client. On a dedicated server an operator runs this from a connected client and the
+ report lands there.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -151,9 +152,9 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="registerCommand(com.mojang.brigadier.CommandDispatcher)">
 <h3>registerCommand</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">registerCommand</span><wbr><span class="parameters">(com.mojang.brigadier.CommandDispatcher&lt;net.minecraft.commands.CommandSourceStack&gt;&nbsp;dispatcher)</span></div>
-<div class="block">Client registration: the whole <code>/sb</code> tree (<code>eggs</code> and <code>fluids</code>). Both live on
- the client dispatcher so a client never parses a half-populated <code>/sb</code> that the server
- dispatcher would have completed.</div>
+<div class="block">Client registration: the whole <code>/sb</code> tree (<code>eggs</code> and <code>fluids</code>). Both live
+ on the client dispatcher so a client never parses a half-populated <code>/sb</code> that the
+ server dispatcher would have completed.</div>
 </section>
 </li>
 <li>

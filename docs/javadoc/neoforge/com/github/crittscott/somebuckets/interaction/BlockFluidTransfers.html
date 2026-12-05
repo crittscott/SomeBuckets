@@ -91,12 +91,13 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BlockFluidTransfers</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">One-bucket-volume transfer between a Some Buckets item handler and a sided block fluid capability.
+<div class="block">One-bucket-volume transfer between a Some Buckets item handler and a sided block fluid
+ capability.
 
- <p>A present block handler owns dispatch even when it refuses the transaction, so callers fall back
- to world-fluid handling only for <a href="BlockFluidTransfers.BlockTransferResult.html#NO_HANDLER"><code>BlockFluidTransfers.BlockTransferResult.NO_HANDLER</code></a>. Each mutating method
- simulates, checks <code>ProtectionAction.BLOCK_INTERACT</code>, then executes on the server; the client
- path stops after the preview.</div>
+ <p>A present block handler owns dispatch even when it refuses the transaction, so callers fall
+ back to world-fluid handling only for <a href="BlockFluidTransfers.BlockTransferResult.html#NO_HANDLER"><code>BlockFluidTransfers.BlockTransferResult.NO_HANDLER</code></a>. Each mutating
+ method simulates, checks <code>ProtectionAction.BLOCK_INTERACT</code>, then executes on the server;
+ the client path stops after the preview.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

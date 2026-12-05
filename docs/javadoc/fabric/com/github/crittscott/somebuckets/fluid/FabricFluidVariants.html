@@ -93,12 +93,10 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Converts between the loader-neutral <code>StoredFluid</code> value and Fabric's <code>FluidVariant</code>.
 
- <p><code>StoredFluid</code> carries an optional variant payload as a <code>CompoundTag</code>; a
- <code>FluidVariant</code> carries a <code>DataComponentPatch</code>. The two are bridged with
- <code>DataComponentPatch.CODEC</code> over <code>NbtOps</code>, the same codec Fabric itself uses for
- variant persistence. Without registry context a component that needs it to serialize is dropped,
- yielding a blank patch; water, lava, milk, and virtually every registered modded fluid carry no
- variant components and are unaffected.</div>
+ <p><code>StoredFluid</code> carries an optional variant payload as a <code>CompoundTag</code>; a <code>FluidVariant</code> carries a <code>DataComponentPatch</code>. The two are bridged with <code>DataComponentPatch.CODEC</code> over <code>NbtOps</code>, the same codec Fabric itself uses for variant
+ persistence. Without registry context a component that needs it to serialize is dropped, yielding
+ a blank patch; water, lava, milk, and virtually every registered modded fluid carry no variant
+ components and are unaffected.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

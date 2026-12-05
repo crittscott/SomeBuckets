@@ -22,12 +22,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(AbstractFurnaceBlockEntity.class)
 abstract class AbstractFurnaceBlockEntityMixin {
+    // Mixin invokes this hook at the furnace fuel check.
+    @SuppressWarnings({"UnusedMethod", "PMD.UnusedPrivateMethod"})
     @Inject(method = "isFuel", at = @At("HEAD"), cancellable = true)
     private static void somebuckets$isFuel(
             ItemStack stack, CallbackInfoReturnable<Boolean> callback) {
         if (BucketFuel.isLavaFuel(stack)) callback.setReturnValue(true);
     }
 
+    // Mixin invokes this hook when the furnace asks for burn duration.
+    @SuppressWarnings({"UnusedMethod", "PMD.UnusedPrivateMethod"})
     @Inject(method = "getBurnDuration", at = @At("HEAD"), cancellable = true)
     private void somebuckets$getBurnDuration(
             ItemStack stack, CallbackInfoReturnable<Integer> callback) {

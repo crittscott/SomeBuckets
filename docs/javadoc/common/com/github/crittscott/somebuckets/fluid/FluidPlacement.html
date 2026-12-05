@@ -98,8 +98,8 @@ loadScripts(document, 'script');</script>
  <p>The position that would actually be changed is checked as a fluid edit, so a neighbor reached
  by fall-through is authorized in its own right rather than on the strength of the clicked block.
 
- <p>This owns the world transaction only. A <code>true</code> return means the world accepted one
- unit; the caller decides whether to charge the bucket for it.</div>
+ <p>This owns the world transaction only. A <code>true</code> return means the world accepted one unit;
+ the caller decides whether to charge the bucket for it.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -273,10 +273,10 @@ loadScripts(document, 'script');</script>
 <dd><code>mayFallThrough</code> - whether an invalid clicked position may resolve to the neighbor</dd>
 <dd><code>fluid</code> - fluid being placed</dd>
 <dt>Returns:</dt>
-<dd><code>pos</code> itself when it is air, replaceable, or a liquid-container block that accepts
-         the fluid; the neighbor along <code>face</code> when fall-through is allowed and the neighbor
-         qualifies; otherwise <code>pos</code> unchanged, so the caller always gets a single position
-         to report even when the eventual placement attempt will fail there</dd>
+<dd><code>pos</code> itself when it is air, replaceable, or a liquid-container block that
+     accepts the fluid; the neighbor along <code>face</code> when fall-through is allowed and the
+     neighbor qualifies; otherwise <code>pos</code> unchanged, so the caller always gets a single
+     position to report even when the eventual placement attempt will fail there</dd>
 </dl>
 </section>
 </li>
@@ -314,7 +314,7 @@ loadScripts(document, 'script');</script>
 <dd><code>fluid</code> - fluid to place; only <code>Fluids.WATER</code> is served</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the world transaction completed; <code>false</code> leaves the world
-         unchanged</dd>
+     unchanged</dd>
 </dl>
 </section>
 </li>

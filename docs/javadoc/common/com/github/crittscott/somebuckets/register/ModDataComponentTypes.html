@@ -92,13 +92,12 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ModDataComponentTypes</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The registered <code>DataComponentType</code>s that carry every bucket family's persistent per-stack
- state. <code>BucketState</code> is the sole reader and writer; each loader's <code>register</code> code only
- enters these instances into <code>Registries.DATA_COMPONENT_TYPE</code> under the ids declared here,
- as the loaders register sound events under ids declared in <code>BucketDefinitions</code>.
+ state. <code>BucketState</code> is the sole reader and writer; each loader's <code>register</code> code
+ only enters these instances into <code>Registries.DATA_COMPONENT_TYPE</code> under the ids declared
+ here, as the loaders register sound events under ids declared in <code>BucketDefinitions</code>.
 
- <p><a href="#FLUID_CONTENT"><code>FLUID_CONTENT</code></a>, <a href="#MILK_AMOUNT"><code>MILK_AMOUNT</code></a>, <a href="#POWDER_UNITS"><code>POWDER_UNITS</code></a>, and <a href="#CAPTURED_MOBS"><code>CAPTURED_MOBS</code></a>
- are the mutually exclusive content group a bucket write clears before selecting one;
- <a href="#JUNK_CONTENTS"><code>JUNK_CONTENTS</code></a> is independent and coexists with any of them.</div>
+ <p><a href="#FLUID_CONTENT"><code>FLUID_CONTENT</code></a>, <a href="#MILK_AMOUNT"><code>MILK_AMOUNT</code></a>, <a href="#POWDER_UNITS"><code>POWDER_UNITS</code></a>, and <a href="#CAPTURED_MOBS"><code>CAPTURED_MOBS</code></a> are the mutually exclusive content group a bucket write clears before selecting
+ one; <a href="#JUNK_CONTENTS"><code>JUNK_CONTENTS</code></a> is independent and coexists with any of them.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -285,7 +284,7 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>registrar</code> - sink each loader adapts to its own <code>Registries.DATA_COMPONENT_TYPE</code>
-                  registration call</dd>
+     registration call</dd>
 </dl>
 </section>
 </li>

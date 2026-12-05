@@ -139,7 +139,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target selection.</div>
+<div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target
+ selection.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tryPlacePowder(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,boolean)" class="member-name-link">tryPlacePowder</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -245,10 +246,10 @@ loadScripts(document, 'script');</script>
  <a href="../protection/ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a>&nbsp;context)</span></div>
 <div class="block">Tries to take one fluid unit using an explicit player or automation context.
 
- <p>A sided block store has priority and owns dispatch even when it refuses. Otherwise the world
- block's bucket-pickup contract is used. The exact target is protected before mutation. On a
- world pickup the server credits the finite bucket and emits sound and the fluid game event;
- player world pickup also awards the item-use statistic and filled-bucket criterion.</div>
+ <p>A sided block store has priority and owns dispatch even when it refuses. Otherwise the
+ world block's bucket-pickup contract is used. The exact target is protected before mutation.
+ On a world pickup the server credits the finite bucket and emits sound and the fluid game
+ event; player world pickup also awards the item-use statistic and filled-bucket criterion.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
@@ -263,7 +264,8 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target selection.</div>
+<div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target
+ selection.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
@@ -357,9 +359,9 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;allowFaceOffset)</span></div>
 <div class="block">Tries native powder-snow placement with explicit authorization identity. Guards mode and unit
  count, then hands the placement to <a href="../platform/BucketOperations.html#placeStoredPowder(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.protection.ProtectionContext,boolean)"><code>BucketOperations.placeStoredPowder(net.minecraft.world.level.Level, net.minecraft.world.phys.BlockHitResult, net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.protection.ProtectionContext, boolean)</code></a>, which resolves
- the target through a loader-built <code>BlockPlaceContext</code> (whose constructor is loader-only),
- checks block-edit protection at the resolved position, runs the placement, and debits one unit
- with the loader's own place-event and rollback behavior.</div>
+ the target through a loader-built <code>BlockPlaceContext</code> (whose constructor is
+ loader-only), checks block-edit protection at the resolved position, runs the placement, and
+ debits one unit with the loader's own place-event and rollback behavior.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a committed server placement</dd>
