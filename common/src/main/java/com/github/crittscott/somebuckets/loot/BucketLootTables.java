@@ -32,14 +32,24 @@ import java.util.Set;
  * loader. The item, chance, and contents of each roll live in its data-pack inject table.
  */
 public final class BucketLootTables {
-    /** One independent structure-loot roll parsed from the shipped manifest. */
+    /**
+     * One independent structure-loot roll parsed from the shipped manifest.
+     *
+     * @param id the reward id, used to name its inject table
+     * @param targets the vanilla loot tables the roll is added to
+     */
     public record Reward(String id, Set<Identifier> targets) {
+        /** Validates the id and copies the targets into an immutable set. */
         public Reward {
             SomeBuckets.id(id);
             targets = Collections.unmodifiableSet(new LinkedHashSet<>(targets));
         }
 
-        /** Returns the data-pack loot table that performs this roll. */
+        /**
+         * Returns the data-pack loot table that performs this roll.
+         *
+         * @return the inject loot table key
+         */
         public ResourceKey<LootTable> injectTable() {
             return ResourceKey.create(Registries.LOOT_TABLE, SomeBuckets.id("inject/" + id));
         }
@@ -51,13 +61,20 @@ public final class BucketLootTables {
 
     private BucketLootTables() {}
 
-    /** Returns the manifest rewards in declaration order. */
+    /**
+     * Returns the manifest rewards in declaration order.
+     *
+     * @return the rewards, in declaration order
+     */
     public static List<Reward> rewards() {
         return REWARDS;
     }
 
     /**
      * Returns the independent bucket rolls applicable to {@code lootTableId}, in manifest order.
+     *
+     * @param lootTableId the vanilla loot table being generated
+     * @return the applicable rewards, possibly empty
      */
     public static List<Reward> rewardsFor(Identifier lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());

@@ -119,6 +119,11 @@ public final class FluidTransactions {
     /**
      * Tries to take one fluid unit for a real player using {@code hand}.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryTakeFinite(
@@ -130,6 +135,11 @@ public final class FluidTransactions {
      * Read-only eligibility preview for taking one bucket-volume from the hit. A sided block store
      * owns the result when present; otherwise the preview checks world fluid, current mode, variant
      * compatibility, and remaining capacity. Protection is not evaluated.
+     *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @return {@code true} when a finite take could succeed at the hit
      */
     public static boolean canTakeFiniteAt(Level level, BlockHitResult hit, ItemStack stack) {
         BlockFluidStore store =
@@ -149,6 +159,10 @@ public final class FluidTransactions {
      * On a world pickup the server credits the finite bucket and emits sound and the fluid game
      * event; player world pickup also awards the item-use statistic and filled-bucket criterion.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryTakeFinite(
@@ -174,6 +188,11 @@ public final class FluidTransactions {
      * Tries to place one fluid unit for a real player, allowing vanilla face-offset target
      * selection.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryPlaceFinite(
@@ -190,6 +209,12 @@ public final class FluidTransactions {
      * event belong to the selected primitive; a successful world placement additionally awards a
      * player the item-use statistic and the placed-block criterion.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
+     * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
+     *     along the hit face
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryPlaceFinite(
@@ -239,6 +264,11 @@ public final class FluidTransactions {
     /**
      * Tries to collect one powder-snow block for a real player.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
      * @return {@code true} for an accepted client prediction or a completed server pickup
      */
     public static boolean tryTakePowder(
@@ -251,6 +281,10 @@ public final class FluidTransactions {
      * and protection before the server stores one unit and removes the block through the vanilla
      * {@code BucketPickup} contract.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
      * @return {@code true} for an accepted client prediction or a completed server pickup
      */
     public static boolean tryTakePowder(
@@ -271,6 +305,11 @@ public final class FluidTransactions {
     /**
      * Read-only eligibility preview for collecting the target. Checks that the target is powder
      * snow and that the bucket can take one more unit ({@link BBItem#canTakePowderUnit}).
+     *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @return {@code true} when a powder take could be attempted at the hit
      */
     public static boolean canAttemptTakePowderAt(Level level, BlockHitResult hit, ItemStack stack) {
         return level.getBlockState(hit.getBlockPos()).is(Blocks.POWDER_SNOW)
@@ -281,6 +320,11 @@ public final class FluidTransactions {
     /**
      * Tries native powder-snow placement for a real player, allowing face-offset target selection.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
      * @return {@code true} for an accepted client prediction or a committed server placement
      */
     public static boolean tryPlacePowder(
@@ -294,6 +338,10 @@ public final class FluidTransactions {
      * places a vanilla powder-snow bucket's block under {@link BucketOperations#placeChecked}, and
      * on server success debits one unit.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a committed server placement
      */
@@ -334,6 +382,13 @@ public final class FluidTransactions {
      * Creates a placement context with an explicit level, actor, hand, and stack. Vanilla exposes
      * this constructor to subclasses, so the mod does not need to widen it globally merely to build
      * the synthetic contexts used by bucket and dispenser transactions.
+     *
+     * @param level the level
+     * @param player the player
+     * @param hand the hand holding the stack
+     * @param stack the bucket stack
+     * @param hit the block hit result
+     * @return the placement context
      */
     public static BlockPlaceContext placementContext(
             Level level, Player player, InteractionHand hand, ItemStack stack, BlockHitResult hit) {
@@ -356,6 +411,11 @@ public final class FluidTransactions {
     /**
      * Tries to assign an empty Source Bucket or sink matching fluid for a real player.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
      * @return {@code true} for an accepted client prediction or completed server intake
      */
     public static boolean tryTakeSource(
@@ -371,6 +431,10 @@ public final class FluidTransactions {
      * protected before mutation. An empty bucket records the acquired identity; an assigned bucket
      * accepts only matching input and retains its identity.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
      * @return {@code true} for an accepted client prediction or completed server intake
      */
     public static boolean tryTakeSource(
@@ -420,6 +484,9 @@ public final class FluidTransactions {
     /**
      * Classifies the exact target for an assigned Source Bucket's take-or-place decision.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
      * @return whether the target holds the matching fluid, a blocking fluid, or no fluid
      */
     public static SourceTarget classifySourceTarget(
@@ -457,6 +524,11 @@ public final class FluidTransactions {
      * Tries infinite output from an assigned Source Bucket for a real player, allowing vanilla
      * face-offset target selection.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryPlaceSource(
@@ -471,6 +543,12 @@ public final class FluidTransactions {
      * fall-through. A vanilla cauldron is served by {@link Cauldrons#place}. Otherwise the loader's
      * arbitrary-fluid world placement runs. The bucket is never debited.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
+     * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
+     *     along the hit face
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryPlaceSource(
@@ -603,6 +681,11 @@ public final class FluidTransactions {
     /**
      * Whether the block at {@code pos} exposes a loader fluid store on {@code face}, whether or not
      * it can take part in the current operation.
+     *
+     * @param level the level
+     * @param pos the block position
+     * @param face the block face
+     * @return {@code true} when the block exposes a fluid store on that face
      */
     public static boolean hasBlockStore(Level level, BlockPos pos, Direction face) {
         return BucketOperations.get().blockFluidStore(level, pos, face) != null;
@@ -742,6 +825,13 @@ public final class FluidTransactions {
 
     /**
      * Whether {@code state} at {@code pos} can receive {@code fluid} under vanilla bucket rules.
+     *
+     * @param level the level
+     * @param player the placing player
+     * @param pos the block position
+     * @param state the block state
+     * @param fluid the fluid
+     * @return {@code true} when the fluid can be placed at the position
      */
     public static boolean canHoldPlacedFluid(
             Level level, @Nullable Player player, BlockPos pos, BlockState state, Fluid fluid) {
@@ -901,14 +991,25 @@ public final class FluidTransactions {
         return placed;
     }
 
-    /** Broadcasts one server-authoritative bucket sound, including the acting player. */
+    /**
+     * Broadcasts one server-authoritative bucket sound, including the acting player.
+     *
+     * @param level the level
+     * @param pos the block position
+     * @param sound the sound to play
+     */
     public static void playBucketSound(Level level, BlockPos pos, SoundEvent sound) {
         if (!level.isClientSide()) {
             level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
         }
     }
 
-    /** Sends an acting server player a sound excluded from a loader utility's broadcast. */
+    /**
+     * Sends an acting server player a sound excluded from a loader utility's broadcast.
+     *
+     * @param player the player
+     * @param sound the sound to play
+     */
     public static void notifyActor(@Nullable Player player, SoundEvent sound) {
         if (player instanceof ServerPlayer serverPlayer) {
             serverPlayer.connection.send(

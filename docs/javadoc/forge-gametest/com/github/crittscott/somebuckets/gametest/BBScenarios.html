@@ -121,7 +121,9 @@ scenarios right-click through <a href="GameTestSupport.html#useItem(net.minecraf
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="BBScenarios.ScopedPlaceCancellation.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">BBScenarios.ScopedPlaceCancellation</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Runs an action with the loader's block-place event canceled.</div>
+</div>
 </div>
 </section>
 </li>
@@ -345,6 +347,11 @@ water, and the bucket holds one unit of water.</div>
 <div class="block">No in-game form: vanilla never cancels the loader's block-place event, only a protection mod
 does. Guards that a player's powder snow placement posts the event once and, when it is
 canceled, places nothing and leaves the Big Bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>cancelPlacement</code> - runs an action with the place event canceled</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -355,6 +362,10 @@ canceled, places nothing and leaves the Big Bucket unchanged.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_bucket_collects_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a water source with an empty Big Bucket; the source disappears and the
 bucket holds one unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -365,6 +376,10 @@ bucket holds one unit.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_big_world_pickup_awards_one_use_and_filled_bucket_criterion</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a water source with an empty Big Bucket; it counts as filling a bucket
 for advancements, and the Big Bucket's "used" statistic rises by exactly one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -375,6 +390,10 @@ for advancements, and the Big Bucket's "used" statistic rises by exactly one.</d
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_bucket_collects_matching_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a water source with a Big Bucket holding one unit of water; it collects
 the source and holds two units instead of placing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -385,6 +404,10 @@ the source and holds two units instead of placing.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">bucket_refuses_different_source_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards the take rule alone, that a Big Bucket of water never collects lava.
 A player's right-click on lava goes on to place water instead.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -395,6 +418,10 @@ A player's right-click on lava goes on to place water instead.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_bucket_refuses_another_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards the take rule alone, that a full Big Bucket collects nothing more. A
 player's right-click on water with a full bucket places instead.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -405,6 +432,10 @@ player's right-click on water with a full bucket places instead.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">waterlogged_block_gives_up_only_its_water</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a waterlogged fence with an empty Big Bucket; the fence stays, loses its
 water, and the bucket holds one unit of water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -415,6 +446,10 @@ water, and the bucket holds one unit of water.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">flowing_fluid_is_not_collected</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click flowing water (not a source) with an empty Big Bucket; the flow and
 bucket remain unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -425,6 +460,10 @@ bucket remain unchanged.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">placement_consumes_one_unit_and_final_unit_normalizes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click the top of a stone block with a Big Bucket holding one unit of water;
 one source appears on top and the bucket becomes canonical empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -436,6 +475,10 @@ one source appears on top and the bucket becomes canonical empty.</div>
 <div class="block">In game: right-click the east side of a stone block with a Big Bucket holding two units of
 water; water appears beside the stone, on the face you clicked, and the bucket has one unit
 left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -446,6 +489,10 @@ left.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">placement_waterlogs_liquid_container</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a dry oak fence with a Big Bucket holding two units of water; the fence
 becomes waterlogged and the bucket has one unit left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -457,6 +504,10 @@ becomes waterlogged and the bucket has one unit left.</div>
 <div class="block">In game: right-click a powder snow block with an empty Big Bucket; the block is collected.
 Right-click the stone beneath where it stood; the powder snow is put back and the bucket is
 empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -467,6 +518,10 @@ empty.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">failed_powder_snow_placement_is_atomic</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: put a Big Bucket holding one powder snow in a dispenser facing a stone block and
 pulse it; the stone stays, no powder snow appears, and the bucket keeps its unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -478,6 +533,10 @@ pulse it; the stone stays, no powder snow appears, and the bucket keeps its unit
 <div class="block">In game: right-click the side of a stone block whose open face lies beyond the world border,
 with a Big Bucket holding one powder snow; no powder snow appears and the bucket keeps its
 unit. The protection check refuses before the native placement runs.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -490,6 +549,10 @@ unit. The protection check refuses before the native placement runs.</div>
 powder snow block appears, the bucket keeps one unit, the Big Bucket's "used" statistic rises
 by one, a nearby sculk sensor hears a block being placed (not a fluid), and placed-block
 advancements fire.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -501,6 +564,10 @@ advancements fire.</div>
 <div class="block">In game: right-click the top of a stone block with a Big Bucket holding two units of water;
 water appears on top, the bucket has one unit left, the Big Bucket's "used" statistic rises
 by one, a nearby sculk sensor hears a fluid being placed, and placed-block advancements fire.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -512,6 +579,10 @@ by one, a nearby sculk sensor hears a fluid being placed, and placed-block advan
 <div class="block">In game: right-click the top of a powder snow block with a Big Bucket already holding eight
 powder snow; the bucket cannot take a ninth, so it builds a powder snow block on top instead,
 as a vanilla powder snow bucket does, and holds seven.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -523,6 +594,10 @@ as a vanilla powder snow bucket does, and holds seven.</div>
 <div class="block">In game: sneak and right-click the top of a powder snow block with a Big Bucket holding two
 powder snow; another block is placed on top instead of the targeted one being collected.
 Right-click that new block without sneaking; the bucket collects it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -533,6 +608,10 @@ Right-click that new block without sneaking; the bucket collects it.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adult_cow_adds_milk_but_baby_does_not</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click an adult cow and then a calf with an empty Big Bucket; only the adult
 adds one milk unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -543,6 +622,10 @@ adds one milk unit.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">drinking_milk_removes_effect_and_consumes_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: drink from a milk-filled Big Bucket while affected by a potion; effects clear and
 one unit is consumed. The bucket stays drinkable until its last unit is gone.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -553,6 +636,10 @@ one unit is consumed. The bucket stays drinkable until its last unit is gone.</d
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">shift_use_in_air_discards_contents</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: sneak, look at the sky, and right-click with a nonempty Big Bucket; all contents are
 discarded.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -563,6 +650,10 @@ discarded.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stacked_empty_pickup_moves_one_filled_bucket_to_inventory</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: hold three empty Big Buckets and right-click a water source; two empties stay in
 hand and one bucket holding one unit goes into the inventory.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -573,6 +664,10 @@ hand and one bucket holding one unit goes into the inventory.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stacked_empty_pickup_drops_filled_bucket_when_inventory_is_full</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: with every other inventory slot full, right-click a water source with a stack of
 empty Big Buckets; the filled bucket drops at the player's feet.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -583,6 +678,10 @@ empty Big Buckets; the filled bucket drops at the player's feet.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stacked_empty_milking_moves_one_filled_bucket_to_inventory</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click an adult cow while holding three empty Big Buckets; two empties stay in
 hand and one bucket holding one milk unit goes into the inventory.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -593,6 +692,10 @@ hand and one bucket holding one milk unit goes into the inventory.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">creative_stacked_empty_pickup_keeps_empties</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in creative mode, right-click a water source with a stack of empty Big Buckets; the
 empties stay in hand and one filled bucket is added, as with vanilla buckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -603,6 +706,10 @@ empties stay in hand and one filled bucket is added, as with vanilla buckets.</d
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_bucket_use_places_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click the side of a stone block with a full Big Bucket; it places water in
 front of that face and loses one unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -613,6 +720,10 @@ front of that face and loses one unit.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_bucket_use_collects_before_placing</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a water source with a partly water-filled Big Bucket; it collects the
 source rather than placing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -623,6 +734,10 @@ source rather than placing.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_bucket_use_places_when_nothing_to_collect</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click the side of a stone block with a partly water-filled Big Bucket; with
 nothing to collect it places one unit in front of that face.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -632,6 +747,10 @@ nothing to collect it places one unit in front of that face.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_bucket_use_collects_powder_snow</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click powder snow with an empty Big Bucket; it collects the block.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -642,6 +761,10 @@ nothing to collect it places one unit in front of that face.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_powder_bucket_use_collects_powder_snow</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: without sneaking, right-click powder snow with a partly filled powder-snow Big
 Bucket; it collects the block rather than placing another.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>

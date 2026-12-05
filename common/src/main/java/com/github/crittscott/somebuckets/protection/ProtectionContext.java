@@ -21,12 +21,23 @@ import javax.annotation.Nullable;
  * @param hand player's actual interaction hand, present exactly for a real player
  */
 public record ProtectionContext(Player actor, @Nullable InteractionHand hand) {
-    /** Creates a context for a real player using the specified hand. */
+    /**
+     * Creates a context for a real player using the specified hand.
+     *
+     * @param player the real player
+     * @param hand the hand the player is using
+     * @return the context for the player
+     */
     public static ProtectionContext player(Player player, InteractionHand hand) {
         return new ProtectionContext(player, hand);
     }
 
-    /** Creates an automation context for a dispenser acting as {@code automationPlayer}. */
+    /**
+     * Creates an automation context for a dispenser acting as {@code automationPlayer}.
+     *
+     * @param automationPlayer the automation player the dispenser acts as
+     * @return the context for the dispenser
+     */
     public static ProtectionContext dispenser(Player automationPlayer) {
         return new ProtectionContext(automationPlayer, null);
     }
@@ -34,12 +45,18 @@ public record ProtectionContext(Player actor, @Nullable InteractionHand hand) {
     /**
      * Returns the hand the action is performed with: the player's hand, or the main hand for
      * automation.
+     *
+     * @return the hand the action is performed with
      */
     public InteractionHand interactionHand() {
         return hand == null ? InteractionHand.MAIN_HAND : hand;
     }
 
-    /** Returns whether this context represents automation rather than a real player. */
+    /**
+     * Returns whether this context represents automation rather than a real player.
+     *
+     * @return {@code true} when the context is automation
+     */
     public boolean isAutomation() {
         return hand == null;
     }

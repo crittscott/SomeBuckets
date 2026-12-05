@@ -72,12 +72,16 @@ loadScripts(document, 'script');</script>
 <main role="main">
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<h1 title="Class SharedGameTestSupport.CriterionProbe" class="title">Class SharedGameTestSupport.CriterionProbe&lt;<span id="type-param-T">T extends net.minecraft.advancements.CriterionTriggerInstance</span>&gt;</h1>
+<h1 title="Class SharedGameTestSupport.CriterionProbe" class="title">Class SharedGameTestSupport.CriterionProbe&lt;T extends net.minecraft.advancements.CriterionTriggerInstance&gt;</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
 <div class="inheritance">com.github.crittscott.somebuckets.gametest.SharedGameTestSupport.CriterionProbe&lt;T&gt;</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="type-param-T"><code>T</code> - the criterion trigger instance type</span></dd>
+</dl>
 <dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="SharedGameTestSupport.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></code></dd>
@@ -102,7 +106,9 @@ registered only while <a href="#during(java.util.function.Supplier)"><code>durin
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.server.level.ServerPlayer,net.minecraft.advancements.Criterion)" class="member-name-link">CriterionProbe</a><wbr>(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.advancements.Criterion&lt;<a href="#type-param-T" title="type parameter in SharedGameTestSupport.CriterionProbe">T</a>&gt;&nbsp;criterion)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a probe for <code>criterion</code> on <code>player</code>.</div>
+</div>
 </div>
 </section>
 </li>
@@ -119,10 +125,14 @@ registered only while <a href="#during(java.util.function.Supplier)"><code>durin
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) &lt;R&gt;&nbsp;R</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#during(java.util.function.Supplier)" class="member-name-link">during</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs <code>action</code> with the probe listener registered.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fired()" class="member-name-link">fired</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reports whether the probe's criterion has completed.</div>
+</div>
 </div>
 </div>
 </div>
@@ -146,6 +156,12 @@ registered only while <a href="#during(java.util.function.Supplier)"><code>durin
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">CriterionProbe</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.advancements.Criterion&lt;<a href="#type-param-T" title="type parameter in SharedGameTestSupport.CriterionProbe">T</a>&gt;&nbsp;criterion)</span></div>
+<div class="block">Creates a probe for <code>criterion</code> on <code>player</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>criterion</code> - the criterion to observe</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -162,6 +178,15 @@ registered only while <a href="#during(java.util.function.Supplier)"><code>durin
 <h3>during</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name">during</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</span></div>
+<div class="block">Runs <code>action</code> with the probe listener registered.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="during(java.util.function.Supplier)-type-param-R"><code>R</code> - the action's result type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>action</code> - the action to run</dd>
+<dt>Returns:</dt>
+<dd>the action's result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -170,6 +195,11 @@ registered only while <a href="#during(java.util.function.Supplier)"><code>durin
 <h3>fired</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">fired</span>()</div>
+<div class="block">Reports whether the probe's criterion has completed.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> when the criterion has completed</dd>
+</dl>
 </div>
 </section>
 </li>

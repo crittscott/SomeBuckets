@@ -254,6 +254,10 @@ not permitted.)</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.level.material.Fluid</span>&nbsp;<span class="element-name">fluid</span>()</div>
 <div class="block">The vanilla fluid this cauldron content represents.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the fluid</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -263,6 +267,10 @@ not permitted.)</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.level.block.state.BlockState</span>&nbsp;<span class="element-name">fullState</span>()</div>
 <div class="block">The cauldron state that holds one bucket-volume of this content.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the full cauldron state</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -274,6 +282,8 @@ not permitted.)</div>
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Cauldrons.CauldronFluid.html" title="enum class in com.github.crittscott.somebuckets.interaction">Cauldrons.CauldronFluid</a></span>&nbsp;<span class="element-name">of</span><wbr><span class="parameters">(net.minecraft.world.level.material.Fluid&nbsp;fluid)</span></div>
 <div class="block">Maps a fluid to its cauldron content.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid to map</dd>
 <dt>Returns:</dt>
 <dd>the cauldron content, or <code>null</code> when no vanilla cauldron holds <code>
     fluid</code></dd>

@@ -15,6 +15,12 @@ import java.util.concurrent.CompletableFuture;
 
 /** Generates Forge global loot modifiers from the cross-loader bucket-loot manifest. */
 public final class ForgeBucketLootModifierProvider extends GlobalLootModifierProvider {
+    /**
+     * Creates the provider.
+     *
+     * @param output the pack output
+     * @param registries the registry lookup provider future
+     */
     public ForgeBucketLootModifierProvider(
             PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, SomeBuckets.MODID, registries);

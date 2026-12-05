@@ -13,6 +13,11 @@ import java.util.function.Consumer;
 final class GameTestFunctions {
     private GameTestFunctions() {}
 
+    /**
+     * Registers every Forge GameTest function.
+     *
+     * @param bus the bus group to register on
+     */
     static void register(BusGroup bus) {
         DeferredRegister<Consumer<GameTestHelper>> tests =
                 DeferredRegister.create(Registries.TEST_FUNCTION, SomeBuckets.MODID);

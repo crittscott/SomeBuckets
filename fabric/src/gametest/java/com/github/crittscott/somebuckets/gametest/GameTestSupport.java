@@ -39,11 +39,23 @@ import java.util.Objects;
  * block-capability scenarios.
  */
 final class GameTestSupport extends SharedGameTestSupport {
+    /** Structure template used by the GameTests. */
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
+    /** Fabric Transfer API droplets in one millibucket. */
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 
     private GameTestSupport() {}
 
+    /**
+     * Creates a sided tank with no execute limit.
+     *
+     * @param helper the game test helper
+     * @param relative the target position relative to the test structure
+     * @param exposedFace the face through which the tank is exposed
+     * @param capacityMb the capacity in millibuckets
+     * @param contents the initial tank contents
+     * @return the new tank block entity
+     */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
             BlockPos relative,
@@ -58,6 +70,14 @@ final class GameTestSupport extends SharedGameTestSupport {
      * simulations promise the full amount. A Transfer API storage cannot tell a simulation from an
      * execution, so this one honors its first insert or extract in full and caps every later one,
      * matching one simulate-then-execute block-store transfer.
+     *
+     * @param helper the game test helper
+     * @param relative the target position relative to the test structure
+     * @param exposedFace the face through which the tank is exposed
+     * @param capacityMb the capacity in millibuckets
+     * @param contents the initial tank contents
+     * @param executeLimitMb the most millibuckets an executed transfer moves
+     * @return the new tank block entity
      */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -87,6 +107,9 @@ final class GameTestSupport extends SharedGameTestSupport {
      * A single-slot container holding one bucket stack, standing in for a player inventory slot so
      * a bare {@link ItemStack} can expose its {@code FluidStorage.ITEM} the way production code
      * only ever does through a real container context.
+     *
+     * @param stack the stack to hold
+     * @return a container holding the stack
      */
     static SimpleContainer containerOf(ItemStack stack) {
         return new SimpleContainer(stack);
@@ -95,6 +118,9 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as Fabric reports
      * it.
+     *
+     * @param stack the bucket stack
+     * @return the crafting remainder
      */
     static ItemStack craftingRemainder(ItemStack stack) {
         ItemStackTemplate remainder = ((FabricItem) stack.getItem()).getCraftingRemainder(stack);
@@ -104,6 +130,10 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click in air as the server does: Fabric's {@link
      * UseItemCallback}, then, when every listener passes, the held item's own {@code use}.
+     *
+     * @param player the player
+     * @param hand the hand to use
+     * @return the interaction result
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         InteractionResult event =
@@ -115,6 +145,11 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click on an entity as the server does: Fabric's {@link
      * UseEntityCallback}, then, when every listener passes, vanilla's {@link Player#interactOn}
      * with no hit offset.
+     *
+     * @param player the player
+     * @param entity the entity to interact with
+     * @param hand the hand to interact with
+     * @return the interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -125,6 +160,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         return event != InteractionResult.PASS ? event : player.interactOn(entity, hand, Vec3.ZERO);
     }
 
+    /**
+     * Finds the Transfer API fluid storage of the bucket in {@code container}'s first slot.
+     *
+     * @param container the container holding the bucket
+     * @return the bucket's Transfer API fluid storage
+     */
     static Storage<FluidVariant> fluidStorage(SimpleContainer container) {
         ContainerItemContext context =
                 ContainerItemContext.ofSingleSlot(ContainerStorage.of(container, null).getSlot(0));
@@ -133,6 +174,16 @@ final class GameTestSupport extends SharedGameTestSupport {
                 "Fixture item has no fluid storage");
     }
 
+    /**
+     * Inserts {@code variant} into {@code storage} in its own transaction, committing only when
+     * {@code execute} is set.
+     *
+     * @param storage the storage to fill
+     * @param variant the fluid variant
+     * @param amountDroplets the most to insert, in droplets
+     * @param execute whether to commit the transaction rather than only simulate
+     * @return the amount moved, in droplets
+     */
     static long insert(
             Storage<FluidVariant> storage,
             FluidVariant variant,
@@ -145,6 +196,16 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
     }
 
+    /**
+     * Extracts {@code variant} from {@code storage} in its own transaction, committing only when
+     * {@code execute} is set.
+     *
+     * @param storage the storage to drain
+     * @param variant the fluid variant
+     * @param amountDroplets the most to extract, in droplets
+     * @param execute whether to commit the transaction rather than only simulate
+     * @return the amount moved, in droplets
+     */
     static long extract(
             Storage<FluidVariant> storage,
             FluidVariant variant,
@@ -157,6 +218,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
     }
 
+    /**
+     * Reports whether {@code storage} holds no fluid.
+     *
+     * @param storage the storage to use
+     * @return {@code true} when the storage holds no fluid
+     */
     static boolean isEmpty(Storage<FluidVariant> storage) {
         for (var view : storage) {
             if (!view.isResourceBlank() && view.getAmount() > 0) return false;
@@ -164,6 +231,7 @@ final class GameTestSupport extends SharedGameTestSupport {
         return true;
     }
 
+    /** Structure-block fixture exposing a Transfer API fluid tank through one face. */
     static final class SidedFluidBlockEntity extends BlockEntity {
         private static volatile boolean registered = false;
 
@@ -226,6 +294,11 @@ final class GameTestSupport extends SharedGameTestSupport {
             }
         }
 
+        /**
+         * Returns the tank's current contents.
+         *
+         * @return the stored fluid, or empty if none
+         */
         StoredFluid contents() {
             FluidVariant variant = storage.getResource();
             if (variant.isBlank() || storage.getAmount() == 0) return StoredFluid.EMPTY;

@@ -97,10 +97,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="NativeFluidStorageScenarios.FluidProbe.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.FluidProbe</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">A handle on a bucket stack's fluid storage, as the loader exposes it.</div>
+</div>
 <div class="col-first odd-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="NativeFluidStorageScenarios.ProbeFactory.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Opens a <a href="NativeFluidStorageScenarios.FluidProbe.html" title="interface in com.github.crittscott.somebuckets.gametest"><code>NativeFluidStorageScenarios.FluidProbe</code></a> on a bucket stack.</div>
+</div>
 </div>
 </section>
 </li>
@@ -184,6 +188,11 @@ stays drinkable milk in the bucket.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_capability_simulation_does_not_mutate</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: simulated native fluid fill leaves the Big Bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -195,6 +204,11 @@ stays drinkable milk in the bucket.</div>
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: simulated and partial native drains preserve identity, components, and
 state.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -206,6 +220,11 @@ state.</div>
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: native fill honors capacity and the final drain restores canonical
 emptiness.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -216,6 +235,11 @@ emptiness.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_capability_rejects_incompatible_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: native item storage refuses a different fluid without mutation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -226,6 +250,11 @@ emptiness.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">powder_snow_is_hidden_from_fluid_capability</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: powder-snow mode appears empty through the native fluid API.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -237,6 +266,11 @@ emptiness.</div>
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: milk is exchanged through the native fluid API as the loader milk fluid and
 stays drinkable milk in the bucket. Without a loader milk fluid, milk appears empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -247,6 +281,11 @@ stays drinkable milk in the bucket. Without a loader milk fluid, milk appears em
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_capability_is_an_infinite_source_and_sink</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a>&nbsp;probes)</span></div>
 <div class="block">No in-game form: an assigned Source Bucket is an infinite native fluid source and sink.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>probes</code> - opens fluid probes on bucket stacks</dd>
+</dl>
 </div>
 </section>
 </li>

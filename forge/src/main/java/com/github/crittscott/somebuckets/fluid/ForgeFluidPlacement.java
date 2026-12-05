@@ -34,6 +34,12 @@ public final class ForgeFluidPlacement {
     /**
      * Resolves the same direct-or-neighbor target later passed to {@link FluidUtil}.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the player
+     * @param hand the hand holding the stack
+     * @param stored the stored fluid
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
      *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
@@ -63,6 +69,8 @@ public final class ForgeFluidPlacement {
      * until the placement stands; the item handler determines whether the drain is finite or
      * infinite.
      *
+     * @param level the level
+     * @param hit the block hit result
      * @param stack the bucket stack driving the placement
      * @param source item fluid handler drained for the placed unit
      * @param context authorization identity

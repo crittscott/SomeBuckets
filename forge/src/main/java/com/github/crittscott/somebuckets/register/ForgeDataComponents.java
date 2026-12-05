@@ -19,7 +19,11 @@ public final class ForgeDataComponents {
 
     private ForgeDataComponents() {}
 
-    /** Attaches data-component registration to the mod event bus. */
+    /**
+     * Attaches data-component registration to the mod event bus.
+     *
+     * @param eventBus the mod event bus group
+     */
     public static void register(BusGroup eventBus) {
         COMPONENTS.register(eventBus);
     }

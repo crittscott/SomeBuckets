@@ -223,6 +223,9 @@ public final class Dispensers {
      * front block. Server-only; checks entity-interaction protection, then milks the cow through
      * its own interaction as the context's automation player, which plays the milking sound.
      *
+     * @param level the server level
+     * @param front the position of the dispenser's front block
+     * @param stack the empty Source Bucket stack
      * @param context dispenser context; its actor is the automation player positioned at the
      *     dispenser
      * @return {@code true} only when the bucket was assigned

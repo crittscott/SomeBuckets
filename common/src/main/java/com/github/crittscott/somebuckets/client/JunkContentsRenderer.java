@@ -101,6 +101,10 @@ public final class JunkContentsRenderer
 
     /**
      * Independently extracted child models and placements, retained through deferred submission.
+     *
+     * @param children the extracted child models
+     * @param placements the child placements
+     * @param displayContext the display context the children were extracted for
      */
     public record Frame(
             List<ItemStackRenderState> children,
@@ -283,6 +287,9 @@ public final class JunkContentsRenderer
     /**
      * Item-definition form: {@code {"type": "somebuckets:junk_contents", "base": <vessel model>,
      * "texture": <cover sprite>}}.
+     *
+     * @param base the vessel model identifier
+     * @param texture the cover sprite identifier
      */
     public record Unbaked(Identifier base, Identifier texture) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC =

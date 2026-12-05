@@ -214,6 +214,8 @@ stack</code>, leaving an empty cauldron.</div>
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Cauldrons.CauldronFluid.html" title="enum class in com.github.crittscott.somebuckets.interaction">Cauldrons.CauldronFluid</a></span>&nbsp;<span class="element-name">fullFluidAt</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">Reports which fluid a vanilla cauldron holds as one full bucket-volume.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the cauldron block state to inspect</dd>
 <dt>Returns:</dt>
 <dd>the content of a full water cauldron or a lava cauldron, or <code>null</code> for any
     other state, including a partly filled water cauldron</dd>
@@ -227,6 +229,12 @@ stack</code>, leaving an empty cauldron.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmptyCauldron</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">Whether <code>state</code> is an empty vanilla cauldron, the only cauldron a bucket fills.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the block state to test</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when the state is an empty cauldron</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -236,6 +244,12 @@ stack</code>, leaving an empty cauldron.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isVanillaCauldron</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">Whether <code>state</code> is one of the four vanilla cauldron blocks handled by this class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the block state to test</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when the state is a vanilla cauldron</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -263,6 +277,13 @@ mod setup by every loader, after item registration.</div>
 bucket, emptying the cauldron. Checks <a href="../protection/Protections.html#mayModify(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack)"><code>Protections.mayModify(Level, ProtectionContext, BlockPos, Direction, ItemStack)</code></a>, plays the fill sound,
 and on server success credits a finite bucket while leaving a Source Bucket unchanged.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level of the cauldron</dd>
+<dd><code>pos</code> - the cauldron position</dd>
+<dd><code>face</code> - the face to authorize against</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>fluid</code> - the cauldron content</dd>
+<dd><code>context</code> - the protection context of the actor</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the transition happened</dd>
 </dl>
@@ -284,6 +305,13 @@ Checks <a href="../protection/Protections.html#mayModify(net.minecraft.world.lev
 finite bucket while leaving a Source Bucket unchanged. A Source Bucket at an already full
 cauldron of <code>fluid</code> reports success without changing either side.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level of the cauldron</dd>
+<dd><code>pos</code> - the cauldron position</dd>
+<dd><code>face</code> - the face to authorize against</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>fluid</code> - the cauldron content</dd>
+<dd><code>context</code> - the protection context of the actor</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the transition happened</dd>
 </dl>

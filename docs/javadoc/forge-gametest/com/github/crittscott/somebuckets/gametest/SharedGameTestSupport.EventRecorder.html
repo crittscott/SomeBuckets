@@ -122,7 +122,9 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)" class="member-name-link">EventRecorder</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relativeTarget)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a recorder for game events at <code>relativeTarget</code>.</div>
+</div>
 </div>
 </section>
 </li>
@@ -139,13 +141,19 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.minecraft.world.level.gameevent.GameEvent.Context&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#contexts()" class="member-name-link">contexts</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the contexts of every recorded game event.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#count(net.minecraft.core.Holder)" class="member-name-link">count</a><wbr>(net.minecraft.core.Holder&lt;net.minecraft.world.level.gameevent.GameEvent&gt;&nbsp;event)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Counts the recorded occurrences of <code>event</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) &lt;R&gt;&nbsp;R</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#during(java.util.function.Supplier)" class="member-name-link">during</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs <code>action</code> with this recorder attached to the level.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getListenerRadius()" class="member-name-link">getListenerRadius</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -160,7 +168,9 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty()" class="member-name-link">isEmpty</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reports whether no game event was recorded at the target.</div>
+</div>
 </div>
 </div>
 </div>
@@ -187,6 +197,12 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="element-name">EventRecorder</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relativeTarget)</span></div>
+<div class="block">Creates a recorder for game events at <code>relativeTarget</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relativeTarget</code> - the target position relative to the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -203,6 +219,15 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <h3>during</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name">during</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</span></div>
+<div class="block">Runs <code>action</code> with this recorder attached to the level.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="during(java.util.function.Supplier)-type-param-R"><code>R</code> - the action's result type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>action</code> - the action to run</dd>
+<dt>Returns:</dt>
+<dd>the action's result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -211,6 +236,13 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <h3>count</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">count</span><wbr><span class="parameters">(net.minecraft.core.Holder&lt;net.minecraft.world.level.gameevent.GameEvent&gt;&nbsp;event)</span></div>
+<div class="block">Counts the recorded occurrences of <code>event</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the game event to count</dd>
+<dt>Returns:</dt>
+<dd>the number of times the event was observed</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -219,6 +251,11 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <h3>isEmpty</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span>()</div>
+<div class="block">Reports whether no game event was recorded at the target.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>true</code> when nothing was recorded</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -227,6 +264,11 @@ while <a href="#during(java.util.function.Supplier)"><code>during(Supplier)</cod
 <h3>contexts</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.level.gameevent.GameEvent.Context&gt;</span>&nbsp;<span class="element-name">contexts</span>()</div>
+<div class="block">Returns the contexts of every recorded game event.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the recorded event contexts</dd>
+</dl>
 </div>
 </section>
 </li>

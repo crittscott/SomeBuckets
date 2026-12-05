@@ -52,6 +52,11 @@ public final class Protections {
      * Applies {@link #mayModify} and, for a real player on the server, the loader's block-break
      * check to removing the fluid or block at {@code pos}.
      *
+     * @param level the level the action applies in
+     * @param context the actor and whether it is automation
+     * @param pos the position of the fluid or block
+     * @param face the face being acted on
+     * @param stack the bucket stack
      * @return {@code true} when the actor may remove the block at {@code pos}
      */
     public static boolean mayRemove(
