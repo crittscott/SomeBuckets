@@ -5,6 +5,7 @@ import com.github.crittscott.somebuckets.config.SBPolicy;
 import com.github.crittscott.somebuckets.fluid.FabricFluidVariants;
 import com.github.crittscott.somebuckets.network.FabricSBPolicyPayload;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -38,16 +39,19 @@ public final class SomeBucketsFabricClient implements ClientModInitializer {
         // The shared access widener opens the vanilla item-definition id mappers.
         ItemModels.ID_MAPPER.put(ClientModelTypes.FLUID_BUCKET, FluidBucketModel.Unbaked.MAP_CODEC);
         ItemModels.ID_MAPPER.put(ClientModelTypes.MOB_BUCKET, MobBucketModel.Unbaked.MAP_CODEC);
-        ItemModels.ID_MAPPER.put(ClientModelTypes.JUNK_CONTENTS, JunkContentsRenderer.Unbaked.MAP_CODEC);
+        ItemModels.ID_MAPPER.put(
+                ClientModelTypes.JUNK_CONTENTS, JunkContentsRenderer.Unbaked.MAP_CODEC);
         ItemTintSources.ID_MAPPER.put(ClientModelTypes.MOB_EGG, MobEggColors.Tint.MAP_CODEC);
-        ClientPlatform.install(SomeBucketsFabricClient::fluidFacts, FabricLoader.getInstance().getConfigDir(),
+        ClientPlatform.install(
+                SomeBucketsFabricClient::fluidFacts,
+                FabricLoader.getInstance().getConfigDir(),
                 "Fabric");
         ResourceLoader resources = ResourceLoader.get(PackType.CLIENT_RESOURCES);
-        resources.registerReloadListener(COLOR_CACHE_RELOADER, new ClientPlatform.ColorReloadListener());
+        resources.registerReloadListener(
+                COLOR_CACHE_RELOADER, new ClientPlatform.ColorReloadListener());
         resources.addListenerOrdering(ResourceReloaderKeys.Client.MODELS, COLOR_CACHE_RELOADER);
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) ->
-                dispatcher.register(ClientDiagnostics.commandTree(
-                        source -> source::sendFeedback)));
+                dispatcher.register(ClientDiagnostics.commandTree(source -> source::sendFeedback)));
     }
 
     /*
@@ -58,14 +62,19 @@ public final class SomeBucketsFabricClient implements ClientModInitializer {
     private static void registerPolicyReceiver() {
         ClientPlayNetworking.registerGlobalReceiver(
                 FabricSBPolicyPayload.TYPE, (payload, context) -> payload.applyToClient());
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> SBPolicy.resetToDefaults());
+        ClientPlayConnectionEvents.DISCONNECT.register(
+                (handler, client) -> SBPolicy.resetToDefaults());
     }
 
     /* Fabric's fluid variant rendering supplies the stack-aware tint and luminance. */
     private static ClientPlatform.FluidFacts fluidFacts(StoredFluid stored) {
         FluidVariant variant = FabricFluidVariants.toVariant(stored);
-        TextureAtlasSprite sprite = ClientPlatform.fluidModel(stored.fluid()).stillMaterial().sprite();
-        return new ClientPlatform.FluidFacts(sprite, sprite.contents().name(),
-                FluidVariantRendering.getColor(variant), FluidVariantAttributes.getLuminance(variant) > 0);
+        TextureAtlasSprite sprite =
+                ClientPlatform.fluidModel(stored.fluid()).stillMaterial().sprite();
+        return new ClientPlatform.FluidFacts(
+                sprite,
+                sprite.contents().name(),
+                FluidVariantRendering.getColor(variant),
+                FluidVariantAttributes.getLuminance(variant) > 0);
     }
 }

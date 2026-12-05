@@ -14,6 +14,7 @@ import com.github.crittscott.somebuckets.register.FabricCreativeTabs;
 import com.github.crittscott.somebuckets.register.FabricDataComponents;
 import com.github.crittscott.somebuckets.register.FabricItems;
 import com.github.crittscott.somebuckets.register.FabricSounds;
+
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -49,9 +50,16 @@ public final class SomeBucketsFabric implements ModInitializer {
             }
         });
         List<String> integrations = FabricBucketOperations.activeIntegrations();
-        SomeBuckets.LOGGER.info("Some Buckets (Fabric): optional protection integrations: {}",
+        SomeBuckets.LOGGER.info(
+                "Some Buckets (Fabric): optional protection integrations: {}",
                 integrations.isEmpty() ? "none" : String.join(", ", integrations));
-        SomeBuckets.logStarted("Fabric", FabricLoader.getInstance().getModContainer(SomeBuckets.MODID)
-                .orElseThrow().getMetadata().getVersion().getFriendlyString());
+        SomeBuckets.logStarted(
+                "Fabric",
+                FabricLoader.getInstance()
+                        .getModContainer(SomeBuckets.MODID)
+                        .orElseThrow()
+                        .getMetadata()
+                        .getVersion()
+                        .getFriendlyString());
     }
 }

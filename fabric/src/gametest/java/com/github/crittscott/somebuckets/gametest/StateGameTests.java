@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.gametest;
 import com.github.crittscott.somebuckets.fluid.FabricFluidVariants;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidConstants;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -38,7 +39,8 @@ public final class StateGameTests {
 
     /** See {@link StateScenarios#clear_removes_all_content_and_preserves_unrelated_components}. */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void clear_removes_all_content_and_preserves_unrelated_components(GameTestHelper helper) {
+    public void clear_removes_all_content_and_preserves_unrelated_components(
+            GameTestHelper helper) {
         StateScenarios.clear_removes_all_content_and_preserves_unrelated_components(helper);
     }
 
@@ -60,9 +62,12 @@ public final class StateGameTests {
         StateScenarios.partial_bucket_refuses_different_fluid_variant(helper);
     }
 
-    /** See {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_components}. */
+    /**
+     * See {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_components}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void stored_item_reads_are_detached_and_empty_writes_clean_components(GameTestHelper helper) {
+    public void stored_item_reads_are_detached_and_empty_writes_clean_components(
+            GameTestHelper helper) {
         StateScenarios.stored_item_reads_are_detached_and_empty_writes_clean_components(helper);
     }
 
@@ -96,9 +101,12 @@ public final class StateGameTests {
         StateScenarios.entity_snapshot_network_sync_preserves_payloads(helper);
     }
 
-    /** See {@link StateScenarios#fluid_content_network_sync_preserves_variant_and_rejects_empty}. */
+    /**
+     * See {@link StateScenarios#fluid_content_network_sync_preserves_variant_and_rejects_empty}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void fluid_content_network_sync_preserves_variant_and_rejects_empty(GameTestHelper helper) {
+    public void fluid_content_network_sync_preserves_variant_and_rejects_empty(
+            GameTestHelper helper) {
         StateScenarios.fluid_content_network_sync_preserves_variant_and_rejects_empty(helper);
     }
 
@@ -139,8 +147,8 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: simulates fluid-capability fill and drain calls and verifies the Big Bucket stack
-     * is unchanged.
+     * No in-game form: simulates fluid-capability fill and drain calls and verifies the Big Bucket
+     * stack is unchanged.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_simulation_does_not_mutate(GameTestHelper helper) {
@@ -149,21 +157,24 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: exercises simulated and partial capability drains and verifies amount, identity,
-     * and components are preserved.
+     * No in-game form: exercises simulated and partial capability drains and verifies amount,
+     * identity, and components are preserved.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void big_bucket_capability_partial_drain_and_simulation_preserve_state(GameTestHelper helper) {
-        NativeFluidStorageScenarios.big_bucket_capability_partial_drain_and_simulation_preserve_state(
-                helper, StateGameTests::fluidProbe);
+    public void big_bucket_capability_partial_drain_and_simulation_preserve_state(
+            GameTestHelper helper) {
+        NativeFluidStorageScenarios
+                .big_bucket_capability_partial_drain_and_simulation_preserve_state(
+                        helper, StateGameTests::fluidProbe);
     }
 
     /**
-     * No in-game form: fills through the item capability to capacity, rejects excess, and verifies the
-     * final drain returns canonical empty state.
+     * No in-game form: fills through the item capability to capacity, rejects excess, and verifies
+     * the final drain returns canonical empty state.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void big_bucket_capability_honors_capacity_and_clears_on_final_drain(GameTestHelper helper) {
+    public void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
+            GameTestHelper helper) {
         NativeFluidStorageScenarios.big_bucket_capability_honors_capacity_and_clears_on_final_drain(
                 helper, StateGameTests::fluidProbe);
     }
@@ -185,45 +196,69 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: converts a component-carrying fluid through {@link FabricFluidVariants}, inserts
-     * it into a Big Bucket through Transfer API storage, and verifies the variant is kept and a plain
-     * variant of the same fluid is neither accepted nor extracted.
+     * No in-game form: converts a component-carrying fluid through {@link FabricFluidVariants},
+     * inserts it into a Big Bucket through Transfer API storage, and verifies the variant is kept
+     * and a plain variant of the same fluid is neither accepted nor extracted.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void fluid_variant_components_survive_storage_round_trip(GameTestHelper helper) {
         CompoundTag marker = new CompoundTag();
         marker.putString("sb_variant_probe", "kept");
-        DataComponentPatch components = DataComponentPatch.builder()
-                .set(DataComponents.CUSTOM_DATA, CustomData.of(marker))
-                .build();
-        FluidVariant variant = FabricFluidVariants.toVariant(new StoredFluid(Fluids.WATER, 1000, components));
-        GameTestSupport.check(variant.getFluid() == Fluids.WATER && variant.getComponentsPatch().equals(components),
+        DataComponentPatch components =
+                DataComponentPatch.builder()
+                        .set(DataComponents.CUSTOM_DATA, CustomData.of(marker))
+                        .build();
+        FluidVariant variant =
+                FabricFluidVariants.toVariant(new StoredFluid(Fluids.WATER, 1000, components));
+        GameTestSupport.check(
+                variant.getFluid() == Fluids.WATER
+                        && variant.getComponentsPatch().equals(components),
                 "FabricFluidVariants did not carry the stored components");
 
         SimpleContainer container = GameTestSupport.containerOf(GameTestSupport.big8());
-        long filled = GameTestSupport.insert(GameTestSupport.fluidStorage(container),
-                variant, 2000L * GameTestSupport.DROPLETS_PER_MB, true);
-        GameTestSupport.check(filled == 2000L * GameTestSupport.DROPLETS_PER_MB,
+        long filled =
+                GameTestSupport.insert(
+                        GameTestSupport.fluidStorage(container),
+                        variant,
+                        2000L * GameTestSupport.DROPLETS_PER_MB,
+                        true);
+        GameTestSupport.check(
+                filled == 2000L * GameTestSupport.DROPLETS_PER_MB,
                 "Variant fluid insert moved " + filled + " droplets");
         StoredFluid stored = BucketState.getStoredFluid(container.getItem(0));
-        GameTestSupport.check(stored.amount() == 2000 && stored.components().equals(components),
+        GameTestSupport.check(
+                stored.amount() == 2000 && stored.components().equals(components),
                 "Big Bucket did not keep the inserted fluid variant: " + stored);
 
         FluidVariant plain = FluidVariant.of(Fluids.WATER);
-        long plainFilled = GameTestSupport.insert(GameTestSupport.fluidStorage(container),
-                plain, 1000L * GameTestSupport.DROPLETS_PER_MB, true);
-        long plainDrained = GameTestSupport.extract(GameTestSupport.fluidStorage(container),
-                plain, 1000L * GameTestSupport.DROPLETS_PER_MB, true);
-        GameTestSupport.check(plainFilled == 0 && plainDrained == 0,
+        long plainFilled =
+                GameTestSupport.insert(
+                        GameTestSupport.fluidStorage(container),
+                        plain,
+                        1000L * GameTestSupport.DROPLETS_PER_MB,
+                        true);
+        long plainDrained =
+                GameTestSupport.extract(
+                        GameTestSupport.fluidStorage(container),
+                        plain,
+                        1000L * GameTestSupport.DROPLETS_PER_MB,
+                        true);
+        GameTestSupport.check(
+                plainFilled == 0 && plainDrained == 0,
                 "Plain water mixed with a component-carrying variant");
-        GameTestSupport.check(GameTestSupport.fluidStorage(container).iterator().next().getResource().equals(variant),
+        GameTestSupport.check(
+                GameTestSupport.fluidStorage(container)
+                        .iterator()
+                        .next()
+                        .getResource()
+                        .equals(variant),
                 "Storage view did not report the stored variant");
         helper.succeed();
     }
 
     /**
-     * No in-game form: moves bottle-sized amounts through Big Bucket storage and verifies each transfer
-     * rounds down to whole millibuckets and reports exactly the droplets it moved.
+     * No in-game form: moves bottle-sized amounts through Big Bucket storage and verifies each
+     * transfer rounds down to whole millibuckets and reports exactly the droplets it moved.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void bottle_transfers_round_down_to_whole_millibuckets(GameTestHelper helper) {
@@ -231,25 +266,36 @@ public final class StateGameTests {
         long bottleDroplets = bottleMb * GameTestSupport.DROPLETS_PER_MB;
 
         SimpleContainer empty = GameTestSupport.containerOf(GameTestSupport.big8());
-        long inserted = GameTestSupport.insert(GameTestSupport.fluidStorage(empty),
-                FluidVariant.of(Fluids.WATER), FluidConstants.BOTTLE, true);
-        GameTestSupport.check(inserted == bottleDroplets,
+        long inserted =
+                GameTestSupport.insert(
+                        GameTestSupport.fluidStorage(empty),
+                        FluidVariant.of(Fluids.WATER),
+                        FluidConstants.BOTTLE,
+                        true);
+        GameTestSupport.check(
+                inserted == bottleDroplets,
                 "Bottle insert reported " + inserted + " droplets instead of " + bottleDroplets);
         GameTestSupport.assertFluid(empty.getItem(0), Fluids.WATER, (int) bottleMb);
 
-        SimpleContainer full = GameTestSupport.containerOf(
-                GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000));
-        long extracted = GameTestSupport.extract(GameTestSupport.fluidStorage(full),
-                FluidVariant.of(Fluids.WATER), FluidConstants.BOTTLE, true);
-        GameTestSupport.check(extracted == bottleDroplets,
+        SimpleContainer full =
+                GameTestSupport.containerOf(
+                        GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000));
+        long extracted =
+                GameTestSupport.extract(
+                        GameTestSupport.fluidStorage(full),
+                        FluidVariant.of(Fluids.WATER),
+                        FluidConstants.BOTTLE,
+                        true);
+        GameTestSupport.check(
+                extracted == bottleDroplets,
                 "Bottle extract reported " + extracted + " droplets instead of " + bottleDroplets);
         GameTestSupport.assertFluid(full.getItem(0), Fluids.WATER, 1000 - (int) bottleMb);
         helper.succeed();
     }
 
     /**
-     * No in-game form: queries a powder-snow Big Bucket through the fluid capability and requires it
-     * to appear empty.
+     * No in-game form: queries a powder-snow Big Bucket through the fluid capability and requires
+     * it to appear empty.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void powder_snow_is_hidden_from_fluid_capability(GameTestHelper helper) {
@@ -259,7 +305,8 @@ public final class StateGameTests {
 
     /**
      * No in-game form: exchanges milk with Big and Source Buckets through the fluid capability.
-     * Fabric has no shared milk fluid, so a milk Big Bucket in a tank or machine slot appears empty to the machine.
+     * Fabric has no shared milk fluid, so a milk Big Bucket in a tank or machine slot appears empty
+     * to the machine.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void milk_is_exchanged_as_the_loader_milk_fluid(GameTestHelper helper) {
@@ -268,8 +315,8 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: fills and drains an assigned Source Bucket capability repeatedly and verifies its
-     * identity never changes or depletes.
+     * No in-game form: fills and drains an assigned Source Bucket capability repeatedly and
+     * verifies its identity never changes or depletes.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_capability_is_an_infinite_source_and_sink(GameTestHelper helper) {
@@ -287,9 +334,12 @@ public final class StateGameTests {
 
             @Override
             public int fill(StoredFluid offered, boolean execute) {
-                long moved = GameTestSupport.insert(GameTestSupport.fluidStorage(container),
-                        FabricFluidVariants.toVariant(offered),
-                        (long) offered.amount() * GameTestSupport.DROPLETS_PER_MB, execute);
+                long moved =
+                        GameTestSupport.insert(
+                                GameTestSupport.fluidStorage(container),
+                                FabricFluidVariants.toVariant(offered),
+                                (long) offered.amount() * GameTestSupport.DROPLETS_PER_MB,
+                                execute);
                 return (int) (moved / GameTestSupport.DROPLETS_PER_MB);
             }
 
@@ -297,9 +347,12 @@ public final class StateGameTests {
             public StoredFluid drain(int amountMb, boolean execute) {
                 StoredFluid available = BucketState.getStoredFluid(stack());
                 if (available.isEmpty()) return StoredFluid.EMPTY;
-                long moved = GameTestSupport.extract(GameTestSupport.fluidStorage(container),
-                        FabricFluidVariants.toVariant(available),
-                        (long) amountMb * GameTestSupport.DROPLETS_PER_MB, execute);
+                long moved =
+                        GameTestSupport.extract(
+                                GameTestSupport.fluidStorage(container),
+                                FabricFluidVariants.toVariant(available),
+                                (long) amountMb * GameTestSupport.DROPLETS_PER_MB,
+                                execute);
                 return available.withAmount((int) (moved / GameTestSupport.DROPLETS_PER_MB));
             }
 
@@ -317,30 +370,42 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: verifies every shared scenario is wrapped by a GameTest method of this loader,
-     * so none silently goes unrun. The loader test classes are the suite's {@code fabric-gametest}
-     * entrypoints, the classes Fabric API actually runs.
+     * No in-game form: verifies every shared scenario is wrapped by a GameTest method of this
+     * loader, so none silently goes unrun. The loader test classes are the suite's {@code
+     * fabric-gametest} entrypoints, the classes Fabric API actually runs.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void every_shared_scenario_has_a_loader_wrapper(GameTestHelper helper) {
-        List<Class<?>> testClasses = FabricLoader.getInstance()
-                .getEntrypointContainers("fabric-gametest", Object.class).stream()
-                .filter(container -> container.getProvider().getMetadata().getId().equals(TEST_MOD_ID))
-                .<Class<?>>map(container -> container.getEntrypoint().getClass())
-                .toList();
-        GameTestSupport.assertEveryScenarioWrapped(GameTest.class, testClasses, Set.of(
-                GameTestSupport.scenarioId(BBScenarios.class,
-                        "powder_snow_place_event_cancellation_is_atomic"),
-                GameTestSupport.scenarioId(MBScenarios.class,
-                        "rejected_aquatic_spawn_preserves_committed_water_and_snapshot"),
-                GameTestSupport.scenarioId(MBScenarios.class,
-                        "cancelled_place_check_keeps_aquatic_mob_in_bucket"),
-                GameTestSupport.scenarioId(ProtectionScenarios.class,
-                        "cancelled_place_check_denies_player_fluid_place"),
-                GameTestSupport.scenarioId(ProtectionScenarios.class,
-                        "cancelled_place_check_restores_replaced_plant_without_drops"),
-                GameTestSupport.scenarioId(ProtectionScenarios.class,
-                        "source_bucket_stack_on_cauldron_is_block_use_not_placement")));
+        List<Class<?>> testClasses =
+                FabricLoader.getInstance()
+                        .getEntrypointContainers("fabric-gametest", Object.class)
+                        .stream()
+                        .filter(container ->
+                                container.getProvider().getMetadata().getId().equals(TEST_MOD_ID))
+                        .<Class<?>>map(container -> container.getEntrypoint().getClass())
+                        .toList();
+        GameTestSupport.assertEveryScenarioWrapped(
+                GameTest.class,
+                testClasses,
+                Set.of(
+                        GameTestSupport.scenarioId(
+                                BBScenarios.class,
+                                "powder_snow_place_event_cancellation_is_atomic"),
+                        GameTestSupport.scenarioId(
+                                MBScenarios.class,
+                                "rejected_aquatic_spawn_preserves_committed_water_and_snapshot"),
+                        GameTestSupport.scenarioId(
+                                MBScenarios.class,
+                                "cancelled_place_check_keeps_aquatic_mob_in_bucket"),
+                        GameTestSupport.scenarioId(
+                                ProtectionScenarios.class,
+                                "cancelled_place_check_denies_player_fluid_place"),
+                        GameTestSupport.scenarioId(
+                                ProtectionScenarios.class,
+                                "cancelled_place_check_restores_replaced_plant_without_drops"),
+                        GameTestSupport.scenarioId(
+                                ProtectionScenarios.class,
+                                "source_bucket_stack_on_cauldron_is_block_use_not_placement")));
         helper.succeed();
     }
 }

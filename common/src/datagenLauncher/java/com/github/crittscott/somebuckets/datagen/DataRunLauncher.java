@@ -2,11 +2,15 @@ package com.github.crittscott.somebuckets.datagen;
 
 import java.lang.reflect.InvocationTargetException;
 
-/** Runs the configured data launch chain and exits after it completes, releasing runtime workers. */
+/**
+ * Runs the configured data launch chain and exits after it completes, releasing runtime workers.
+ */
 public final class DataRunLauncher {
     private DataRunLauncher() {}
 
-    /** Reports launch failures with a nonzero exit status; successful generation exits with zero. */
+    /**
+     * Reports launch failures with a nonzero exit status; successful generation exits with zero.
+     */
     public static void main(String[] args) {
         try {
             String mainClass = System.getProperty("somebuckets.datagen.mainClass");

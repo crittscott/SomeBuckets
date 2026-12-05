@@ -12,6 +12,7 @@ import com.github.crittscott.somebuckets.register.NeoForgeCreativeTabs;
 import com.github.crittscott.somebuckets.register.NeoForgeDataComponents;
 import com.github.crittscott.somebuckets.register.NeoForgeItems;
 import com.github.crittscott.somebuckets.register.NeoForgeSounds;
+
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -22,9 +23,9 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 /**
  * NeoForge mod entry point. The constructor installs shared runtime services, registers the server
- * config and mod content on the mod event bus, and listens for config (re)load. {@link #commonSetup}
- * then registers dispenser behaviors and cauldron interactions, and logs the startup milestone,
- * once the mod bus reaches the common-setup phase.
+ * config and mod content on the mod event bus, and listens for config (re)load. {@link
+ * #commonSetup} then registers dispenser behaviors and cauldron interactions, and logs the startup
+ * milestone, once the mod bus reaches the common-setup phase.
  */
 @Mod(SomeBuckets.MODID)
 public final class SomeBucketsNeoForge {
@@ -40,7 +41,8 @@ public final class SomeBucketsNeoForge {
         version = modContainer.getModInfo().getVersion().toString();
         BucketOperations.install(new NeoForgeBucketOperations());
 
-        modContainer.registerConfig(ModConfig.Type.SYNCED, NeoForgeServerConfig.SPEC, "somebuckets-server.toml");
+        modContainer.registerConfig(
+                ModConfig.Type.SYNCED, NeoForgeServerConfig.SPEC, "somebuckets-server.toml");
         modEventBus.addListener(this::configLoaded);
         modEventBus.addListener(this::configReloaded);
         modEventBus.addListener(this::gatherData);
@@ -66,8 +68,10 @@ public final class SomeBucketsNeoForge {
 
     private static void refreshSourceBucketPolicy(ModConfig config, boolean reload) {
         if (config.getSpec() == NeoForgeServerConfig.SPEC) {
-            SBPolicy.refresh(NeoForgeServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(),
-                    config.getFileName(), reload);
+            SBPolicy.refresh(
+                    NeoForgeServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(),
+                    config.getFileName(),
+                    reload);
         }
     }
 

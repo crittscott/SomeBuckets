@@ -15,10 +15,14 @@ public final class FabricBucketLoot {
     public static void register() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
             for (BucketLootTables.Reward reward : BucketLootTables.rewardsFor(key.identifier())) {
-                var injectTable = registries.lookupOrThrow(Registries.LOOT_TABLE).getOrThrow(reward.injectTable());
-                tableBuilder.withPool(LootPool.lootPool()
-                        .setRolls(Holder.direct(new ConstantValue(1)))
-                        .add(NestedLootTable.lootTableReference(injectTable)));
+                var injectTable =
+                        registries
+                                .lookupOrThrow(Registries.LOOT_TABLE)
+                                .getOrThrow(reward.injectTable());
+                tableBuilder.withPool(
+                        LootPool.lootPool()
+                                .setRolls(Holder.direct(new ConstantValue(1)))
+                                .add(NestedLootTable.lootTableReference(injectTable)));
             }
         });
     }

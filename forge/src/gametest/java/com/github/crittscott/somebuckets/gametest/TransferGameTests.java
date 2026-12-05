@@ -18,9 +18,9 @@ import net.minecraftforge.eventbus.api.listener.Priority;
 import java.util.function.Predicate;
 
 /**
- * Held-item transfer coverage. The loader-neutral cases live in {@link TransferScenarios}; this class
- * adds the Forge-specific paths: {@code PlayerInteractEvent} priority around a foreign main-hand
- * transfer, and its yield to a targeted block.
+ * Held-item transfer coverage. The loader-neutral cases live in {@link TransferScenarios}; this
+ * class adds the Forge-specific paths: {@code PlayerInteractEvent} priority around a foreign
+ * main-hand transfer, and its yield to a targeted block.
  */
 public final class TransferGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
@@ -38,7 +38,8 @@ public final class TransferGameTests {
     }
 
     /** See {@link TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation}. */
-    public static void vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper helper) {
+    public static void vanilla_fluid_refuses_full_big_bucket_without_mutation(
+            GameTestHelper helper) {
         TransferScenarios.vanilla_fluid_refuses_full_big_bucket_without_mutation(helper);
     }
 
@@ -48,12 +49,16 @@ public final class TransferGameTests {
     }
 
     /** See {@link TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit}. */
-    public static void big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper helper) {
+    public static void big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(
+            GameTestHelper helper) {
         TransferScenarios.big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(helper);
     }
 
-    /** See {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer}. */
-    public static void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper helper) {
+    /**
+     * See {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer}.
+     */
+    public static void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(
+            GameTestHelper helper) {
         TransferScenarios.empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(helper);
     }
 
@@ -88,7 +93,8 @@ public final class TransferGameTests {
     }
 
     /** See {@link TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption}. */
-    public static void source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper helper) {
+    public static void source_bucket_fills_vanilla_bucket_without_consumption(
+            GameTestHelper helper) {
         TransferScenarios.source_bucket_fills_vanilla_bucket_without_consumption(helper);
     }
 
@@ -108,7 +114,8 @@ public final class TransferGameTests {
     }
 
     /** See {@link TransferScenarios#milk_source_into_stacked_empty_source_buckets_fills_one}. */
-    public static void milk_source_into_stacked_empty_source_buckets_fills_one(GameTestHelper helper) {
+    public static void milk_source_into_stacked_empty_source_buckets_fills_one(
+            GameTestHelper helper) {
         TransferScenarios.milk_source_into_stacked_empty_source_buckets_fills_one(helper);
     }
 
@@ -125,16 +132,18 @@ public final class TransferGameTests {
         BlockState blockBefore = helper.getBlockState(TARGET);
         setHands(player, vanilla, big);
 
-        Predicate<PlayerInteractEvent.RightClickItem> listener = event -> {
-            if (event.getEntity() == player) {
-                event.setCancellationResult(InteractionResult.FAIL);
-                return true;
-            }
-            return false;
-        };
+        Predicate<PlayerInteractEvent.RightClickItem> listener =
+                event -> {
+                    if (event.getEntity() == player) {
+                        event.setCancellationResult(InteractionResult.FAIL);
+                        return true;
+                    }
+                    return false;
+                };
         PlayerInteractEvent.RightClickItem event =
                 new PlayerInteractEvent.RightClickItem(player, InteractionHand.MAIN_HAND);
-        var registration = PlayerInteractEvent.RightClickItem.BUS.addListener(Priority.HIGH, listener);
+        var registration =
+                PlayerInteractEvent.RightClickItem.BUS.addListener(Priority.HIGH, listener);
         boolean cancelled;
         try {
             cancelled = PlayerInteractEvent.RightClickItem.BUS.post(event);
@@ -143,24 +152,32 @@ public final class TransferGameTests {
         }
 
         GameTestSupport.check(cancelled, "Earlier listener did not cancel the interaction");
-        GameTestSupport.check(event.getCancellationResult() == InteractionResult.FAIL,
+        GameTestSupport.check(
+                event.getCancellationResult() == InteractionResult.FAIL,
                 "Later transfer handling replaced the earlier cancellation result");
-        GameTestSupport.assertSameStack(vanillaBefore, player.getMainHandItem(),
+        GameTestSupport.assertSameStack(
+                vanillaBefore,
+                player.getMainHandItem(),
                 "Canceled interaction mutated the foreign main-hand bucket");
-        GameTestSupport.assertSameStack(bigBefore, player.getOffhandItem(),
+        GameTestSupport.assertSameStack(
+                bigBefore,
+                player.getOffhandItem(),
                 "Canceled interaction mutated the offhand Big Bucket");
-        GameTestSupport.check(helper.getBlockState(TARGET).equals(blockBefore),
+        GameTestSupport.check(
+                helper.getBlockState(TARGET).equals(blockBefore),
                 "Canceled interaction changed the world block");
-        GameTestSupport.check(GameTestSupport.entities(helper, ItemEntity.class, TARGET, 3.0D).isEmpty(),
+        GameTestSupport.check(
+                GameTestSupport.entities(helper, ItemEntity.class, TARGET, 3.0D).isEmpty(),
                 "Canceled interaction dropped an item into the world");
         helper.succeed();
     }
 
     /**
-     * No in-game form: lets interaction dispatch reach lowest priority and verifies the foreign-main-hand
-     * held transfer still completes.
+     * No in-game form: lets interaction dispatch reach lowest priority and verifies the
+     * foreign-main-hand held transfer still completes.
      */
-    public static void lowest_priority_foreign_main_hand_transfer_still_succeeds(GameTestHelper helper) {
+    public static void lowest_priority_foreign_main_hand_transfer_still_succeeds(
+            GameTestHelper helper) {
         Player player = airClickPlayer(helper);
         ItemStack vanilla = new ItemStack(Items.BUCKET);
         ItemStack big = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -170,19 +187,22 @@ public final class TransferGameTests {
                 new PlayerInteractEvent.RightClickItem(player, InteractionHand.MAIN_HAND);
         boolean cancelled = PlayerInteractEvent.RightClickItem.BUS.post(event);
 
-        GameTestSupport.check(cancelled, "Successful foreign-main-hand transfer did not consume the event");
-        GameTestSupport.check(event.getCancellationResult().consumesAction(),
+        GameTestSupport.check(
+                cancelled, "Successful foreign-main-hand transfer did not consume the event");
+        GameTestSupport.check(
+                event.getCancellationResult().consumesAction(),
                 "Successful foreign-main-hand transfer did not report a consuming result");
-        GameTestSupport.check(player.getMainHandItem().is(Items.WATER_BUCKET),
+        GameTestSupport.check(
+                player.getMainHandItem().is(Items.WATER_BUCKET),
                 "Event-bus transfer did not fill the foreign main-hand bucket");
         GameTestSupport.assertFluid(player.getOffhandItem(), Fluids.WATER, 1000);
         helper.succeed();
     }
 
     /**
-     * In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in the off
-     * hand, look at a stone block, and right-click; neither bucket changes, because the targeted block,
-     * not a held transfer, takes the click.
+     * In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
+     * the off hand, look at a stone block, and right-click; neither bucket changes, because the
+     * targeted block, not a held transfer, takes the click.
      */
     public static void offhand_held_transfer_yields_to_targeted_block(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.STONE);
@@ -198,9 +218,12 @@ public final class TransferGameTests {
         boolean cancelled = PlayerInteractEvent.RightClickItem.BUS.post(event);
 
         GameTestSupport.check(!cancelled, "Held transfer did not yield to the targeted block");
-        GameTestSupport.check(player.getMainHandItem().is(Items.BUCKET),
+        GameTestSupport.check(
+                player.getMainHandItem().is(Items.BUCKET),
                 "Yielded interaction still emptied the foreign bucket");
-        GameTestSupport.assertSameStack(bigBefore, player.getOffhandItem(),
+        GameTestSupport.assertSameStack(
+                bigBefore,
+                player.getOffhandItem(),
                 "Yielded interaction still drained the offhand Big Bucket");
         helper.succeed();
     }
@@ -222,7 +245,8 @@ public final class TransferGameTests {
         }
         player.setYRot(0.0F);
         player.setXRot(0.0F);
-        GameTestSupport.check(player.pick(player.blockInteractionRange(), 1.0F, false).getType()
+        GameTestSupport.check(
+                player.pick(player.blockInteractionRange(), 1.0F, false).getType()
                         == HitResult.Type.MISS,
                 "Air-click transfer fixture raytrace did not miss");
         return player;

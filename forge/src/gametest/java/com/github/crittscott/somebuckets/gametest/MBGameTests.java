@@ -7,17 +7,22 @@ public final class MBGameTests {
     private MBGameTests() {}
 
     /** See {@link MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity}. */
-    public static void eligible_mob_capture_stores_snapshot_and_discards_entity(GameTestHelper helper) {
+    public static void eligible_mob_capture_stores_snapshot_and_discards_entity(
+            GameTestHelper helper) {
         MBScenarios.eligible_mob_capture_stores_snapshot_and_discards_entity(helper);
     }
 
     /** See {@link MBScenarios#aquatic_capture_uses_native_water_pickup_observability}. */
-    public static void aquatic_capture_uses_native_water_pickup_observability(GameTestHelper helper) {
+    public static void aquatic_capture_uses_native_water_pickup_observability(
+            GameTestHelper helper) {
         MBScenarios.aquatic_capture_uses_native_water_pickup_observability(helper);
     }
 
-    /** See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}. */
-    public static void player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper helper) {
+    /**
+     * See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}.
+     */
+    public static void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
+            GameTestHelper helper) {
         MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(helper);
     }
 
@@ -72,7 +77,8 @@ public final class MBGameTests {
     }
 
     /** See {@link MBScenarios#automation_aquatic_release_water_has_no_source_entity}. */
-    public static void automation_aquatic_release_water_has_no_source_entity(GameTestHelper helper) {
+    public static void automation_aquatic_release_water_has_no_source_entity(
+            GameTestHelper helper) {
         MBScenarios.automation_aquatic_release_water_has_no_source_entity(helper);
     }
 
@@ -87,12 +93,14 @@ public final class MBGameTests {
     }
 
     /** See {@link MBScenarios#aquatic_release_into_existing_water_emits_no_fluid_event}. */
-    public static void aquatic_release_into_existing_water_emits_no_fluid_event(GameTestHelper helper) {
+    public static void aquatic_release_into_existing_water_emits_no_fluid_event(
+            GameTestHelper helper) {
         MBScenarios.aquatic_release_into_existing_water_emits_no_fluid_event(helper);
     }
 
     /** See {@link MBScenarios#stacked_empty_capture_moves_one_filled_bucket_to_inventory}. */
-    public static void stacked_empty_capture_moves_one_filled_bucket_to_inventory(GameTestHelper helper) {
+    public static void stacked_empty_capture_moves_one_filled_bucket_to_inventory(
+            GameTestHelper helper) {
         MBScenarios.stacked_empty_capture_moves_one_filled_bucket_to_inventory(helper);
     }
 
@@ -117,12 +125,14 @@ public final class MBGameTests {
     }
 
     /** See {@link MBScenarios#sulfur_cube_round_trips_on_dry_land_with_absorbed_block}. */
-    public static void sulfur_cube_round_trips_on_dry_land_with_absorbed_block(GameTestHelper helper) {
+    public static void sulfur_cube_round_trips_on_dry_land_with_absorbed_block(
+            GameTestHelper helper) {
         MBScenarios.sulfur_cube_round_trips_on_dry_land_with_absorbed_block(helper);
     }
 
     /** See {@link MBScenarios#primed_sulfur_cube_refuses_player_and_dispenser_capture}. */
-    public static void primed_sulfur_cube_refuses_player_and_dispenser_capture(GameTestHelper helper) {
+    public static void primed_sulfur_cube_refuses_player_and_dispenser_capture(
+            GameTestHelper helper) {
         MBScenarios.primed_sulfur_cube_refuses_player_and_dispenser_capture(helper);
     }
 
@@ -132,7 +142,8 @@ public final class MBGameTests {
     }
 
     /** See {@link MBScenarios#ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket}. */
-    public static void ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(GameTestHelper helper) {
+    public static void ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(
+            GameTestHelper helper) {
         MBScenarios.ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(helper);
     }
 
@@ -140,13 +151,16 @@ public final class MBGameTests {
     public static void entity_load_error_preserves_snapshot_and_destination(GameTestHelper helper) {
         MBScenarios.entity_load_error_preserves_snapshot_and_destination(helper);
     }
+
     /** See {@link MBScenarios#mob_bucket_palette_preserves_visible_colors_and_opacity}. */
-    public static void mob_bucket_palette_preserves_visible_colors_and_opacity(GameTestHelper helper) {
+    public static void mob_bucket_palette_preserves_visible_colors_and_opacity(
+            GameTestHelper helper) {
         MBScenarios.mob_bucket_palette_preserves_visible_colors_and_opacity(helper);
     }
 
     /** See {@link MBScenarios#mob_bucket_palette_accepts_neutrals_and_rejects_empty_images}. */
-    public static void mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(GameTestHelper helper) {
+    public static void mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(
+            GameTestHelper helper) {
         MBScenarios.mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(helper);
     }
 

@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.data;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.loot.BucketLootTables;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -17,23 +18,28 @@ import java.util.concurrent.CompletableFuture;
 
 /** Generates NeoForge global loot modifiers from the cross-loader bucket-loot manifest. */
 public final class NeoForgeBucketLootModifierProvider extends GlobalLootModifierProvider {
-    public NeoForgeBucketLootModifierProvider(PackOutput output,
-                                      CompletableFuture<HolderLookup.Provider> registries) {
+    public NeoForgeBucketLootModifierProvider(
+            PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, SomeBuckets.MODID);
     }
 
     @Override
     protected void start() {
         for (BucketLootTables.Reward reward : BucketLootTables.rewards()) {
-            add(reward.id(), new AddTableLootModifier(Optional.of(targetCondition(reward)),
-                    IGlobalLootModifier.DEFAULT_PRIORITY, reward.injectTable()));
+            add(
+                    reward.id(),
+                    new AddTableLootModifier(
+                            Optional.of(targetCondition(reward)),
+                            IGlobalLootModifier.DEFAULT_PRIORITY,
+                            reward.injectTable()));
         }
     }
 
     private static Holder<LootItemCondition> targetCondition(BucketLootTables.Reward reward) {
-        LootItemCondition.Builder[] targets = reward.targets().stream()
-                .map(LootTableIdCondition::builder)
-                .toArray(LootItemCondition.Builder[]::new);
+        LootItemCondition.Builder[] targets =
+                reward.targets().stream()
+                        .map(LootTableIdCondition::builder)
+                        .toArray(LootItemCondition.Builder[]::new);
         return Holder.direct(AnyOfCondition.anyOf(targets).build());
     }
 }

@@ -3,10 +3,11 @@ package com.github.crittscott.somebuckets.interaction;
 import com.github.crittscott.somebuckets.config.SBPolicy;
 import com.github.crittscott.somebuckets.item.FluidBucketItem;
 import com.github.crittscott.somebuckets.item.SBItem;
-import com.github.crittscott.somebuckets.platform.BucketOperations.HeldMove;
 import com.github.crittscott.somebuckets.platform.BucketOperations;
+import com.github.crittscott.somebuckets.platform.BucketOperations.HeldMove;
 import com.github.crittscott.somebuckets.util.BucketState;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -35,11 +36,11 @@ import java.util.function.Predicate;
  *
  * <p>Any item exposing its loader's fluid storage is a valid transfer partner; the loader moves the
  * fluid through {@link BucketOperations#moveHeldFluid}. Milk moves as {@link BucketState} amounts
- * between Some Buckets containers and vanilla milk buckets, and as the loader milk fluid, when a mod
- * has enabled one, with any other container. A held stack is worked through one item at a
- * time, moving as much as each pair allows. The hand keeps one stack, preferring one that still
- * holds something, and the remainder goes back into the inventory, dropping only what does not fit:
- * a filled container and the empties it left behind cannot occupy the same slot. The same transfer
+ * between Some Buckets containers and vanilla milk buckets, and as the loader milk fluid, when a
+ * mod has enabled one, with any other container. A held stack is worked through one item at a time,
+ * moving as much as each pair allows. The hand keeps one stack, preferring one that still holds
+ * something, and the remainder goes back into the inventory, dropping only what does not fit: a
+ * filled container and the empties it left behind cannot occupy the same slot. The same transfer
  * and settlement run client-side for prediction; the server remains authoritative.
  */
 public final class HeldTransfers {
@@ -63,16 +64,22 @@ public final class HeldTransfers {
         ItemStack main = player.getMainHandItem();
         ItemStack bucket = player.getOffhandItem();
         if (main.isEmpty() || isOurs(main) || !isOurs(bucket)) return false;
-        if (player.pick(player.blockInteractionRange(), 1.0F, false).getType() != HitResult.Type.MISS) {
+        if (player.pick(player.blockInteractionRange(), 1.0F, false).getType()
+                != HitResult.Type.MISS) {
             return false;
         }
-        return tryTransfer(player.level(), player, InteractionHand.OFF_HAND, bucket,
-                InteractionHand.MAIN_HAND, main);
+        return tryTransfer(
+                player.level(),
+                player,
+                InteractionHand.OFF_HAND,
+                bucket,
+                InteractionHand.MAIN_HAND,
+                main);
     }
 
     /**
-     * Attempts {@code bucket} to {@code other} first, then {@code other} to {@code bucket} only when
-     * the first direction accepts no transfer.
+     * Attempts {@code bucket} to {@code other} first, then {@code other} to {@code bucket} only
+     * when the first direction accepts no transfer.
      *
      * @param bucketHand hand holding the Some Buckets container
      * @param bucket the Some Buckets container
@@ -80,8 +87,13 @@ public final class HeldTransfers {
      * @param other the other container
      * @return {@code true} when either ordered one-way attempt succeeds
      */
-    public static boolean tryTransfer(Level level, Player player, InteractionHand bucketHand, ItemStack bucket,
-                                      InteractionHand otherHand, ItemStack other) {
+    public static boolean tryTransfer(
+            Level level,
+            Player player,
+            InteractionHand bucketHand,
+            ItemStack bucket,
+            InteractionHand otherHand,
+            ItemStack other) {
         if (tryTransferOne(level, player, bucketHand, bucket, otherHand, other)) return true;
         return tryTransferOne(level, player, otherHand, other, bucketHand, bucket);
     }
@@ -96,10 +108,15 @@ public final class HeldTransfers {
      * @param toHand hand holding the destination stack
      * @param toStack stack filled into
      * @return {@code true} only when content was accepted and transfer side effects were applied;
-     *         {@code false} means no stack, hand, sound, statistic, or world drop changed
+     *     {@code false} means no stack, hand, sound, statistic, or world drop changed
      */
-    private static boolean tryTransferOne(Level level, Player player, InteractionHand fromHand, ItemStack fromStack,
-                                          InteractionHand toHand, ItemStack toStack) {
+    private static boolean tryTransferOne(
+            Level level,
+            Player player,
+            InteractionHand fromHand,
+            ItemStack fromStack,
+            InteractionHand toHand,
+            ItemStack toStack) {
         // One side must be ours; two foreign containers are not this mod's business.
         if (isOurs(fromStack)) {
             return BucketState.getMode(fromStack) == BucketState.Mode.MILK
@@ -108,15 +125,27 @@ public final class HeldTransfers {
         }
         if (!isOurs(toStack)) return false;
         // A foreign container emptying into ours is an intake into the held bucket.
-        return fillFromHand(level, player, toHand, toStack, bucket -> fromStack.is(Items.MILK_BUCKET)
-                ? takeMilk(level, player, fromHand, fromStack, bucket)
-                : drainInto(level, player, fromHand, fromStack, bucket));
+        return fillFromHand(
+                level,
+                player,
+                toHand,
+                toStack,
+                bucket ->
+                        fromStack.is(Items.MILK_BUCKET)
+                                ? takeMilk(level, player, fromHand, fromStack, bucket)
+                                : drainInto(level, player, fromHand, fromStack, bucket));
     }
 
     /* Fills the containers in the other hand from one of ours. */
-    private static boolean fillFrom(Level level, Player player, ItemStack source,
-                                    InteractionHand destinationHand, ItemStack destinationStack) {
-        if (((FluidBucketItem) source.getItem()).extractable(source, FluidBucketItem.BUCKET_VOLUME_MB).isEmpty()) {
+    private static boolean fillFrom(
+            Level level,
+            Player player,
+            ItemStack source,
+            InteractionHand destinationHand,
+            ItemStack destinationStack) {
+        if (((FluidBucketItem) source.getItem())
+                .extractable(source, FluidBucketItem.BUCKET_VOLUME_MB)
+                .isEmpty()) {
             return false;
         }
         // An assigned Source Bucket never runs dry. Its one-bucket-per-call storage is a deliberate
@@ -127,7 +156,9 @@ public final class HeldTransfers {
         int untouched = destinationStack.getCount();
         StoredFluid moved = StoredFluid.EMPTY;
         while (untouched > 0) {
-            HeldMove move = BucketOperations.get().moveHeldFluid(source, single(destinationStack), unlimited);
+            HeldMove move =
+                    BucketOperations.get()
+                            .moveHeldFluid(source, single(destinationStack), unlimited);
             if (move == null) break;
             moved = move.fluid();
             filled.add(move.to());
@@ -142,13 +173,18 @@ public final class HeldTransfers {
     }
 
     /* Empties the containers in the other hand into one of ours. */
-    private static boolean drainInto(Level level, Player player, InteractionHand sourceHand, ItemStack sourceStack,
-                                     ItemStack destination) {
+    private static boolean drainInto(
+            Level level,
+            Player player,
+            InteractionHand sourceHand,
+            ItemStack sourceStack,
+            ItemStack destination) {
         List<ItemStack> emptied = new ArrayList<>();
         int untouched = sourceStack.getCount();
         StoredFluid moved = StoredFluid.EMPTY;
         while (untouched > 0) {
-            HeldMove move = BucketOperations.get().moveHeldFluid(single(sourceStack), destination, false);
+            HeldMove move =
+                    BucketOperations.get().moveHeldFluid(single(sourceStack), destination, false);
             if (move == null) break;
             moved = move.fluid();
             emptied.add(move.from());
@@ -192,10 +228,15 @@ public final class HeldTransfers {
      * @param destinationStack container or empty-bucket stack receiving the milk
      * @return {@code true} when milk was moved and the transfer's side effects were applied
      */
-    private static boolean pourMilk(Level level, Player player, ItemStack source,
-                                    InteractionHand destinationHand, ItemStack destinationStack) {
+    private static boolean pourMilk(
+            Level level,
+            Player player,
+            ItemStack source,
+            InteractionHand destinationHand,
+            ItemStack destinationStack) {
         boolean infinite = source.getItem() instanceof SBItem;
-        if ((infinite || destinationStack.getItem() instanceof SBItem) && !SBPolicy.allowsMilk()) return false;
+        if ((infinite || destinationStack.getItem() instanceof SBItem) && !SBPolicy.allowsMilk())
+            return false;
         int stored = BucketState.getAmount(source);
 
         if (destinationStack.getItem() instanceof FluidBucketItem destinationItem) {
@@ -212,14 +253,21 @@ public final class HeldTransfers {
             }
 
             int room = destinationItem.milkRoomMb(destinationStack);
-            int moved = Math.min(room, infinite ? room : stored)
-                    / FluidBucketItem.BUCKET_VOLUME_MB * FluidBucketItem.BUCKET_VOLUME_MB;
+            int moved =
+                    Math.min(room, infinite ? room : stored)
+                            / FluidBucketItem.BUCKET_VOLUME_MB
+                            * FluidBucketItem.BUCKET_VOLUME_MB;
             if (moved <= 0) return false;
 
-            fillFromHand(level, player, destinationHand, destinationStack, bucket -> {
-                destinationItem.addMilk(bucket, moved);
-                return true;
-            });
+            fillFromHand(
+                    level,
+                    player,
+                    destinationHand,
+                    destinationStack,
+                    bucket -> {
+                        destinationItem.addMilk(bucket, moved);
+                        return true;
+                    });
             if (!infinite) {
                 BucketState.drainFiniteContent(source, moved);
             }
@@ -232,8 +280,12 @@ public final class HeldTransfers {
             return fillFrom(level, player, source, destinationHand, destinationStack);
         }
 
-        int units = infinite ? destinationStack.getCount()
-                : Math.min(destinationStack.getCount(), stored / FluidBucketItem.BUCKET_VOLUME_MB);
+        int units =
+                infinite
+                        ? destinationStack.getCount()
+                        : Math.min(
+                                destinationStack.getCount(),
+                                stored / FluidBucketItem.BUCKET_VOLUME_MB);
         units = Math.min(units, new ItemStack(Items.MILK_BUCKET).getMaxStackSize());
         if (units <= 0) return false;
 
@@ -243,7 +295,13 @@ public final class HeldTransfers {
         if (!infinite) {
             BucketState.drainFiniteContent(source, units * FluidBucketItem.BUCKET_VOLUME_MB);
         }
-        settle(level, player, destinationHand, destinationStack, filled, destinationStack.getCount() - units);
+        settle(
+                level,
+                player,
+                destinationHand,
+                destinationStack,
+                filled,
+                destinationStack.getCount() - units);
         play(level, player, SoundEvents.BUCKET_EMPTY);
         award(player, source);
         return true;
@@ -258,8 +316,12 @@ public final class HeldTransfers {
      * @param destination bucket receiving the milk
      * @return {@code true} when milk was moved and the transfer's side effects were applied
      */
-    private static boolean takeMilk(Level level, Player player, InteractionHand sourceHand, ItemStack sourceStack,
-                                    ItemStack destination) {
+    private static boolean takeMilk(
+            Level level,
+            Player player,
+            InteractionHand sourceHand,
+            ItemStack sourceStack,
+            ItemStack destination) {
         if (destination.getItem() instanceof SBItem && !SBPolicy.allowsMilk()) return false;
         BucketState.Mode mode = BucketState.getMode(destination);
         if (mode != BucketState.Mode.NONE && mode != BucketState.Mode.MILK) return false;
@@ -269,7 +331,9 @@ public final class HeldTransfers {
         FluidBucketItem destinationItem = (FluidBucketItem) destination.getItem();
         int room = destinationItem.milkRoomMb(destination);
 
-        int units = Math.min(sourceStack.getCount(), sink ? 1 : room / FluidBucketItem.BUCKET_VOLUME_MB);
+        int units =
+                Math.min(
+                        sourceStack.getCount(), sink ? 1 : room / FluidBucketItem.BUCKET_VOLUME_MB);
         if (units <= 0) return false;
 
         if (!sink) destinationItem.addMilk(destination, units * FluidBucketItem.BUCKET_VOLUME_MB);
@@ -284,31 +348,33 @@ public final class HeldTransfers {
     }
 
     /**
-     * Milks {@code cow} through its own {@link net.minecraft.world.entity.Mob#interact interaction},
-     * so vanilla and modded {@code mobInteract} behavior — the milking sound, any cooldown, a
-     * replaced drop — decides the outcome. A one-count vanilla bucket stands in for the caller's
-     * bucket for the duration of the call and is swapped back afterward; the caller records the milk
-     * unit on its own stack. A milk bucket that {@code Cow.mobInteract} hands a creative player via
-     * {@code ItemUtils.createFilledResult} is removed again, since this helper only reports the
-     * milking.
+     * Milks {@code cow} through its own {@link net.minecraft.world.entity.Mob#interact
+     * interaction}, so vanilla and modded {@code mobInteract} behavior — the milking sound, any
+     * cooldown, a replaced drop — decides the outcome. A one-count vanilla bucket stands in for the
+     * caller's bucket for the duration of the call and is swapped back afterward; the caller
+     * records the milk unit on its own stack. A milk bucket that {@code Cow.mobInteract} hands a
+     * creative player via {@code ItemUtils.createFilledResult} is removed again, since this helper
+     * only reports the milking.
      *
      * @param cow cow to milk
-     * @param player acting player; a one-count vanilla bucket is swapped into {@code hand} for the call
+     * @param player acting player; a one-count vanilla bucket is swapped into {@code hand} for the
+     *     call
      * @param hand hand holding the caller's bucket
      * @return {@code true} iff the cow interaction consumed the action
      */
     public static boolean milkCow(Cow cow, Player player, InteractionHand hand) {
         boolean creative = player.getAbilities().instabuild;
         int milkBefore = creative ? countMilkBuckets(player) : 0;
-        HeldInteraction interaction = interactHolding(player, hand, new ItemStack(Items.BUCKET), cow);
+        HeldInteraction interaction =
+                interactHolding(player, hand, new ItemStack(Items.BUCKET), cow);
         if (!interaction.result().consumesAction()) return false;
         if (creative && countMilkBuckets(player) > milkBefore) removeOneMilkBucket(player);
         return true;
     }
 
     /** Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}. */
-    public static HeldInteraction interactHolding(Player player, InteractionHand hand,
-                                                  ItemStack probe, Entity target) {
+    public static HeldInteraction interactHolding(
+            Player player, InteractionHand hand, ItemStack probe, Entity target) {
         ItemStack restore = player.getItemInHand(hand);
         player.setItemInHand(hand, probe);
         try {
@@ -324,7 +390,8 @@ public final class HeldTransfers {
         Inventory inventory = player.getInventory();
         int total = 0;
         for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            if (inventory.getItem(slot).is(Items.MILK_BUCKET)) total += inventory.getItem(slot).getCount();
+            if (inventory.getItem(slot).is(Items.MILK_BUCKET))
+                total += inventory.getItem(slot).getCount();
         }
         return total;
     }
@@ -341,21 +408,22 @@ public final class HeldTransfers {
 
     /* An assigned Source Bucket takes without limit and keeps nothing: a unit poured in is gone. */
     private static boolean isInfiniteMilkSink(ItemStack stack) {
-        return stack.getItem() instanceof SBItem && BucketState.getMode(stack) == BucketState.Mode.MILK;
+        return stack.getItem() instanceof SBItem
+                && BucketState.getMode(stack) == BucketState.Mode.MILK;
     }
 
     // ---- Settlement ----
 
     /**
      * Runs a player intake against the held bucket. A bucket with content, or a lone empty bucket
-     * of a player without infinite materials, is operated on in place; that is the result
-     * {@link ItemUtils#createFilledResult} would produce, and it keeps the held stack from emptying,
-     * which {@code Player.interactOn} would treat as a used-up item. Otherwise the empty bucket is
-     * operated on as a one-count copy; on success the server settles it through
-     * {@code createFilledResult}, which consumes one empty and places the filled copy in the
-     * inventory, dropping it when nothing fits, or in creative keeps the empties and adds the filled
-     * copy unless an identical one is already held. The client only predicts, since intake never
-     * mutates there.
+     * of a player without infinite materials, is operated on in place; that is the result {@link
+     * ItemUtils#createFilledResult} would produce, and it keeps the held stack from emptying, which
+     * {@code Player.interactOn} would treat as a used-up item. Otherwise the empty bucket is
+     * operated on as a one-count copy; on success the server settles it through {@code
+     * createFilledResult}, which consumes one empty and places the filled copy in the inventory,
+     * dropping it when nothing fits, or in creative keeps the empties and adds the filled copy
+     * unless an identical one is already held. The client only predicts, since intake never mutates
+     * there.
      *
      * @param level acting level; settlement happens on the server only
      * @param player acting player
@@ -364,8 +432,12 @@ public final class HeldTransfers {
      * @param fill the intake, applied to the stack it is given; returns whether it succeeded
      * @return the intake's result
      */
-    public static boolean fillFromHand(Level level, Player player, InteractionHand hand,
-                                       ItemStack held, Predicate<ItemStack> fill) {
+    public static boolean fillFromHand(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            ItemStack held,
+            Predicate<ItemStack> fill) {
         if (!BucketState.isEmptyBucket(held)
                 || (held.getCount() == 1 && !player.hasInfiniteMaterials())) {
             return fill.test(held);
@@ -385,8 +457,13 @@ public final class HeldTransfers {
      * hand; on the server every other entry is placed back into the inventory, and any part that does
      * not fit is dropped. Runs on both sides for prediction.
      */
-    private static void settle(Level level, Player player, InteractionHand hand, ItemStack original,
-                               List<ItemStack> results, int untouched) {
+    private static void settle(
+            Level level,
+            Player player,
+            InteractionHand hand,
+            ItemStack original,
+            List<ItemStack> results,
+            int untouched) {
         List<ItemStack> pile = new ArrayList<>();
         for (ItemStack result : results) {
             boolean merged = false;
@@ -414,7 +491,8 @@ public final class HeldTransfers {
         player.setItemInHand(hand, pile.get(held));
         if (level.isClientSide()) return;
         for (int i = 0; i < pile.size(); i++) {
-            if (i != held) player.getInventory().placeItemBackInInventory(pile.get(i), Prediction.SERVER_ONLY);
+            if (i != held)
+                player.getInventory().placeItemBackInInventory(pile.get(i), Prediction.SERVER_ONLY);
         }
     }
 

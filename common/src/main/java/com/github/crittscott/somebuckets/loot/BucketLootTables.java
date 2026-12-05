@@ -5,9 +5,10 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 import java.io.IOException;
@@ -40,8 +41,7 @@ public final class BucketLootTables {
 
         /** Returns the data-pack loot table that performs this roll. */
         public ResourceKey<LootTable> injectTable() {
-            return ResourceKey.create(Registries.LOOT_TABLE,
-                    SomeBuckets.id("inject/" + id));
+            return ResourceKey.create(Registries.LOOT_TABLE, SomeBuckets.id("inject/" + id));
         }
     }
 
@@ -56,7 +56,9 @@ public final class BucketLootTables {
         return REWARDS;
     }
 
-    /** Returns the independent bucket rolls applicable to {@code lootTableId}, in manifest order. */
+    /**
+     * Returns the independent bucket rolls applicable to {@code lootTableId}, in manifest order.
+     */
     public static List<Reward> rewardsFor(Identifier lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());
     }
@@ -74,21 +76,37 @@ public final class BucketLootTables {
 
     /** One manifest row before its target collection is made immutable. */
     private record Row(String id, List<Identifier> targets) {
-        private static final Codec<List<Row>> MANIFEST_CODEC = RecordCodecBuilder.<Row>create(instance -> instance.group(
-                Codec.STRING.fieldOf("id").forGetter(Row::id),
-                Identifier.CODEC.listOf().fieldOf("targets").forGetter(Row::targets)
-        ).apply(instance, Row::new)).listOf().fieldOf("rewards").codec();
+        private static final Codec<List<Row>> MANIFEST_CODEC =
+                RecordCodecBuilder.<Row>create(instance ->
+                                instance.group(
+                                                Codec.STRING.fieldOf("id").forGetter(Row::id),
+                                                Identifier.CODEC
+                                                        .listOf()
+                                                        .fieldOf("targets")
+                                                        .forGetter(Row::targets))
+                                        .apply(instance, Row::new))
+                        .listOf()
+                        .fieldOf("rewards")
+                        .codec();
     }
 
     /* The manifest ships in the mod jar, so any defect is a packaging error and fails class loading. */
     private static List<Reward> loadDefinitions() {
         List<Row> rows;
-        try (InputStream input = Objects.requireNonNull(
-                BucketLootTables.class.getResourceAsStream(MANIFEST_PATH), MANIFEST_PATH);
-             Reader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
-            rows = Row.MANIFEST_CODEC.parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
-                    .getOrThrow(error -> new IllegalStateException(
-                            "Malformed bucket loot manifest " + MANIFEST_PATH + ": " + error));
+        try (InputStream input =
+                        Objects.requireNonNull(
+                                BucketLootTables.class.getResourceAsStream(MANIFEST_PATH),
+                                MANIFEST_PATH);
+                Reader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
+            rows =
+                    Row.MANIFEST_CODEC
+                            .parse(JsonOps.INSTANCE, JsonParser.parseReader(reader))
+                            .getOrThrow(error ->
+                                    new IllegalStateException(
+                                            "Malformed bucket loot manifest "
+                                                    + MANIFEST_PATH
+                                                    + ": "
+                                                    + error));
         } catch (IOException exception) {
             throw new UncheckedIOException(exception);
         }
@@ -97,14 +115,19 @@ public final class BucketLootTables {
         List<Reward> rewards = new ArrayList<>(rows.size());
         for (Row row : rows) {
             if (!ids.add(row.id())) {
-                throw new IllegalStateException("Duplicate reward " + row.id() + " in " + MANIFEST_PATH);
+                throw new IllegalStateException(
+                        "Duplicate reward " + row.id() + " in " + MANIFEST_PATH);
             }
             rewards.add(new Reward(row.id(), new LinkedHashSet<>(row.targets())));
         }
 
-        long targetTables = rewards.stream().flatMap(reward -> reward.targets().stream()).distinct().count();
-        SomeBuckets.LOGGER.info("Bucket loot manifest {} loaded: {} rewards across {} target tables",
-                MANIFEST_PATH, rewards.size(), targetTables);
+        long targetTables =
+                rewards.stream().flatMap(reward -> reward.targets().stream()).distinct().count();
+        SomeBuckets.LOGGER.info(
+                "Bucket loot manifest {} loaded: {} rewards across {} target tables",
+                MANIFEST_PATH,
+                rewards.size(),
+                targetTables);
         return List.copyOf(rewards);
     }
 }

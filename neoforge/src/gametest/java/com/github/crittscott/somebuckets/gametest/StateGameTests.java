@@ -1,18 +1,18 @@
 package com.github.crittscott.somebuckets.gametest;
 
+import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.StoredFluid;
+
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
-import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
-
 
 /** NeoForge bucket-state GameTests, including shared scenarios and capability coverage. */
 public final class StateGameTests {
@@ -23,40 +23,59 @@ public final class StateGameTests {
      * entire item state, then commits a variant-bearing fill. A machine that cancels its transfer
      * must leave the bucket's contents, stack limit, consumable state, and unrelated data intact.
      */
-    public static void native_fluid_transactions_restore_bucket_state_on_abort(GameTestHelper helper) {
+    public static void native_fluid_transactions_restore_bucket_state_on_abort(
+            GameTestHelper helper) {
         CompoundTag marker = new CompoundTag();
         marker.putString("sb_transaction_probe", "kept");
-        StoredFluid offered = new StoredFluid(Fluids.WATER, 1000,
-                DataComponentPatch.builder().set(DataComponents.CUSTOM_DATA, CustomData.of(marker)).build());
+        StoredFluid offered =
+                new StoredFluid(
+                        Fluids.WATER,
+                        1000,
+                        DataComponentPatch.builder()
+                                .set(DataComponents.CUSTOM_DATA, CustomData.of(marker))
+                                .build());
         FluidResource resource = FluidResource.of(NeoForgeFluidStacks.of(offered));
         ItemStack bucket = GameTestSupport.big8();
         bucket.set(DataComponents.CUSTOM_DATA, CustomData.of(marker));
         ItemStack empty = bucket.copy();
         ResourceHandler<FluidResource> handler = GameTestSupport.fluidHandler(bucket);
         try (Transaction outer = Transaction.open(null)) {
-            GameTestSupport.check(handler.insert(resource, 1000, outer) == 1000, "Outer insertion failed");
+            GameTestSupport.check(
+                    handler.insert(resource, 1000, outer) == 1000, "Outer insertion failed");
             try (Transaction nested = Transaction.open(outer)) {
-                GameTestSupport.check(handler.insert(resource, 1000, nested) == 1000, "Nested insertion failed");
+                GameTestSupport.check(
+                        handler.insert(resource, 1000, nested) == 1000, "Nested insertion failed");
                 nested.commit();
             }
         }
-        GameTestSupport.assertSameStack(empty, bucket, "Aborted nested transfer changed the bucket");
+        GameTestSupport.assertSameStack(
+                empty, bucket, "Aborted nested transfer changed the bucket");
 
-        GameTestSupport.check(GameTestSupport.fill(bucket, offered, true) == 1000, "Committed insertion failed");
-        GameTestSupport.check(resource.equals(handler.getResource(0)), "Committed fill lost variant components");
+        GameTestSupport.check(
+                GameTestSupport.fill(bucket, offered, true) == 1000, "Committed insertion failed");
+        GameTestSupport.check(
+                resource.equals(handler.getResource(0)), "Committed fill lost variant components");
         ItemStack filled = bucket.copy();
-        GameTestSupport.check(GameTestSupport.drain(bucket, 1000, false).amount() == 1000, "Drain preview failed");
-        GameTestSupport.assertSameStack(filled, bucket, "Aborted final extraction changed the bucket");
+        GameTestSupport.check(
+                GameTestSupport.drain(bucket, 1000, false).amount() == 1000,
+                "Drain preview failed");
+        GameTestSupport.assertSameStack(
+                filled, bucket, "Aborted final extraction changed the bucket");
 
         ItemStack milk = GameTestSupport.milk(GameTestSupport.big8(), 1000);
         ItemStack milkBefore = milk.copy();
-        GameTestSupport.check(GameTestSupport.drain(milk, 1000, false).amount() == 1000, "Milk preview failed");
-        GameTestSupport.assertSameStack(milkBefore, milk, "Aborted milk extraction changed consumable state");
+        GameTestSupport.check(
+                GameTestSupport.drain(milk, 1000, false).amount() == 1000, "Milk preview failed");
+        GameTestSupport.assertSameStack(
+                milkBefore, milk, "Aborted milk extraction changed consumable state");
 
         ItemStack source = GameTestSupport.source();
         ItemStack sourceBefore = source.copy();
-        GameTestSupport.check(GameTestSupport.fill(source, offered, false) == 1000, "Source assignment preview failed");
-        GameTestSupport.assertSameStack(sourceBefore, source, "Aborted Source assignment changed the bucket");
+        GameTestSupport.check(
+                GameTestSupport.fill(source, offered, false) == 1000,
+                "Source assignment preview failed");
+        GameTestSupport.assertSameStack(
+                sourceBefore, source, "Aborted Source assignment changed the bucket");
         helper.succeed();
     }
 
@@ -71,7 +90,8 @@ public final class StateGameTests {
     }
 
     /** See {@link StateScenarios#clear_removes_all_content_and_preserves_unrelated_components}. */
-    public static void clear_removes_all_content_and_preserves_unrelated_components(GameTestHelper helper) {
+    public static void clear_removes_all_content_and_preserves_unrelated_components(
+            GameTestHelper helper) {
         StateScenarios.clear_removes_all_content_and_preserves_unrelated_components(helper);
     }
 
@@ -90,8 +110,11 @@ public final class StateGameTests {
         StateScenarios.partial_bucket_refuses_different_fluid_variant(helper);
     }
 
-    /** See {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_components}. */
-    public static void stored_item_reads_are_detached_and_empty_writes_clean_components(GameTestHelper helper) {
+    /**
+     * See {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_components}.
+     */
+    public static void stored_item_reads_are_detached_and_empty_writes_clean_components(
+            GameTestHelper helper) {
         StateScenarios.stored_item_reads_are_detached_and_empty_writes_clean_components(helper);
     }
 
@@ -111,7 +134,8 @@ public final class StateGameTests {
     }
 
     /** See {@link StateScenarios#entity_snapshots_are_fifo_and_final_removal_is_canonical}. */
-    public static void entity_snapshots_are_fifo_and_final_removal_is_canonical(GameTestHelper helper) {
+    public static void entity_snapshots_are_fifo_and_final_removal_is_canonical(
+            GameTestHelper helper) {
         StateScenarios.entity_snapshots_are_fifo_and_final_removal_is_canonical(helper);
     }
 
@@ -120,8 +144,11 @@ public final class StateGameTests {
         StateScenarios.entity_snapshot_network_sync_preserves_payloads(helper);
     }
 
-    /** See {@link StateScenarios#fluid_content_network_sync_preserves_variant_and_rejects_empty}. */
-    public static void fluid_content_network_sync_preserves_variant_and_rejects_empty(GameTestHelper helper) {
+    /**
+     * See {@link StateScenarios#fluid_content_network_sync_preserves_variant_and_rejects_empty}.
+     */
+    public static void fluid_content_network_sync_preserves_variant_and_rejects_empty(
+            GameTestHelper helper) {
         StateScenarios.fluid_content_network_sync_preserves_variant_and_rejects_empty(helper);
     }
 
@@ -141,7 +168,8 @@ public final class StateGameTests {
     }
 
     /** See {@link StateScenarios#empty_finite_and_source_buckets_have_no_crafting_remainder}. */
-    public static void empty_finite_and_source_buckets_have_no_crafting_remainder(GameTestHelper helper) {
+    public static void empty_finite_and_source_buckets_have_no_crafting_remainder(
+            GameTestHelper helper) {
         StateScenarios.empty_finite_and_source_buckets_have_no_crafting_remainder(helper);
     }
 
@@ -151,13 +179,14 @@ public final class StateGameTests {
     }
 
     /** See {@link StateScenarios#unreadable_storage_entries_are_set_aside_and_restored}. */
-    public static void unreadable_storage_entries_are_set_aside_and_restored(GameTestHelper helper) {
+    public static void unreadable_storage_entries_are_set_aside_and_restored(
+            GameTestHelper helper) {
         StateScenarios.unreadable_storage_entries_are_set_aside_and_restored(helper);
     }
 
     /**
-     * No in-game form: simulates fluid-capability fill and drain calls and verifies the Big Bucket stack
-     * is unchanged.
+     * No in-game form: simulates fluid-capability fill and drain calls and verifies the Big Bucket
+     * stack is unchanged.
      */
     public static void big_bucket_capability_simulation_does_not_mutate(GameTestHelper helper) {
         NativeFluidStorageScenarios.big_bucket_capability_simulation_does_not_mutate(
@@ -165,19 +194,22 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: exercises simulated and partial capability drains and verifies amount, identity,
-     * and components are preserved.
+     * No in-game form: exercises simulated and partial capability drains and verifies amount,
+     * identity, and components are preserved.
      */
-    public static void big_bucket_capability_partial_drain_and_simulation_preserve_state(GameTestHelper helper) {
-        NativeFluidStorageScenarios.big_bucket_capability_partial_drain_and_simulation_preserve_state(
-                helper, StateGameTests::fluidProbe);
+    public static void big_bucket_capability_partial_drain_and_simulation_preserve_state(
+            GameTestHelper helper) {
+        NativeFluidStorageScenarios
+                .big_bucket_capability_partial_drain_and_simulation_preserve_state(
+                        helper, StateGameTests::fluidProbe);
     }
 
     /**
-     * No in-game form: fills through the item capability to capacity, rejects excess, and verifies the
-     * final drain returns canonical empty state.
+     * No in-game form: fills through the item capability to capacity, rejects excess, and verifies
+     * the final drain returns canonical empty state.
      */
-    public static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(GameTestHelper helper) {
+    public static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
+            GameTestHelper helper) {
         NativeFluidStorageScenarios.big_bucket_capability_honors_capacity_and_clears_on_final_drain(
                 helper, StateGameTests::fluidProbe);
     }
@@ -197,8 +229,8 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: queries a powder-snow Big Bucket through the fluid capability and requires it
-     * to appear empty.
+     * No in-game form: queries a powder-snow Big Bucket through the fluid capability and requires
+     * it to appear empty.
      */
     public static void powder_snow_is_hidden_from_fluid_capability(GameTestHelper helper) {
         NativeFluidStorageScenarios.powder_snow_is_hidden_from_fluid_capability(
@@ -207,7 +239,9 @@ public final class StateGameTests {
 
     /**
      * No in-game form: exchanges milk with Big and Source Buckets through the fluid capability.
-     * With a mod that enables NeoForge's milk fluid, such as Create (this test mod enables it), pipe milk into an empty Big Bucket in a tank or machine slot: it becomes drinkable milk, and a milk Big or Source Bucket supplies milk to machines.
+     * With a mod that enables NeoForge's milk fluid, such as Create (this test mod enables it),
+     * pipe milk into an empty Big Bucket in a tank or machine slot: it becomes drinkable milk, and
+     * a milk Big or Source Bucket supplies milk to machines.
      */
     public static void milk_is_exchanged_as_the_loader_milk_fluid(GameTestHelper helper) {
         NativeFluidStorageScenarios.milk_is_exchanged_as_the_loader_milk_fluid(
@@ -215,8 +249,8 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: fills and drains an assigned Source Bucket capability repeatedly and verifies its
-     * identity never changes or depletes.
+     * No in-game form: fills and drains an assigned Source Bucket capability repeatedly and
+     * verifies its identity never changes or depletes.
      */
     public static void source_capability_is_an_infinite_source_and_sink(GameTestHelper helper) {
         NativeFluidStorageScenarios.source_capability_is_an_infinite_source_and_sink(
@@ -253,8 +287,8 @@ public final class StateGameTests {
     }
 
     /**
-     * No in-game form: verifies every shared scenario is wrapped by a GameTest method of this loader,
-     * so none silently goes unrun.
+     * No in-game form: verifies every shared scenario is wrapped by a GameTest method of this
+     * loader, so none silently goes unrun.
      */
     public static void every_shared_scenario_has_a_loader_wrapper(GameTestHelper helper) {
         GameTestSupport.assertEveryScenarioRegistered(helper);

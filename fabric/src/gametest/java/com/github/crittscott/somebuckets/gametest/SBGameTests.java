@@ -4,6 +4,7 @@ import com.github.crittscott.somebuckets.config.FabricServerConfig;
 import com.github.crittscott.somebuckets.config.SBPolicy;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonParser;
+
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.fabricmc.loader.api.FabricLoader;
@@ -35,9 +36,13 @@ public final class SBGameTests {
         SBScenarios.empty_source_acquires_world_fluid(helper);
     }
 
-    /** See {@link SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion}. */
+    /**
+     * See {@link
+     * SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion}.
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper helper) {
+    public void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
+            GameTestHelper helper) {
         SBScenarios.player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
 
@@ -55,19 +60,22 @@ public final class SBGameTests {
 
     /** See {@link SBScenarios#assigned_source_sneak_right_click_takes_matching_world_source}. */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void assigned_source_sneak_right_click_takes_matching_world_source(GameTestHelper helper) {
+    public void assigned_source_sneak_right_click_takes_matching_world_source(
+            GameTestHelper helper) {
         SBScenarios.assigned_source_sneak_right_click_takes_matching_world_source(helper);
     }
 
     /** See {@link SBScenarios#assigned_source_sneak_right_click_ignores_different_world_fluid}. */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void assigned_source_sneak_right_click_ignores_different_world_fluid(GameTestHelper helper) {
+    public void assigned_source_sneak_right_click_ignores_different_world_fluid(
+            GameTestHelper helper) {
         SBScenarios.assigned_source_sneak_right_click_ignores_different_world_fluid(helper);
     }
 
     /** See {@link SBScenarios#assigned_source_normal_right_click_places_without_consumption}. */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
-    public void assigned_source_normal_right_click_places_without_consumption(GameTestHelper helper) {
+    public void assigned_source_normal_right_click_places_without_consumption(
+            GameTestHelper helper) {
         SBScenarios.assigned_source_normal_right_click_places_without_consumption(helper);
     }
 
@@ -144,13 +152,13 @@ public final class SBGameTests {
     }
 
     /**
-     * In game: set the allowlist in {@code config/somebuckets-server.json} to water only and run {@code
-     * /reload}. An empty Source Bucket no longer takes lava from a pool or a lava cauldron; a lava
-     * Source Bucket no longer places lava, fills a cauldron, supplies a pipe, or burns as furnace fuel;
-     * a milk Big Bucket and a milk Source Bucket in the two hands no longer pour into each other; Big
-     * Buckets still take lava. Then set the list to lava, an unknown id, and milk and reload; lava and
-     * milk become allowed and water does not. Automation: applies each resolved list directly and checks
-     * every path in one scenario.
+     * In game: set the allowlist in {@code config/somebuckets-server.json} to water only and run
+     * {@code /reload}. An empty Source Bucket no longer takes lava from a pool or a lava cauldron;
+     * a lava Source Bucket no longer places lava, fills a cauldron, supplies a pipe, or burns as
+     * furnace fuel; a milk Big Bucket and a milk Source Bucket in the two hands no longer pour into
+     * each other; Big Buckets still take lava. Then set the list to lava, an unknown id, and milk
+     * and reload; lava and milk become allowed and water does not. Automation: applies each
+     * resolved list directly and checks every path in one scenario.
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_allow_list_blocks_input_and_output_without_affecting_big_buckets(
@@ -163,37 +171,53 @@ public final class SBGameTests {
             Player taker = playerAbove(helper, TARGET, GameTestSupport.source());
             InteractionResult tookLava = GameTestSupport.useItem(taker, InteractionHand.MAIN_HAND);
 
-            GameTestSupport.check(!tookLava.consumesAction(), "Disabled lava assigned an empty Source Bucket");
+            GameTestSupport.check(
+                    !tookLava.consumesAction(), "Disabled lava assigned an empty Source Bucket");
             GameTestSupport.assertEmpty(taker.getMainHandItem());
             GameTestSupport.assertBlock(helper, TARGET, Blocks.LAVA);
 
             helper.setBlock(TARGET, Blocks.LAVA_CAULDRON);
-            InteractionResult tookLavaCauldron = GameTestSupport.clickBlock(taker, InteractionHand.MAIN_HAND,
-                    GameTestSupport.hit(helper, TARGET, Direction.UP));
+            InteractionResult tookLavaCauldron =
+                    GameTestSupport.clickBlock(
+                            taker,
+                            InteractionHand.MAIN_HAND,
+                            GameTestSupport.hit(helper, TARGET, Direction.UP));
 
-            GameTestSupport.check(!tookLavaCauldron.consumesAction(),
+            GameTestSupport.check(
+                    !tookLavaCauldron.consumesAction(),
                     "Disabled lava assigned an empty Source Bucket from a cauldron");
             GameTestSupport.assertEmpty(taker.getMainHandItem());
             GameTestSupport.assertBlock(helper, TARGET, Blocks.LAVA_CAULDRON);
 
-            ItemStack lavaSource = GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000);
-            long drained = GameTestSupport.extract(
-                    GameTestSupport.fluidStorage(GameTestSupport.containerOf(lavaSource)),
-                    FluidVariant.of(Fluids.LAVA), 1000L * GameTestSupport.DROPLETS_PER_MB, true);
+            ItemStack lavaSource =
+                    GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000);
+            long drained =
+                    GameTestSupport.extract(
+                            GameTestSupport.fluidStorage(GameTestSupport.containerOf(lavaSource)),
+                            FluidVariant.of(Fluids.LAVA),
+                            1000L * GameTestSupport.DROPLETS_PER_MB,
+                            true);
             BlockPos placeTarget = TARGET.offset(1, 0, 0);
             helper.setBlock(placeTarget.below(), Blocks.STONE);
-            InteractionResult placed = GameTestSupport.clickBlock(
-                    playerAbove(helper, placeTarget, lavaSource), InteractionHand.MAIN_HAND,
-                    GameTestSupport.hit(helper, placeTarget.below(), Direction.UP));
+            InteractionResult placed =
+                    GameTestSupport.clickBlock(
+                            playerAbove(helper, placeTarget, lavaSource),
+                            InteractionHand.MAIN_HAND,
+                            GameTestSupport.hit(helper, placeTarget.below(), Direction.UP));
             BlockPos cauldronTarget = TARGET.offset(2, 0, 0);
             helper.setBlock(cauldronTarget, Blocks.CAULDRON);
-            InteractionResult filledCauldron = GameTestSupport.clickBlock(
-                    playerAbove(helper, cauldronTarget, lavaSource), InteractionHand.MAIN_HAND,
-                    GameTestSupport.hit(helper, cauldronTarget, Direction.UP));
+            InteractionResult filledCauldron =
+                    GameTestSupport.clickBlock(
+                            playerAbove(helper, cauldronTarget, lavaSource),
+                            InteractionHand.MAIN_HAND,
+                            GameTestSupport.hit(helper, cauldronTarget, Direction.UP));
 
-            GameTestSupport.check(drained == 0, "Disabled Source Bucket supplied fluid storage output");
-            GameTestSupport.check(!placed.consumesAction(), "Disabled Source Bucket placed world fluid");
-            GameTestSupport.check(!filledCauldron.consumesAction(), "Disabled Source Bucket filled a cauldron");
+            GameTestSupport.check(
+                    drained == 0, "Disabled Source Bucket supplied fluid storage output");
+            GameTestSupport.check(
+                    !placed.consumesAction(), "Disabled Source Bucket placed world fluid");
+            GameTestSupport.check(
+                    !filledCauldron.consumesAction(), "Disabled Source Bucket filled a cauldron");
             GameTestSupport.assertBlock(helper, placeTarget, Blocks.AIR);
             GameTestSupport.assertBlock(helper, cauldronTarget, Blocks.CAULDRON);
             RecipeScenarios.FurnaceAssertions.assertSourceDeniedAsFuel(helper, lavaSource);
@@ -202,7 +226,8 @@ public final class SBGameTests {
 
             ItemStack bigMilk = GameTestSupport.milk(GameTestSupport.big8(), 1000);
             ItemStack sourceMilk = GameTestSupport.milk(GameTestSupport.source(), 1000);
-            Player player = GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(2, 2, 2));
+            Player player =
+                    GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(2, 2, 2));
             player.setItemInHand(InteractionHand.MAIN_HAND, bigMilk);
             player.setItemInHand(InteractionHand.OFF_HAND, sourceMilk);
             GameTestSupport.useItem(player, InteractionHand.MAIN_HAND);
@@ -211,21 +236,29 @@ public final class SBGameTests {
             GameTestSupport.assertMilk(player.getOffhandItem(), 1000);
 
             SimpleContainer bigContainer = GameTestSupport.containerOf(GameTestSupport.big8());
-            long filled = GameTestSupport.insert(GameTestSupport.fluidStorage(bigContainer),
-                    FluidVariant.of(Fluids.LAVA), 1000L * GameTestSupport.DROPLETS_PER_MB, true);
+            long filled =
+                    GameTestSupport.insert(
+                            GameTestSupport.fluidStorage(bigContainer),
+                            FluidVariant.of(Fluids.LAVA),
+                            1000L * GameTestSupport.DROPLETS_PER_MB,
+                            true);
 
-            GameTestSupport.check(filled == 1000L * GameTestSupport.DROPLETS_PER_MB,
+            GameTestSupport.check(
+                    filled == 1000L * GameTestSupport.DROPLETS_PER_MB,
                     "Source allow list restricted a Big Bucket");
             RecipeScenarios.FurnaceAssertions.assertLavaBurns(helper, bigContainer.getItem(0));
 
-            List<String> reloaded = List.of("minecraft:lava", "missingmod:removed_fluid", "somebuckets:milk");
+            List<String> reloaded =
+                    List.of("minecraft:lava", "missingmod:removed_fluid", "somebuckets:milk");
             SBPolicy.refresh(reloaded, "SBGameTests", false);
 
-            GameTestSupport.check(SBPolicy.allows(Fluids.LAVA),
+            GameTestSupport.check(
+                    SBPolicy.allows(Fluids.LAVA),
                     "Reloaded policy did not allow its registered fluid");
-            GameTestSupport.check(!SBPolicy.allows(Fluids.WATER),
-                    "Reloaded policy retained a removed fluid");
-            GameTestSupport.check(SBPolicy.allowsMilk(),
+            GameTestSupport.check(
+                    !SBPolicy.allows(Fluids.WATER), "Reloaded policy retained a removed fluid");
+            GameTestSupport.check(
+                    SBPolicy.allowsMilk(),
                     "Reloaded policy did not allow milk alongside an unknown fluid");
             helper.succeed();
         } finally {
@@ -240,8 +273,8 @@ public final class SBGameTests {
     }
 
     /**
-     * In game: stop the server, add lava, an unknown id, and malformed entries to
-     * {@code config/somebuckets-server.json}, restart, and verify only lava is allowed; then stop the
+     * In game: stop the server, add lava, an unknown id, and malformed entries to {@code
+     * config/somebuckets-server.json}, restart, and verify only lava is allowed; then stop the
      * server, delete the file, restart, and verify it is recreated with the shipped defaults.
      * Automation: restores the original file and resolved policy after exercising both loads.
      */
@@ -252,46 +285,66 @@ public final class SBGameTests {
         try {
             byte[] original = Files.exists(path) ? Files.readAllBytes(path) : null;
             try {
-                Files.writeString(path, """
+                Files.writeString(
+                        path,
+                        """
                         {"allowedContents": ["minecraft:lava", "missingmod:removed_fluid", "Not A Valid Id", 7]}
                         """);
                 FabricServerConfig.load(true);
 
-                GameTestSupport.check(SBPolicy.allows(Fluids.LAVA), "Configured lava was not allowed");
-                GameTestSupport.check(!SBPolicy.allows(Fluids.WATER), "Unconfigured water was allowed");
+                GameTestSupport.check(
+                        SBPolicy.allows(Fluids.LAVA), "Configured lava was not allowed");
+                GameTestSupport.check(
+                        !SBPolicy.allows(Fluids.WATER), "Unconfigured water was allowed");
                 GameTestSupport.check(!SBPolicy.allowsMilk(), "Unconfigured milk was allowed");
-                GameTestSupport.check(!FabricServerConfig.load(true),
+                GameTestSupport.check(
+                        !FabricServerConfig.load(true),
                         "Reloading an unchanged effective policy reported a change");
 
-                Files.writeString(path, """
+                Files.writeString(
+                        path,
+                        """
                         {"allowedContents": ["minecraft:lava", "missingmod:another_removed_fluid"]}
                         """);
-                GameTestSupport.check(!FabricServerConfig.load(true),
+                GameTestSupport.check(
+                        !FabricServerConfig.load(true),
                         "Changing only an unknown id reported an effective policy change");
 
-                Files.writeString(path, """
+                Files.writeString(
+                        path,
+                        """
                         {"allowedContents": ["minecraft:water", "minecraft:lava", "somebuckets:milk"]}
                         """);
-                GameTestSupport.check(FabricServerConfig.load(true),
+                GameTestSupport.check(
+                        FabricServerConfig.load(true),
                         "Changing the effective policy did not report a change");
 
-                Files.writeString(path, """
+                Files.writeString(
+                        path,
+                        """
                         {"allowedContents": ["somebuckets:milk", "minecraft:lava", "minecraft:water"]}
                         """);
-                GameTestSupport.check(!FabricServerConfig.load(true),
+                GameTestSupport.check(
+                        !FabricServerConfig.load(true),
                         "Reordering the effective policy reported a change");
 
                 Files.delete(path);
                 FabricServerConfig.load(false);
 
-                GameTestSupport.check(Files.exists(path), "Loading without a config file did not create one");
-                JsonArray written = JsonParser.parseString(Files.readString(path)).getAsJsonObject()
-                        .getAsJsonArray(SBPolicy.ALLOWED_CONTENTS_KEY);
+                GameTestSupport.check(
+                        Files.exists(path), "Loading without a config file did not create one");
+                JsonArray written =
+                        JsonParser.parseString(Files.readString(path))
+                                .getAsJsonObject()
+                                .getAsJsonArray(SBPolicy.ALLOWED_CONTENTS_KEY);
                 List<String> writtenIds = new ArrayList<>();
                 written.forEach(element -> writtenIds.add(element.getAsString()));
-                GameTestSupport.check(writtenIds.equals(SBPolicy.DEFAULT_ALLOWED_CONTENT_IDS),
+                GameTestSupport.check(
+                        writtenIds.equals(SBPolicy.DEFAULT_ALLOWED_CONTENT_IDS),
                         "Recreated config did not hold the shipped defaults: " + writtenIds);
-                GameTestSupport.check(SBPolicy.allows(Fluids.WATER) && SBPolicy.allows(Fluids.LAVA)
+                GameTestSupport.check(
+                        SBPolicy.allows(Fluids.WATER)
+                                && SBPolicy.allows(Fluids.LAVA)
                                 && SBPolicy.allowsMilk(),
                         "Recreated config did not resolve to the shipped policy");
                 helper.succeed();
@@ -309,7 +362,10 @@ public final class SBGameTests {
         }
     }
 
-    /** A survival player standing on the block above {@code target}, looking down, holding {@code bucket}. */
+    /**
+     * A survival player standing on the block above {@code target}, looking down, holding {@code
+     * bucket}.
+     */
     private static Player playerAbove(GameTestHelper helper, BlockPos target, ItemStack bucket) {
         Player player = GameTestSupport.survivalPlayerLookingDown(helper, target.above());
         player.setItemInHand(InteractionHand.MAIN_HAND, bucket);

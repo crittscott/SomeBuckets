@@ -2,7 +2,9 @@ package com.github.crittscott.somebuckets.loot;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
@@ -11,16 +13,20 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.loot.IGlobalLootModifier;
 import net.minecraftforge.common.loot.LootModifier;
+
 import org.jetbrains.annotations.NotNull;
 
 /** Rolls another loot table into the generated loot after this modifier's conditions pass. */
 public final class AddTableLootModifier extends LootModifier {
     /** Codec for loot conditions and the loot table to roll. */
-    public static final MapCodec<AddTableLootModifier> CODEC = RecordCodecBuilder.mapCodec(instance ->
-            codecStart(instance).and(
-                    ResourceKey.codec(Registries.LOOT_TABLE).fieldOf("table")
-                            .forGetter(modifier -> modifier.table)
-            ).apply(instance, AddTableLootModifier::new));
+    public static final MapCodec<AddTableLootModifier> CODEC =
+            RecordCodecBuilder.mapCodec(instance ->
+                    codecStart(instance)
+                            .and(
+                                    ResourceKey.codec(Registries.LOOT_TABLE)
+                                            .fieldOf("table")
+                                            .forGetter(modifier -> modifier.table))
+                            .apply(instance, AddTableLootModifier::new));
 
     private final ResourceKey<LootTable> table;
 
@@ -30,14 +36,18 @@ public final class AddTableLootModifier extends LootModifier {
     }
 
     @Override
-    protected @NotNull ObjectArrayList<ItemStack> doApply(LootTable targetTable, ObjectArrayList<ItemStack> generatedLoot,
-                                                           LootContext context) {
+    protected @NotNull ObjectArrayList<ItemStack> doApply(
+            LootTable targetTable, ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         var tables = context.getResolver().lookup(Registries.LOOT_TABLE);
         if (tables.isPresent()) {
             var extra = tables.get().get(table);
             if (extra.isPresent()) {
-                extra.get().value().getRandomItemsRaw(context,
-                        LootTable.createStackSplitter(context.getLevel(), generatedLoot::add));
+                extra.get()
+                        .value()
+                        .getRandomItemsRaw(
+                                context,
+                                LootTable.createStackSplitter(
+                                        context.getLevel(), generatedLoot::add));
             }
         }
         return generatedLoot;

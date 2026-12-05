@@ -19,7 +19,7 @@ loom {
     }
 }
 
-loom.forge.mixinConfig 'somebuckets.common.mixins.json'
+loom { forge { mixinConfig 'somebuckets.common.mixins.json' } }
 shadowJar { manifest.attributes 'MixinConfigs': 'somebuckets.common.mixins.json' }
 
 def commonAccessWidener = rootProject.file('common/src/main/resources/somebuckets.accesswidener')
