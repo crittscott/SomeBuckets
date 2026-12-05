@@ -1,5 +1,5 @@
 # Written by Copier from modkit; edit with `copier update`, not by hand.
-_commit: v16
+_commit: v22
 _src_path: ../../modkit
 enabled_platforms: fabric,forge,neoforge
 java_package: com.github.crittscott.somebuckets

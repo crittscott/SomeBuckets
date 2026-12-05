@@ -72,6 +72,37 @@ function Save-ValidationRecord {
     [IO.File]::WriteAllText($archive, $json, [Text.UTF8Encoding]::new($false))
 }
 
+function Invoke-ReviewPacketTool {
+    param([string]$Root, $Record, [string]$Action, [string]$Plan, [string[]]$Before, [string]$Report)
+    $manifest = Join-Path $Root '.validation/review-inputs.json'
+    if ($Action -in @('capture', 'build')) {
+        ConvertTo-Json -InputObject @((Get-ValidationSnapshot $Root).Files) -Depth 5 |
+            Set-Content -LiteralPath $manifest -Encoding UTF8
+    }
+    $output = Join-Path $Root '.validation/review-result.json'
+    $arguments = @((Join-Path $Root 'tools/review_packet.py'), $Action, '--root', $Root,
+        '--record', (Join-Path $Root '.validation/change.json'), '--output', $output)
+    if ($Action -in @('capture', 'build')) { $arguments += @('--manifest', $manifest) }
+    if ($Plan) { $arguments += @('--plan', $Plan) }
+    foreach ($path in $Before) { $arguments += @('--before-directory', $path) }
+    if ($Report) { $arguments += @('--report', $Report) }
+    $log = Join-Path $Root ('.validation/review-' + $Action + '.log')
+    if ((Invoke-ValidationTool $Root 'python' $arguments $log) -ne 0) { throw "Review packet $Action failed; see $log" }
+    return Get-Content -LiteralPath $output -Raw -Encoding UTF8 | ConvertFrom-Json
+}
+
+function Update-ReviewPacket {
+    param([string]$Root, $Record, [string]$Plan, [string[]]$Before)
+    if (!$Plan -and $null -ne $Record.reviewPlan) { $Plan = $Record.reviewPlan }
+    if ($Plan) { $Record | Add-Member -NotePropertyName reviewPlan -NotePropertyValue $Plan -Force }
+    Save-ValidationRecord $Root $Record
+    $result = Invoke-ReviewPacketTool $Root $Record 'build' $Plan $Before
+    $Record | Add-Member -NotePropertyName reviewBase -NotePropertyValue $result.base -Force
+    $Record | Add-Member -NotePropertyName reviewPacket -NotePropertyValue $result.packet -Force
+    Save-ValidationRecord $Root $Record
+    Write-Host ('Review packet: ' + $result.packet.path)
+}
+
 function Get-ValidationBinding {
     param([string]$Root, [string]$Path)
     $full = [IO.Path]::GetFullPath((Join-Path $Root $Path))
@@ -147,8 +178,9 @@ function Get-ValidationReport {
         throw 'Review reports must be inside this checkout.'
     }
     if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing review report: $path" }
-    if ((Get-Content -LiteralPath $path -Raw) -notmatch ('(?m)^Verdict:\s*' + $Verdict + '\s*$')) {
-        throw "The report must contain a standalone 'Verdict: $Verdict' line."
+    $verdicts = [regex]::Matches((Get-Content -LiteralPath $path -Raw), '(?m)^Verdict:[ \t]*(Ready|Changes required|Evidence needed|Accepted)[ \t]*\r?$')
+    if ($verdicts.Count -eq 0 -or $verdicts[$verdicts.Count - 1].Groups[1].Value -ne $Verdict) {
+        throw "The report's last standalone verdict must be 'Verdict: $Verdict'."
     }
     return [pscustomobject]@{
         path = $path.Substring($Root.Length + 1).Replace('\', '/')
@@ -163,6 +195,13 @@ function Assert-ValidationReady {
     }
     $report = Get-ValidationReport $Root $Record.review.report.path 'Ready'
     if ($report.hash -ne $Record.review.report.hash) { throw 'The focused review report changed; record Ready again.' }
+    if ($null -eq $Record.review.packet -or $null -eq $Record.reviewPacket -or
+            $Record.review.packet.hash -ne $Record.reviewPacket.hash) { throw 'The current review packet needs focused review and Ready.' }
+    if ($null -eq $Record.review.reportSnapshot -or
+            (Get-ValidationBinding $Root $Record.review.reportSnapshot.path).hash -ne $Record.review.reportSnapshot.hash) {
+        throw 'The preserved focused review report changed; restore its evidence or re-review.'
+    }
+    [void](Invoke-ReviewPacketTool $Root $Record 'check')
 }
 
 function Get-ValidationDiagnostics {
@@ -357,6 +396,7 @@ function Invoke-ValidationFormat {
     Save-ValidationRecord $Root $Record
     $outcome = if ($reflowed) { 'reflow changed files; spotlessApply ran again' } else { 'reflow changed nothing' }
     Write-Host ("Formatted: {0}; {1}. Logs: {2}" -f $fingerprint, $outcome, $directory)
+    Update-ReviewPacket $Root $Record
 }
 
 function Save-ValidationFindings {
@@ -402,6 +442,41 @@ function Save-ValidationFindings {
     }
 }
 
+function Invoke-JavadocAudit {
+    param([string]$Root, [string]$Fingerprint, [string]$Reason, [switch]$Check)
+    $helper = Join-Path $Root 'tools/javadoc_audit.py'
+    if ($Check) {
+        $log = Join-Path $Root '.validation/javadoc-check.log'
+        $code = Invoke-ValidationTool $Root 'python' @($helper, 'check', '--root', $Root, '--fingerprint', $Fingerprint) $log
+        Get-Content -LiteralPath $log | Select-Object -Last 4 | Write-Host
+        if ($code -ne 0) { throw "Javadoc cleanup is incomplete; see $log" }
+        return
+    }
+    $prior = Join-Path $Root '.validation/javadoc'
+    if ((Test-Path -LiteralPath $prior) -and @(Get-ChildItem -LiteralPath $prior -Directory).Count -gt 0 -and [string]::IsNullOrWhiteSpace($Reason)) {
+        throw 'A Javadoc rerun requires -Reason identifying the complete correction batch or a specific diagnostic hypothesis. JavadocCheck reuses current evidence without Gradle.'
+    }
+    $id = (Get-Date).ToUniversalTime().ToString('yyyyMMddTHHmmssfffZ') + '-' + [guid]::NewGuid().ToString('N').Substring(0,6)
+    $directory = Join-Path $Root ('.validation/javadoc/' + $id)
+    [void](New-Item -ItemType Directory -Path $directory)
+    $log = Join-Path $directory 'docs.log'
+    $started = Get-Date
+    $arguments = @('generateDocs', '-PmodkitJavadocAudit=true', '-Pquality=nullaway', '--no-parallel', '--no-build-cache', '--continue', '--console=plain')
+    @{ run = $id; fingerprint = $Fingerprint; reason = $Reason; arguments = $arguments } | ConvertTo-Json -Depth 5 |
+        Set-Content -LiteralPath (Join-Path $directory 'invocation.json') -Encoding utf8
+    $code = Invoke-ValidationTool $Root (Join-Path $Root 'gradlew.bat') $arguments $log
+    $findings = Save-ValidationFindings $Root 'docs' $id $log $started $code $directory $null $Fingerprint $null
+    if ((Get-ValidationSnapshot $Root).Hash -ne $Fingerprint) { throw "Inputs changed during Javadoc; inspect $directory and rerun after the batch is complete." }
+    if ($code -ne 0 -or $findings.failed) { throw "Javadoc generation failed; see $directory" }
+    $inventory = Join-Path $directory 'inventory.json'
+    $summary = Join-Path $directory 'inventory.log'
+    $code = Invoke-ValidationTool $Root 'python' @($helper, 'prepare', '--root', $Root,
+        '--artifact', $findings.path, '--log', $log, '--output', $inventory, '--fingerprint', $Fingerprint) $summary
+    Get-Content -LiteralPath $summary | Select-Object -Last 4 | Write-Host
+    if ($code -ne 0) { throw "Javadoc inventory is incomplete; see $summary" }
+    Write-Host "Javadoc inventory: $inventory; run JavadocCheck to test cleanup completion."
+}
+
 function Invoke-ValidationStages {
     param([string]$Root, $Record, [string]$Phase, [string]$Fingerprint, [string]$Reason, [switch]$Clean)
     $previous = @($Record.attempts | Where-Object { $_.phase -eq $Phase })
@@ -410,12 +485,15 @@ function Invoke-ValidationStages {
     }
     if ($Clean -and [string]::IsNullOrWhiteSpace($Reason)) { throw '-Clean requires a specific -Reason.' }
     if ($Phase -eq 'Analyze') {
-        $compile = @('build', 'compileGametestJava')
+        $compile = @('modkitCompile')
         if ($Clean) { $compile = @('clean') + $compile }
         $stages = @(@{ name = 'compile'; tasks = $compile }, @{ name = 'analysis'; tasks = @('analysisReview') })
     } else {
         $stages = @(
+            @{ name = 'checks'; tasks = @('modkitChecks') },
+            @{ name = 'data'; tasks = @('modkitData') },
             @{ name = 'gametests'; tasks = @('runGameTestServer') },
+            @{ name = 'package'; tasks = @('modkitPackage') },
             @{ name = 'docs'; tasks = @('generateDocs') },
             @{ name = 'jars'; tasks = @('collectJars') }
         )
@@ -438,6 +516,25 @@ function Invoke-ValidationStages {
     $Record.attempts = @($Record.attempts) + $attempt
     if ($Phase -eq 'Analyze') { $Record.analysis = $null; $Record.assessment = $null }
     $Record.status = 'validating'
+    Save-ValidationRecord $Root $Record
+    # Inspect known configuration contracts before Gradle. A package-only blocker
+    # does not prevent independent compilation/analysis; Finish cannot cross it.
+    $preflightPath = Join-Path $directory 'preflight.json'
+    $preflightCode = Invoke-ValidationTool $Root 'python' @((Join-Path $Root 'tools/build_preflight.py'),
+        '--root', $Root, '--output', $preflightPath) (Join-Path $directory 'preflight.log')
+    if ($preflightCode -ne 0) {
+        $attempt.status = 'failed'; $Record.status = 'corrections-required'
+        Save-ValidationRecord $Root $Record
+        throw "Preflight could not inspect the build configuration; see $directory/preflight.log"
+    }
+    $preflight = Get-Content -LiteralPath $preflightPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $attempt | Add-Member -NotePropertyName preflight -NotePropertyValue (Get-ValidationBinding $Root ([IO.Path]::GetRelativePath($Root, $preflightPath)))
+    foreach ($blocker in $preflight.blockers) { Write-Host ('BLOCK package: ' + $blocker.message) }
+    if ($Phase -eq 'Finish' -and @($preflight.blockers).Count -gt 0) {
+        $attempt.status = 'failed'; $Record.status = 'corrections-required'
+        Save-ValidationRecord $Root $Record
+        throw "Packaging prerequisite is blocked; compilation/analysis evidence is preserved. See $preflightPath"
+    }
     Save-ValidationRecord $Root $Record
     foreach ($stage in $stages) {
         $receipt = @($previous | Where-Object { $_.fingerprint -eq $Fingerprint -and $_.epoch -eq $epoch } |
@@ -524,7 +621,7 @@ function Invoke-ValidationStages {
 
 function Invoke-ChangeValidation {
     param([string]$Root, [string]$Action, [string]$Scope, [string]$Ownership,
-          [string]$Reviewer, [string]$Report, [string]$Decisions, [string]$Reason, [switch]$Clean)
+          [string]$Reviewer, [string]$Report, [string]$Decisions, [string]$ReviewPlan, [string[]]$BeforeDirectory, [string]$Reason, [switch]$Clean)
     $Root = [IO.Path]::GetFullPath($Root).TrimEnd('\', '/')
     if ($Clean -and $Action -ne 'Analyze') { throw '-Clean is only available for Analyze.' }
     $directory = Join-Path $Root '.validation'
@@ -544,12 +641,16 @@ function Invoke-ChangeValidation {
             $record = [pscustomobject]@{
                 schema = 1; id = [guid]::NewGuid().ToString('N'); scope = $Scope; ownership = $Ownership
                 started = [datetime]::UtcNow.ToString('o'); baseline = $snapshot.Files; replacementReason = $Reason
+                priorReview = $(if ($null -ne $record) { $record.review } else { $null })
                 diagnosticBaseline = $diagnosticBaseline
                 findingBaseline = $(if (Test-Path -LiteralPath (Join-Path $directory 'finding-baseline.json')) {
                     Get-Content -LiteralPath (Join-Path $directory 'finding-baseline.json') -Raw -Encoding UTF8 | ConvertFrom-Json
                 } else { $null }); format = $null
                 review = $null; analysis = $null; assessment = $null; attempts = @(); status = 'draft'
             }
+            Save-ValidationRecord $Root $record
+            $captured = Invoke-ReviewPacketTool $Root $record 'capture'
+            $record | Add-Member -NotePropertyName reviewBase -NotePropertyValue $captured.base -Force
             Save-ValidationRecord $Root $record
             Write-Host ('Change: ' + $record.id)
             return
@@ -559,6 +660,10 @@ function Invoke-ChangeValidation {
             throw 'Begin a change with its scope and ownership before validation.'
         }
         $snapshot = Get-ValidationSnapshot $Root
+        if ($Action -eq 'Javadoc' -or $Action -eq 'JavadocCheck') {
+            Invoke-JavadocAudit $Root $snapshot.Hash $Reason -Check:($Action -eq 'JavadocCheck')
+            return
+        }
         if ($Action -eq 'Status') {
             Write-Host ('Change: ' + $record.id + '; ' + $record.scope)
             $status = $record.status
@@ -590,11 +695,19 @@ function Invoke-ChangeValidation {
             Invoke-ValidationFormat $Root $record
             return
         }
+        if ($Action -eq 'ReviewPacket') {
+            if ($null -eq $record.format -or $record.format.fingerprint -ne $snapshot.Hash) { throw 'Run Format before preparing the current review packet.' }
+            Update-ReviewPacket $Root $record $ReviewPlan $BeforeDirectory
+            return
+        }
         if ($Action -eq 'Ready') {
             if ([string]::IsNullOrWhiteSpace($Reviewer)) { throw 'Ready requires the independent -Reviewer identity.' }
             if ($null -eq $record.format -or $record.format.fingerprint -ne $snapshot.Hash) { throw 'Run Format on the current inputs before Ready.' }
             $reviewReport = Get-ValidationReport $Root $Report 'Ready'
-            $record.review = [pscustomobject]@{ fingerprint = $snapshot.Hash; reviewer = $Reviewer; report = $reviewReport }
+            $sealed = Invoke-ReviewPacketTool $Root $record 'seal' -Report $Report
+            if ($sealed.reportSnapshot.hash -ne $reviewReport.hash) { throw 'The review report changed while recording Ready.' }
+            $record.review = [pscustomobject]@{ fingerprint = $snapshot.Hash; reviewer = $Reviewer; report = $reviewReport
+                packet = $record.reviewPacket; reportSnapshot = $sealed.reportSnapshot }
             $record.status = 'ready-for-analysis'
             Save-ValidationRecord $Root $record
             Write-Host ('Ready: ' + $snapshot.Hash)
@@ -626,7 +739,7 @@ function Invoke-ChangeValidation {
             } catch { $record.assessment = $previousAssessment; throw }
             $record.status = 'ready-for-gametests'
             Save-ValidationRecord $Root $record
-            Write-Host 'Analysis assessed; Finish may run GameTests, documentation and jar collection.'
+            Write-Host 'Analysis assessed; Finish may run data generation, GameTests, packaging, documentation and jar collection.'
             return
         }
         if ($Clean) { throw '-Clean is only available for Analyze.' }
