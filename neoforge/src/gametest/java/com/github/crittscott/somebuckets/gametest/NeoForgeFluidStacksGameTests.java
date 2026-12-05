@@ -32,6 +32,8 @@ public final class NeoForgeFluidStacksGameTests {
     /**
      * No in-game form: round-trips a NeoForge fluid component through bucket storage and item-stack
      * persistence without losing it.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void fluid_components_survive_round_trip(GameTestHelper helper) {

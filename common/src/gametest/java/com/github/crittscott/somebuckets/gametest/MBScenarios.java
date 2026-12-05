@@ -58,9 +58,15 @@ final class MBScenarios {
     private static final BlockPos CLICKED = new BlockPos(5, 2, 4);
     private static final BlockPos SPAWN = CLICKED.east();
     private static final double AT_BLOCK = 0.75D;
+    /** Runs an action with a scoped entity spawn veto. */
 
     @FunctionalInterface
     interface SpawnVeto {
+        /** Runs an action with a spawn veto for the stored entity.
+         *
+         * @param action the action to run
+         * @param storedUuid the stored entity UUID
+         */
         void run(UUID storedUuid, Runnable action);
     }
 
@@ -88,6 +94,10 @@ final class MBScenarios {
      * No in-game form: vanilla never refuses an entity joining the world, only another mod does.
      * Guards that when a sneaking player's cod release is refused after its water is placed, the
      * water stays, the cod stays in the Mob Bucket, and no use is counted.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param vetoSpawn the scoped spawn veto
      */
     static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(
             GameTestHelper helper, SpawnVeto vetoSpawn) {
@@ -122,6 +132,10 @@ final class MBScenarios {
      * Bucket against a block there; no water appears, no cod is released, and the cod stays in the
      * bucket. Automation: sneak-clicks the block as a player, cancels the loader's place event, and
      * verifies one event reporting water, then an unchanged world and bucket.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param denyingPlacements the scoped placement denial
      */
     static void cancelled_place_check_keeps_aquatic_mob_in_bucket(
             GameTestHelper helper, ProtectionScenarios.ScopedPlaceDenial denyingPlacements) {
@@ -155,6 +169,8 @@ final class MBScenarios {
     /**
      * In game: use an empty Mob Bucket on an eligible mob; the mob vanishes and its type and state
      * appear in the bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void eligible_mob_capture_stores_snapshot_and_discards_entity(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -186,6 +202,8 @@ final class MBScenarios {
      * A held Mob Bucket captures before the mob's own right-click reaction, which for a villager
      * would open trading. In game: right-click a villager with an empty Mob Bucket; the villager
      * goes into the bucket instead of opening trades.
+     *
+     * @param helper the GameTest helper
      */
     static void villager_capture_precedes_trading(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -208,6 +226,8 @@ final class MBScenarios {
      * A held Mob Bucket captures its owner's pet before the pet's own right-click reaction, which
      * for a tamed wolf would toggle sitting. In game: right-click your tamed wolf with an empty Mob
      * Bucket; the wolf goes into the bucket instead of sitting down.
+     *
+     * @param helper the GameTest helper
      */
     static void owned_pet_capture_precedes_sitting(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -231,6 +251,8 @@ final class MBScenarios {
      * A spectator's entity interaction never captures, even where the loader's interaction event
      * fires before vanilla's spectator check. No in-game form: a spectator's client does not send
      * the interaction; this guards against a modified client.
+     *
+     * @param helper the GameTest helper
      */
     static void spectator_mob_bucket_does_not_capture(GameTestHelper helper) {
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
@@ -251,6 +273,8 @@ final class MBScenarios {
      * In game: right-click a cod swimming in a one-block water source with an empty Mob Bucket next
      * to a sculk sensor; the cod and its water source are both taken, and the sensor hears one
      * fluid pickup.
+     *
+     * @param helper the GameTest helper
      */
     static void aquatic_capture_uses_native_water_pickup_observability(GameTestHelper helper) {
         helper.setBlock(MOB_POS, Blocks.WATER);
@@ -280,6 +304,8 @@ final class MBScenarios {
      * In game: capturing a pig with a Mob Bucket counts as filling a bucket for advancements that
      * track it, and a failed capture (a cow offered to a Mob Bucket holding a pig) does not.
      * Automation: a dispenser capture beside a watching player credits no player.
+     *
+     * @param helper the GameTest helper
      */
     static void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
             GameTestHelper helper) {
@@ -342,6 +368,8 @@ final class MBScenarios {
     /**
      * In game: right-click a Wither with an empty Mob Bucket; nothing happens and the Wither stays,
      * because it is in the {@code somebuckets:mb_blacklist} entity tag.
+     *
+     * @param helper the GameTest helper
      */
     static void blacklisted_boss_is_not_capturable(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -361,6 +389,8 @@ final class MBScenarios {
     /**
      * In game: with a pig riding a cow (summoned with /summon and a Passengers tag), right-click
      * either one with an empty Mob Bucket; neither is captured and the bucket stays empty.
+     *
+     * @param helper the GameTest helper
      */
     static void passenger_and_vehicle_are_not_capturable(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -386,6 +416,8 @@ final class MBScenarios {
     /**
      * In game: tie a pig to a fence post with a lead, then right-click the pig with an empty Mob
      * Bucket; the pig stays tied to the post and the bucket stays empty.
+     *
+     * @param helper the GameTest helper
      */
     static void mob_bucket_refuses_leashed_mob(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -412,6 +444,8 @@ final class MBScenarios {
     /**
      * In game: capture eight mobs of one type, then try a ninth; the bucket keeps eight and the
      * ninth remains in the world.
+     *
+     * @param helper the GameTest helper
      */
     static void bucket_accepts_eight_same_type_and_rejects_ninth(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -461,6 +495,8 @@ final class MBScenarios {
     /**
      * In game: after capturing one mob, try a different entity type; it remains in the world and
      * stored contents are unchanged.
+     *
+     * @param helper the GameTest helper
      */
     static void bucket_rejects_different_entity_type(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -486,6 +522,8 @@ final class MBScenarios {
     /**
      * In game: capture a named or damaged mob and release it; its state and UUID return, and the
      * final removal empties the bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void release_restores_state_and_uuid_and_normalizes(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -523,6 +561,8 @@ final class MBScenarios {
      * In game: capture a naturally spawned zombie, release it, walk more than 128 blocks away and
      * back; it is still there. A released mob that has no mob bucket of its own is made persistent,
      * as vanilla does for a bucketed fish.
+     *
+     * @param helper the GameTest helper
      */
     static void released_zombie_does_not_despawn(GameTestHelper helper) {
         CompoundTag snapshot =
@@ -552,6 +592,8 @@ final class MBScenarios {
      * empty Mob Bucket; the action bar says it carries too much and the donkey stays. The fixture
      * weighs a pig down with one heavy held item in place of a loaded inventory, since a mob whose
      * saved data is too large for clients to receive in an item is not captured.
+     *
+     * @param helper the GameTest helper
      */
     static void oversized_mob_is_not_captured(GameTestHelper helper) {
         RecordingPlayer player = new RecordingPlayer(helper);
@@ -584,6 +626,8 @@ final class MBScenarios {
      * In game: right-click a chested donkey carrying a few stacks of dirt with an empty Mob Bucket;
      * it is captured. Control for {@link #oversized_mob_is_not_captured}, with a pig holding an
      * ordinary item.
+     *
+     * @param helper the GameTest helper
      */
     static void lightly_loaded_mob_is_captured(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -605,6 +649,8 @@ final class MBScenarios {
      * In game: with statistics open, sneak-use a Mob Bucket holding a pig on the side of a block;
      * its "Times Used" rises by one. A release blocked by a solid block in front, or refused
      * because the player may not build there, releases nothing and does not count.
+     *
+     * @param helper the GameTest helper
      */
     static void player_release_stat_is_awarded_only_after_success(GameTestHelper helper) {
         ServerPlayer player = GameTestSupport.serverPlayer(helper, PLAYER_POS);
@@ -664,6 +710,8 @@ final class MBScenarios {
     /**
      * No in-game form: occupies the saved UUID before release and verifies the released mob
      * receives a different unique UUID.
+     *
+     * @param helper the GameTest helper
      */
     static void release_replaces_uuid_that_is_already_in_use(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -695,6 +743,8 @@ final class MBScenarios {
      * In game: capture two pigs, named "first" and "second" in that order, then sneak-use the Mob
      * Bucket on a block whose clicked face has a solid block in front of it; nothing is released.
      * Clear the space and release again; "first" comes out.
+     *
+     * @param helper the GameTest helper
      */
     static void failed_collision_preserves_snapshot_and_fifo_order(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.PIG, "first");
@@ -722,6 +772,8 @@ final class MBScenarios {
     /**
      * In game: release an aquatic mob into an empty valid space; a water source is created, a
      * nearby sculk sensor hears the fluid placement, and the mob enters the water.
+     *
+     * @param helper the GameTest helper
      */
     static void aquatic_release_creates_water(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.COD, null);
@@ -749,6 +801,8 @@ final class MBScenarios {
      * In game: pulse a dispenser holding a cod-filled Mob Bucket into open air beside a sculk
      * shrieker; the water appears and the cod is released, but the shrieker stays silent, as for a
      * vanilla dispenser, because the water placement has no player source.
+     *
+     * @param helper the GameTest helper
      */
     static void automation_aquatic_release_water_has_no_source_entity(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -782,6 +836,8 @@ final class MBScenarios {
     /**
      * In game: obstruct an aquatic mob's release space; release fails before water is placed and
      * the snapshot remains stored.
+     *
+     * @param helper the GameTest helper
      */
     static void aquatic_collision_failure_precedes_water_placement(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.COD, null);
@@ -807,6 +863,8 @@ final class MBScenarios {
     /**
      * In game: release an aquatic mob into a dry waterloggable block; the block waterlogs and the
      * mob is released.
+     *
+     * @param helper the GameTest helper
      */
     static void aquatic_release_waterlogs_native_liquid_container(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.COD, null);
@@ -833,6 +891,8 @@ final class MBScenarios {
      * In game: sneak-use a Mob Bucket holding a cod on the side of a block with water already in
      * front of the clicked face, next to a sculk sensor; the cod is released into that water, and
      * the sensor hears an entity placement but no fluid placement.
+     *
+     * @param helper the GameTest helper
      */
     static void aquatic_release_into_existing_water_emits_no_fluid_event(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.COD, null);
@@ -861,6 +921,8 @@ final class MBScenarios {
     /**
      * In game: capture a pig while holding three empty Mob Buckets; two empties stay in hand and
      * one bucket holding the pig goes into the inventory.
+     *
+     * @param helper the GameTest helper
      */
     static void stacked_empty_capture_moves_one_filled_bucket_to_inventory(GameTestHelper helper) {
         Player player = playerWith(helper, GameTestSupport.mob().copyWithCount(3));
@@ -896,6 +958,8 @@ final class MBScenarios {
      * In game: use an empty Mob Bucket on a cod in kelp, then in adventure mode without an
      * applicable {@code can_place_on} component on a cod in source water; both captures fail and
      * leave the cod, block, and bucket unchanged.
+     *
+     * @param helper the GameTest helper
      */
     static void aquatic_capture_fails_when_water_pickup_is_refused(GameTestHelper helper) {
         BlockPos waterPos = new BlockPos(4, 2, 6);
@@ -933,6 +997,8 @@ final class MBScenarios {
      * In game: capture a modded mob, close the world, remove that mob's mod, reopen the world, and
      * sneak-use the Mob Bucket on a block; nothing is released and the stored entry remains.
      * Automation: stores an unregistered entity id directly before attempting release.
+     *
+     * @param helper the GameTest helper
      */
     static void release_with_unresolved_entity_type_keeps_entry(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -962,6 +1028,8 @@ final class MBScenarios {
      * data packs, and sneak-use the bucket on a block; release is refused and the entry remains
      * stored. Automation: uses a synthetic stored Wither snapshot to exercise the same post-load
      * rejection.
+     *
+     * @param helper the GameTest helper
      */
     static void release_of_blacklisted_stored_type_is_refused(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.storedMob(helper.getLevel(), EntityType.WITHER, null);
@@ -984,6 +1052,8 @@ final class MBScenarios {
     /**
      * In game: use an empty Mob Bucket on an armor stand and on another player; neither is
      * captured.
+     *
+     * @param helper the GameTest helper
      */
     static void players_and_non_mob_entities_are_not_capturable(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();

@@ -32,6 +32,9 @@ import java.util.List;
  * reloads, the Source Bucket policy receiver, and diagnostic commands.
  */
 public final class SomeBucketsFabricClient implements ClientModInitializer {
+
+    /** Creates the Fabric client initializer. */
+    public SomeBucketsFabricClient() {}
     private static final ResourceLocation COLOR_CACHE_RELOADER = SomeBuckets.id("color_caches");
 
     /**

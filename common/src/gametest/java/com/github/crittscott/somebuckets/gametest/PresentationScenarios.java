@@ -43,6 +43,11 @@ final class PresentationScenarios {
      * Buckets and empty, water, lava, and milk Source Buckets; each is named for its tier and
      * contents, such as "Big Bucket", "Huge Lava Bucket", or "Source Milk Bucket", and one holding
      * a modded fluid reads "Big {@literal <fluid>} Bucket".
+     *
+     * @param helper the GameTest helper
+     * @param big the big
+     * @param huge the huge
+     * @param source the source
      */
     static void dynamic_bucket_names_match_registered_identity_and_language(
             GameTestHelper helper, Item big, Item huge, Item source) {
@@ -64,6 +69,11 @@ final class PresentationScenarios {
     /**
      * No in-game form: checks that every bucket has an item definition and that the component
      * conditions selecting its models match the components each serialized bucket state carries.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the Big Bucket item
+      * @param mob the Mob Bucket item
      */
     static void item_definitions_match_bucket_state(GameTestHelper helper, Item big, Item mob) {
         for (String item :
@@ -120,6 +130,14 @@ final class PresentationScenarios {
      * Buckets, then full Big and Huge water, lava, milk, and powder snow buckets (Big before Huge
      * for each), the empty, water, lava, and milk Source Buckets, and the Junk, Mob, and Trash
      * Buckets. Every filled Big or Huge Bucket is full.
+     *
+     * @param helper the GameTest helper
+     * @param big the big
+     * @param huge the huge
+     * @param junk the junk
+     * @param mob the mob
+     * @param source the source
+     * @param trash the trash
      */
     static void creative_catalog_has_shared_order_and_full_variants(
             GameTestHelper helper,

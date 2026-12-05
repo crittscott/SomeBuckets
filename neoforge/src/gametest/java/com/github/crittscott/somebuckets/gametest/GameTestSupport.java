@@ -43,6 +43,7 @@ final class GameTestSupport extends SharedGameTestSupport {
      * position; the provider returns {@code null} unless a {@link SidedFluidBlockEntity} is
      * installed there and the queried side matches its exposed face. Wired from {@link
      * SomeBucketsGameTestMod}.
+     * @param event the event
      */
     static void registerTestCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlock(
@@ -58,6 +59,8 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as NeoForge
      * reports it.
+     * @param stack the item stack
+     * @return the result of crafting remainder
      */
     static ItemStack craftingRemainder(ItemStack stack) {
         return stack.getCraftingRemainder();
@@ -67,6 +70,9 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click in air as the server does: NeoForge's {@link
      * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
      * held item's own {@code use}.
+     * @param hand the hand
+     * @param player the player
+     * @return the result of use item
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         PlayerInteractEvent.RightClickItem event =
@@ -79,6 +85,12 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click on an entity as the server does: NeoForge's {@link
      * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn}.
+      *
+      * @param entity the entity involved
+      * @param hand the hand used
+      * @param player the player
+      *
+      * @return the entity interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -87,6 +99,16 @@ final class GameTestSupport extends SharedGameTestSupport {
         NeoForge.EVENT_BUS.post(event);
         return event.isCanceled() ? event.getCancellationResult() : player.interactOn(entity, hand);
     }
+    /**
+     * Creates a test fluid tank.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test structure
+     * @param exposedFace the exposed face of the tank
+     * @param capacity the tank capacity
+     * @param contents the initial fluid contents
+     * @return the installed test tank
+     */
 
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -100,6 +122,16 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * A sided tank whose executed fills and drains move at most {@code executeLimitMb}, while its
      * simulations promise the full amount.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param executeLimitMb the execution limit in millibuckets
+      * @param relative the position relative to the test structure
+      *
+      * @param capacity the tank capacity
+      * @param contents the initial fluid contents
+      * @param exposedFace the exposed face of the test tank
+      * @return the installed test tank
      */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -131,7 +163,9 @@ final class GameTestSupport extends SharedGameTestSupport {
      * #registerTestCapabilities} rather than a per-instance override.
      */
     static final class SidedFluidBlockEntity extends BlockEntity {
+        /** Exposed face. */
         final Direction exposedFace;
+        /** Handler. */
         final IFluidHandler handler;
         private final FluidTank tank;
 
@@ -167,6 +201,10 @@ final class GameTestSupport extends SharedGameTestSupport {
             this.tank.setFluid(NeoForgeFluidStacks.of(contents));
             this.handler = tank;
         }
+        /** Returns the stored fluid contents.
+         *
+         * @return the stored fluid contents
+         */
 
         StoredFluid contents() {
             return NeoForgeFluidStacks.stored(tank.getFluid());

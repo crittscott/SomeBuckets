@@ -29,6 +29,12 @@ public final class AddTableLootModifier extends LootModifier {
                             .apply(instance, AddTableLootModifier::new));
 
     private final ResourceKey<LootTable> table;
+    /**
+     * Creates a modifier that rolls an additional loot table.
+     *
+     * @param conditions the conditions for applying the modifier
+     * @param table the loot table to roll
+     */
 
     public AddTableLootModifier(LootItemCondition[] conditions, ResourceKey<LootTable> table) {
         super(conditions);

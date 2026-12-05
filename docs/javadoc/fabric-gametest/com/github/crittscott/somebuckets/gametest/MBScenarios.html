@@ -107,7 +107,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="MBScenarios.SpawnVeto.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">MBScenarios.SpawnVeto</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Runs an action with a scoped entity spawn veto.</div>
+</div>
 </div>
 </section>
 </li>
@@ -334,6 +336,11 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: vanilla never refuses an entity joining the world, only another mod does.
  Guards that when a sneaking player's cod release is refused after its water is placed, the
  water stays, the cod stays in the Mob Bucket, and no use is counted.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>vetoSpawn</code> - the scoped spawn veto</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -345,6 +352,11 @@ loadScripts(document, 'script');</script>
  Bucket against a block there; no water appears, no cod is released, and the cod stays in the
  bucket. Automation: sneak-clicks the block as a player, cancels the loader's place event, and
  verifies one event reporting water, then an unchanged world and bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>denyingPlacements</code> - the scoped placement denial</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -353,6 +365,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">eligible_mob_capture_stores_snapshot_and_discards_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use an empty Mob Bucket on an eligible mob; the mob vanishes and its type and state
  appear in the bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -362,6 +378,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A held Mob Bucket captures before the mob's own right-click reaction, which for a villager
  would open trading. In game: right-click a villager with an empty Mob Bucket; the villager
  goes into the bucket instead of opening trades.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -371,6 +391,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A held Mob Bucket captures its owner's pet before the pet's own right-click reaction, which
  for a tamed wolf would toggle sitting. In game: right-click your tamed wolf with an empty Mob
  Bucket; the wolf goes into the bucket instead of sitting down.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -380,6 +404,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A spectator's entity interaction never captures, even where the loader's interaction event
  fires before vanilla's spectator check. No in-game form: a spectator's client does not send
  the interaction; this guards against a modified client.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -389,6 +417,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: right-click a cod swimming in a one-block water source with an empty Mob Bucket next
  to a sculk sensor; the cod and its water source are both taken, and the sensor hears one
  fluid pickup.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -398,6 +430,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: capturing a pig with a Mob Bucket counts as filling a bucket for advancements that
  track it, and a failed capture (a cow offered to a Mob Bucket holding a pig) does not.
  Automation: a dispenser capture beside a watching player credits no player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -406,6 +442,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">blacklisted_boss_is_not_capturable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a Wither with an empty Mob Bucket; nothing happens and the Wither stays,
  because it is in the <code>somebuckets:mb_blacklist</code> entity tag.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -414,6 +454,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">passenger_and_vehicle_are_not_capturable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: with a pig riding a cow (summoned with /summon and a Passengers tag), right-click
  either one with an empty Mob Bucket; neither is captured and the bucket stays empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -422,6 +466,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mob_bucket_refuses_leashed_mob</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: tie a pig to a fence post with a lead, then right-click the pig with an empty Mob
  Bucket; the pig stays tied to the post and the bucket stays empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -430,6 +478,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">bucket_accepts_eight_same_type_and_rejects_ninth</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: capture eight mobs of one type, then try a ninth; the bucket keeps eight and the
  ninth remains in the world.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -438,6 +490,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">bucket_rejects_different_entity_type</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: after capturing one mob, try a different entity type; it remains in the world and
  stored contents are unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -446,6 +502,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release_restores_state_and_uuid_and_normalizes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: capture a named or damaged mob and release it; its state and UUID return, and the
  final removal empties the bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -455,6 +515,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: capture a naturally spawned zombie, release it, walk more than 128 blocks away and
  back; it is still there. A released mob that has no mob bucket of its own is made persistent,
  as vanilla does for a bucketed fish.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -465,6 +529,10 @@ loadScripts(document, 'script');</script>
  empty Mob Bucket; the action bar says it carries too much and the donkey stays. The fixture
  weighs a pig down with one heavy held item in place of a loaded inventory, since a mob whose
  saved data is too large for clients to receive in an item is not captured.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -474,6 +542,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: right-click a chested donkey carrying a few stacks of dirt with an empty Mob Bucket;
  it is captured. Control for <a href="#oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>, with a pig holding an
  ordinary item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -483,6 +555,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: with statistics open, sneak-use a Mob Bucket holding a pig on the side of a block;
  its "Times Used" rises by one. A release blocked by a solid block in front, or refused
  because the player may not build there, releases nothing and does not count.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -491,6 +567,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release_replaces_uuid_that_is_already_in_use</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: occupies the saved UUID before release and verifies the released mob
  receives a different unique UUID.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -500,6 +580,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: capture two pigs, named "first" and "second" in that order, then sneak-use the Mob
  Bucket on a block whose clicked face has a solid block in front of it; nothing is released.
  Clear the space and release again; "first" comes out.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -508,6 +592,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_release_creates_water</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: release an aquatic mob into an empty valid space; a water source is created, a
  nearby sculk sensor hears the fluid placement, and the mob enters the water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -517,6 +605,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: pulse a dispenser holding a cod-filled Mob Bucket into open air beside a sculk
  shrieker; the water appears and the cod is released, but the shrieker stays silent, as for a
  vanilla dispenser, because the water placement has no player source.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -525,6 +617,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_collision_failure_precedes_water_placement</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: obstruct an aquatic mob's release space; release fails before water is placed and
  the snapshot remains stored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -533,6 +629,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_release_waterlogs_native_liquid_container</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: release an aquatic mob into a dry waterloggable block; the block waterlogs and the
  mob is released.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -542,6 +642,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with water already in
  front of the clicked face, next to a sculk sensor; the cod is released into that water, and
  the sensor hears an entity placement but no fluid placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -550,6 +654,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stacked_empty_capture_moves_one_filled_bucket_to_inventory</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: capture a pig while holding three empty Mob Buckets; two empties stay in hand and
  one bucket holding the pig goes into the inventory.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -559,6 +667,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: use an empty Mob Bucket on a cod in kelp, then in adventure mode without an
  applicable <code>can_place_on</code> component on a cod in source water; both captures fail and
  leave the cod, block, and bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -568,6 +680,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: capture a modded mob, close the world, remove that mob's mod, reopen the world, and
  sneak-use the Mob Bucket on a block; nothing is released and the stored entry remains.
  Automation: stores an unregistered entity id directly before attempting release.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -578,6 +694,10 @@ loadScripts(document, 'script');</script>
  data packs, and sneak-use the bucket on a block; release is refused and the entry remains
  stored. Automation: uses a synthetic stored Wither snapshot to exercise the same post-load
  rejection.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -586,6 +706,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">players_and_non_mob_entities_are_not_capturable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use an empty Mob Bucket on an armor stand and on another player; neither is
  captured.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -108,7 +108,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final long</code></div>
 <div class="col-second even-row-color"><code><a href="#DROPLETS_PER_MB" class="member-name-link">DROPLETS_PER_MB</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Number of Fabric droplets in one millibucket.</div>
+</div>
 </div>
 </section>
 </li>
@@ -165,6 +167,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="DROPLETS_PER_MB">
 <h3>DROPLETS_PER_MB</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">DROPLETS_PER_MB</span></div>
+<div class="block">Number of Fabric droplets in one millibucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -188,6 +191,12 @@ loadScripts(document, 'script');</script>
 <h3>droplets</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">droplets</span><wbr><span class="parameters">(int&nbsp;mb)</span></div>
 <div class="block">The droplet amount of <code>mb</code> millibuckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mb</code> - the amount in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the corresponding number of droplets</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -209,6 +218,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">com.github.crittscott.somebuckets.util.StoredFluid</span>&nbsp;<span class="element-name">stored</span><wbr><span class="parameters">(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  int&nbsp;amountMb)</span></div>
 <div class="block">Converts a nonblank Fabric variant and millibucket amount to the common value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>variant</code> - the fluid variant</dd>
+<dd><code>amountMb</code> - the amount in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the stored fluid represented by the variant and amount</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -216,6 +232,12 @@ loadScripts(document, 'script');</script>
 <h3>wholeMb</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">wholeMb</span><wbr><span class="parameters">(long&nbsp;droplets)</span></div>
 <div class="block">Whole millibuckets in a droplet amount, capped to the int range the item rules work in.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>droplets</code> - the amount in droplets</dd>
+<dt>Returns:</dt>
+<dd>the number of whole millibuckets</dd>
+</dl>
 </section>
 </li>
 </ul>

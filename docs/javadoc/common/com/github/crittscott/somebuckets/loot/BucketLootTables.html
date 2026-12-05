@@ -156,6 +156,10 @@ loadScripts(document, 'script');</script>
 <h3>rewards</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot">BucketLootTables.Reward</a>&gt;</span>&nbsp;<span class="element-name">rewards</span>()</div>
 <div class="block">Returns the manifest rewards in declaration order.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the configured loot rewards</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -163,6 +167,12 @@ loadScripts(document, 'script');</script>
 <h3>rewardsFor</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot">BucketLootTables.Reward</a>&gt;</span>&nbsp;<span class="element-name">rewardsFor</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;lootTableId)</span></div>
 <div class="block">Returns the independent bucket rolls applicable to <code>lootTableId</code>, in manifest order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lootTableId</code> - the loot table being populated</dd>
+<dt>Returns:</dt>
+<dd>the applicable rewards in <a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot"><code>BucketLootTables.Reward</code></a> declaration order, or an empty list when the</dd>
+</dl>
 </section>
 </li>
 </ul>

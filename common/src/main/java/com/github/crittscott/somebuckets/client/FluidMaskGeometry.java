@@ -32,11 +32,24 @@ public final class FluidMaskGeometry {
 
     private FluidMaskGeometry() {}
 
-    /** One outward-facing quad. */
+    /** One outward-facing quad.
+     *
+     * @param direction the face direction
+      *
+      * @param first the first vertex
+      * @param fourth the fourth vertex
+      * @param second the second vertex
+      * @param third the third vertex
+     */
     public record Face(
             Direction direction, Vertex first, Vertex second, Vertex third, Vertex fourth) {}
 
-    /** One vertex with normalized item-model coordinates. */
+    /** One vertex with normalized item-model coordinates.
+     *
+     * @param x the x coordinate
+     * @param y the y coordinate
+     * @param z the z coordinate
+     */
     public record Vertex(float x, float y, float z) {}
 
     /**

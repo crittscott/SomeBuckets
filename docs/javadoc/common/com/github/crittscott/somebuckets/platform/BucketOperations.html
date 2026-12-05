@@ -388,6 +388,8 @@ loadScripts(document, 'script');</script>
  the loader's item fluid storage. At least one side is a Big, Huge, or Source Bucket.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>from</code> - the source item stack</dd>
+<dd><code>to</code> - the destination item stack</dd>
 <dd><code>unlimited</code> - whether <code>from</code> is an assigned, allowed Source Bucket, which fills
      <code>to</code> to capacity with its fluid without depleting</dd>
 <dt>Returns:</dt>
@@ -400,6 +402,12 @@ loadScripts(document, 'script');</script>
 <h3>holdsFluid</h3>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">holdsFluid</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether <code>stack</code> exposes item fluid storage that currently holds fluid.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>whether the stack holds fluid</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -409,6 +417,10 @@ loadScripts(document, 'script');</script>
 </span><span class="return-type">net.minecraft.world.level.material.Fluid</span>&nbsp;<span class="element-name">milkFluid</span>()</div>
 <div class="block">The loader's shared milk fluid when another mod has enabled it, or <code>null</code>. Buckets hold
  milk in their own milk mode and exchange it with fluid storage as this fluid.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the platform fluid representing milk</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -422,6 +434,10 @@ loadScripts(document, 'script');</script>
  cauldrons never report one, since <code>Cauldrons</code> owns them on every loader. A present
  store owns the interaction even when it refuses.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted block face</dd>
 <dt>Returns:</dt>
 <dd>the store, or <code>null</code> when the face exposes none</dd>
 </dl>
@@ -435,6 +451,8 @@ loadScripts(document, 'script');</script>
  crates). Junk and Trash Bucket intake consults this so a modded portable container is refused
  even when it leaves <code>Item.canFitInsideContainerItems()</code> set.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the stack exposes an item-inventory handler</dd>
 </dl>
@@ -449,6 +467,9 @@ loadScripts(document, 'script');</script>
  player collecting a dropped item. Junk and Trash Bucket intake by a real player consults this
  before taking from <code>entity</code>.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity involved</dd>
+<dd><code>player</code> - the player</dd>
 <dt>Returns:</dt>
 <dd><code>false</code> when a listener denies the pickup</dd>
 </dl>
@@ -466,6 +487,8 @@ loadScripts(document, 'script');</script>
  has no such event.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>entity</code> - the entity involved</dd>
 <dd><code>original</code> - copy of the entity's stack before intake</dd>
 <dd><code>count</code> - number of items collected</dd>
 </dl>
@@ -479,6 +502,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Throws <code>stack</code> from <code>player</code> the way the drop-item key does, posting the loader's
  toss event where one exists.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the stack entered the world; <code>false</code> when nothing was thrown,
      including a cancelled toss</dd>
@@ -494,6 +520,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Posts the loader's block-break check for a real player removing the fluid or block at <code>
  pos</code>, the event claim and protection mods observe. Server-only.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>pos</code> - the block position</dd>
 <dt>Returns:</dt>
 <dd><code>false</code> when a listener denies the removal</dd>
 </dl>
@@ -514,6 +544,10 @@ loadScripts(document, 'script');</script>
  Callers debit the bucket only after success.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>context</code> - the protection context</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted block face</dd>
 <dd><code>place</code> - performs the placement, returning <code>false</code> when it did not happen</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the placement happened and stands</dd>
@@ -530,6 +564,9 @@ loadScripts(document, 'script');</script>
  Forge and NeoForge suspend, on the server, the block-snapshot recording they arm around
  <code>useOn</code>; Fabric has no such recording and just runs the action.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>action</code> - the action to execute</dd>
 <dt>Returns:</dt>
 <dd>what <code>action</code> returns</dd>
 </dl>
@@ -549,6 +586,11 @@ loadScripts(document, 'script');</script>
  filled bucket for a Some Buckets item. The supplier may return <code>null</code> when no block
  operation should be announced.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>level</code> - the world</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>hit</code> - the targeted block hit</dd>
 <dt>Returns:</dt>
 <dd><code>InteractionResult.FAIL</code> when a Forge listener cancelled the use, or <code>
      null</code> to continue</dd>
@@ -562,6 +604,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Whether this loader's 1.21.1 release saved a stored fluid's variant as the loader's native
  raw tag rather than an encoded component patch. Only Forge does, because its fluid stack
  carried a free-form tag; NeoForge and Fabric return <code>false</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether released fluid variants use a raw tag</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -569,6 +615,12 @@ loadScripts(document, 'script');</script>
 <h3>fluidDisplayName</h3>
 <div class="member-signature"><span class="return-type">net.minecraft.network.chat.Component</span>&nbsp;<span class="element-name">fluidDisplayName</span><wbr><span class="parameters">(<a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;fluid)</span></div>
 <div class="block">The loader-native display name for the stored fluid and its variant payload.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid being handled</dd>
+<dt>Returns:</dt>
+<dd>the display name of the fluid</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -576,6 +628,12 @@ loadScripts(document, 'script');</script>
 <h3>fillSound</h3>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;net.minecraft.sounds.SoundEvent&gt;</span>&nbsp;<span class="element-name">fillSound</span><wbr><span class="parameters">(<a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;fluid)</span></div>
 <div class="block">The bucket fill sound the loader declares for <code>fluid</code>, or empty when it declares none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid being handled</dd>
+<dt>Returns:</dt>
+<dd>the fill sound when available</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -585,6 +643,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">The pickup sound <code>pickup</code> declares for <code>state</code>, through the loader's state-aware
  lookup where one exists.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pickup</code> - the block pickup handler</dd>
+<dd><code>state</code> - the block state</dd>
+<dt>Returns:</dt>
+<dd>the pickup sound when available</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -592,6 +657,12 @@ loadScripts(document, 'script');</script>
 <h3>emptySound</h3>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;net.minecraft.sounds.SoundEvent&gt;</span>&nbsp;<span class="element-name">emptySound</span><wbr><span class="parameters">(<a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;fluid)</span></div>
 <div class="block">The bucket empty sound the loader declares for <code>fluid</code>, or empty when it declares none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid being handled</dd>
+<dt>Returns:</dt>
+<dd>the emptying sound when available</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -609,6 +680,11 @@ loadScripts(document, 'script');</script>
  finite bucket while leaving a Source Bucket unchanged.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the targeted block hit</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>context</code> - the protection context</dd>
+<dd><code>stored</code> - the stored contents</dd>
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server placement</dd>
@@ -629,6 +705,12 @@ loadScripts(document, 'script');</script>
  or changing state.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the targeted block hit</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand used</dd>
+<dd><code>stored</code> - the stored contents</dd>
 <dd><code>allowFaceOffset</code> - whether placement may target the neighbor along the clicked face</dd>
 <dt>Returns:</dt>
 <dd>the candidate target; placement is not guaranteed to succeed there</dd>

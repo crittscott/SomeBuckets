@@ -145,6 +145,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&gt;</span>&nbsp;<span class="element-name">offered</span>()</div>
 <div class="block">The fluids the store may yield, in the order it offers them. Only identity and variant
  are meaningful; amounts are not. Empty when the store holds no fluid.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the fluids available to drain</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -154,6 +158,9 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;simulate)</span></div>
 <div class="block">Removes up to <code>request.amount()</code> of exactly <code>request</code>'s variant.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>request</code> - the requested fluid and amount</dd>
+<dd><code>simulate</code> - whether to simulate without committing</dd>
 <dt>Returns:</dt>
 <dd>the fluid removed, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a></dd>
 </dl>
@@ -166,6 +173,9 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;simulate)</span></div>
 <div class="block">Inserts up to <code>offered.amount()</code> of <code>offered</code>.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>offered</code> - the fluid offered for insertion</dd>
+<dd><code>simulate</code> - whether to simulate without committing</dd>
 <dt>Returns:</dt>
 <dd>the millibuckets accepted</dd>
 </dl>

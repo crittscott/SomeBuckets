@@ -52,6 +52,9 @@ import javax.annotation.Nullable;
 
 /** NeoForge fluid primitives behind the shared bucket interaction flow. */
 public final class NeoForgeBucketOperations implements BucketOperations {
+
+    /** Creates the loader bucket operations adapter. */
+    public NeoForgeBucketOperations() {}
     @Override
     public ServerPlayer automationPlayer(ServerLevel level) {
         return FakePlayerFactory.get(level, DISPENSER_PROFILE);

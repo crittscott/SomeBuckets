@@ -11,6 +11,7 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod("somebuckets_gametest")
 public final class SomeBucketsGameTestMod {
+    /** Creates the GameTest mod initializer. */
     public SomeBucketsGameTestMod() {
         ForgeMod.enableMilkFluid();
     }

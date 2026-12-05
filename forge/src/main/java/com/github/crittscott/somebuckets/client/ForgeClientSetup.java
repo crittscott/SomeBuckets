@@ -41,6 +41,8 @@ public final class ForgeClientSetup {
      * META-INF/accesstransformer.cfg} makes public. Item registration dispatches mod by mod after
      * construction and before the first resource load, so these unsynchronized maps are not written
      * concurrently with other mods and the codecs are known when item definitions load.
+      *
+      * @param event the event being handled
      */
     @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
@@ -51,7 +53,10 @@ public final class ForgeClientSetup {
         ItemTintSources.ID_MAPPER.put(ClientModelTypes.MOB_EGG, MobEggColors.Tint.MAP_CODEC);
     }
 
-    /** Installs the client platform seam and the client {@code /sb} tree. */
+    /** Installs the client platform seam and the client {@code /sb} tree.
+     *
+     * @param event the event being handled
+     */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         ClientPlatform.install(ForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "Forge");
@@ -62,7 +67,10 @@ public final class ForgeClientSetup {
                                         source -> line -> source.sendSuccess(() -> line, false))));
     }
 
-    /** Reloads fluid and spawn-egg colors whenever client resources reload. */
+    /** Reloads fluid and spawn-egg colors whenever client resources reload.
+     *
+     * @param event the event being handled
+     */
     @SubscribeEvent
     public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(new ClientPlatform.ColorReloadListener());

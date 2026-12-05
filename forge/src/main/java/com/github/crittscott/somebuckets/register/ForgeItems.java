@@ -19,6 +19,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 /** Registers the mod's bucket items. */
 public final class ForgeItems {
+
+    /** Creates the Forge registration helper. */
+    public ForgeItems() {}
     /** Deferred register for all mod items. */
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, SomeBuckets.MODID);
@@ -72,7 +75,10 @@ public final class ForgeItems {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
     }
 
-    /** Attaches item registration to the mod event bus. */
+    /** Attaches item registration to the mod event bus.
+     *
+     * @param eventBus the event bus used for registration
+     */
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

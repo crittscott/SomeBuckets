@@ -188,7 +188,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BucketState.Mode.html" title="enum class in com.github.crittscott.somebuckets.util">BucketState.Mode</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getMode(net.minecraft.world.item.ItemStack)" class="member-name-link">getMode</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the stored payload mode.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getPowderUnits(net.minecraft.world.item.ItemStack)" class="member-name-link">getPowderUnits</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -299,6 +301,13 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getMode(net.minecraft.world.item.ItemStack)">
 <h3>getMode</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BucketState.Mode.html" title="enum class in com.github.crittscott.somebuckets.util">BucketState.Mode</a></span>&nbsp;<span class="element-name">getMode</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Returns the stored payload mode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - bucket stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>the current mode, or <a href="BucketState.Mode.html#NONE"><code>BucketState.Mode.NONE</code></a> when no content component is present</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -375,6 +384,12 @@ loadScripts(document, 'script');</script>
 <h3>getPowderUnits</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPowderUnits</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Returns the stored powder-snow block count, or zero when the stack is not in powder mode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>the number of stored powder snow units</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -414,6 +429,12 @@ loadScripts(document, 'script');</script>
 <h3>getEntityCount</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getEntityCount</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Returns the number of stored mob snapshots, or zero when the stack is not in entity mode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>the number of stored entities</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -576,6 +597,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setJunkLayoutSeed</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container,
  long&nbsp;layoutSeed)</span></div>
 <div class="block">Replaces the render-layout seed without changing stored items.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the container item stack</dd>
+<dd><code>layoutSeed</code> - the icon layout seed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -583,6 +609,12 @@ loadScripts(document, 'script');</script>
 <h3>getJunkLayoutSeed</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getJunkLayoutSeed</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container)</span></div>
 <div class="block">Returns the stored render-layout seed, or zero for an empty storage bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the container item stack</dd>
+<dt>Returns:</dt>
+<dd>the stored junk layout seed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -593,6 +625,12 @@ loadScripts(document, 'script');</script>
  int&nbsp;amountMoved)</span></div>
 <div class="block">Advances the render-layout seed from insertion state shared by client and server. Registry-id
  characters are mixed directly, avoiding identity-dependent object hashes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the container item stack</dd>
+<dd><code>incoming</code> - the incoming item stack</dd>
+<dd><code>amountMoved</code> - the amount moved</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -603,6 +641,15 @@ loadScripts(document, 'script');</script>
  int&nbsp;amountMoved,
  int&nbsp;resultingEntryCount)</span></div>
 <div class="block">Pure transition used when several insertions are accumulated before storage is committed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>previousSeed</code> - the previous layout seed</dd>
+<dd><code>incoming</code> - the incoming item stack</dd>
+<dd><code>amountMoved</code> - the amount moved</dd>
+<dd><code>resultingEntryCount</code> - the resulting number of entries</dd>
+<dt>Returns:</dt>
+<dd>the next junk layout seed</dd>
+</dl>
 </section>
 </li>
 <li>

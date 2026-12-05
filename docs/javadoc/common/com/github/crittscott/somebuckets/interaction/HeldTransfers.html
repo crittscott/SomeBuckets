@@ -222,6 +222,8 @@ loadScripts(document, 'script');</script>
  when the first direction accepts no transfer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>player</code> - the player</dd>
 <dd><code>bucketHand</code> - hand holding the Some Buckets container</dd>
 <dd><code>bucket</code> - the Some Buckets container</dd>
 <dd><code>otherHand</code> - hand holding the other container</dd>
@@ -262,6 +264,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;probe,
  net.minecraft.world.entity.Entity&nbsp;target)</span></div>
 <div class="block">Interacts with <code>target</code> while temporarily presenting <code>probe</code> in <code>hand</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand used</dd>
+<dd><code>probe</code> - the transfer probe</dd>
+<dd><code>target</code> - the target of the operation</dd>
+<dt>Returns:</dt>
+<dd>the interaction outcome and remaining stack</dd>
+</dl>
 </section>
 </li>
 <li>

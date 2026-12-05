@@ -57,6 +57,12 @@ public final class BucketState {
     private static final long ENTRY_COUNT_MULTIPLIER = 0xD1B54A32D192ED03L;
 
     private BucketState() {}
+    /**
+     * Returns the stored payload mode.
+     *
+     * @param stack bucket stack to inspect
+     * @return the current mode, or {@link Mode#NONE} when no content component is present
+     */
 
     public static Mode getMode(ItemStack stack) {
         if (stack.has(ModDataComponentTypes.FLUID_CONTENT)) return Mode.FLUID;
@@ -164,7 +170,12 @@ public final class BucketState {
         afterMutation(stack);
     }
 
-    /** Returns the stored powder-snow block count, or zero when the stack is not in powder mode. */
+    /** Returns the stored powder-snow block count, or zero when the stack is not in powder mode.
+     *
+     * @param stack the item stack
+      *
+      * @return the number of stored powder snow units
+     */
     public static int getPowderUnits(ItemStack stack) {
         Integer units = stack.get(ModDataComponentTypes.POWDER_UNITS);
         return units != null ? units : 0;
@@ -218,7 +229,12 @@ public final class BucketState {
         return 0;
     }
 
-    /** Returns the number of stored mob snapshots, or zero when the stack is not in entity mode. */
+    /** Returns the number of stored mob snapshots, or zero when the stack is not in entity mode.
+     *
+     * @param stack the item stack
+      *
+      * @return the number of stored entities
+     */
     public static int getEntityCount(ItemStack stack) {
         CapturedMobs mobs = stack.get(ModDataComponentTypes.CAPTURED_MOBS);
         return mobs == null ? 0 : mobs.entities().size();
@@ -467,7 +483,11 @@ public final class BucketState {
         afterMutation(container);
     }
 
-    /** Replaces the render-layout seed without changing stored items. */
+    /** Replaces the render-layout seed without changing stored items.
+     *
+     * @param container the container item stack
+     * @param layoutSeed the icon layout seed
+     */
     public static void setJunkLayoutSeed(ItemStack container, long layoutSeed) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
         if (junk == null) return;
@@ -476,7 +496,12 @@ public final class BucketState {
                 new JunkContents(junk.items(), layoutSeed, junk.setAside()));
     }
 
-    /** Returns the stored render-layout seed, or zero for an empty storage bucket. */
+    /** Returns the stored render-layout seed, or zero for an empty storage bucket.
+     *
+     * @param container the container item stack
+      *
+      * @return the stored junk layout seed
+     */
     public static long getJunkLayoutSeed(ItemStack container) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
         return junk == null ? 0L : junk.layoutSeed();
@@ -485,6 +510,11 @@ public final class BucketState {
     /**
      * Advances the render-layout seed from insertion state shared by client and server. Registry-id
      * characters are mixed directly, avoiding identity-dependent object hashes.
+      *
+      * @param container the container item stack
+      * @param incoming the incoming item stack
+      *
+      * @param amountMoved the amount moved
      */
     public static void advanceJunkLayout(ItemStack container, ItemStack incoming, int amountMoved) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
@@ -494,7 +524,17 @@ public final class BucketState {
                 nextJunkLayoutSeed(junk.layoutSeed(), incoming, amountMoved, junk.items().size()));
     }
 
-    /** Pure transition used when several insertions are accumulated before storage is committed. */
+    /** Pure transition used when several insertions are accumulated before storage is committed.
+     *
+     * @param incoming the incoming item stack
+      *
+      * @return the next junk layout seed
+      *
+      * @param amountMoved the amount moved
+      * @param previousSeed the previous layout seed
+      *
+      * @param resultingEntryCount the resulting number of entries
+     */
     public static long nextJunkLayoutSeed(
             long previousSeed, ItemStack incoming, int amountMoved, int resultingEntryCount) {
         long input =

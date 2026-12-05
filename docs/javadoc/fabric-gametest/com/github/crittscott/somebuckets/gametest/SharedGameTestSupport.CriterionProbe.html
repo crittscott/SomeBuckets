@@ -88,6 +88,10 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the criterion trigger instance type</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="SharedGameTestSupport.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></code></dd>
 </dl>
@@ -109,7 +113,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.server.level.ServerPlayer,net.minecraft.advancements.Criterion)" class="member-name-link">CriterionProbe</a><wbr>(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.advancements.Criterion&lt;<a href="SharedGameTestSupport.CriterionProbe.html" title="type parameter in SharedGameTestSupport.CriterionProbe">T</a>&gt;&nbsp;criterion)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a probe for a player criterion.</div>
+</div>
 </div>
 </section>
 </li>
@@ -126,10 +132,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) &lt;R&gt;&nbsp;R</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#during(java.util.function.Supplier)" class="member-name-link">during</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs an action while the listener is registered.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fired()" class="member-name-link">fired</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reports whether the criterion fired.</div>
+</div>
 </div>
 </div>
 </div>
@@ -152,6 +162,12 @@ loadScripts(document, 'script');</script>
 <h3>CriterionProbe</h3>
 <div class="member-signature"><span class="element-name">CriterionProbe</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player,
  net.minecraft.advancements.Criterion&lt;<a href="SharedGameTestSupport.CriterionProbe.html" title="type parameter in SharedGameTestSupport.CriterionProbe">T</a>&gt;&nbsp;criterion)</span></div>
+<div class="block">Creates a probe for a player criterion.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>criterion</code> - the criterion to observe</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -166,12 +182,26 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="during(java.util.function.Supplier)">
 <h3>during</h3>
 <div class="member-signature"><span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name">during</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</span></div>
+<div class="block">Runs an action while the listener is registered.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>R</code> - the action return type</dd>
+<dt>Parameters:</dt>
+<dd><code>action</code> - the action to run</dd>
+<dt>Returns:</dt>
+<dd>the value returned by the action</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="fired()">
 <h3>fired</h3>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">fired</span>()</div>
+<div class="block">Reports whether the criterion fired.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the criterion fired</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -202,6 +202,10 @@ loadScripts(document, 'script');</script>
 <h3>configDir</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">configDir</span>()</div>
 <div class="block">The loader config directory.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the loader configuration directory</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -209,6 +213,10 @@ loadScripts(document, 'script');</script>
 <h3>loaderName</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">loaderName</span>()</div>
 <div class="block">Short loader name for report headers.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the loader name</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -218,6 +226,13 @@ loadScripts(document, 'script');</script>
  int&nbsp;fallbackRgb)</span></div>
 <div class="block">The still texture's average opaque color, or <code>fallbackRgb</code> when it has none, multiplied
  by the stack-aware tint.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid being handled</dd>
+<dd><code>fallbackRgb</code> - the fallback RGB color</dd>
+<dt>Returns:</dt>
+<dd>the fluid bar color</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -226,6 +226,11 @@ public final class Dispensers {
      * @param context dispenser context; its actor is the automation player positioned at the
      *     dispenser
      * @return {@code true} only when the bucket was assigned
+      *
+      * @param level the world
+      * @param stack the item stack
+      *
+      * @param front the position in front of the dispenser
      */
     public static boolean tryMilkSource(
             ServerLevel level, BlockPos front, ItemStack stack, ProtectionContext context) {
