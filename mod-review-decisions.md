@@ -26,6 +26,3 @@ These decisions apply across release checkouts where the relevant behavior exist
 - Common Protection API is an optional Fabric protection integration. It is available to development runs and is excluded from the production artifact.
 - Keep loader-native storage and protection adapters at their respective boundaries. Common owns transaction rules, authorization orchestration, and bucket state.
 
-## Validation ownership
-
-The owner runs Gradle and the staged validation runner, as specified in mod-notes.md.

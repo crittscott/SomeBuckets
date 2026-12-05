@@ -30,4 +30,4 @@ Forge and NeoForge GameTests additionally load common/src/gametest/registered-te
 
 The mod still uses javax.annotation.Nullable, so mod.gradle adds JSR 305 compile-only annotations alongside the shared JSpecify annotations.
 
-The owner runs all builds and validation. No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
