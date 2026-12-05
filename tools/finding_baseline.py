@@ -182,9 +182,16 @@ def main():
     parser.add_argument('--artifact', type=Path, action='append', required=True)
     for name in ('attempt', 'change', 'fingerprint'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--root', type=Path, required=True)
+    parser.add_argument('--assessment-receipt', type=Path, required=True)
+    parser.add_argument('--assessment-receipt-hash', required=True)
     args = parser.parse_args()
     baseline = read_baseline(args.baseline)
-    stages = [json.loads(p.read_text(encoding='utf-8-sig')) for p in args.artifact]
+    from assessment import verify_receipt
+    context, stages = verify_receipt(args.root.resolve(), args.assessment_receipt, args.assessment_receipt_hash,
+                                     args.change, args.attempt, args.fingerprint)
+    if {p.resolve() for p in args.artifact} != {(args.root / b['path']).resolve() for b in context['artifacts']}:
+        raise ValueError('Baseline inputs differ from the approved evidence')
     updated = accept(baseline, stages, attempt=args.attempt, change=args.change, fingerprint=args.fingerprint)
     temporary = args.baseline.with_suffix('.tmp')
     temporary.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
