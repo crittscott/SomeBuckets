@@ -28,7 +28,11 @@ public final class ForgeBucketFluidHandler implements IFluidHandlerItem, ICapabi
     private final LazyOptional<IFluidHandlerItem> holder = LazyOptional.of(() -> this);
     private final FluidBucketItem item;
 
-    /** Creates a stack-bound handler for a finite or Source Bucket item. */
+    /**
+     * Creates a stack-bound handler for a finite or Source Bucket item.
+     *
+     * @param container the bucket stack exposed by the handler
+     */
     public ForgeBucketFluidHandler(ItemStack container) {
         this.container = container;
         this.item = (FluidBucketItem) container.getItem();

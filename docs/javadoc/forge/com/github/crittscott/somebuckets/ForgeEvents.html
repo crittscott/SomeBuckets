@@ -127,6 +127,10 @@ loadScripts(document, 'script');</script>
 <h3>onEntityInteract</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onEntityInteract</span><wbr><span class="parameters">(net.minecraftforge.event.entity.player.PlayerInteractEvent.EntityInteract&nbsp;event)</span></div>
 <div class="block">Lets a held Mob Bucket capture before the target's own reaction (<code>MBItem.preemptInteraction(net.minecraft.world.entity.player.Player, net.minecraft.world.InteractionHand, net.minecraft.world.entity.Entity)</code>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the entity interaction event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -135,6 +139,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onRightClickItem</span><wbr><span class="parameters">(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem&nbsp;event)</span></div>
 <div class="block">On a main-hand right-click against air with a foreign container in the main hand and a Some
  Buckets container in the off hand, runs the held transfer and consumes the interaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the item-use event</dd>
+</dl>
 </section>
 </li>
 </ul>

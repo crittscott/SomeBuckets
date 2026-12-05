@@ -78,6 +78,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">GameTestSupport</span>
 <span class="extends-implements">extends <a href="SharedGameTestSupport.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></span></div>
+<div class="block">Loader-specific fixtures and dispatch helpers for GameTests.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -92,7 +93,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static final class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="GameTestSupport.SidedFluidBlockEntity.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Test block entity exposing fluid storage on one face.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h2 id="nested-classes-inherited-from-class-com.github.crittscott.somebuckets.gametest.SharedGameTestSupport">Nested classes/interfaces inherited from class&nbsp;com.github.crittscott.somebuckets.gametest.<a href="SharedGameTestSupport.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></h2>
@@ -110,7 +113,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static final long</code></div>
 <div class="col-second even-row-color"><code><a href="#DROPLETS_PER_MB" class="member-name-link">DROPLETS_PER_MB</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Number of Fabric droplets in one millibucket.</div>
+</div>
 <div class="col-first odd-row-color"><code>(package private) static final boolean</code></div>
 <div class="col-second odd-row-color"><code><a href="#EXPLICIT_FLUID_MODEL_OVERRIDES" class="member-name-link">EXPLICIT_FLUID_MODEL_OVERRIDES</a></code></div>
 <div class="col-last odd-row-color">
@@ -119,7 +124,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color"><code>(package private) static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#TEMPLATE" class="member-name-link">TEMPLATE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Identifier of the empty GameTest structure.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.github.crittscott.somebuckets.gametest.SharedGameTestSupport">Fields inherited from class&nbsp;com.github.crittscott.somebuckets.gametest.<a href="SharedGameTestSupport.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></h3>
@@ -139,10 +146,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#big64()" class="member-name-link">big64</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a Huge Bucket fixture.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#big8()" class="member-name-link">big8</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a Big Bucket fixture.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.SimpleContainer</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#containerOf(net.minecraft.world.item.ItemStack)" class="member-name-link">containerOf</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -160,23 +171,31 @@ loadScripts(document, 'script');</script>
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Extracts fluid from a storage fixture, optionally committing the transaction.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidStorage(net.minecraft.world.SimpleContainer)" class="member-name-link">fluidStorage</a><wbr>(net.minecraft.world.SimpleContainer&nbsp;container)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Finds the fluid storage of the container's first slot.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacityMb,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Installs a sided fluid tank fixture in the test structure.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#insert(net.fabricmc.fabric.api.transfer.v1.storage.Storage,net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant,long,boolean)" class="member-name-link">insert</a><wbr>(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage,
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Inserts fluid into a storage fixture, optionally committing the transaction.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#installProtectionListeners()" class="member-name-link">installProtectionListeners</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -192,19 +211,29 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isEmpty(net.fabricmc.fabric.api.transfer.v1.storage.Storage)" class="member-name-link">isEmpty</a><wbr>(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Checks whether a fluid storage has any nonempty view.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#junk()" class="member-name-link">junk</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a Junk Bucket fixture.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mob()" class="member-name-link">mob</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a Mob Bucket fixture.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#source()" class="member-name-link">source</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a Source Bucket fixture.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#trash()" class="member-name-link">trash</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a Trash Bucket fixture.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#useItem(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">useItem</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
@@ -236,6 +265,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="DROPLETS_PER_MB">
 <h3>DROPLETS_PER_MB</h3>
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">DROPLETS_PER_MB</span></div>
+<div class="block">Number of Fabric droplets in one millibucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -266,6 +296,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="TEMPLATE">
 <h3>TEMPLATE</h3>
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">TEMPLATE</span></div>
+<div class="block">Identifier of the empty GameTest structure.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -292,6 +323,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's callback, then
  vanilla.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player performing the interaction</dd>
+<dd><code>entity</code> - the target entity</dd>
+<dd><code>hand</code> - the hand used for the interaction</dd>
+<dt>Returns:</dt>
+<dd>the loader callback or entity interaction result</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -299,6 +338,12 @@ loadScripts(document, 'script');</script>
 <h3>craftingRemainder</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The crafting remainder Fabric hands a recipe that consumes <code>stack</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the ingredient stack</dd>
+<dt>Returns:</dt>
+<dd>the crafting remainder</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -308,6 +353,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click in air as the server does: Fabric's callback, then the
  item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player using the item</dd>
+<dd><code>hand</code> - the hand holding the item</dd>
+<dt>Returns:</dt>
+<dd>the loader callback or item-use result</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -322,36 +374,66 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="big8()">
 <h3>big8</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">big8</span>()</div>
+<div class="block">Creates a Big Bucket fixture.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new Big Bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="big64()">
 <h3>big64</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">big64</span>()</div>
+<div class="block">Creates a Huge Bucket fixture.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new Huge Bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="source()">
 <h3>source</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">source</span>()</div>
+<div class="block">Creates a Source Bucket fixture.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new Source Bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="junk()">
 <h3>junk</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">junk</span>()</div>
+<div class="block">Creates a Junk Bucket fixture.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new Junk Bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="trash()">
 <h3>trash</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">trash</span>()</div>
+<div class="block">Creates a Trash Bucket fixture.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new Trash Bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="mob()">
 <h3>mob</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">mob</span>()</div>
+<div class="block">Creates a Mob Bucket fixture.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new Mob Bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -362,6 +444,17 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacityMb,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</span></div>
+<div class="block">Installs a sided fluid tank fixture in the test structure.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dd><code>exposedFace</code> - the face exposing fluid storage</dd>
+<dd><code>capacityMb</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the initial fluid contents</dd>
+<dt>Returns:</dt>
+<dd>the installed block entity</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -371,12 +464,25 @@ loadScripts(document, 'script');</script>
 <div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so
  a bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code
  only ever does through a real container context.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to place in the container</dd>
+<dt>Returns:</dt>
+<dd>the single-slot container</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="fluidStorage(net.minecraft.world.SimpleContainer)">
 <h3>fluidStorage</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;</span>&nbsp;<span class="element-name">fluidStorage</span><wbr><span class="parameters">(net.minecraft.world.SimpleContainer&nbsp;container)</span></div>
+<div class="block">Finds the fluid storage of the container's first slot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the single-slot container</dd>
+<dt>Returns:</dt>
+<dd>the item fluid storage</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -386,6 +492,16 @@ loadScripts(document, 'script');</script>
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</span></div>
+<div class="block">Inserts fluid into a storage fixture, optionally committing the transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storage</code> - the fluid storage</dd>
+<dd><code>variant</code> - the fluid variant to transfer</dd>
+<dd><code>amountDroplets</code> - the maximum amount in droplets</dd>
+<dd><code>execute</code> - whether to commit the transaction</dd>
+<dt>Returns:</dt>
+<dd>the amount transferred in droplets</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -395,12 +511,29 @@ loadScripts(document, 'script');</script>
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</span></div>
+<div class="block">Extracts fluid from a storage fixture, optionally committing the transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storage</code> - the fluid storage</dd>
+<dd><code>variant</code> - the fluid variant to transfer</dd>
+<dd><code>amountDroplets</code> - the maximum amount in droplets</dd>
+<dd><code>execute</code> - whether to commit the transaction</dd>
+<dt>Returns:</dt>
+<dd>the amount transferred in droplets</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="isEmpty(net.fabricmc.fabric.api.transfer.v1.storage.Storage)">
 <h3>isEmpty</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span><wbr><span class="parameters">(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage)</span></div>
+<div class="block">Checks whether a fluid storage has any nonempty view.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storage</code> - the storage to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether no view contains fluid</dd>
+</dl>
 </section>
 </li>
 </ul>

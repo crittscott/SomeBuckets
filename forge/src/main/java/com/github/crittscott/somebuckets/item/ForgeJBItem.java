@@ -9,6 +9,12 @@ import java.util.function.Consumer;
 
 /** Forge item shell that attaches the Junk Bucket's custom stored-item renderer. */
 public class ForgeJBItem extends JBItem {
+    /**
+     * Creates a Forge Junk Bucket.
+     *
+     * @param properties the item properties
+     * @param capacity the capacity in stack entries
+     */
     public ForgeJBItem(Properties properties, int capacity) {
         super(properties, capacity);
     }

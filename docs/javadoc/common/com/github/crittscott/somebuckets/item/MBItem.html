@@ -113,10 +113,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second even-row-color"><code><a href="#FILLED_PROPERTY" class="member-name-link">FILLED_PROPERTY</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Item-model property identifying whether a Mob Bucket is filled.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#MAX_MOBS" class="member-name-link">MAX_MOBS</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Maximum number of entity snapshots held by a Mob Bucket.</div>
+</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#MAX_SNAPSHOT_BYTES" class="member-name-link">MAX_SNAPSHOT_BYTES</a></code></div>
 <div class="col-last even-row-color">
@@ -124,10 +128,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>static final float</code></div>
 <div class="col-second odd-row-color"><code><a href="#MODEL_EMPTY" class="member-name-link">MODEL_EMPTY</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Item-model value for an empty Mob Bucket.</div>
+</div>
 <div class="col-first even-row-color"><code>static final float</code></div>
 <div class="col-second even-row-color"><code><a href="#MODEL_FILLED" class="member-name-link">MODEL_FILLED</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Item-model value for a filled Mob Bucket.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.github.crittscott.somebuckets.item.SomeBucketItem">Fields inherited from class&nbsp;com.github.crittscott.somebuckets.item.<a href="SomeBucketItem.html" title="class in com.github.crittscott.somebuckets.item">SomeBucketItem</a></h3>
@@ -149,7 +157,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties)" class="member-name-link">MBItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;properties)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a Mob Bucket.</div>
+</div>
 </div>
 </section>
 </li>
@@ -289,6 +299,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MAX_MOBS">
 <h3>MAX_MOBS</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_MOBS</span></div>
+<div class="block">Maximum number of entity snapshots held by a Mob Bucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -320,12 +331,14 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="FILLED_PROPERTY">
 <h3>FILLED_PROPERTY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">FILLED_PROPERTY</span></div>
+<div class="block">Item-model property identifying whether a Mob Bucket is filled.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="MODEL_EMPTY">
 <h3>MODEL_EMPTY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">MODEL_EMPTY</span></div>
+<div class="block">Item-model value for an empty Mob Bucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -340,6 +353,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MODEL_FILLED">
 <h3>MODEL_FILLED</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">MODEL_FILLED</span></div>
+<div class="block">Item-model value for a filled Mob Bucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -362,6 +376,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(net.minecraft.world.item.Item.Properties)">
 <h3>MBItem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MBItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties)</span></div>
+<div class="block">Creates a Mob Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properties</code> - the item properties</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -378,6 +397,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">getFilledProperty</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Evaluates the <a href="#FILLED_PROPERTY"><code>FILLED_PROPERTY</code></a> protocol for the Mob Bucket model.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the Mob Bucket stack</dd>
 <dt>Returns:</dt>
 <dd><a href="#MODEL_EMPTY"><code>MODEL_EMPTY</code></a> when no snapshot is stored, otherwise <a href="#MODEL_FILLED"><code>MODEL_FILLED</code></a></dd>
 </dl>
@@ -391,6 +412,12 @@ loadScripts(document, 'script');</script>
  already holds. Excludes players and other non-<code>Mob</code> living entities, types that cannot
  be serialized, uncapturable types, and entities involved in a ride or a leash, since the
  other half of the pair is not part of the snapshot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the entity can be captured</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -398,6 +425,12 @@ loadScripts(document, 'script');</script>
 <h3>canStoreType</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canStoreType</span><wbr><span class="parameters">(net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;entityType)</span></div>
 <div class="block">Whether an entity type may be stored at all: serializable and not in the uncapturable tag.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entityType</code> - the entity type to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the entity type may be stored</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -411,6 +444,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>actor</code> - acting real player, or <code>null</code> for automation</dd>
+<dd><code>mob</code> - the mob being captured or checked</dd>
+<dt>Returns:</dt>
+<dd>whether the actor may capture the mob</dd>
 </dl>
 </section>
 </li>
@@ -420,6 +456,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canAccept</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;entityType)</span></div>
 <div class="block">Whether the bucket has room for another snapshot of the exact stored entity type.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entityType</code> - the entity type to inspect</dd>
+<dd><code>stack</code> - the Mob Bucket stack</dd>
+<dt>Returns:</dt>
+<dd>whether the bucket can accept that entity type</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -435,6 +478,11 @@ loadScripts(document, 'script');</script>
  <a href="#MAX_SNAPSHOT_BYTES"><code>MAX_SNAPSHOT_BYTES</code></a> is refused, and an acting player is told on the action bar. A
  successful capture plays the mob's capture sound at its position.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>mob</code> - the mob being captured or checked</dd>
+<dd><code>stack</code> - the Mob Bucket stack</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> only after the snapshot is appended and the live mob is discarded;
      <code>false</code> leaves the mob, bucket, and world unchanged</dd>
@@ -446,6 +494,12 @@ loadScripts(document, 'script');</script>
 <h3>needsWater</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">needsWater</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Whether the entity is <code>Bucketable</code> or is a living mob classified as <code>MobType.WATER</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the entity requires water</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -475,6 +529,12 @@ loadScripts(document, 'script');</script>
  a mob without one; a player's release reaches here through <code>useOn</code>, whose success
  vanilla counts as an item use.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dd><code>pos</code> - the position at which to release the entity</dd>
+<dd><code>stack</code> - the Mob Bucket stack</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> only after the entity enters the world and the oldest snapshot is
      removed</dd>
@@ -523,6 +583,10 @@ loadScripts(document, 'script');</script>
  interaction, such as claim mods, have run. A spectator cannot interact with entities, and the
  automation player's interaction events are protection checks rather than uses, so both pass.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>hand</code> - the hand used for the interaction</dd>
+<dd><code>player</code> - the player performing the action</dd>
+<dd><code>target</code> - the targeted entity</dd>
 <dt>Returns:</dt>
 <dd>the capture result when it consumed the action, otherwise <code>PASS</code></dd>
 </dl>

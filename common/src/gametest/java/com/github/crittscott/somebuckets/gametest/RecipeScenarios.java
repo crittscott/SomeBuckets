@@ -22,6 +22,8 @@ final class RecipeScenarios {
      * No in-game form: guards that every shipped recipe (Big, Huge, Junk, Trash, Source and Mob
      * Bucket) loads, including the custom ingredient serializers; in game a recipe that failed to
      * load is simply missing from the recipe book.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void all_shipped_recipe_ids_load(GameTestHelper helper) {
         for (String path :
@@ -40,6 +42,8 @@ final class RecipeScenarios {
     /**
      * In game: open a crafting table and lay out the Huge Bucket recipe with empty Big Buckets,
      * then with one Big Bucket holding water; only the all-empty layout offers a Huge Bucket.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void huge_bucket_recipe_accepts_only_empty_big_buckets(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "big_bucket_64");
@@ -59,6 +63,8 @@ final class RecipeScenarios {
      * In game: lay out the Mob Bucket recipe with an empty Source Bucket and a pig spawn egg; it
      * offers a Mob Bucket. With a water Source Bucket instead, or a porkchop instead of the egg, it
      * offers nothing.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
             GameTestHelper helper) {
@@ -87,6 +93,8 @@ final class RecipeScenarios {
     /**
      * In game: lay out the Source Bucket recipe with an empty Trash Bucket and a netherite block;
      * it offers a Source Bucket. With a Trash Bucket that holds an item, it offers nothing.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void source_bucket_recipe_accepts_only_empty_trash_bucket(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "source_bucket");
@@ -107,6 +115,8 @@ final class RecipeScenarios {
      * In game: lay out the Trash Bucket recipe with an empty Junk Bucket, an enderman spawn egg and
      * an eye of ender; it offers a Trash Bucket. With a Junk Bucket that holds items, it offers
      * nothing.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void trash_bucket_recipe_accepts_only_empty_junk_bucket(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "trash_bucket");

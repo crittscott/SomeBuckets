@@ -22,6 +22,7 @@ public final class ForgeEvents {
     /**
      * Lets a held Mob Bucket capture before the target's own reaction ({@link
      * MBItem#preemptInteraction}).
+     * @param event the entity interaction event
      */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
@@ -36,6 +37,7 @@ public final class ForgeEvents {
     /**
      * On a main-hand right-click against air with a foreign container in the main hand and a Some
      * Buckets container in the off hand, runs the held transfer and consumes the interaction.
+     * @param event the item-use event
      */
     @SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {

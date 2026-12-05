@@ -30,6 +30,11 @@ import net.minecraft.world.phys.HitResult;
  */
 public class SBItem extends FluidBucketItem {
 
+    /**
+     * Creates a Source Bucket.
+     *
+     * @param props the item properties
+     */
     public SBItem(Properties props) {
         super(props.rarity(Rarity.RARE));
     }

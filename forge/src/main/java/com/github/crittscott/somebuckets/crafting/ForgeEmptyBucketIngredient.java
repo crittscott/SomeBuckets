@@ -84,8 +84,10 @@ public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
         }
     }
 
+    /** Serializes the empty bucket ingredient. */
     public static final class Serializer
             implements IIngredientSerializer<ForgeEmptyBucketIngredient> {
+        /** Shared serializer for the empty bucket ingredient. */
         public static final Serializer INSTANCE = new Serializer();
 
         private Serializer() {}
@@ -119,6 +121,7 @@ public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
         }
     }
 
+    /** Registers the empty bucket ingredient serializer. */
     public static void register() {
         CraftingHelper.register(BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID, Serializer.INSTANCE);
     }

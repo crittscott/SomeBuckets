@@ -97,16 +97,24 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#ALLOWED_CONTENTS_KEY" class="member-name-link">ALLOWED_CONTENTS_KEY</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Configuration key for the allowed content identifiers.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#CONFIG_SECTION" class="member-name-link">CONFIG_SECTION</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Source Bucket configuration section name.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#DEFAULT_ALLOWED_CONTENT_IDS" class="member-name-link">DEFAULT_ALLOWED_CONTENT_IDS</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Default Source Bucket allowed content identifiers.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final net.minecraft.resources.ResourceLocation</code></div>
 <div class="col-second odd-row-color"><code><a href="#MILK_ID" class="member-name-link">MILK_ID</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Content identifier representing milk in the Source Bucket allowlist.</div>
+</div>
 </div>
 </section>
 </li>
@@ -182,12 +190,14 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="MILK_ID">
 <h3>MILK_ID</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceLocation</span>&nbsp;<span class="element-name">MILK_ID</span></div>
+<div class="block">Content identifier representing milk in the Source Bucket allowlist.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CONFIG_SECTION">
 <h3>CONFIG_SECTION</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">CONFIG_SECTION</span></div>
+<div class="block">Source Bucket configuration section name.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -202,6 +212,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="ALLOWED_CONTENTS_KEY">
 <h3>ALLOWED_CONTENTS_KEY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">ALLOWED_CONTENTS_KEY</span></div>
+<div class="block">Configuration key for the allowed content identifiers.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -216,6 +227,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="DEFAULT_ALLOWED_CONTENT_IDS">
 <h3>DEFAULT_ALLOWED_CONTENT_IDS</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">DEFAULT_ALLOWED_CONTENT_IDS</span></div>
+<div class="block">Default Source Bucket allowed content identifiers.</div>
 </section>
 </li>
 </ul>
@@ -232,6 +244,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">allows</span><wbr><span class="parameters">(net.minecraft.world.level.material.Fluid&nbsp;fluid)</span></div>
 <div class="block">Whether <code>fluid</code>, or a fluid <code>isSame</code> with it (such as its flowing
  form), is on the current allowlist.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid to inspect or store</dd>
+<dt>Returns:</dt>
+<dd>whether the fluid is allowed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -239,6 +257,10 @@ loadScripts(document, 'script');</script>
 <h3>allowsMilk</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">allowsMilk</span>()</div>
 <div class="block">Whether the current allowlist includes milk.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether milk is allowed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -247,6 +269,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isValidContentId</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</span></div>
 <div class="block">Whether <code>id</code> is a well-formed content id. Loader configs admit only such entries, since
  policy resolution parses each one as a resource location.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>id</code> - the content identifier to validate</dd>
+<dt>Returns:</dt>
+<dd>whether the content identifier is well formed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -267,6 +295,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">replaceFromServer</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.resources.ResourceLocation&gt;&nbsp;fluidIds,
  boolean&nbsp;milkAllowed)</span></div>
 <div class="block">Replaces this process's policy with a server-resolved network snapshot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>fluidIds</code> - the allowed fluid identifiers received from the server</dd>
+<dd><code>milkAllowed</code> - whether the server allows milk</dd>
+</dl>
 </section>
 </li>
 <li>

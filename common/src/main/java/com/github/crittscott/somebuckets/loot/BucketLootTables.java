@@ -44,17 +44,29 @@ public final class BucketLootTables {
         /** Awards a Huge Bucket initialized to capacity with powder snow. */
         HUGE_POWDER_SNOW_BUCKET;
 
-        /** Returns the reward's manifest id, which also names its Forge global loot modifier. */
+        /**
+         * Returns the reward's manifest id, which also names its Forge global loot modifier.
+         *
+         * @return the lowercase manifest id
+         */
         public String id() {
             return name().toLowerCase(Locale.ROOT);
         }
 
-        /** Returns the data-pack loot table that performs this roll. */
+        /**
+         * Returns the data-pack loot table that performs this roll.
+         *
+         * @return the inject table identifier
+         */
         public ResourceLocation injectTable() {
             return new ResourceLocation(SomeBuckets.MODID, "inject/" + id());
         }
 
-        /** Returns every loot table to which this independent roll applies. */
+        /**
+         * Returns every loot table to which this independent roll applies.
+         *
+         * @return the target loot table identifiers
+         */
         // loadTargets verifies that every Reward has an entry before publishing TARGETS.
         @SuppressWarnings("NullAway")
         public Set<ResourceLocation> targets() {
@@ -70,6 +82,9 @@ public final class BucketLootTables {
 
     /**
      * Returns the independent bucket rolls applicable to {@code lootTableId}, in declaration order.
+     *
+     * @param lootTableId the target loot table identifier
+     * @return the applicable rewards, or an empty list if none apply
      */
     public static List<Reward> rewardsFor(ResourceLocation lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());

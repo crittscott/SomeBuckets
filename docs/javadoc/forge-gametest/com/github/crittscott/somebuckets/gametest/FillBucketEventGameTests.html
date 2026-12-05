@@ -164,6 +164,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  a listener canceling the event stops an empty Big Bucket used on a water source: the bucket
  stays empty and the water stays.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -173,6 +177,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  a listener canceling the event stops a water Source Bucket used on a fence: the fence is not
  waterlogged and the bucket is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -182,6 +190,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  an ALLOW result with a listener-supplied lava bucket neither replaces the Big Bucket nor
  stops it: the use still takes the water source and returns the Big Bucket itself.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -191,6 +203,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  a DENY result without cancellation leaves the use to proceed normally: an empty Big Bucket
  still takes the water source.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -201,6 +217,10 @@ loadScripts(document, 'script');</script>
  a water Big Bucket aimed at lava, which it cannot take, posts exactly one event at the
  position it then places into (the fence below, which ends waterlogged) rather than at the
  lava.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -210,6 +230,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  a full Big Bucket aimed at the top of a stone block posts exactly one event at the air block
  above, where the water is placed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -219,6 +243,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  placing powder snow from a Big Bucket on top of a stone block posts no fill-bucket event,
  since powder output is a block placement with its own events.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -228,6 +256,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: only a mod listening to Forge's FillBucketEvent can observe it. Guards that
  an empty Source Bucket used on a lava source posts exactly one event at the source, then
  assigns itself to lava and removes the source.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,6 +270,10 @@ loadScripts(document, 'script');</script>
  an empty Big Bucket used on a tank exposing Forge's fluid-handler capability takes one bucket
  from the tank without posting the event, since a tank transaction is a block use, not a world
  bucket use.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 </ul>

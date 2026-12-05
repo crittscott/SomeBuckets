@@ -61,7 +61,12 @@ public class JBItem extends SomeBucketItem {
     private final double pickupRadius;
     private final int entityLimit;
 
-    /** Creates a Junk Bucket that collects every eligible item entity within its pickup radius. */
+    /**
+     * Creates a Junk Bucket that collects every eligible item entity within its pickup radius.
+     *
+     * @param capacity the maximum number of stored stack entries
+     * @param properties the item properties
+     */
     public JBItem(Properties properties, int capacity) {
         this(properties, capacity, PICKUP_RADIUS, Integer.MAX_VALUE);
     }
@@ -72,6 +77,7 @@ public class JBItem extends SomeBucketItem {
      * @param capacity maximum number of stored stack entries
      * @param pickupRadius how far around the player a use collects item entities
      * @param entityLimit most item entities one use or dispenser pulse processes
+     * @param properties the item properties
      */
     protected JBItem(Properties properties, int capacity, double pickupRadius, int entityLimit) {
         super(properties);
@@ -80,6 +86,11 @@ public class JBItem extends SomeBucketItem {
         this.entityLimit = entityLimit;
     }
 
+    /**
+     * Reads the maximum number of stored stack entries.
+     *
+     * @return the storage capacity in stack entries
+     */
     public int getCapacity() {
         return capacity;
     }
@@ -97,6 +108,7 @@ public class JBItem extends SomeBucketItem {
      *
      * @return {@code false} when {@link #canStoreByVanillaRules} refuses the stack or it exposes a
      *     loader item-inventory handler
+     * @param stack the item stack to inspect
      */
     public static boolean canStore(ItemStack stack) {
         return canStoreByVanillaRules(stack) && !BucketOperations.get().carriesItemContainer(stack);
@@ -107,6 +119,8 @@ public class JBItem extends SomeBucketItem {
      * that opts out of container nesting via {@link Item#canFitInsideContainerItems()} (as shulker
      * boxes do), and a stack carrying vanilla inventory data (bundle contents, or a block entity's
      * items or loot table).
+     * @param stack the item stack to inspect
+     * @return whether the stack satisfies vanilla container rules
      */
     public static boolean canStoreByVanillaRules(ItemStack stack) {
         if (stack.isEmpty() || !stack.getItem().canFitInsideContainerItems()) return false;
@@ -123,6 +137,8 @@ public class JBItem extends SomeBucketItem {
      * Whether {@code stack} may be held as one stored entry under vanilla rules: {@link
      * #canStoreByVanillaRules} and within its own stack limit. Load-time admission relies on this
      * alone, since the loader item-inventory lookup is not consulted while a stack loads.
+     * @param stack the item stack to inspect
+     * @return whether the stack is a valid stored entry
      */
     public static boolean isStorableEntry(ItemStack stack) {
         return canStoreByVanillaRules(stack) && stack.getCount() <= stack.getMaxStackSize();
@@ -166,6 +182,8 @@ public class JBItem extends SomeBucketItem {
      * Plays this bucket's intake feedback at the acting player's position. Called unconditionally
      * on both sides so the acting player hears their own client-predicted result, matching the
      * pattern fluid pickup and placement use; the server broadcasts to everyone else.
+     * @param level the level in which the action takes place
+     * @param player the player performing the action
      */
     protected void playIntakeSound(Level level, Player player) {
         level.playSound(
@@ -181,6 +199,9 @@ public class JBItem extends SomeBucketItem {
 
     /**
      * Plays this bucket's ejection feedback at {@code pos}, with the same dual-side call pattern.
+     * @param level the level in which the action takes place
+     * @param player the player performing the action
+     * @param pos the position for the feedback sound
      */
     protected void playEjectSound(Level level, Player player, Vec3 pos) {
         level.playSound(
@@ -241,6 +262,10 @@ public class JBItem extends SomeBucketItem {
      * Throws the oldest stored stack the way vanilla's drop-item key throws a held item, so a
      * sneaking player can eject without a block to target. A cancelled toss leaves the stack
      * stored.
+     * @param bucket the storage bucket stack
+     * @param level the level in which the action takes place
+     * @param player the player performing the action
+     * @return the ejection result and bucket stack
      */
     protected final InteractionResultHolder<ItemStack> trySneakEject(
             Level level, Player player, ItemStack bucket) {
@@ -333,7 +358,12 @@ public class JBItem extends SomeBucketItem {
         return InteractionResult.PASS;
     }
 
-    /** Whether an item entity is a legal, currently collectible storage-bucket input. */
+    /**
+     * Whether an item entity is a legal, currently collectible storage-bucket input.
+     *
+     * @param entity the entity to inspect
+     * @return whether the entity is eligible for collection
+     */
     public static boolean isIntakeCandidate(ItemEntity entity) {
         return entity.isAlive() && !entity.hasPickUpDelay() && canStore(entity.getItem());
     }
@@ -341,6 +371,9 @@ public class JBItem extends SomeBucketItem {
     /**
      * Finds the eligible item entities in {@code box} that one use or dispenser pulse processes, at
      * most this bucket's entity limit, in iteration order.
+     * @param box the area to search
+     * @param level the level in which the action takes place
+     * @return the eligible item entities, limited by this bucket's entity limit
      */
     public List<ItemEntity> findIntakeCandidates(Level level, AABB box) {
         List<ItemEntity> result = new ArrayList<>();
@@ -384,6 +417,10 @@ public class JBItem extends SomeBucketItem {
      * are changed; protected or incompatible entities remain untouched.
      *
      * @return {@code true} iff at least one item count moved into the bucket
+     * @param bucket the storage bucket stack
+     * @param context the authorization context for the action
+     * @param entities the item entities offered for collection
+     * @param level the level in which the action takes place
      */
     public boolean absorbItemEntities(
             Level level, ItemStack bucket, List<ItemEntity> entities, ProtectionContext context) {
@@ -437,6 +474,9 @@ public class JBItem extends SomeBucketItem {
     /**
      * Reports whether the bucket holds food the animal eats. Whether the animal takes it now is
      * left to the animal's own interaction.
+     * @param animal the animal to inspect or feed
+     * @param bucket the storage bucket stack
+     * @return whether the bucket contains food accepted by the animal
      */
     public boolean canFeed(ItemStack bucket, Animal animal) {
         return findFoodIndex(animal, BucketState.storedItemsView(bucket)) >= 0;
@@ -445,6 +485,9 @@ public class JBItem extends SomeBucketItem {
     /**
      * Whether {@code holder} carries a Junk or Trash Bucket in either hand with a stored stack that
      * {@code wanted} accepts. Tempting mobs use this to react to stored food as to held food.
+     * @param holder the entity whose hands are checked
+     * @param wanted the predicate used to match stored items
+     * @return whether either hand holds a bucket containing a matching stack
      */
     public static boolean holdsStoredMatch(LivingEntity holder, Predicate<ItemStack> wanted) {
         return storesMatch(holder.getMainHandItem(), wanted)
@@ -479,6 +522,11 @@ public class JBItem extends SomeBucketItem {
      *
      * @return {@code true} iff the animal interaction consumed the action, not merely because a
      *     food candidate existed
+     * @param animal the animal to inspect or feed
+     * @param bucket the storage bucket stack
+     * @param context the authorization context for the action
+     * @param feeder the player feeding the animal
+     * @param hand the hand used for the interaction
      */
     public boolean feedAnimal(
             ItemStack bucket,
@@ -508,12 +556,19 @@ public class JBItem extends SomeBucketItem {
     /**
      * Reports whether automation may feed the animal. An untamed {@link TamableAnimal} is refused,
      * since its food can tame it, and automation must not become an animal's owner.
+     * @param animal the animal to inspect or feed
+     * @return whether automation may feed the animal
      */
     public static boolean automationMayFeed(Animal animal) {
         return !(animal instanceof TamableAnimal tamable) || tamable.isTame();
     }
 
-    /** Removes and returns the oldest stored stack, or an empty stack when there is none. */
+    /**
+     * Removes and returns the oldest stored stack, or an empty stack when there is none.
+     *
+     * @param bucket the storage bucket stack
+     * @return the oldest stored stack, or an empty stack
+     */
     public static ItemStack removeOldest(ItemStack bucket) {
         List<ItemStack> list = BucketState.getStoredItems(bucket);
         if (list.isEmpty()) return ItemStack.EMPTY;
@@ -597,6 +652,8 @@ public class JBItem extends SomeBucketItem {
      * allocates new entries while capacity remains. Called only with a storable, non-empty stack.
      *
      * @return number of items accepted from {@code incoming}; zero leaves {@code stored} unchanged
+     * @param incoming the incoming item stack
+     * @param stored the list of stored item stacks
      */
     protected int intake(List<ItemStack> stored, ItemStack incoming) {
         int remaining = incoming.getCount();
@@ -628,7 +685,13 @@ public class JBItem extends SomeBucketItem {
         return canStore(incoming) ? intake(stored, incoming) : 0;
     }
 
-    /** Whether this already-storable candidate can contribute anything without changing storage. */
+    /**
+     * Whether this already-storable candidate can contribute anything without changing storage.
+     *
+     * @param incoming the incoming item stack
+     * @param stored the list of stored item stacks
+     * @return whether the incoming stack could contribute to storage
+     */
     protected boolean canIntakeCandidate(List<ItemStack> stored, ItemStack incoming) {
         if (stored.size() < capacity) return true;
         for (ItemStack entry : stored) {
@@ -640,7 +703,12 @@ public class JBItem extends SomeBucketItem {
         return false;
     }
 
-    /** Whether some possible storable input could still contribute to the current contents. */
+    /**
+     * Whether some possible storable input could still contribute to the current contents.
+     *
+     * @param stored the list of stored item stacks
+     * @return whether any storable input could contribute
+     */
     protected boolean canIntakeAnything(List<ItemStack> stored) {
         if (stored.size() < capacity) return true;
         for (ItemStack entry : stored) {

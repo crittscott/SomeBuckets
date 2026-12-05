@@ -127,7 +127,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties)" class="member-name-link">TBItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;properties)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a Trash Bucket.</div>
+</div>
 </div>
 </section>
 </li>
@@ -206,6 +208,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(net.minecraft.world.item.Item.Properties)">
 <h3>TBItem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">TBItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties)</span></div>
+<div class="block">Creates a Trash Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properties</code> - the item properties</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -226,6 +233,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#intake(java.util.List,net.minecraft.world.item.ItemStack)">intake</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the list of stored item stacks</dd>
+<dd><code>incoming</code> - the incoming item stack</dd>
 <dt>Returns:</dt>
 <dd>number of items accepted from <code>incoming</code>; zero leaves <code>stored</code> unchanged</dd>
 </dl>
@@ -240,6 +250,11 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#canIntakeCandidate(java.util.List,net.minecraft.world.item.ItemStack)">canIntakeCandidate</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the list of stored item stacks</dd>
+<dd><code>incoming</code> - the incoming item stack</dd>
+<dt>Returns:</dt>
+<dd>whether the incoming stack could contribute to storage</dd>
 </dl>
 </section>
 </li>
@@ -251,6 +266,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#canIntakeAnything(java.util.List)">canIntakeAnything</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the list of stored item stacks</dd>
+<dt>Returns:</dt>
+<dd>whether any storable input could contribute</dd>
 </dl>
 </section>
 </li>
@@ -263,6 +282,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#playIntakeSound(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player)">playIntakeSound</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dd><code>player</code> - the player performing the action</dd>
 </dl>
 </section>
 </li>
@@ -276,6 +298,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#playEjectSound(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.phys.Vec3)">playEjectSound</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dd><code>player</code> - the player performing the action</dd>
+<dd><code>pos</code> - the position for the feedback sound</dd>
 </dl>
 </section>
 </li>

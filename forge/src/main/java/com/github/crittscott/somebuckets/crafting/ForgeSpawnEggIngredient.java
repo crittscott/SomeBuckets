@@ -67,7 +67,9 @@ public final class ForgeSpawnEggIngredient extends AbstractIngredient {
         }
     }
 
+    /** Serializes the spawn egg ingredient. */
     public static final class Serializer implements IIngredientSerializer<ForgeSpawnEggIngredient> {
+        /** Shared serializer for the spawn egg ingredient. */
         public static final Serializer INSTANCE = new Serializer();
 
         private Serializer() {}
@@ -86,6 +88,7 @@ public final class ForgeSpawnEggIngredient extends AbstractIngredient {
         public void write(FriendlyByteBuf buffer, ForgeSpawnEggIngredient ingredient) {}
     }
 
+    /** Registers the spawn egg ingredient serializer. */
     public static void register() {
         CraftingHelper.register(BucketDefinitions.SPAWN_EGG_INGREDIENT_ID, Serializer.INSTANCE);
     }

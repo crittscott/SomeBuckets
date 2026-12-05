@@ -76,6 +76,12 @@ public final class ClientPlatform {
     /** Resolves a stored fluid's rendering facts through the loader's client fluid API. */
     @FunctionalInterface
     public interface FluidFactsSource {
+        /**
+         * Resolves rendering facts for stored fluid.
+         *
+         * @param fluid the fluid and its variant
+         * @return the loader-resolved rendering facts
+         */
         FluidFacts facts(StoredFluid fluid);
     }
 
@@ -85,6 +91,13 @@ public final class ClientPlatform {
      */
     @FunctionalInterface
     public interface ItemPropertyRegistrar {
+        /**
+         * Registers a model property for an item.
+         *
+         * @param item the item to register
+         * @param property the property identifier
+         * @param function the property value function
+         */
         void register(Item item, ResourceLocation property, ClampedItemPropertyFunction function);
     }
 
@@ -159,6 +172,7 @@ public final class ClientPlatform {
      * content mask with the stored fluid's stack-aware color, Mob Buckets tint their two overlays
      * from the stored mob, and the Trash Bucket tints its mask black; every other layer is
      * untinted.
+     * @param registrar registers an item color for an item
      */
     public static void registerItemColors(BiConsumer<ItemColor, Item> registrar) {
         for (ResourceLocation id :
@@ -179,6 +193,7 @@ public final class ClientPlatform {
     /**
      * Registers the content predicate of the fluid buckets and the filled predicate of the Mob
      * Bucket, which select their item model overrides.
+     * @param registrar registers an item model property
      */
     public static void registerItemProperties(ItemPropertyRegistrar registrar) {
         ClampedItemPropertyFunction content =

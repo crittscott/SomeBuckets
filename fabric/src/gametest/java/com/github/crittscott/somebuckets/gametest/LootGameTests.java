@@ -17,14 +17,25 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 import java.util.List;
 
+/** Fabric GameTests for loot behavior. */
 public final class LootGameTests {
     private static final int TRIALS = 1000;
 
+    /**
+     * Runs {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         LootScenarios.loot_manifest_has_intended_targets_and_overlaps(helper);
     }
 
+    /**
+     * Runs {@link LootScenarios#every_reward_has_an_inject_table(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void every_reward_has_an_inject_table(GameTestHelper helper) {
         LootScenarios.every_reward_has_an_inject_table(helper);
@@ -35,6 +46,8 @@ public final class LootGameTests {
      * manifest assigns them to appear, exercising the inject-table pools Fabric's loot-modification
      * callback adds; a Huge Bucket reward must come full of powder snow (64 blocks). In game: open
      * many stronghold library chests; Big, Trash and Mob Buckets turn up among the usual loot.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public void fabric_loot_registration_adds_manifest_rewards_to_target_tables(

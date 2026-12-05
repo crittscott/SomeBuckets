@@ -70,12 +70,20 @@ public final class Cauldrons {
             this.fluid = fluid;
         }
 
-        /** The vanilla fluid this cauldron content represents. */
+        /**
+         * The vanilla fluid this cauldron content represents.
+         *
+         * @return the corresponding vanilla fluid
+         */
         public Fluid fluid() {
             return fluid;
         }
 
-        /** The cauldron state that holds one bucket-volume of this content. */
+        /**
+         * The cauldron state that holds one bucket-volume of this content.
+         *
+         * @return the state of a full cauldron for this content
+         */
         public BlockState fullState() {
             return this == WATER
                     ? fullLayeredState(Blocks.WATER_CAULDRON)
@@ -87,6 +95,7 @@ public final class Cauldrons {
          *
          * @return the cauldron content, or {@code null} when no vanilla cauldron holds {@code
          *     fluid}
+         * @param fluid the fluid involved in the transfer
          */
         @Nullable
         public static CauldronFluid of(Fluid fluid) {
@@ -103,6 +112,7 @@ public final class Cauldrons {
      *
      * @return the content of a full water cauldron or a lava cauldron, or {@code null} for any
      *     other state, including a partly filled water cauldron
+     * @param state the cauldron block state to inspect
      */
     @Nullable
     public static CauldronFluid fullFluidAt(BlockState state) {
@@ -112,12 +122,22 @@ public final class Cauldrons {
         return null;
     }
 
-    /** Whether {@code state} is an empty vanilla cauldron, the only cauldron a bucket fills. */
+    /**
+     * Whether {@code state} is an empty vanilla cauldron, the only cauldron a bucket fills.
+     *
+     * @param state the cauldron block state to inspect
+     * @return whether the state is an empty vanilla cauldron
+     */
     public static boolean isEmptyCauldron(BlockState state) {
         return state.is(Blocks.CAULDRON);
     }
 
-    /** Whether {@code state} is one of the four vanilla cauldron blocks handled by this class. */
+    /**
+     * Whether {@code state} is one of the four vanilla cauldron blocks handled by this class.
+     *
+     * @param state the cauldron block state to inspect
+     * @return whether the state is one of the handled cauldron blocks
+     */
     public static boolean isVanillaCauldron(BlockState state) {
         return state.is(Blocks.CAULDRON)
                 || state.is(Blocks.WATER_CAULDRON)
@@ -147,6 +167,12 @@ public final class Cauldrons {
      * unchanged.
      *
      * @return {@code true} when the transition happened
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param fluid the fluid involved in the transfer
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
      */
     public static boolean take(
             Level level,
@@ -165,6 +191,12 @@ public final class Cauldrons {
      * full cauldron of {@code fluid} reports success without changing either side.
      *
      * @return {@code true} when the transition happened
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param fluid the fluid involved in the transfer
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
      */
     public static boolean place(
             Level level,
@@ -212,6 +244,11 @@ public final class Cauldrons {
      * @return {@code true} when the transfer ran; {@code false} without mutation unless the
      *     cauldron is full, the bucket can take a powder-snow unit ({@link
      *     BBItem#canTakePowderUnit}), and protection allows the interaction
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
      */
     public static boolean takePowder(
             Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
@@ -244,6 +281,11 @@ public final class Cauldrons {
      * @return {@code true} when the transfer ran; {@code false} without mutation unless the target
      *     is an empty cauldron, the bucket is in powder-snow mode, and protection allows the
      *     interaction
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
      */
     public static boolean placePowder(
             Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {

@@ -156,6 +156,10 @@ loadScripts(document, 'script');</script>
  only and run /reload; a connected client stops predicting water and milk Source Bucket use,
  and after leaving the server it returns to the default allowlist. The test encodes and
  decodes the payload and applies it directly, without a network connection.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -164,6 +168,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">oversized_policy_payload_is_rejected</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that the client decoder rejects a policy payload claiming more fluids
  than its bound, as a broken or hostile server might send.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 </ul>

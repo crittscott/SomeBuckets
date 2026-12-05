@@ -50,16 +50,31 @@ public class BBItem extends FluidBucketItem {
 
     private final int capacityUnits; // tier: 8 or 64
 
+    /**
+     * Creates a finite fluid bucket.
+     *
+     * @param properties the item properties
+     * @param capacityUnits the capacity in bucket volumes
+     */
     public BBItem(Properties properties, int capacityUnits) {
         super(properties.rarity(Rarity.UNCOMMON));
         this.capacityUnits = capacityUnits;
     }
 
-    /** Installs the client's stored-fluid bar color. Called once during client bootstrap. */
+    /**
+     * Installs the client's stored-fluid bar color. Called once during client bootstrap.
+     *
+     * @param resolver the function resolving a stored fluid to its bar color
+     */
     public static void installFluidBarColor(ToIntFunction<StoredFluid> resolver) {
         fluidBarColor = resolver;
     }
 
+    /**
+     * Returns the bucket capacity.
+     *
+     * @return the capacity in bucket volumes
+     */
     public int getCapacityUnits() {
         return capacityUnits;
     }
@@ -117,6 +132,8 @@ public class BBItem extends FluidBucketItem {
     /**
      * Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
      * capacity.
+     * @param stack the bucket stack involved in the operation
+     * @return whether the bucket can accept another powder-snow block
      */
     public boolean canTakePowderUnit(ItemStack stack) {
         BucketState.Mode mode = BucketState.getMode(stack);
@@ -125,7 +142,11 @@ public class BBItem extends FluidBucketItem {
                         && BucketState.getPowderUnits(stack) < capacityUnits);
     }
 
-    /** Adds one powder-snow block to a bucket {@link #canTakePowderUnit} admitted. */
+    /**
+     * Adds one powder-snow block to a bucket {@link #canTakePowderUnit} admitted.
+     *
+     * @param stack the bucket stack involved in the operation
+     */
     public void addPowderUnit(ItemStack stack) {
         int held =
                 BucketState.getMode(stack) == BucketState.Mode.POWDER_SNOW
@@ -137,6 +158,9 @@ public class BBItem extends FluidBucketItem {
     /**
      * Reports whether a finite Big or Huge Bucket can take one more bucket-volume of a fluid.
      * Read-only; checks neither protection nor the world.
+     * @param incoming the offered fluid and amount
+     * @param stack the bucket stack involved in the operation
+     * @return whether the bucket can accept one fluid bucket-volume
      */
     public static boolean canAcceptFluidUnit(ItemStack stack, StoredFluid incoming) {
         return stack.getItem() instanceof BBItem item

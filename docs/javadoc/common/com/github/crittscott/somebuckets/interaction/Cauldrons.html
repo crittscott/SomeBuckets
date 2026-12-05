@@ -208,6 +208,8 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="Cauldrons.CauldronFluid.html" title="enum class in com.github.crittscott.somebuckets.interaction">Cauldrons.CauldronFluid</a></span>&nbsp;<span class="element-name">fullFluidAt</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">Reports which fluid a vanilla cauldron holds as one full bucket-volume.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the cauldron block state to inspect</dd>
 <dt>Returns:</dt>
 <dd>the content of a full water cauldron or a lava cauldron, or <code>null</code> for any
      other state, including a partly filled water cauldron</dd>
@@ -219,6 +221,12 @@ loadScripts(document, 'script');</script>
 <h3>isEmptyCauldron</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmptyCauldron</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">Whether <code>state</code> is an empty vanilla cauldron, the only cauldron a bucket fills.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the cauldron block state to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the state is an empty vanilla cauldron</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -226,6 +234,12 @@ loadScripts(document, 'script');</script>
 <h3>isVanillaCauldron</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isVanillaCauldron</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;state)</span></div>
 <div class="block">Whether <code>state</code> is one of the four vanilla cauldron blocks handled by this class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>state</code> - the cauldron block state to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the state is one of the handled cauldron blocks</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -250,6 +264,13 @@ loadScripts(document, 'script');</script>
  fill sound, and on server success credits a finite bucket while leaving a Source Bucket
  unchanged.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>fluid</code> - the fluid involved in the transfer</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the transition happened</dd>
 </dl>
@@ -269,6 +290,13 @@ loadScripts(document, 'script');</script>
  debits a finite bucket while leaving a Source Bucket unchanged. A Source Bucket at an already
  full cauldron of <code>fluid</code> reports success without changing either side.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>fluid</code> - the fluid involved in the transfer</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the transition happened</dd>
 </dl>
@@ -287,6 +315,12 @@ loadScripts(document, 'script');</script>
  cauldron-use stat for a player, and emits <code>GameEvent.FLUID_PICKUP</code>; the fill sound
  plays on both sides.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the transfer ran; <code>false</code> without mutation unless the
      cauldron is full, the bucket can take a powder-snow unit (<a href="../item/BBItem.html#canTakePowderUnit(net.minecraft.world.item.ItemStack)"><code>BBItem.canTakePowderUnit(net.minecraft.world.item.ItemStack)</code></a>), and protection allows the interaction</dd>
@@ -306,6 +340,12 @@ loadScripts(document, 'script');</script>
  awards the cauldron-fill stat for a player, and emits <code>GameEvent.FLUID_PLACE</code>; the
  empty sound plays on both sides.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the transfer ran; <code>false</code> without mutation unless the target
      is an empty cauldron, the bucket is in powder-snow mode, and protection allows the

@@ -148,6 +148,14 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor along
      the hit face</dd>
+<dd><code>hand</code> - the hand used for the action</dd>
+<dd><code>hit</code> - the targeted block hit</dd>
+<dd><code>level</code> - the level containing the target</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>stack</code> - the bucket stack involved in the operation</dd>
+<dd><code>stored</code> - the fluid to place</dd>
+<dt>Returns:</dt>
+<dd>the candidate target position</dd>
 </dl>
 </section>
 </li>
@@ -170,6 +178,11 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>source</code> - item fluid handler drained for the placed unit</dd>
 <dd><code>stored</code> - the bucket's current fluid, at least one bucket volume; exactly one is placed</dd>
+<dd><code>allowFaceOffset</code> - whether the target may resolve to the neighboring block</dd>
+<dd><code>context</code> - the authorization context for the placement</dd>
+<dd><code>hit</code> - the targeted block hit</dd>
+<dd><code>level</code> - the level containing the target</dd>
+<dd><code>stack</code> - the bucket stack involved in the operation</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server placement;
      <code>false</code> leaves the world unchanged</dd>

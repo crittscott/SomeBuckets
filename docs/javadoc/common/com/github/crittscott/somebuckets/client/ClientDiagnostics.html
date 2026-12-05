@@ -139,6 +139,14 @@ loadScripts(document, 'script');</script>
 <span class="return-type">com.mojang.brigadier.builder.LiteralArgumentBuilder&lt;S&gt;</span>&nbsp;<span class="element-name">commandTree</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;S,<wbr><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;net.minecraft.network.chat.Component&gt;&gt;&nbsp;feedback)</span></div>
 <div class="block">Builds the whole client <code>/sb</code> tree (<code>eggs</code> and <code>fluids</code>) for any Brigadier
  source whose loader adapter can supply a component feedback consumer.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>S</code> - the command source type</dd>
+<dt>Parameters:</dt>
+<dd><code>feedback</code> - maps a source to its feedback consumer</dd>
+<dt>Returns:</dt>
+<dd>the client command tree</dd>
+</dl>
 </section>
 </li>
 </ul>

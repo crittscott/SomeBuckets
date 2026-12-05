@@ -13,30 +13,56 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.HitResult;
 
+/** Fabric GameTests for held transfer behavior. */
 public final class TransferGameTests {
     private static final BlockPos PLAYER_POS = new BlockPos(4, 3, 4);
     private static final double SURVIVAL_BLOCK_REACH = 4.5D;
 
+    /**
+     * Runs {@link TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper helper) {
         TransferScenarios.big_bucket_assigns_source_and_final_unit_normalizes(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#big_bucket_drains_into_compatible_assigned_source(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_drains_into_compatible_assigned_source(GameTestHelper helper) {
         TransferScenarios.big_bucket_drains_into_compatible_assigned_source(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper helper) {
         TransferScenarios.big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#big_bucket_refuses_filled_vanilla_destination(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_refuses_filled_vanilla_destination(GameTestHelper helper) {
         TransferScenarios.big_bucket_refuses_filled_vanilla_destination(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper helper) {
         TransferScenarios.empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(helper);
@@ -47,6 +73,8 @@ public final class TransferGameTests {
      * the main hand and a Big Bucket of water in the off hand, looking down at a block within
      * reach. Guards that a targeted block leaves the use to the main-hand item: the callback passes
      * and neither bucket changes.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void foreign_main_hand_use_at_block_leaves_offhand_big_bucket_alone(
@@ -84,6 +112,8 @@ public final class TransferGameTests {
      * Guards that the mod's callback is registered and consumes the use with the transfer: the
      * empty bucket becomes a water bucket and the Big Bucket keeps one unit. That Fabric API fires
      * the callback before the main-hand item's own use is Fabric API's contract, not checked here.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void foreign_main_hand_use_gives_offhand_big_bucket_priority(GameTestHelper helper) {
@@ -112,41 +142,81 @@ public final class TransferGameTests {
         helper.succeed();
     }
 
+    /**
+     * Runs {@link TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper helper) {
         TransferScenarios.incompatible_big_and_source_buckets_do_not_transfer(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#settlement_overflow_fills_inventory_before_dropping(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void settlement_overflow_fills_inventory_before_dropping(GameTestHelper helper) {
         TransferScenarios.settlement_overflow_fills_inventory_before_dropping(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#source_bucket_fills_big_bucket_to_capacity(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_bucket_fills_big_bucket_to_capacity(GameTestHelper helper) {
         TransferScenarios.source_bucket_fills_big_bucket_to_capacity(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper helper) {
         TransferScenarios.source_bucket_fills_vanilla_bucket_without_consumption(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#vanilla_bucket_assigns_source_bucket(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_bucket_assigns_source_bucket(GameTestHelper helper) {
         TransferScenarios.vanilla_bucket_assigns_source_bucket(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper helper) {
         TransferScenarios.vanilla_fluid_refuses_full_big_bucket_without_mutation(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#vanilla_milk_adds_to_compatible_big_bucket(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_milk_adds_to_compatible_big_bucket(GameTestHelper helper) {
         TransferScenarios.vanilla_milk_adds_to_compatible_big_bucket(helper);
     }
 
+    /**
+     * Runs {@link TransferScenarios#vanilla_water_fills_empty_big_bucket(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_water_fills_empty_big_bucket(GameTestHelper helper) {
         TransferScenarios.vanilla_water_fills_empty_big_bucket(helper);

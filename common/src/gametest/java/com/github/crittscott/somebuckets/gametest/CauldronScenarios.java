@@ -34,6 +34,8 @@ final class CauldronScenarios {
      * In game: hold a Big Bucket with two units of water and right-click a partly filled water
      * cauldron; nothing happens: the cauldron keeps its level, no water is poured on top, and the
      * bucket keeps both units.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void big_bucket_use_on_partial_water_cauldron_places_nothing(GameTestHelper helper) {
         BlockState state =
@@ -59,6 +61,8 @@ final class CauldronScenarios {
     /**
      * In game: hold a Big Bucket with two units of water and right-click an empty cauldron; it
      * fills to the brim with water and the bucket keeps one unit.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper helper) {
         helper.setBlock(CAULDRON, Blocks.CAULDRON);
@@ -82,6 +86,8 @@ final class CauldronScenarios {
      * No in-game form: guards that the Big and Huge Bucket each have an entry in vanilla's empty,
      * water, lava and powder-snow cauldron interaction maps, which the other cauldron scenarios
      * exercise only for the Big Bucket.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void both_big_bucket_tiers_are_registered(GameTestHelper helper) {
         assertRegistered(GameTestSupport.big8().getItem());
@@ -92,6 +98,8 @@ final class CauldronScenarios {
     /**
      * In game: hold an empty Big Bucket and right-click a full water cauldron; the cauldron empties
      * and the bucket holds one unit of water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void full_water_cauldron_fills_empty_big_bucket(GameTestHelper helper) {
         helper.setBlock(CAULDRON, fullWater());
@@ -110,6 +118,8 @@ final class CauldronScenarios {
      * In game: hold an empty Big Bucket, right-click a lava cauldron, then right-click the emptied
      * cauldron; the lava goes into the bucket and back, leaving a lava cauldron and an empty bucket
      * with no leftover content.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void lava_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
         helper.setBlock(CAULDRON, Blocks.LAVA_CAULDRON);
@@ -129,6 +139,8 @@ final class CauldronScenarios {
     /**
      * In game: hold a Big Bucket with one unit of milk and right-click an empty cauldron; you start
      * drinking the milk instead, and the cauldron stays empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void milk_does_not_fill_empty_cauldron(GameTestHelper helper) {
         helper.setBlock(CAULDRON, Blocks.CAULDRON);
@@ -147,6 +159,8 @@ final class CauldronScenarios {
     /**
      * In game: hold a Big Bucket with one unit of water and right-click a full water cauldron; the
      * bucket takes the cauldron's water (two units) rather than pouring, and the cauldron empties.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper helper) {
         helper.setBlock(CAULDRON, fullWater());
@@ -166,6 +180,8 @@ final class CauldronScenarios {
     /**
      * In game: hold an empty Big Bucket and right-click a water cauldron that is two-thirds full;
      * nothing happens.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void partial_water_cauldron_is_not_collected(GameTestHelper helper) {
         BlockState state =
@@ -188,6 +204,8 @@ final class CauldronScenarios {
      * cauldron, then the emptied cauldron. The Big Bucket's "times used" statistic rises by two,
      * "Cauldrons used" and "Cauldrons filled" by one each, and a nearby sculk sensor detects one
      * fluid pickup and one fluid placement.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
             GameTestHelper helper) {
@@ -243,6 +261,8 @@ final class CauldronScenarios {
      * emptied cauldron; the bucket is assigned to lava, the cauldron is refilled, and the bucket
      * stays assigned. The Source Bucket's "times used" statistic rises by two, "Cauldrons used" and
      * "Cauldrons filled" by one each.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void player_source_cauldron_round_trip_assigns_and_remains_infinite(
             GameTestHelper helper) {
@@ -282,6 +302,8 @@ final class CauldronScenarios {
      * In game: hold an empty Big Bucket, right-click a full powder-snow cauldron, then right-click
      * the emptied cauldron; the powder snow goes into the bucket and back, leaving a powder-snow
      * cauldron and an empty bucket with no leftover content.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void powder_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
         helper.setBlock(
@@ -305,6 +327,8 @@ final class CauldronScenarios {
     /**
      * In game: hold a Big Bucket with two units of powder snow and right-click a full water
      * cauldron; nothing happens: no powder snow appears on top and the cauldron keeps its water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void powder_big_bucket_use_on_water_cauldron_places_nothing(GameTestHelper helper) {
         BlockState state = fullWater();
@@ -326,6 +350,8 @@ final class CauldronScenarios {
      * In game: hold a Big Bucket with two units of water, sneak, and right-click a partly filled
      * water cauldron; as with a vanilla water bucket, water is poured on top of the cauldron, the
      * cauldron keeps its level, and the bucket keeps one unit.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(
             GameTestHelper helper) {

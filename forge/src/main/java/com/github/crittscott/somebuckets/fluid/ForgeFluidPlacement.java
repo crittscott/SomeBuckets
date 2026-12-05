@@ -36,6 +36,13 @@ public final class ForgeFluidPlacement {
      *
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
      *     the hit face
+     * @param hand the hand used for the action
+     * @param hit the targeted block hit
+     * @param level the level containing the target
+     * @param player the acting player
+     * @param stack the bucket stack involved in the operation
+     * @param stored the fluid to place
+     * @return the candidate target position
      */
     public static BlockPos resolveTarget(
             Level level,
@@ -65,6 +72,11 @@ public final class ForgeFluidPlacement {
      * @param stored the bucket's current fluid, at least one bucket volume; exactly one is placed
      * @return {@code true} for an accepted client prediction or a completed server placement;
      *     {@code false} leaves the world unchanged
+     * @param allowFaceOffset whether the target may resolve to the neighboring block
+     * @param context the authorization context for the placement
+     * @param hit the targeted block hit
+     * @param level the level containing the target
+     * @param stack the bucket stack involved in the operation
      */
     public static boolean place(
             Level level,

@@ -19,6 +19,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
+/** Forge GameTests for block fluid storage behavior. */
 @GameTestHolder(SomeBuckets.MODID)
 @PrefixGameTestTemplate(false)
 public final class BlockCapabilityGameTests {
@@ -31,6 +32,8 @@ public final class BlockCapabilityGameTests {
      * fluid-handler capability) holding two buckets of water with an empty Big Bucket; the bucket
      * takes exactly one unit, the tank keeps one, and the Big Bucket use statistic rises by one.
      * The test also checks that one fluid-pickup game event is emitted at the tank.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void player_big_bucket_take_is_exact_observable_and_accounted(
@@ -76,6 +79,8 @@ public final class BlockCapabilityGameTests {
      * Guards that it fills an empty tank with one unit through its fluid storage, stays assigned,
      * and emits one fluid-place game event at the tank; the in-game dispenser form is
      * dispenser_source_bucket_fills_sided_tank_without_consumption.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_bucket_place_uses_handler_infinity_and_automation_event(
@@ -113,6 +118,8 @@ public final class BlockCapabilityGameTests {
      * No in-game form: calls the Big Bucket take transaction directly as the automation player.
      * Guards that a tank exposing fluid storage only on its north side is not reached through its
      * top and is reached through its north face, as a player or dispenser touching that face would.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void block_capability_uses_contacted_side(GameTestHelper helper) {
@@ -151,6 +158,8 @@ public final class BlockCapabilityGameTests {
      * player. Guards that a Big Bucket neither takes from a tank holding less than one unit nor
      * places into a tank with less than one unit of room, and that both refusals leave tank and
      * bucket unchanged.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void partial_block_transactions_refuse_without_mutation(GameTestHelper helper) {
@@ -196,6 +205,8 @@ public final class BlockCapabilityGameTests {
      * No in-game form: calls the Big Bucket take transaction directly as the automation player
      * while a test listener refuses block interaction at the tank, standing in for a claim mod that
      * denies fake players. Guards that the refusal leaves tank and bucket unchanged.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void protection_denial_keeps_tank_and_bucket_atomic(GameTestHelper helper) {
@@ -229,6 +240,8 @@ public final class BlockCapabilityGameTests {
      * In game: put a water Source Bucket in a dispenser facing a modded tank (for example, any tank
      * exposing Forge's fluid-handler capability) and pulse it; the tank gains one bucket of water
      * and the Source Bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public static void dispenser_source_bucket_fills_sided_tank_without_consumption(
@@ -253,6 +266,8 @@ public final class BlockCapabilityGameTests {
      * In game: put a water Source Bucket in a dispenser facing a modded tank (for example, any tank
      * exposing Forge's fluid-handler capability) holding two buckets of water and pulse it; the
      * tank loses one bucket and the Source Bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public static void dispenser_assigned_source_bucket_drains_matching_sided_tank(

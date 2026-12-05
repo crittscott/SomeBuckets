@@ -16,11 +16,17 @@ public final class ForgeLootModifiers {
             DeferredRegister.create(
                     ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, SomeBuckets.MODID);
 
+    /** Loot modifier codec registry entry. */
     public static final RegistryObject<Codec<AddTableLootModifier>> ADD_TABLE =
             TYPES.register("add_table", () -> AddTableLootModifier.CODEC);
 
     private ForgeLootModifiers() {}
 
+    /**
+     * Registers the loot modifiers.
+     *
+     * @param eventBus the mod event bus
+     */
     public static void register(IEventBus eventBus) {
         TYPES.register(eventBus);
     }

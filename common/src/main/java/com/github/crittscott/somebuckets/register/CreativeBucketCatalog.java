@@ -18,7 +18,11 @@ import java.util.function.Consumer;
 public final class CreativeBucketCatalog {
     private CreativeBucketCatalog() {}
 
-    /** Emits the creative tab's stacks in order. Called after item registration. */
+    /**
+     * Emits the creative tab's stacks in order. Called after item registration.
+     *
+     * @param output receives the item stacks for the tab
+     */
     public static void populate(Consumer<ItemStack> output) {
         Item big = BuiltInRegistries.ITEM.get(BucketDefinitions.BIG_BUCKET_ID);
         Item huge = BuiltInRegistries.ITEM.get(BucketDefinitions.HUGE_BUCKET_ID);

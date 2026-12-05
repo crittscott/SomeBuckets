@@ -17,6 +17,7 @@ import org.jetbrains.annotations.NotNull;
 
 /** Rolls another loot table into the generated loot after this modifier's conditions pass. */
 public final class AddTableLootModifier extends LootModifier {
+    /** Codec for the loot-table injection modifier. */
     public static final Codec<AddTableLootModifier> CODEC =
             RecordCodecBuilder.create(instance ->
                     codecStart(instance)

@@ -144,7 +144,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties,int)" class="member-name-link">BBItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;properties,
  int&nbsp;capacityUnits)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a finite fluid bucket.</div>
+</div>
 </div>
 </section>
 </li>
@@ -225,11 +227,13 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapacityMb()" class="member-name-link">getCapacityMb</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The container's reported fluid capacity in millibuckets.</div>
+<div class="block">The container's reported fluid capacity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapacityUnits()" class="member-name-link">getCapacityUnits</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the bucket capacity.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUnitRemainder(net.minecraft.world.item.ItemStack)" class="member-name-link">getUnitRemainder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -325,6 +329,12 @@ loadScripts(document, 'script');</script>
 <h3>BBItem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BBItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties,
  int&nbsp;capacityUnits)</span></div>
+<div class="block">Creates a finite fluid bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properties</code> - the item properties</dd>
+<dd><code>capacityUnits</code> - the capacity in bucket volumes</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -340,12 +350,21 @@ loadScripts(document, 'script');</script>
 <h3>installFluidBarColor</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">installFluidBarColor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/ToIntFunction.html" title="class or interface in java.util.function" class="external-link">ToIntFunction</a>&lt;<a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&gt;&nbsp;resolver)</span></div>
 <div class="block">Installs the client's stored-fluid bar color. Called once during client bootstrap.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>resolver</code> - the function resolving a stored fluid to its bar color</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getCapacityUnits()">
 <h3>getCapacityUnits</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacityUnits</span>()</div>
+<div class="block">Returns the bucket capacity.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the capacity in bucket volumes</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -353,10 +372,12 @@ loadScripts(document, 'script');</script>
 <h3>getCapacityMb</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacityMb</span>()</div>
 <div class="block"><span class="descfrm-type-label">Description copied from class:&nbsp;<code><a href="FluidBucketItem.html#getCapacityMb()">FluidBucketItem</a></code></span></div>
-<div class="block">The container's reported fluid capacity in millibuckets.</div>
+<div class="block">The container's reported fluid capacity.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getCapacityMb()">getCapacityMb</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>capacity in millibuckets</dd>
 </dl>
 </section>
 </li>
@@ -369,6 +390,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptsFluid(net.minecraft.world.level.material.Fluid)">acceptsFluid</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid to consider</dd>
+<dt>Returns:</dt>
+<dd>whether the container admits the fluid</dd>
 </dl>
 </section>
 </li>
@@ -382,6 +407,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to fill</dd>
+<dd><code>offered</code> - the offered fluid and amount</dd>
 <dt>Returns:</dt>
 <dd>accepted millibuckets, from zero to <code>offered.amount()</code></dd>
 </dl>
@@ -398,6 +426,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)">insert</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to fill</dd>
+<dd><code>offered</code> - the offered fluid and amount</dd>
 <dd><code>amount</code> - accepted millibuckets, no more than <code>acceptable(stack, offered)</code> returned</dd>
 </dl>
 </section>
@@ -412,6 +443,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extractable(net.minecraft.world.item.ItemStack,int)">extractable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to drain</dd>
+<dd><code>maxMb</code> - the maximum amount to drain in millibuckets</dd>
 <dt>Returns:</dt>
 <dd>the fluid and amount the stack would yield, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a></dd>
 </dl>
@@ -427,6 +461,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extract(net.minecraft.world.item.ItemStack,int)">extract</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to drain</dd>
 <dd><code>amount</code> - yielded millibuckets, no more than <code>extractable</code> returned</dd>
 </dl>
 </section>
@@ -437,6 +473,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canTakePowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
  capacity.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack involved in the operation</dd>
+<dt>Returns:</dt>
+<dd>whether the bucket can accept another powder-snow block</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -444,6 +486,10 @@ loadScripts(document, 'script');</script>
 <h3>addPowderUnit</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addPowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Adds one powder-snow block to a bucket <a href="#canTakePowderUnit(net.minecraft.world.item.ItemStack)"><code>canTakePowderUnit(net.minecraft.world.item.ItemStack)</code></a> admitted.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack involved in the operation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -453,6 +499,13 @@ loadScripts(document, 'script');</script>
  <a href="../util/StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;incoming)</span></div>
 <div class="block">Reports whether a finite Big or Huge Bucket can take one more bucket-volume of a fluid.
  Read-only; checks neither protection nor the world.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>incoming</code> - the offered fluid and amount</dd>
+<dd><code>stack</code> - the bucket stack involved in the operation</dd>
+<dt>Returns:</dt>
+<dd>whether the bucket can accept one fluid bucket-volume</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -540,6 +593,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#holdsDrinkableMilk(net.minecraft.world.item.ItemStack)">holdsDrinkableMilk</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether its milk can be drunk</dd>
 </dl>
 </section>
 </li>
@@ -552,6 +609,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#drainsOnDrink()">drainsOnDrink</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>whether drinking drains the bucket</dd>
 </dl>
 </section>
 </li>
@@ -563,6 +622,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#canMilkInto(net.minecraft.world.item.ItemStack)">canMilkInto</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to fill</dd>
+<dt>Returns:</dt>
+<dd>whether it can receive one bucket volume of milk</dd>
 </dl>
 </section>
 </li>
@@ -575,6 +638,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getUnitRemainder(net.minecraft.world.item.ItemStack)">getUnitRemainder</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket used as an ingredient</dd>
 <dt>Returns:</dt>
 <dd>the 1-count leftover, or <code>ItemStack.EMPTY</code> for an empty bucket</dd>
 </dl>

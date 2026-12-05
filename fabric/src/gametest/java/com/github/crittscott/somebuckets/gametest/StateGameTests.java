@@ -12,75 +12,146 @@ import net.minecraft.world.level.material.Fluids;
 import java.util.List;
 import java.util.Set;
 
+/** Fabric GameTests for bucket state behavior. */
 public final class StateGameTests {
     /* This test mod's id in its fabric.mod.json; filters out other mods' GameTest entrypoints. */
     private static final String TEST_MOD_ID = "somebuckets-gametest";
 
+    /**
+     * Runs {@link StateScenarios#fluid_bucket_sounds_follow_the_loader_fluid(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void fluid_bucket_sounds_follow_the_loader_fluid(GameTestHelper helper) {
         StateScenarios.fluid_bucket_sounds_follow_the_loader_fluid(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#pristine_bucket_reads_do_not_attach_nbt(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void pristine_bucket_reads_do_not_attach_nbt(GameTestHelper helper) {
         StateScenarios.pristine_bucket_reads_do_not_attach_nbt(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#clear_removes_all_content_and_preserves_unrelated_nbt(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void clear_removes_all_content_and_preserves_unrelated_nbt(GameTestHelper helper) {
         StateScenarios.clear_removes_all_content_and_preserves_unrelated_nbt(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#zero_content_mutators_leave_canonical_empty_state(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void zero_content_mutators_leave_canonical_empty_state(GameTestHelper helper) {
         StateScenarios.zero_content_mutators_leave_canonical_empty_state(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#loading_removes_malformed_content_and_keeps_unrelated_nbt(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void loading_removes_malformed_content_and_keeps_unrelated_nbt(GameTestHelper helper) {
         StateScenarios.loading_removes_malformed_content_and_keeps_unrelated_nbt(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#stored_items_round_trip_with_order_counts_and_tags(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void stored_items_round_trip_with_order_counts_and_tags(GameTestHelper helper) {
         StateScenarios.stored_items_round_trip_with_order_counts_and_tags(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_tags(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void stored_item_reads_are_detached_and_empty_writes_clean_tags(GameTestHelper helper) {
         StateScenarios.stored_item_reads_are_detached_and_empty_writes_clean_tags(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#bucket_tooltips_preserve_translatable_components(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void bucket_tooltips_preserve_translatable_components(GameTestHelper helper) {
         StateScenarios.bucket_tooltips_preserve_translatable_components(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#empty_buckets_stack_to_sixteen_and_filled_ones_do_not_stack(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_buckets_stack_to_sixteen_and_filled_ones_do_not_stack(GameTestHelper helper) {
         StateScenarios.empty_buckets_stack_to_sixteen_and_filled_ones_do_not_stack(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#entity_snapshots_are_fifo_and_final_removal_is_canonical(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void entity_snapshots_are_fifo_and_final_removal_is_canonical(GameTestHelper helper) {
         StateScenarios.entity_snapshots_are_fifo_and_final_removal_is_canonical(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#finite_content_drain_handles_partial_and_final_milk(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void finite_content_drain_handles_partial_and_final_milk(GameTestHelper helper) {
         StateScenarios.finite_content_drain_handles_partial_and_final_milk(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#finite_crafting_remainders_consume_one_unit(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void finite_crafting_remainders_consume_one_unit(GameTestHelper helper) {
         StateScenarios.finite_crafting_remainders_consume_one_unit(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#final_finite_crafting_remainder_is_empty(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void final_finite_crafting_remainder_is_empty(GameTestHelper helper) {
         StateScenarios.final_finite_crafting_remainder_is_empty(helper);
     }
 
+    /**
+     * Runs {@link StateScenarios#empty_finite_and_source_buckets_have_no_crafting_remainder(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_finite_and_source_buckets_have_no_crafting_remainder(GameTestHelper helper) {
         StateScenarios.empty_finite_and_source_buckets_have_no_crafting_remainder(helper);
@@ -89,6 +160,8 @@ public final class StateGameTests {
     /**
      * No in-game form: guards that a simulated fill through the loader's item fluid storage reports
      * the accepted amount without changing the Big Bucket, as a pipe or tank mod's preview expects.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_simulation_does_not_mutate(GameTestHelper helper) {
@@ -113,6 +186,8 @@ public final class StateGameTests {
      * No in-game form: guards that a simulated partial drain through the loader's item fluid
      * storage changes nothing, and an executed one removes exactly the amount drained and keeps NBT
      * the mod does not own.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_partial_drain_and_simulation_preserve_state(
@@ -157,6 +232,8 @@ public final class StateGameTests {
      * No in-game form: guards that filling a Big Bucket through the loader's item fluid storage
      * stops at eight units, and draining all of it leaves an empty bucket with NBT the mod does not
      * own.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
@@ -195,6 +272,8 @@ public final class StateGameTests {
     /**
      * No in-game form: guards that the loader's item fluid storage refuses lava into a Big Bucket
      * holding water and leaves the bucket unchanged.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_rejects_incompatible_fluid(GameTestHelper helper) {
@@ -218,6 +297,8 @@ public final class StateGameTests {
     /**
      * No in-game form: guards that a Big Bucket of milk or powder snow shows no fluid through the
      * loader's item fluid storage, so pipes and tanks cannot drain either as a fluid.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void nonfluid_modes_are_hidden_from_fluid_capability(GameTestHelper helper) {
@@ -239,6 +320,8 @@ public final class StateGameTests {
      * No in-game form: guards that an empty Source Bucket filled through the loader's item fluid
      * storage is assigned from a partial amount, then accepts and supplies one unit per call
      * without changing its assignment.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_capability_is_an_infinite_source_and_sink(GameTestHelper helper) {
@@ -276,6 +359,11 @@ public final class StateGameTests {
         helper.succeed();
     }
 
+    /**
+     * Runs {@link StateScenarios#unloadable_junk_entry_is_set_aside(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void unloadable_junk_entry_is_set_aside(GameTestHelper helper) {
         StateScenarios.unloadable_junk_entry_is_set_aside(helper);
@@ -286,6 +374,8 @@ public final class StateGameTests {
      * this test mod registers as a {@code fabric-gametest} entrypoint, the classes Fabric API
      * actually runs, so none silently goes unrun. Fabric API has no block-place or item-pickup
      * event, so the scenarios that refuse those cannot run here.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void every_shared_scenario_has_a_loader_wrapper(GameTestHelper helper) {

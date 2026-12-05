@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+/** Shared scenarios for dispenser automation behavior. */
 final class AutomationScenarios {
     private static final BlockPos DISPENSER = new BlockPos(2, 2, 4);
     private static final BlockPos FRONT = DISPENSER.east();
@@ -36,6 +37,8 @@ final class AutomationScenarios {
     /**
      * In game: put an empty Big Bucket in a dispenser facing a water source and pulse it; the
      * source disappears and the Big Bucket, still in the dispenser, holds one unit of water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_big_bucket_collects_world_source(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -59,6 +62,8 @@ final class AutomationScenarios {
     /**
      * In game: put an empty Huge Bucket in a dispenser facing a water source and pulse it; the
      * source disappears and the Huge Bucket, still in the dispenser, holds one unit of water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_huge_bucket_collects_world_source(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big64();
@@ -82,6 +87,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Big Bucket holding two units of lava in a dispenser facing air and pulse it;
      * lava appears in front and the bucket keeps one unit.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_big_bucket_places_world_fluid_and_consumes_unit(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.LAVA, 2000);
@@ -101,6 +108,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Big Bucket of water in a dispenser facing a stone block and pulse it; no water
      * appears beyond the stone and the bucket keeps both units.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_fluid_does_not_fall_through_solid_front_block(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -127,6 +136,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Big Bucket of powder snow in a dispenser facing a stone block and pulse it; no
      * powder snow appears beyond the stone and the bucket keeps both units.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_powder_does_not_fall_through_solid_front_block(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.powder(GameTestSupport.big8(), 2);
@@ -153,6 +164,8 @@ final class AutomationScenarios {
     /**
      * In game: put a water Source Bucket in a dispenser facing a stone block and pulse it; no water
      * appears beyond the stone and the Source Bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_source_does_not_fall_through_solid_front_block(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -180,6 +193,8 @@ final class AutomationScenarios {
      * In game: put an empty Big Bucket in a dispenser facing a powder-snow block and pulse it
      * twice; the first pulse collects the block, the second puts it back and leaves the bucket
      * empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_big_bucket_round_trips_powder_snow(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -208,6 +223,8 @@ final class AutomationScenarios {
      * In game: put an empty Big Bucket in a dispenser facing a full water cauldron and pulse it
      * twice; the first pulse empties the cauldron into the bucket, the second fills the cauldron
      * completely again and leaves the bucket empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_big_bucket_round_trips_full_cauldron(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -244,6 +261,8 @@ final class AutomationScenarios {
      * In game: put an empty Source Bucket in a dispenser facing a lava cauldron and pulse it twice;
      * the first pulse assigns the Source Bucket to lava and empties the cauldron, the second
      * refills the cauldron and the Source Bucket stays assigned to lava.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_source_round_trips_cauldron_without_consumption(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -272,6 +291,8 @@ final class AutomationScenarios {
      * A Big Bucket in a dispenser empties a full powder-snow cauldron in front, then refills the
      * empty cauldron on the next pulse, as it does with water and lava. In game: put an empty Big
      * Bucket in a dispenser facing a full powder-snow cauldron and pulse it twice.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_collects_and_refills_powder_cauldron(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -303,6 +324,8 @@ final class AutomationScenarios {
     /**
      * In game: put a water Source Bucket in a dispenser facing air, pulse it, remove the water, and
      * pulse it again; water appears each time and the Source Bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_source_places_repeatedly_without_consumption(GameTestHelper helper) {
         ItemStack source = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -330,6 +353,8 @@ final class AutomationScenarios {
     /**
      * In game: put a water Source Bucket in a dispenser facing a water source and pulse it; the
      * source disappears and the Source Bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_assigned_source_takes_matching_world_source(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -354,6 +379,8 @@ final class AutomationScenarios {
     /**
      * In game: put an empty Source Bucket in a dispenser facing an adult cow and pulse it; it
      * becomes a milk Source Bucket and the cow is unharmed.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_empty_source_milks_adult_cow(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -377,6 +404,8 @@ final class AutomationScenarios {
     /**
      * In game: put an empty Mob Bucket in a dispenser facing a pig and pulse it; the pig disappears
      * into the Mob Bucket.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_empty_mob_bucket_captures_one_entity(GameTestHelper helper) {
         DispenserBlockEntity dispenser =
@@ -405,6 +434,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Mob Bucket holding one pig in a dispenser facing another pig and pulse it; the
      * second pig is captured too and no pig is released.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_nonempty_mob_bucket_captures_matching_entity(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -431,6 +462,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Mob Bucket holding eight pigs in a dispenser facing another pig and pulse it;
      * nothing happens: the pig stays and the bucket keeps eight.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(
             GameTestHelper helper) {
@@ -457,6 +490,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Mob Bucket holding one pig in a dispenser facing an empty space and pulse it;
      * the pig appears in front and the bucket is empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_nonempty_mob_bucket_releases_entity(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -480,6 +515,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Mob Bucket holding a cod in a dispenser facing an empty space and pulse it; a
      * water source with the cod in it appears in front and the bucket is empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_mob_bucket_releases_aquatic_entity_with_water(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -505,6 +542,8 @@ final class AutomationScenarios {
      * In game: put a Mob Bucket holding two cod in a dispenser facing an empty space, pulse it,
      * remove the released cod, and pulse it again; one cod is released each time and the bucket
      * ends empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared(
             GameTestHelper helper) {
@@ -551,6 +590,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Mob Bucket holding a pig in a dispenser facing a cow and pulse it; the cow is
      * not captured and, with the space occupied, the pig is not released.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_nonempty_mob_bucket_does_not_capture_another_entity(
             GameTestHelper helper) {
@@ -578,6 +619,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket holding twenty apples in a dispenser, drop ten apples in front of
      * it, and pulse it; the dropped apples disappear and the bucket holds one stack of thirty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_junk_bucket_absorbs_and_merges_front_items(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -603,6 +646,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket filled with nine full stacks in a dispenser, drop a dirt block in
      * front of it, and pulse it; the dirt stays on the ground and the bucket ejects nothing.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked(
             GameTestHelper helper) {
@@ -644,6 +689,8 @@ final class AutomationScenarios {
      * In game: put a Trash Bucket holding diamonds in a dispenser, drop dirt and emeralds in front
      * of it, and pulse it; exactly one of the dropped stacks is taken and the bucket still holds a
      * single stack.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_trash_bucket_replaces_one_front_item(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
@@ -674,6 +721,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket holding three carrots in a dispenser facing an adult pig and pulse
      * it; the pig shows hearts and the bucket keeps two carrots.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_junk_bucket_feeds_one_adult_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -697,6 +746,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket holding two carrots in a dispenser facing an adult pig standing on
      * a dropped diamond and pulse it; the pig is fed and the diamond stays on the ground.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_feeding_precedes_item_collection(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -721,6 +772,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket holding two carrots in a dispenser facing a piglet and pulse it;
      * the piglet grows a little and the bucket keeps one carrot.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_junk_bucket_grows_one_baby_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -744,6 +797,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket holding carrots in a dispenser facing a pig that has just bred and
      * pulse it; the pig is not fed and the dispenser does not eject the carrots either.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed(
             GameTestHelper helper) {
@@ -773,6 +828,8 @@ final class AutomationScenarios {
      * automation player standing at the dispenser, and a refusal leaves bucket and target
      * unchanged. In game: claim an area with a claim mod that denies fake players, and fire Some
      * Buckets dispensers into it for fluid, cauldron, feeding, ejection, capture, and release.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_protection_refusal_preserves_every_automation_path(
             GameTestHelper helper) {
@@ -938,6 +995,8 @@ final class AutomationScenarios {
     /**
      * In game: put a stack of three empty Big Buckets in a dispenser facing water and pulse it; one
      * bucket fills and moves to another dispenser slot, and two empties stay in the first slot.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_stack_of_empty_buckets_fills_one(GameTestHelper helper) {
         ItemStack empties = GameTestSupport.big8();
@@ -972,6 +1031,8 @@ final class AutomationScenarios {
     /**
      * In game: put a Junk Bucket of cod in a dispenser facing an untamed cat and pulse it; the cat
      * is not fed, so the dispenser cannot tame it, and the cod stays stored.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_does_not_feed_untamed_tamable_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -994,6 +1055,8 @@ final class AutomationScenarios {
     /**
      * In game: put an empty Mob Bucket in a dispenser facing someone's tamed wolf and pulse it; the
      * wolf is not captured.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void dispenser_does_not_capture_owned_mob(GameTestHelper helper) {
         DispenserBlockEntity dispenser =

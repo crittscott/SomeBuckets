@@ -76,6 +76,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ForgeOnlyMBGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">Forge GameTests for Forge-specific Mob Bucket behavior.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -126,6 +127,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A cod release whose entity join another mod cancels keeps the cod in the bucket, leaves the
  water it placed, and awards no use. No in-game form without such a mod: it guards the release
  order against a Forge <code>EntityJoinLevelEvent</code> listener that refuses the mob.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -136,6 +141,10 @@ loadScripts(document, 'script');</script>
  spawn, so Forge's finalize-spawn event fires once. In game: take a Bucket of Tropical Fish
  from the creative menu, hold a Mob Bucket in the other hand and use it, then release the
  fish: it has a random pattern, as when emptying the vanilla bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -226,6 +226,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: hover over a Big Bucket of water, a Junk Bucket and a Mob Bucket holding a pig with
  the game language switched; each tooltip line, including the pig's name, follows the
  language.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -234,6 +238,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clear_removes_all_content_and_preserves_unrelated_nbt</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that clearing a bucket removes every content key, including stray
  ones from another mode, and keeps NBT the mod does not own.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -244,6 +252,10 @@ loadScripts(document, 'script');</script>
  Buckets or Mob Buckets in one slot; a seventeenth starts a new stack. Once a bucket holds
  something, it no longer stacks: picking up a second Big Bucket of water, holding the same
  amount as the one in your hand, puts it in another slot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -252,6 +264,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_finite_and_source_buckets_have_no_crafting_remainder</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards the crafting remainder a modded recipe that consumes an empty Big
  Bucket or an unassigned Source Bucket would receive: nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -260,6 +276,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">entity_snapshots_are_fifo_and_final_removal_is_canonical</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that removing Mob Bucket snapshots returns them oldest first and that
  removing the last one leaves an empty bucket with NBT the mod does not own intact.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -268,6 +288,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">final_finite_crafting_remainder_is_empty</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards the crafting remainder a modded recipe that consumes a Big Bucket
  holding its last unit of water, milk or powder snow would receive: an empty Big Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -276,6 +300,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finite_content_drain_handles_partial_and_final_milk</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that draining part of a Big Bucket's milk keeps the rest, and that
  draining the rest leaves an empty bucket with NBT the mod does not own intact.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -285,6 +313,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: guards the crafting remainder a modded recipe that consumes a Big Bucket
  holding two units of water, milk or powder snow would receive: the bucket with one unit left,
  while the consumed stack itself is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -293,6 +325,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">fluid_bucket_sounds_follow_the_loader_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: fill a Big Bucket with water, then empty it into a water source, and do the same
  with lava; each plays the matching vanilla bucket fill or empty sound.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -302,6 +338,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: put cobblestone in a furnace and a Big Bucket holding two units of lava in the fuel
  slot; the furnace lights and the fuel slot keeps the Big Bucket with one unit left. With one
  unit of lava, the fuel slot keeps an empty Big Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -310,6 +350,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lava_source_bucket_is_permanent_furnace_fuel</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: put cobblestone in a furnace and a lava Source Bucket in the fuel slot; the furnace
  lights and the fuel slot keeps the same lava Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -319,6 +363,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Loading saved bucket state removes impossible content and keeps unrelated NBT. In game: a
  world where a Big Bucket's saved NBT was edited to hold zero milk, or more powder snow than
  it fits, loads the bucket as empty, with the removed state written to the log.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -328,6 +376,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: put cobblestone in three furnaces, with a Big Bucket holding less than a unit of
  lava, a full Big Bucket of water, and a full Big Bucket of milk in the fuel slots; none
  lights and each fuel slot keeps its bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -336,6 +388,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">pristine_bucket_reads_do_not_attach_nbt</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that reading a bucket that has never held anything reports it empty
  without adding NBT, so it keeps stacking with other new buckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -345,6 +401,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: guards that a stored-item list read from a Junk Bucket is a detached copy,
  and that writing an empty list removes the list and, when nothing else remains, the whole
  tag.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -353,6 +413,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stored_items_round_trip_with_order_counts_and_tags</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that a Junk Bucket's stored stacks keep their order, counts and NBT
  through a write and read, and that an empty entry is dropped.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -362,6 +426,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A saved Junk Bucket entry that no longer loads is set aside rather than lost; the tooltip
  reports it and the bucket does not count as empty. In game: store an item from another mod in
  a Junk Bucket, remove that mod, and reload the world.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -370,6 +438,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">zero_content_mutators_leave_canonical_empty_state</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that setting zero milk, zero powder snow, or empty fluid leaves a
  bucket with no NBT at all, so it stacks with a new one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 </ul>

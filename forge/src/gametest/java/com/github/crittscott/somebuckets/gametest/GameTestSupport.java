@@ -32,6 +32,9 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
+/**
+ * Loader-specific fixtures and dispatch helpers for GameTests.
+ */
 final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Whether this loader's Big, Huge and Source Bucket item models list a model override for
@@ -39,6 +42,9 @@ final class GameTestSupport extends SharedGameTestSupport {
      */
     static final boolean EXPLICIT_FLUID_MODEL_OVERRIDES = false;
 
+    /**
+     * Identifier of the empty GameTest structure.
+     */
     static final String TEMPLATE = "empty_9x6x9";
 
     private static boolean protectionListenersInstalled;
@@ -48,6 +54,10 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click on an entity as the server does: Forge's event, then
      * vanilla.
+     * @param player the player performing the interaction
+     * @param entity the target entity
+     * @param hand the hand used for the interaction
+     * @return the loader callback or entity interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -55,13 +65,21 @@ final class GameTestSupport extends SharedGameTestSupport {
         return cancelled != null ? cancelled : player.interactOn(entity, hand);
     }
 
-    /** The crafting remainder Forge hands a recipe that consumes {@code stack}. */
+    /**
+     * The crafting remainder Forge hands a recipe that consumes {@code stack}.
+     *
+     * @param stack the ingredient stack
+     * @return the crafting remainder
+     */
     static ItemStack craftingRemainder(ItemStack stack) {
         return stack.getCraftingRemainingItem();
     }
 
     /**
      * Dispatches a player's right-click in air as the server does: Forge's event, then the item.
+     * @param player the player using the item
+     * @param hand the hand holding the item
+     * @return the loader callback or item-use result
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         InteractionResult cancelled = ForgeHooks.onItemRightClick(player, hand);
@@ -138,30 +156,70 @@ final class GameTestSupport extends SharedGameTestSupport {
                 });
     }
 
+    /**
+     * Creates a Big Bucket fixture.
+     *
+     * @return a new Big Bucket stack
+     */
     static ItemStack big8() {
         return new ItemStack(ForgeItems.BIG_BUCKET_8.get());
     }
 
+    /**
+     * Creates a Huge Bucket fixture.
+     *
+     * @return a new Huge Bucket stack
+     */
     static ItemStack big64() {
         return new ItemStack(ForgeItems.BIG_BUCKET_64.get());
     }
 
+    /**
+     * Creates a Source Bucket fixture.
+     *
+     * @return a new Source Bucket stack
+     */
     static ItemStack source() {
         return new ItemStack(ForgeItems.SOURCE_BUCKET.get());
     }
 
+    /**
+     * Creates a Junk Bucket fixture.
+     *
+     * @return a new Junk Bucket stack
+     */
     static ItemStack junk() {
         return new ItemStack(ForgeItems.JUNK_BUCKET.get());
     }
 
+    /**
+     * Creates a Trash Bucket fixture.
+     *
+     * @return a new Trash Bucket stack
+     */
     static ItemStack trash() {
         return new ItemStack(ForgeItems.TRASH_BUCKET.get());
     }
 
+    /**
+     * Creates a Mob Bucket fixture.
+     *
+     * @return a new Mob Bucket stack
+     */
     static ItemStack mob() {
         return new ItemStack(ForgeItems.MOB_BUCKET.get());
     }
 
+    /**
+     * Installs a sided fluid tank fixture in the test structure.
+     *
+     * @param helper the GameTest context
+     * @param relative the position relative to the test structure
+     * @param exposedFace the face exposing fluid storage
+     * @param capacity the tank capacity in millibuckets
+     * @param contents the initial fluid contents
+     * @return the installed block entity
+     */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
             BlockPos relative,
@@ -180,6 +238,9 @@ final class GameTestSupport extends SharedGameTestSupport {
         return blockEntity;
     }
 
+    /**
+     * Test block entity exposing fluid storage on one face.
+     */
     static final class SidedFluidBlockEntity extends BlockEntity {
         private final Direction exposedFace;
         private final FluidTank tank;
@@ -198,6 +259,11 @@ final class GameTestSupport extends SharedGameTestSupport {
             this.capability = LazyOptional.of(() -> tank);
         }
 
+        /**
+         * Reads the tank contents.
+         *
+         * @return the current fluid and amount
+         */
         FluidStack contents() {
             return tank.getFluid().copy();
         }

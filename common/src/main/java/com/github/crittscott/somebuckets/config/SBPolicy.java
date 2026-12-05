@@ -20,9 +20,21 @@ import java.util.Set;
  * through {@link #replaceFromServer}.
  */
 public final class SBPolicy {
+    /**
+     * Content identifier representing milk in the Source Bucket allowlist.
+     */
     public static final ResourceLocation MILK_ID = new ResourceLocation(SomeBuckets.MODID, "milk");
+    /**
+     * Source Bucket configuration section name.
+     */
     public static final String CONFIG_SECTION = "sourceBucket";
+    /**
+     * Configuration key for the allowed content identifiers.
+     */
     public static final String ALLOWED_CONTENTS_KEY = "allowedContents";
+    /**
+     * Default Source Bucket allowed content identifiers.
+     */
     public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS =
             List.of("minecraft:water", "minecraft:lava", MILK_ID.toString());
 
@@ -34,6 +46,8 @@ public final class SBPolicy {
     /**
      * Whether {@code fluid}, or a fluid {@link Fluid#isSame isSame} with it (such as its flowing
      * form), is on the current allowlist.
+     * @param fluid the fluid to inspect or store
+     * @return whether the fluid is allowed
      */
     public static boolean allows(Fluid fluid) {
         for (Fluid allowed : snapshot.allowedFluids()) {
@@ -42,7 +56,11 @@ public final class SBPolicy {
         return false;
     }
 
-    /** Whether the current allowlist includes milk. */
+    /**
+     * Whether the current allowlist includes milk.
+     *
+     * @return whether milk is allowed
+     */
     public static boolean allowsMilk() {
         return snapshot.milkAllowed();
     }
@@ -50,6 +68,8 @@ public final class SBPolicy {
     /**
      * Whether {@code id} is a well-formed content id. Loader configs admit only such entries, since
      * policy resolution parses each one as a resource location.
+     * @param id the content identifier to validate
+     * @return whether the content identifier is well formed
      */
     public static boolean isValidContentId(String id) {
         return ResourceLocation.tryParse(id) != null;
@@ -70,7 +90,12 @@ public final class SBPolicy {
         return List.copyOf(ids);
     }
 
-    /** Replaces this process's policy with a server-resolved network snapshot. */
+    /**
+     * Replaces this process's policy with a server-resolved network snapshot.
+     *
+     * @param fluidIds the allowed fluid identifiers received from the server
+     * @param milkAllowed whether the server allows milk
+     */
     public static synchronized void replaceFromServer(
             List<ResourceLocation> fluidIds, boolean milkAllowed) {
         List<String> configuredIds = new ArrayList<>(fluidIds.size() + (milkAllowed ? 1 : 0));

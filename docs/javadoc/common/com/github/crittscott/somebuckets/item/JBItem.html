@@ -236,7 +236,9 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapacity()" class="member-name-link">getCapacity</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reads the maximum number of stored stack entries.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#holdsStoredMatch(net.minecraft.world.entity.LivingEntity,java.util.function.Predicate)" class="member-name-link">holdsStoredMatch</a><wbr>(net.minecraft.world.entity.LivingEntity&nbsp;holder,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;wanted)</code></div>
@@ -364,6 +366,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">JBItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties,
  int&nbsp;capacity)</span></div>
 <div class="block">Creates a Junk Bucket that collects every eligible item entity within its pickup radius.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>capacity</code> - the maximum number of stored stack entries</dd>
+<dd><code>properties</code> - the item properties</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -379,6 +386,7 @@ loadScripts(document, 'script');</script>
 <dd><code>capacity</code> - maximum number of stored stack entries</dd>
 <dd><code>pickupRadius</code> - how far around the player a use collects item entities</dd>
 <dd><code>entityLimit</code> - most item entities one use or dispenser pulse processes</dd>
+<dd><code>properties</code> - the item properties</dd>
 </dl>
 </section>
 </li>
@@ -394,6 +402,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getCapacity()">
 <h3>getCapacity</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacity</span>()</div>
+<div class="block">Reads the maximum number of stored stack entries.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the storage capacity in stack entries</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -415,6 +428,8 @@ loadScripts(document, 'script');</script>
  refused whether it is empty or full, so storage never recurses, and portable containers from
  other mods stay out even when they leave the vanilla nesting flag set.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack to inspect</dd>
 <dt>Returns:</dt>
 <dd><code>false</code> when <a href="#canStoreByVanillaRules(net.minecraft.world.item.ItemStack)"><code>canStoreByVanillaRules(net.minecraft.world.item.ItemStack)</code></a> refuses the stack or it exposes a
      loader item-inventory handler</dd>
@@ -429,6 +444,12 @@ loadScripts(document, 'script');</script>
  that opts out of container nesting via <code>Item.canFitInsideContainerItems()</code> (as shulker
  boxes do), and a stack carrying vanilla inventory data (bundle contents, or a block entity's
  items or loot table).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the stack satisfies vanilla container rules</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -437,6 +458,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isStorableEntry</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether <code>stack</code> may be held as one stored entry under vanilla rules: <a href="#canStoreByVanillaRules(net.minecraft.world.item.ItemStack)"><code>canStoreByVanillaRules(net.minecraft.world.item.ItemStack)</code></a> and within its own stack limit. Load-time admission relies on this
  alone, since the loader item-inventory lookup is not consulted while a stack loads.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the stack is a valid stored entry</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -491,6 +518,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Plays this bucket's intake feedback at the acting player's position. Called unconditionally
  on both sides so the acting player hears their own client-predicted result, matching the
  pattern fluid pickup and placement use; the server broadcasts to everyone else.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dd><code>player</code> - the player performing the action</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -500,6 +532,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.phys.Vec3&nbsp;pos)</span></div>
 <div class="block">Plays this bucket's ejection feedback at <code>pos</code>, with the same dual-side call pattern.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dd><code>player</code> - the player performing the action</dd>
+<dd><code>pos</code> - the position for the feedback sound</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -526,6 +564,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Throws the oldest stored stack the way vanilla's drop-item key throws a held item, so a
  sneaking player can eject without a block to target. A cancelled toss leaves the stack
  stored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bucket</code> - the storage bucket stack</dd>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dd><code>player</code> - the player performing the action</dd>
+<dt>Returns:</dt>
+<dd>the ejection result and bucket stack</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -563,6 +609,12 @@ loadScripts(document, 'script');</script>
 <h3>isIntakeCandidate</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isIntakeCandidate</span><wbr><span class="parameters">(net.minecraft.world.entity.item.ItemEntity&nbsp;entity)</span></div>
 <div class="block">Whether an item entity is a legal, currently collectible storage-bucket input.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether the entity is eligible for collection</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -572,6 +624,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.phys.AABB&nbsp;box)</span></div>
 <div class="block">Finds the eligible item entities in <code>box</code> that one use or dispenser pulse processes, at
  most this bucket's entity limit, in iteration order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>box</code> - the area to search</dd>
+<dd><code>level</code> - the level in which the action takes place</dd>
+<dt>Returns:</dt>
+<dd>the eligible item entities, limited by this bucket's entity limit</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -585,6 +644,11 @@ loadScripts(document, 'script');</script>
  bucket's intake rule. Each entity is authorized immediately before that entity and the bucket
  are changed; protected or incompatible entities remain untouched.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bucket</code> - the storage bucket stack</dd>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>entities</code> - the item entities offered for collection</dd>
+<dd><code>level</code> - the level in which the action takes place</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff at least one item count moved into the bucket</dd>
 </dl>
@@ -597,6 +661,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.animal.Animal&nbsp;animal)</span></div>
 <div class="block">Reports whether the bucket holds food the animal eats. Whether the animal takes it now is
  left to the animal's own interaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>animal</code> - the animal to inspect or feed</dd>
+<dd><code>bucket</code> - the storage bucket stack</dd>
+<dt>Returns:</dt>
+<dd>whether the bucket contains food accepted by the animal</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -606,6 +677,13 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;wanted)</span></div>
 <div class="block">Whether <code>holder</code> carries a Junk or Trash Bucket in either hand with a stored stack that
  <code>wanted</code> accepts. Tempting mobs use this to react to stored food as to held food.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>holder</code> - the entity whose hands are checked</dd>
+<dd><code>wanted</code> - the predicate used to match stored items</dd>
+<dt>Returns:</dt>
+<dd>whether either hand holds a bucket containing a matching stack</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -622,6 +700,12 @@ loadScripts(document, 'script');</script>
  food is removed only when the interaction consumes the probe, so creative feeding may succeed
  without reducing storage.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>animal</code> - the animal to inspect or feed</dd>
+<dd><code>bucket</code> - the storage bucket stack</dd>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>feeder</code> - the player feeding the animal</dd>
+<dd><code>hand</code> - the hand used for the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff the animal interaction consumed the action, not merely because a
      food candidate existed</dd>
@@ -634,6 +718,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">automationMayFeed</span><wbr><span class="parameters">(net.minecraft.world.entity.animal.Animal&nbsp;animal)</span></div>
 <div class="block">Reports whether automation may feed the animal. An untamed <code>TamableAnimal</code> is refused,
  since its food can tame it, and automation must not become an animal's owner.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>animal</code> - the animal to inspect or feed</dd>
+<dt>Returns:</dt>
+<dd>whether automation may feed the animal</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -641,6 +731,12 @@ loadScripts(document, 'script');</script>
 <h3>removeOldest</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">removeOldest</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;bucket)</span></div>
 <div class="block">Removes and returns the oldest stored stack, or an empty stack when there is none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bucket</code> - the storage bucket stack</dd>
+<dt>Returns:</dt>
+<dd>the oldest stored stack, or an empty stack</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -692,6 +788,9 @@ loadScripts(document, 'script');</script>
  without changing <code>incoming</code>. The Junk Bucket merges into compatible entries, then
  allocates new entries while capacity remains. Called only with a storable, non-empty stack.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>incoming</code> - the incoming item stack</dd>
+<dd><code>stored</code> - the list of stored item stacks</dd>
 <dt>Returns:</dt>
 <dd>number of items accepted from <code>incoming</code>; zero leaves <code>stored</code> unchanged</dd>
 </dl>
@@ -703,6 +802,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canIntakeCandidate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;stored,
  net.minecraft.world.item.ItemStack&nbsp;incoming)</span></div>
 <div class="block">Whether this already-storable candidate can contribute anything without changing storage.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>incoming</code> - the incoming item stack</dd>
+<dd><code>stored</code> - the list of stored item stacks</dd>
+<dt>Returns:</dt>
+<dd>whether the incoming stack could contribute to storage</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -710,6 +816,12 @@ loadScripts(document, 'script');</script>
 <h3>canIntakeAnything</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canIntakeAnything</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;stored)</span></div>
 <div class="block">Whether some possible storable input could still contribute to the current contents.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the list of stored item stacks</dd>
+<dt>Returns:</dt>
+<dd>whether any storable input could contribute</dd>
+</dl>
 </section>
 </li>
 </ul>

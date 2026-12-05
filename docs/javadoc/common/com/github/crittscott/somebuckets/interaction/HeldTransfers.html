@@ -192,6 +192,7 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>hand</code> - hand the use was made with; only the main hand qualifies</dd>
 <dd><code>blockReach</code> - the player's block-interaction range, within which a targeted block wins</dd>
+<dd><code>player</code> - the player performing the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when a transfer happened and the use should be consumed</dd>
 </dl>
@@ -209,6 +210,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Attempts <code>bucket</code> to <code>other</code> first, then <code>other</code> to <code>bucket</code> only
  when the first direction accepts no transfer.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bucket</code> - the bucket stack</dd>
+<dd><code>bucketHand</code> - the hand holding the bucket</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>other</code> - the other container stack</dd>
+<dd><code>otherHand</code> - the hand holding the other container</dd>
+<dd><code>player</code> - the player performing the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when either ordered one-way attempt succeeds</dd>
 </dl>
@@ -230,6 +238,8 @@ loadScripts(document, 'script');</script>
 <dt>Parameters:</dt>
 <dd><code>player</code> - acting player or automation player; a vanilla bucket is swapped into <code>
      hand</code></dd>
+<dd><code>cow</code> - the cow to milk</dd>
+<dd><code>hand</code> - the hand used for the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> iff the cow interaction consumed the action</dd>
 </dl>
@@ -243,6 +253,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;probe,
  net.minecraft.world.entity.Entity&nbsp;target)</span></div>
 <div class="block">Interacts with <code>target</code> while temporarily presenting <code>probe</code> in <code>hand</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>hand</code> - the hand used for the interaction</dd>
+<dd><code>player</code> - the player performing the interaction</dd>
+<dd><code>probe</code> - the item stack temporarily presented</dd>
+<dd><code>target</code> - the target entity</dd>
+<dt>Returns:</dt>
+<dd>the result of the interaction while holding the probe</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -264,6 +283,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>fill</code> - the intake, applied to the stack it is given; returns whether it succeeded</dd>
+<dd><code>hand</code> - the hand used for the interaction</dd>
+<dd><code>held</code> - the stack currently held</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>player</code> - the player performing the interaction</dd>
 <dt>Returns:</dt>
 <dd>the intake's result</dd>
 </dl>

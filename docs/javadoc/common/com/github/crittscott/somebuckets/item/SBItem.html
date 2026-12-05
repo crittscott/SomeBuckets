@@ -132,7 +132,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties)" class="member-name-link">SBItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;props)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a Source Bucket.</div>
+</div>
 </div>
 </section>
 </li>
@@ -253,6 +255,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(net.minecraft.world.item.Item.Properties)">
 <h3>SBItem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SBItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;props)</span></div>
+<div class="block">Creates a Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>props</code> - the item properties</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -271,6 +278,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getCapacityMb()">getCapacityMb</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>capacity in millibuckets</dd>
 </dl>
 </section>
 </li>
@@ -283,6 +292,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptsFluid(net.minecraft.world.level.material.Fluid)">acceptsFluid</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid to consider</dd>
+<dt>Returns:</dt>
+<dd>whether the container admits the fluid</dd>
 </dl>
 </section>
 </li>
@@ -296,6 +309,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to fill</dd>
+<dd><code>offered</code> - the offered fluid and amount</dd>
 <dt>Returns:</dt>
 <dd>accepted millibuckets, from zero to <code>offered.amount()</code></dd>
 </dl>
@@ -312,6 +328,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)">insert</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to fill</dd>
+<dd><code>offered</code> - the offered fluid and amount</dd>
 <dd><code>amount</code> - accepted millibuckets, no more than <code>acceptable(stack, offered)</code> returned</dd>
 </dl>
 </section>
@@ -325,6 +344,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extractable(net.minecraft.world.item.ItemStack,int)">extractable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to drain</dd>
+<dd><code>maxMb</code> - the maximum amount to drain in millibuckets</dd>
 <dt>Returns:</dt>
 <dd>the fluid and amount the stack would yield, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a></dd>
 </dl>
@@ -339,6 +361,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extract(net.minecraft.world.item.ItemStack,int)">extract</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to drain</dd>
 <dd><code>amount</code> - yielded millibuckets, no more than <code>extractable</code> returned</dd>
 </dl>
 </section>
@@ -383,6 +407,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#canMilkInto(net.minecraft.world.item.ItemStack)">canMilkInto</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to fill</dd>
+<dt>Returns:</dt>
+<dd>whether it can receive one bucket volume of milk</dd>
 </dl>
 </section>
 </li>
@@ -394,6 +422,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#holdsDrinkableMilk(net.minecraft.world.item.ItemStack)">holdsDrinkableMilk</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>whether its milk can be drunk</dd>
 </dl>
 </section>
 </li>
@@ -406,6 +438,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#drainsOnDrink()">drainsOnDrink</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>whether drinking drains the bucket</dd>
 </dl>
 </section>
 </li>
@@ -418,6 +452,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getUnitRemainder(net.minecraft.world.item.ItemStack)">getUnitRemainder</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket used as an ingredient</dd>
 <dt>Returns:</dt>
 <dd>the 1-count leftover, or <code>ItemStack.EMPTY</code> for an empty bucket</dd>
 </dl>

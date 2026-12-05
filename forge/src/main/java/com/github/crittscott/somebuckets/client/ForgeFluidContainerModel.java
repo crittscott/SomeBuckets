@@ -79,8 +79,11 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
         return new OverrideSwap(baked, new StackTintOverrides(baked.getOverrides()));
     }
 
+    /** Loads the fluid container geometry. */
     public static final class Loader implements IGeometryLoader<ForgeFluidContainerModel> {
+        /** Shared geometry loader instance. */
         public static final Loader INSTANCE = new Loader();
+        /** Geometry loader registration name. */
         public static final String NAME = "nbt_fluid_container";
 
         private Loader() {}

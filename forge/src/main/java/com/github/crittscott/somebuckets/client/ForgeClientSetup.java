@@ -50,6 +50,11 @@ public final class ForgeClientSetup {
     public static final class ForgeBusEvents {
         private ForgeBusEvents() {}
 
+        /**
+         * Registers client diagnostic commands.
+         *
+         * @param event the Forge event
+         */
         @SubscribeEvent
         public static void onRegisterClientCommands(RegisterClientCommandsEvent event) {
             event.getDispatcher()
@@ -65,6 +70,11 @@ public final class ForgeClientSetup {
                 extensions.getStillTexture(stack), extensions.getTintColor(stack));
     }
 
+    /**
+     * Installs client rendering hooks and item properties.
+     *
+     * @param event the Forge event
+     */
     @SubscribeEvent
     // Forge owns execution of enqueued lifecycle work; joining here would block the setup callback.
     @SuppressWarnings("FutureReturnValueIgnored")
@@ -77,12 +87,21 @@ public final class ForgeClientSetup {
         event.enqueueWork(() -> ClientPlatform.registerItemProperties(ItemProperties::register));
     }
 
+    /**
+     * Registers item color handlers.
+     *
+     * @param event the Forge event
+     */
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
         ClientPlatform.registerItemColors((color, item) -> event.register(color, item));
     }
 
-    /** Retains the baked vessel for the BEWLR and marks the inventory model as custom-rendered. */
+    /**
+     * Retains the baked vessel for the BEWLR and marks the inventory model as custom-rendered.
+     *
+     * @param event the model baking event
+     */
     @SubscribeEvent
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
         BakedModel vessel =
@@ -92,6 +111,11 @@ public final class ForgeClientSetup {
         event.getModels().put(JUNK_BUCKET, new ForgeJBRenderer.CustomRendererModel(vessel));
     }
 
+    /**
+     * Registers the client resource reload listener.
+     *
+     * @param event the Forge event
+     */
     @SubscribeEvent
     public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(
@@ -99,6 +123,11 @@ public final class ForgeClientSetup {
                         resourceManager -> ClientPlatform.reloadResources());
     }
 
+    /**
+     * Registers the fluid container geometry loader.
+     *
+     * @param event the Forge event
+     */
     @SubscribeEvent
     public static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register(

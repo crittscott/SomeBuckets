@@ -30,6 +30,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public class SomeBucketsForge {
     private final String version;
 
+    /** Initializes the Forge mod entry point. */
     // Forge 47 bootstrap supplies this mod context and event bus during construction.
     @SuppressWarnings("removal")
     public SomeBucketsForge() {

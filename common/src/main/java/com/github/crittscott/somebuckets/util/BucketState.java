@@ -62,7 +62,12 @@ public final class BucketState {
             return serializedName;
         }
 
-        /** Returns the matching mode, or {@link #NONE} when the serialized value is unknown. */
+        /**
+         * Returns the matching mode, or {@link #NONE} when the serialized value is unknown.
+         *
+         * @param value the serialized mode name
+         * @return the matching mode, or NONE for an unknown name
+         */
         public static Mode fromNbt(String value) {
             for (Mode mode : values()) {
                 if (mode.serializedName.equals(value)) return mode;
@@ -71,12 +76,19 @@ public final class BucketState {
         }
     }
 
+    /** NBT key for the content mode. */
     public static final String MODE = "Mode";
+    /** NBT key for the stored content amount. */
     public static final String AMOUNT = "Amount";
+    /** NBT key for the fluid stack. */
     public static final String FLUID_STACK = "FluidStack";
+    /** NBT key for the powder-snow block count. */
     public static final String POWDER_UNITS = "Powder";
+    /** NBT key for the stored entity type. */
     public static final String ENTITY_TYPE = "EntityType";
+    /** NBT key for stored entity snapshots. */
     public static final String ENTITIES = "Entities";
+    /** NBT key for stored junk items. */
     public static final String JUNK_ITEMS = "JunkItems";
 
     /**
@@ -105,6 +117,8 @@ public final class BucketState {
     /**
      * Returns the stored payload mode; missing or unrecognized state is treated as {@link
      * Mode#NONE}.
+     * @param stack the bucket stack whose state is read or changed
+     * @return the stored mode, or NONE when missing or unrecognized
      */
     public static Mode getMode(ItemStack stack) {
         CompoundTag tag = stack.getTag();
@@ -114,6 +128,8 @@ public final class BucketState {
     /**
      * Returns whether the stack has no mode-based payload, no stored junk items, and no set-aside
      * junk entries.
+     * @param stack the bucket stack whose state is read or changed
+     * @return whether the bucket has no stored contents or set-aside entries
      */
     public static boolean isEmptyBucket(ItemStack stack) {
         CompoundTag tag = stack.getTag();
@@ -130,6 +146,8 @@ public final class BucketState {
     /**
      * Returns the finite fluid amount for fluid mode, otherwise the root {@link #AMOUNT} value.
      * Amounts use millibuckets.
+     * @param stack the bucket stack whose state is read or changed
+     * @return the stored amount in millibuckets
      */
     public static int getAmount(ItemStack stack) {
         if (getMode(stack) == Mode.FLUID) return getStoredFluid(stack).amount();
@@ -140,6 +158,8 @@ public final class BucketState {
     /**
      * Reads a detached loader-neutral fluid value. Missing, empty, malformed, or unregistered fluid
      * state returns {@link StoredFluid#EMPTY}.
+     * @param stack the bucket stack whose state is read or changed
+     * @return the stored fluid, or EMPTY for invalid or missing state
      */
     public static StoredFluid getStoredFluid(ItemStack stack) {
         CompoundTag root = stack.getTag();
@@ -162,6 +182,8 @@ public final class BucketState {
     /**
      * Selects fluid mode and replaces the serialized fluid payload, or clears empty content. The
      * caller has checked that the stack can hold the fluid.
+     * @param fluid the fluid and amount to store
+     * @param stack the bucket stack whose state is read or changed
      */
     public static void setStoredFluid(ItemStack stack, StoredFluid fluid) {
         clearBucket(stack);
@@ -181,6 +203,8 @@ public final class BucketState {
     /**
      * Selects milk mode and writes its positive amount in millibuckets, or clears zero content. The
      * caller has checked that the stack can hold the amount.
+     * @param mb the milk amount in millibuckets
+     * @param stack the bucket stack whose state is read or changed
      */
     public static void setMilkAmount(ItemStack stack, int mb) {
         clearBucket(stack);
@@ -189,6 +213,12 @@ public final class BucketState {
         stack.getOrCreateTag().putInt(AMOUNT, mb);
     }
 
+    /**
+     * Reads the stored powder-snow block count.
+     *
+     * @param stack the bucket stack to inspect
+     * @return the stored block count, or zero if absent
+     */
     public static int getPowderUnits(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag == null ? 0 : tag.getInt(POWDER_UNITS);
@@ -197,6 +227,8 @@ public final class BucketState {
     /**
      * Selects powder-snow mode and writes its positive block count, or clears zero content. The
      * caller has checked that the stack can hold the count.
+     * @param stack the bucket stack whose state is read or changed
+     * @param units the powder-snow block count to store
      */
     public static void setPowderUnits(ItemStack stack, int units) {
         clearBucket(stack);
@@ -213,6 +245,8 @@ public final class BucketState {
      * amount clears the mode-based payload while preserving unrelated and stored-item NBT.
      *
      * @return the amount actually removed, in millibuckets
+     * @param requestedAmount the maximum amount to drain in millibuckets
+     * @param stack the bucket stack whose state is read or changed
      */
     public static int drainFiniteContent(ItemStack stack, int requestedAmount) {
         if (requestedAmount <= 0) return 0;
@@ -239,6 +273,12 @@ public final class BucketState {
         return removedAmount;
     }
 
+    /**
+     * Counts stored entity snapshots.
+     *
+     * @param stack the bucket stack to inspect
+     * @return the number of stored snapshots
+     */
     public static int getEntityCount(ItemStack stack) {
         CompoundTag tag = stack.getTag();
         return tag == null ? 0 : tag.getList(ENTITIES, Tag.TAG_COMPOUND).size();
@@ -247,6 +287,9 @@ public final class BucketState {
     /**
      * Selects entity mode and appends one bucket-format entity snapshot. The supplied compound is
      * stored directly rather than copied. The caller has checked that the Mob Bucket has room.
+     * @param bucketTag the entity snapshot to store
+     * @param entityTypeId the serialized entity type identifier
+     * @param stack the bucket stack whose state is read or changed
      */
     public static void addEntitySnapshot(
             ItemStack stack, String entityTypeId, CompoundTag bucketTag) {
@@ -263,6 +306,7 @@ public final class BucketState {
      * Returns a detached copy of the first entity snapshot without changing the stack.
      *
      * @return the snapshot, or an empty compound when none is stored
+     * @param stack the bucket stack whose state is read or changed
      */
     public static CompoundTag copyFirstEntitySnapshot(ItemStack stack) {
         CompoundTag tag = stack.getTag();
@@ -274,6 +318,7 @@ public final class BucketState {
     /**
      * Removes the first entity snapshot, if any. Removing the final snapshot also clears entity
      * mode and its header.
+     * @param stack the bucket stack whose state is read or changed
      */
     public static void removeFirstEntitySnapshot(ItemStack stack) {
         CompoundTag tag = stack.getTag();
@@ -292,6 +337,7 @@ public final class BucketState {
      * Resolves the recorded entity type.
      *
      * @return the registered type, or {@code null} when the header is absent, malformed, or unknown
+     * @param stack the bucket stack whose state is read or changed
      */
     @Nullable
     public static EntityType<?> getCurrentEntityType(ItemStack stack) {
@@ -304,6 +350,8 @@ public final class BucketState {
     /**
      * Returns stored junk contents as a detached, mutable list of detached stacks, for code that
      * changes them. Set-aside entries are not included.
+     * @param container the storage bucket stack
+     * @return a detached mutable list of detached stored stacks
      */
     public static List<ItemStack> getStoredItems(ItemStack container) {
         List<ItemStack> view = storedItemsView(container);
@@ -322,6 +370,8 @@ public final class BucketState {
      * is valid because every writer here replaces that list rather than editing it, and a copied or
      * received stack has its own list. Code that edits the list in place would leave this view
      * stale until the list is replaced.
+     * @param container the storage bucket stack
+     * @return the read-only view of stored stacks
      */
     public static List<ItemStack> storedItemsView(ItemStack container) {
         CompoundTag tag = container.getTag();
@@ -345,13 +395,23 @@ public final class BucketState {
         return List.copyOf(decoded);
     }
 
-    /** Returns the number of occupied junk entries, not counting set-aside entries. */
+    /**
+     * Returns the number of occupied junk entries, not counting set-aside entries.
+     *
+     * @param container the storage bucket stack
+     * @return the number of occupied stored-item entries
+     */
     public static int getStoredItemCount(ItemStack container) {
         CompoundTag tag = container.getTag();
         return tag == null ? 0 : tag.getList(JUNK_ITEMS, Tag.TAG_COMPOUND).size();
     }
 
-    /** Returns the number of saved junk entries set aside because they do not currently load. */
+    /**
+     * Returns the number of saved junk entries set aside because they do not currently load.
+     *
+     * @param container the storage bucket stack
+     * @return the number of set-aside entries
+     */
     public static int getSetAsideCount(ItemStack container) {
         CompoundTag tag = container.getTag();
         return tag == null ? 0 : tag.getList(JUNK_SET_ASIDE, Tag.TAG_COMPOUND).size();
@@ -362,6 +422,8 @@ public final class BucketState {
      * entries. If no entries remain, the stored-item list and layout seed are removed. Unrelated
      * and mode-based NBT is preserved. The caller has checked that the entries are storable and fit
      * the bucket. A new list always replaces the old one, which {@link #storedItemsView} relies on.
+     * @param container the storage bucket stack
+     * @param items the item stacks to store
      */
     public static void setStoredItems(ItemStack container, List<ItemStack> items) {
         ListTag out = new ListTag();
@@ -380,13 +442,22 @@ public final class BucketState {
         }
     }
 
-    /** Returns the stored junk-layout seed, or zero when the stack has no seed. */
+    /**
+     * Returns the stored junk-layout seed, or zero when the stack has no seed.
+     *
+     * @param container the storage bucket stack
+     * @return the layout seed, or zero when absent
+     */
     public static long getJunkLayoutSeed(ItemStack container) {
         CompoundTag tag = container.getTag();
         return tag == null ? 0L : tag.getLong(JUNK_LAYOUT_SEED);
     }
 
-    /** Replaces the junk-layout seed without changing stored items. */
+    /**
+     * Replaces the junk-layout seed without changing stored items.
+     *
+     * @param container the storage bucket stack
+     */
     public static void rerollJunkLayout(ItemStack container) {
         container
                 .getOrCreateTag()
@@ -396,6 +467,7 @@ public final class BucketState {
     /**
      * Clears fluid, milk, powder-snow, and entity state while preserving stored junk items, their
      * layout seed, set-aside entries, and unrelated NBT.
+     * @param stack the bucket stack whose state is read or changed
      */
     public static void clearBucket(ItemStack stack) {
         CompoundTag tag = stack.getTag();
@@ -413,6 +485,8 @@ public final class BucketState {
      * aside rather than lost. Malformed mode-based state is logged with its full payload and
      * removed. Unresolved fluid and entity ids are left in place, so removing another mod does not
      * destroy them. Mutates {@code tag} in place.
+     * @param item the item whose loaded state is being admitted
+     * @param tag the loaded tag to validate and update
      */
     public static void admitLoadedTag(Item item, CompoundTag tag) {
         Optional<String> contentError = contentError(item, tag);

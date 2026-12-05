@@ -18,6 +18,7 @@ import java.util.List;
 
 /** Fabric custom ingredient matching one specified Some Buckets item only while empty. */
 public record FabricEmptyBucketIngredient(Item item) implements CustomIngredient {
+    /** Serializer for the empty bucket ingredient. */
     public static final Serializer SERIALIZER = new Serializer();
 
     @Override
@@ -40,10 +41,12 @@ public record FabricEmptyBucketIngredient(Item item) implements CustomIngredient
         return SERIALIZER;
     }
 
+    /** Registers the empty bucket ingredient serializer. */
     public static void register() {
         CustomIngredientSerializer.register(SERIALIZER);
     }
 
+    /** Serializes the empty bucket ingredient. */
     public static final class Serializer
             implements CustomIngredientSerializer<FabricEmptyBucketIngredient> {
         @Override

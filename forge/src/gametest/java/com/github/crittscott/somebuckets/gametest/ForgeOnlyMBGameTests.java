@@ -30,6 +30,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import java.util.UUID;
 import java.util.function.Consumer;
 
+/** Forge GameTests for Forge-specific Mob Bucket behavior. */
 @GameTestHolder(SomeBuckets.MODID)
 @PrefixGameTestTemplate(false)
 public final class ForgeOnlyMBGameTests {
@@ -43,6 +44,8 @@ public final class ForgeOnlyMBGameTests {
      * A cod release whose entity join another mod cancels keeps the cod in the bucket, leaves the
      * water it placed, and awards no use. No in-game form without such a mod: it guards the release
      * order against a Forge {@code EntityJoinLevelEvent} listener that refuses the mob.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(
@@ -96,6 +99,8 @@ public final class ForgeOnlyMBGameTests {
      * spawn, so Forge's finalize-spawn event fires once. In game: take a Bucket of Tropical Fish
      * from the creative menu, hold a Mob Bucket in the other hand and use it, then release the
      * fish: it has a random pattern, as when emptying the vanilla bucket.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void held_mob_bucket_intake_finalizes_spawn_as_bucket(GameTestHelper helper) {

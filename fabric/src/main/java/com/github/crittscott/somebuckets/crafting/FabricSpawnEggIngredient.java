@@ -15,6 +15,7 @@ import java.util.List;
 
 /** Fabric custom ingredient matching every loaded vanilla-style spawn egg. */
 public final class FabricSpawnEggIngredient implements CustomIngredient {
+    /** Serializer for the spawn egg ingredient. */
     public static final Serializer SERIALIZER = new Serializer();
 
     @Override
@@ -40,10 +41,12 @@ public final class FabricSpawnEggIngredient implements CustomIngredient {
         return SERIALIZER;
     }
 
+    /** Registers the spawn egg ingredient serializer. */
     public static void register() {
         CustomIngredientSerializer.register(SERIALIZER);
     }
 
+    /** Serializes the spawn egg ingredient. */
     public static final class Serializer
             implements CustomIngredientSerializer<FabricSpawnEggIngredient> {
         @Override

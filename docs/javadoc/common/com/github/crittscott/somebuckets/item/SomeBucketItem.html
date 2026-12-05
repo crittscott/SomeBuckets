@@ -119,10 +119,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#EMPTY_STACK_SIZE" class="member-name-link">EMPTY_STACK_SIZE</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Stack-size limit for an empty bucket.</div>
+</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#FILLED_STACK_SIZE" class="member-name-link">FILLED_STACK_SIZE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Stack-size limit for a bucket with contents.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#ITEM_BAR_WIDTH" class="member-name-link">ITEM_BAR_WIDTH</a></code></div>
 <div class="col-last odd-row-color">
@@ -148,7 +152,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>protected </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties)" class="member-name-link">SomeBucketItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;properties)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a Some Buckets item.</div>
+</div>
 </div>
 </section>
 </li>
@@ -204,6 +210,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="EMPTY_STACK_SIZE">
 <h3>EMPTY_STACK_SIZE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">EMPTY_STACK_SIZE</span></div>
+<div class="block">Stack-size limit for an empty bucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -218,6 +225,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="FILLED_STACK_SIZE">
 <h3>FILLED_STACK_SIZE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">FILLED_STACK_SIZE</span></div>
+<div class="block">Stack-size limit for a bucket with contents.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -270,6 +278,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(net.minecraft.world.item.Item.Properties)">
 <h3>SomeBucketItem</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">SomeBucketItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties)</span></div>
+<div class="block">Creates a Some Buckets item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properties</code> - the item properties</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -285,6 +298,12 @@ loadScripts(document, 'script');</script>
 <h3>variableMaxStackSize</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">variableMaxStackSize</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The stack-size limit for <code>stack</code>: one once it holds any content.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>the maximum stack size for its current contents</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -303,6 +322,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">barWidth</span><wbr><span class="parameters">(int&nbsp;amount,
  int&nbsp;capacity)</span></div>
 <div class="block">A bar width proportional to <code>amount</code> of <code>capacity</code>, rounded to the nearest pixel.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>amount</code> - the current amount</dd>
+<dd><code>capacity</code> - the total capacity</dd>
+<dt>Returns:</dt>
+<dd>the proportional bar width in pixels</dd>
+</dl>
 </section>
 </li>
 </ul>

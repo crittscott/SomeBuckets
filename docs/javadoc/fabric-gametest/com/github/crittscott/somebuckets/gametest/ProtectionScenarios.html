@@ -173,6 +173,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adventure_player_cannot_eject_stored_items</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in adventure mode, sneak and right-click the side of a block with a Junk Bucket
  holding carrots; no carrots appear beside the clicked face and the bucket keeps them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -181,6 +185,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adventure_player_without_placement_permission_cannot_collect</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in adventure mode, look down at a water source holding an empty Big Bucket and
  right-click; the water stays and the bucket stays empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -191,6 +199,10 @@ loadScripts(document, 'script');</script>
  dispatch would not pass that click on to the item. In game: with a mod that acts on
  right-clicks at a cauldron, a dispenser holding a Source Bucket aimed at it does nothing
  extra.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -200,6 +212,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A player's world-fluid pickup posts the block-break event as that player, from either hand.
  In game: in someone else's claim, look down at water and right-click with an empty Big Bucket
  in the main hand, then in the off hand; the water stays and both buckets stay empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -211,6 +227,10 @@ loadScripts(document, 'script');</script>
  In game: standing outside a claim, right-click the side of a block with a Big Bucket of water
  where the space beside that side is claimed; no water appears and the bucket keeps both
  units.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -221,6 +241,10 @@ loadScripts(document, 'script');</script>
  checks, which the test environment lacks. In game: a dispenser holding a Mob Bucket with a
  cod, facing dry air inside a claim that denies fake players, places no water and keeps the
  cod.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -230,6 +254,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Forge only: Fabric API has no item-pickup event. In game: a dispenser with an empty Junk
  Bucket facing two dropped diamonds, inside a claim that denies fake-player pickup, leaves
  them on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,6 +266,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refused_pickup_denies_player_junk_absorption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Forge only: Fabric API has no item-pickup event. In game: in a claim that denies item pickup,
  right-click with a Junk Bucket next to two dropped diamonds; they stay on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,6 +278,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">refused_pickup_denies_player_trash_absorption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Forge only: Fabric API has no item-pickup event. In game: in a claim that denies item pickup,
  right-click with a Trash Bucket next to five dropped dirt; they stay on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -256,6 +292,10 @@ loadScripts(document, 'script');</script>
  taking the click, the dispenser's water Source Bucket fills the empty cauldron and stays
  assigned. In game: a dispenser holding a water Source Bucket facing an empty cauldron fills
  it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context for the scenario</dd>
+</dl>
 </section>
 </li>
 </ul>

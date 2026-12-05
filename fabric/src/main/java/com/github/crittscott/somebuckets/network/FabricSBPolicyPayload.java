@@ -33,6 +33,12 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
 
     private static final int MAX_FLUID_IDS = 4_096;
 
+    /**
+     * Creates an immutable policy snapshot.
+     *
+     * @param fluidIds the allowed fluid identifiers
+     * @param milkAllowed whether milk is allowed
+     */
     public FabricSBPolicyPayload {
         fluidIds = List.copyOf(fluidIds);
     }
@@ -45,6 +51,7 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
     /**
      * Broadcasts one current-policy snapshot, encoded once, to every connected player. Every
      * connected player has the mod, since registry sync rejects a client without its items.
+     * @param server the server whose connected players receive the policy
      */
     public static void broadcast(MinecraftServer server) {
         // createS2CPacket takes a channel and buffer, not a FabricPacket, so one shared packet is
@@ -55,7 +62,11 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
         server.getPlayerList().broadcastAll(packet);
     }
 
-    /** Captures the current authoritative policy for one send or broadcast. */
+    /**
+     * Captures the current authoritative policy for one send or broadcast.
+     *
+     * @return a snapshot of the current policy
+     */
     public static FabricSBPolicyPayload current() {
         return new FabricSBPolicyPayload(SBPolicy.resolvedFluidIds(), SBPolicy.allowsMilk());
     }
@@ -69,6 +80,8 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
      * Reads a snapshot from {@code buf}.
      *
      * @throws IllegalArgumentException if the fluid list is negative or longer than the bound
+     * @param buf the buffer containing the encoded policy
+     * @return the decoded policy snapshot
      */
     public static FabricSBPolicyPayload read(FriendlyByteBuf buf) {
         int count = buf.readVarInt();

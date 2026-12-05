@@ -27,6 +27,8 @@ final class SBScenarios {
     /**
      * In game: hold an empty Source Bucket and right-click a cow, then a calf; the cow assigns the
      * bucket to milk and the calf does nothing.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void adult_cow_assigns_milk_but_baby_does_not(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(2, 2, 2));
@@ -53,6 +55,8 @@ final class SBScenarios {
     /**
      * In game: hold a water Source Bucket and right-click the top of a stone block; water appears
      * on the stone and the bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void assigned_source_normal_right_click_places_without_consumption(
             GameTestHelper helper) {
@@ -76,6 +80,8 @@ final class SBScenarios {
     /**
      * In game: hold a water Source Bucket, sneak, and right-click a lava source; nothing happens:
      * the lava stays and the bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void assigned_source_sneak_right_click_ignores_different_world_fluid(
             GameTestHelper helper) {
@@ -101,6 +107,8 @@ final class SBScenarios {
     /**
      * In game: hold a water Source Bucket, sneak, and right-click a water source; the source
      * disappears and the bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void assigned_source_sneak_right_click_takes_matching_world_source(
             GameTestHelper helper) {
@@ -126,6 +134,8 @@ final class SBScenarios {
     /**
      * In game: hold a water Source Bucket, sneak, and right-click a waterlogged oak fence; the
      * fence stays but is no longer waterlogged, and the bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void assigned_source_takes_matching_waterlogged_source(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -158,6 +168,8 @@ final class SBScenarios {
      * In game: hold an empty Source Bucket and right-click a full water cauldron; the cauldron
      * empties and the bucket is assigned to water. The cauldron's own block use, which has no
      * Source Bucket entry, is not run.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void empty_source_acquires_full_water_cauldron(GameTestHelper helper) {
         helper.setBlock(
@@ -184,6 +196,8 @@ final class SBScenarios {
     /**
      * In game: hold an empty Source Bucket and right-click a lava source; the lava disappears and
      * the bucket is assigned to lava.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void empty_source_acquires_world_fluid(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.LAVA);
@@ -201,6 +215,8 @@ final class SBScenarios {
     /**
      * In game: hold a lava Source Bucket, look at the sky, and right-click; nothing happens and the
      * bucket stays assigned to lava.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void normal_use_in_air_preserves_source_assignment(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000);
@@ -223,6 +239,8 @@ final class SBScenarios {
      * In game: hold an empty Source Bucket and right-click a lava source; besides assigning the
      * bucket, the Source Bucket's "times used" statistic rises by one and vanilla's filled-bucket
      * advancement trigger fires, as it does for a vanilla bucket.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
             GameTestHelper helper) {
@@ -256,6 +274,8 @@ final class SBScenarios {
     /**
      * In game: hold a milk Source Bucket, sneak, look at the sky, and right-click; the bucket
      * becomes an empty Source Bucket instead of being drunk.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void sneak_use_in_air_clears_milk_source_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
@@ -275,6 +295,8 @@ final class SBScenarios {
     /**
      * In game: hold a lava Source Bucket, sneak, look at the sky, and right-click; the bucket
      * becomes an empty Source Bucket.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void sneak_use_in_air_clears_source_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
@@ -294,6 +316,8 @@ final class SBScenarios {
     /**
      * In game: hold an empty Source Bucket and right-click a powder-snow block; nothing happens and
      * the bucket stays empty.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void source_does_not_support_powder_snow(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.POWDER_SNOW);
@@ -317,6 +341,8 @@ final class SBScenarios {
      * In game: hold a lava Source Bucket and right-click an empty cauldron; it becomes a lava
      * cauldron and the bucket stays assigned to lava. The cauldron's own block use, which has no
      * Source Bucket entry, is not run.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void source_fills_empty_cauldron_without_consumption(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.CAULDRON);
@@ -341,6 +367,8 @@ final class SBScenarios {
      * In game: hold a milk Source Bucket, add Poison to yourself, and right-click the air; you
      * start drinking, and when you finish the Poison is gone and the bucket is still assigned to
      * milk. The drink is completed directly rather than by waiting out the use duration.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void source_milk_is_not_consumed_by_drinking(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
@@ -363,6 +391,8 @@ final class SBScenarios {
     /**
      * In game: hold a water Source Bucket and right-click the tops of two stone blocks in turn;
      * water appears on both and the bucket stays assigned to water.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void source_places_repeatedly_without_consumption(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -392,6 +422,8 @@ final class SBScenarios {
     /**
      * In game: hold an empty Source Bucket and right-click the top of a waterlogged oak fence; the
      * bucket is assigned to water and the fence stays, no longer waterlogged.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void waterlogged_block_assigns_source_and_survives(GameTestHelper helper) {
         helper.setBlock(

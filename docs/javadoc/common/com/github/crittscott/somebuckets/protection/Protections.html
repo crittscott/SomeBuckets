@@ -196,6 +196,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Applies vanilla's block-use gates to an edit at <code>pos</code> without posting a loader event.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the actor may modify <code>pos</code></dd>
 </dl>
@@ -211,6 +217,16 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Applies <a href="#mayModify(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack)"><code>mayModify(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code></a> and the loader's block-break event to removing the fluid or block
  at <code>pos</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
+<dt>Returns:</dt>
+<dd>whether removal is permitted</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -223,6 +239,16 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Applies <a href="#mayModify(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack)"><code>mayModify(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code></a> to using the bucket on the block at <code>pos</code>, or releasing a
  mob or item into it, plus the loader's block-interaction event for automation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
+<dt>Returns:</dt>
+<dd>whether interaction with the block is permitted</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -234,6 +260,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Authorizes capturing, milking, or feeding <code>target</code>: the world border for every actor,
  plus the loader's entity-interaction event for automation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
+<dd><code>target</code> - the target entity</dd>
+<dt>Returns:</dt>
+<dd>whether interaction with the entity is permitted</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,6 +281,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Authorizes taking <code>item</code> into storage: the world border plus the loader's item-pickup
  event. Pickup listeners may change the item entity, so the caller reads it again after a
  <code>true</code> result.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>item</code> - the item entity to collect</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
+<dt>Returns:</dt>
+<dd>whether pickup is permitted</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -262,6 +306,14 @@ loadScripts(document, 'script');</script>
  block-place check for the context's actor. The caller has already applied <a href="#mayModify(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack)"><code>mayModify(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code></a>
  and debits the bucket only after a <code>true</code> result.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>context</code> - the authorization context for the action</dd>
+<dd><code>face</code> - the face used for the interaction</dd>
+<dd><code>level</code> - the level in which the interaction takes place</dd>
+<dd><code>place</code> - the action that performs the placement</dd>
+<dd><code>placed</code> - the state produced by the placement</dd>
+<dd><code>pos</code> - the target block position</dd>
+<dd><code>stack</code> - the bucket stack used in the interaction</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the placement happened and stands</dd>
 </dl>
@@ -274,6 +326,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Whether <code>player</code> is the automation player dispensers act as. The loader interaction
  events it posts are protection checks, not uses, so the mod's own interaction listeners
  ignore them.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player performing the interaction</dd>
+<dt>Returns:</dt>
+<dd>whether the player is the level's automation actor</dd>
+</dl>
 </section>
 </li>
 </ul>

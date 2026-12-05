@@ -10,7 +10,9 @@ import java.util.List;
  * and reloads.
  */
 public final class ForgeServerConfig {
+    /** Forge server configuration specification. */
     public static final ForgeConfigSpec SPEC;
+    /** Configured Source Bucket content identifiers. */
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>>
             SOURCE_BUCKET_ALLOWED_CONTENTS;
 

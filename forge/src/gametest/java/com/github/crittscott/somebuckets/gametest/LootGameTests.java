@@ -24,6 +24,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+/** Forge GameTests for loot behavior. */
 @GameTestHolder(SomeBuckets.MODID)
 @PrefixGameTestTemplate(false)
 public final class LootGameTests {
@@ -31,11 +32,21 @@ public final class LootGameTests {
 
     private LootGameTests() {}
 
+    /**
+     * Runs {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         LootScenarios.loot_manifest_has_intended_targets_and_overlaps(helper);
     }
 
+    /**
+     * Runs {@link LootScenarios#every_reward_has_an_inject_table(GameTestHelper)}.
+     *
+     * @param helper the GameTest context for the scenario
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void every_reward_has_an_inject_table(GameTestHelper helper) {
         LootScenarios.every_reward_has_an_inject_table(helper);
@@ -46,6 +57,8 @@ public final class LootGameTests {
      * somebuckets:add_table modifier per reward, rolling its inject table under exactly its
      * manifest targets, and the global entry list) match the shared reward manifest, so regenerated
      * data cannot drift from it. In game the rewards show only statistically in structure chests.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void forge_loot_modifier_resources_match_shared_manifest(GameTestHelper helper) {

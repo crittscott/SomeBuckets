@@ -15,6 +15,11 @@ import javax.annotation.Nullable;
  * Bucket.
  */
 public final class ForgeSBItem extends SBItem {
+    /**
+     * Creates a Forge Source Bucket.
+     *
+     * @param properties the item properties
+     */
     public ForgeSBItem(Properties properties) {
         super(properties);
     }

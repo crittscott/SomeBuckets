@@ -53,7 +53,11 @@ public final class ForgeJBRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
 
-    /** Client item extensions that route Junk Bucket rendering through the shared BEWLR. */
+    /**
+     * Client item extensions that route Junk Bucket rendering through the shared BEWLR.
+     *
+     * @return the client item extensions for the renderer
+     */
     public static IClientItemExtensions createItemExtensions() {
         return new IClientItemExtensions() {
             @Override
@@ -63,7 +67,11 @@ public final class ForgeJBRenderer extends BlockEntityWithoutLevelRenderer {
         };
     }
 
-    /** Forge expects one BEWLR instance for the mod rather than one per rendered stack. */
+    /**
+     * Forge expects one BEWLR instance for the mod rather than one per rendered stack.
+     *
+     * @return the renderer instance
+     */
     public static ForgeJBRenderer getInstance() {
         if (instance == null) instance = new ForgeJBRenderer();
         return instance;

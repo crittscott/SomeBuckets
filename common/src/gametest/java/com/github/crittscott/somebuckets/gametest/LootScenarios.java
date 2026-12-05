@@ -18,6 +18,8 @@ final class LootScenarios {
      * (target counts and the rewards of a sample of village, stronghold, bastion, ocean and
      * ancient-city chests, and none for the bonus chest). In game it shows only statistically, as
      * Some Buckets items in those structures' chests.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         GameTestSupport.check(
@@ -41,6 +43,8 @@ final class LootScenarios {
      * Every reward's {@code somebuckets:inject/<reward>} loot table loads from the bundled data
      * pack, so a data pack can override each roll by replacing that table. In game: run {@code
      * /loot give @s loot somebuckets:inject/mob_bucket} about twenty times; a Mob Bucket arrives.
+      *
+      * @param helper the GameTest context for the scenario
      */
     static void every_reward_has_an_inject_table(GameTestHelper helper) {
         for (Reward reward : Reward.values()) {

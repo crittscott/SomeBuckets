@@ -56,6 +56,7 @@ public final class HeldTransfers {
      * @param hand hand the use was made with; only the main hand qualifies
      * @param blockReach the player's block-interaction range, within which a targeted block wins
      * @return {@code true} when a transfer happened and the use should be consumed
+     * @param player the player performing the interaction
      */
     public static boolean tryOffHandPriority(
             Player player, InteractionHand hand, double blockReach) {
@@ -83,6 +84,12 @@ public final class HeldTransfers {
      * when the first direction accepts no transfer.
      *
      * @return {@code true} when either ordered one-way attempt succeeds
+     * @param bucket the bucket stack
+     * @param bucketHand the hand holding the bucket
+     * @param level the level in which the interaction takes place
+     * @param other the other container stack
+     * @param otherHand the hand holding the other container
+     * @param player the player performing the interaction
      */
     public static boolean tryTransfer(
             Level level,
@@ -325,6 +332,8 @@ public final class HeldTransfers {
      * @param player acting player or automation player; a vanilla bucket is swapped into {@code
      *     hand}
      * @return {@code true} iff the cow interaction consumed the action
+     * @param cow the cow to milk
+     * @param hand the hand used for the interaction
      */
     public static boolean milkCow(Cow cow, Player player, InteractionHand hand) {
         boolean creative = player.getAbilities().instabuild;
@@ -336,7 +345,15 @@ public final class HeldTransfers {
         return true;
     }
 
-    /** Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}. */
+    /**
+     * Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}.
+     *
+     * @param hand the hand used for the interaction
+     * @param player the player performing the interaction
+     * @param probe the item stack temporarily presented
+     * @param target the target entity
+     * @return the result of the interaction while holding the probe
+     */
     public static HeldInteraction interactHolding(
             Player player, InteractionHand hand, ItemStack probe, Entity target) {
         ItemStack restore = player.getItemInHand(hand);
@@ -390,6 +407,10 @@ public final class HeldTransfers {
      *
      * @param fill the intake, applied to the stack it is given; returns whether it succeeded
      * @return the intake's result
+     * @param hand the hand used for the interaction
+     * @param held the stack currently held
+     * @param level the level in which the interaction takes place
+     * @param player the player performing the interaction
      */
     public static boolean fillFromHand(
             Level level,

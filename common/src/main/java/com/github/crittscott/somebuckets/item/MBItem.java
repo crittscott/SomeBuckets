@@ -75,6 +75,9 @@ import javax.annotation.Nullable;
  * the empty-versus-occupied item-model state.
  */
 public class MBItem extends SomeBucketItem {
+    /**
+     * Maximum number of entity snapshots held by a Mob Bucket.
+     */
     public static final int MAX_MOBS = 8;
 
     /**
@@ -84,9 +87,18 @@ public class MBItem extends SomeBucketItem {
      */
     public static final int MAX_SNAPSHOT_BYTES = 8 * 1024;
 
+    /**
+     * Item-model property identifying whether a Mob Bucket is filled.
+     */
     public static final ResourceLocation FILLED_PROPERTY =
             new ResourceLocation(SomeBuckets.MODID, "filled");
+    /**
+     * Item-model value for an empty Mob Bucket.
+     */
     public static final float MODEL_EMPTY = 0.0F;
+    /**
+     * Item-model value for a filled Mob Bucket.
+     */
     public static final float MODEL_FILLED = 1.0F;
 
     private static final TagKey<EntityType<?>> UNCAPTURABLE =
@@ -94,6 +106,11 @@ public class MBItem extends SomeBucketItem {
                     Registries.ENTITY_TYPE,
                     new ResourceLocation(SomeBuckets.MODID, "uncapturable"));
 
+    /**
+     * Creates a Mob Bucket.
+     *
+     * @param properties the item properties
+     */
     public MBItem(Properties properties) {
         super(properties.rarity(Rarity.RARE));
     }
@@ -102,6 +119,7 @@ public class MBItem extends SomeBucketItem {
      * Evaluates the {@link #FILLED_PROPERTY} protocol for the Mob Bucket model.
      *
      * @return {@link #MODEL_EMPTY} when no snapshot is stored, otherwise {@link #MODEL_FILLED}
+     * @param stack the Mob Bucket stack
      */
     public static float getFilledProperty(ItemStack stack) {
         return BucketState.getEntityCount(stack) > 0 ? MODEL_FILLED : MODEL_EMPTY;
@@ -112,6 +130,8 @@ public class MBItem extends SomeBucketItem {
      * already holds. Excludes players and other non-{@link Mob} living entities, types that cannot
      * be serialized, uncapturable types, and entities involved in a ride or a leash, since the
      * other half of the pair is not part of the snapshot.
+     * @param entity the entity to inspect
+     * @return whether the entity can be captured
      */
     public static boolean canCapture(Entity entity) {
         if (!(entity instanceof Mob mob)) return false;
@@ -122,6 +142,8 @@ public class MBItem extends SomeBucketItem {
 
     /**
      * Whether an entity type may be stored at all: serializable and not in the uncapturable tag.
+     * @param entityType the entity type to inspect
+     * @return whether the entity type may be stored
      */
     public static boolean canStoreType(EntityType<?> entityType) {
         return entityType.canSerialize() && !entityType.is(UNCAPTURABLE);
@@ -132,6 +154,8 @@ public class MBItem extends SomeBucketItem {
      * pet or horse, may be captured only by its owning player; automation captures no owned mob.
      *
      * @param actor acting real player, or {@code null} for automation
+     * @param mob the mob being captured or checked
+     * @return whether the actor may capture the mob
      */
     public static boolean mayCaptureAs(Mob mob, @Nullable Player actor) {
         if (!(mob instanceof OwnableEntity ownable)) return true;
@@ -139,7 +163,13 @@ public class MBItem extends SomeBucketItem {
         return owner == null || (actor != null && owner.equals(actor.getUUID()));
     }
 
-    /** Whether the bucket has room for another snapshot of the exact stored entity type. */
+    /**
+     * Whether the bucket has room for another snapshot of the exact stored entity type.
+     *
+     * @param entityType the entity type to inspect
+     * @param stack the Mob Bucket stack
+     * @return whether the bucket can accept that entity type
+     */
     public static boolean canAccept(ItemStack stack, EntityType<?> entityType) {
         int count = BucketState.getEntityCount(stack);
         if (count >= MAX_MOBS) return false;
@@ -155,6 +185,10 @@ public class MBItem extends SomeBucketItem {
      *
      * @return {@code true} only after the snapshot is appended and the live mob is discarded;
      *     {@code false} leaves the mob, bucket, and world unchanged
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param mob the mob being captured or checked
+     * @param stack the Mob Bucket stack
      */
     public static boolean capture(
             ItemStack stack, Mob mob, ProtectionContext context, Direction face) {
@@ -246,6 +280,8 @@ public class MBItem extends SomeBucketItem {
     /**
      * Whether the entity is {@link Bucketable} or is a living mob classified as {@link
      * MobType#WATER}.
+     * @param entity the entity to inspect
+     * @return whether the entity requires water
      */
     public static boolean needsWater(Entity entity) {
         if (entity instanceof Bucketable) return true;
@@ -304,6 +340,11 @@ public class MBItem extends SomeBucketItem {
      *
      * @return {@code true} only after the entity enters the world and the oldest snapshot is
      *     removed
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the action takes place
+     * @param pos the position at which to release the entity
+     * @param stack the Mob Bucket stack
      */
     public static boolean releaseOldest(
             ServerLevel level,
@@ -400,6 +441,9 @@ public class MBItem extends SomeBucketItem {
      * automation player's interaction events are protection checks rather than uses, so both pass.
      *
      * @return the capture result when it consumed the action, otherwise {@code PASS}
+     * @param hand the hand used for the interaction
+     * @param player the player performing the action
+     * @param target the targeted entity
      */
     public static InteractionResult preemptInteraction(
             Player player, InteractionHand hand, Entity target) {

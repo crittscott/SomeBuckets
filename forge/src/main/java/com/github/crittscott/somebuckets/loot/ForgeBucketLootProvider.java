@@ -12,12 +12,20 @@ import net.minecraftforge.data.event.GatherDataEvent;
 
 /** Generates Forge's inject-table modifiers from the shared structure-loot manifest. */
 public final class ForgeBucketLootProvider extends GlobalLootModifierProvider {
-    /** Writes modifier resources and their global registration list to the pack output. */
+    /**
+     * Writes modifier resources and their global registration list to the pack output.
+     *
+     * @param output the data generation output
+     */
     public ForgeBucketLootProvider(PackOutput output) {
         super(output, SomeBuckets.MODID);
     }
 
-    /** Registers the modifier provider when server data generation is requested. */
+    /**
+     * Registers the modifier provider when server data generation is requested.
+     *
+     * @param event the data generation event
+     */
     public static void gatherData(GatherDataEvent event) {
         event.getGenerator()
                 .addProvider(

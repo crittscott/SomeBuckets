@@ -95,7 +95,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final <a href="StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a></code></div>
 <div class="col-second even-row-color"><code><a href="#EMPTY" class="member-name-link">EMPTY</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The empty stored-fluid value.</div>
+</div>
 </div>
 </section>
 </li>
@@ -198,6 +200,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="EMPTY">
 <h3>EMPTY</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a></span>&nbsp;<span class="element-name">EMPTY</span></div>
+<div class="block">The empty stored-fluid value.</div>
 </section>
 </li>
 </ul>
@@ -216,6 +219,12 @@ loadScripts(document, 'script');</script>
  @Nullable
  net.minecraft.nbt.CompoundTag&nbsp;variantTag)</span></div>
 <div class="block">Creates a stored-fluid value and detaches its variant payload from the caller.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>amount</code> - the fluid amount in millibuckets</dd>
+<dd><code>fluid</code> - the fluid to inspect or store</dd>
+<dd><code>variantTag</code> - the optional fluid variant data</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -224,6 +233,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">StoredFluid</span><wbr><span class="parameters">(net.minecraft.world.level.material.Fluid&nbsp;fluid,
  int&nbsp;amount)</span></div>
 <div class="block">Creates a stored-fluid value without a variant payload.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>amount</code> - the fluid amount in millibuckets</dd>
+<dd><code>fluid</code> - the fluid to inspect or store</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -251,6 +265,10 @@ loadScripts(document, 'script');</script>
 <h3>isEmpty</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span>()</div>
 <div class="block">Returns whether this value has no usable fluid identity or positive amount.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the fluid identity or amount is empty</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -259,6 +277,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSameVariant</span><wbr><span class="parameters">(<a href="StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a>&nbsp;other)</span></div>
 <div class="block">Compares fluid identity and variant NBT while ignoring amount. Fluid aliases recognized by
  <code>Fluid.isSame(net.minecraft.world.level.material.Fluid)</code> compare as the same fluid.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>other</code> - the stored fluid to compare</dd>
+<dt>Returns:</dt>
+<dd>whether fluid identity and variant data match</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -267,6 +291,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="StoredFluid.html" title="class in com.github.crittscott.somebuckets.util">StoredFluid</a></span>&nbsp;<span class="element-name">withAmount</span><wbr><span class="parameters">(int&nbsp;newAmount)</span></div>
 <div class="block">Returns this fluid identity with a replacement amount.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>newAmount</code> - the new amount in millibuckets</dd>
 <dt>Returns:</dt>
 <dd><a href="#EMPTY"><code>EMPTY</code></a> for zero or negative amounts; otherwise a new defensively copied value</dd>
 </dl>

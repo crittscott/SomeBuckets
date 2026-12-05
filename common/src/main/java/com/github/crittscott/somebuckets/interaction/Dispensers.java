@@ -244,6 +244,10 @@ public final class Dispensers {
      * its own interaction as the context's automation player, which plays the milking sound.
      *
      * @return {@code true} only when the bucket was assigned
+     * @param level the dispenser level
+     * @param front the position in front of the dispenser
+     * @param stack the Source Bucket stack
+     * @param context the automation authorization context
      */
     public static boolean tryMilkSource(
             ServerLevel level, BlockPos front, ItemStack stack, ProtectionContext context) {

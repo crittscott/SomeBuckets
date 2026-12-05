@@ -41,6 +41,11 @@ public final class Protections {
      * Applies vanilla's block-use gates to an edit at {@code pos} without posting a loader event.
      *
      * @return {@code true} when the actor may modify {@code pos}
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
      */
     public static boolean mayModify(
             Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {
@@ -53,6 +58,12 @@ public final class Protections {
     /**
      * Applies {@link #mayModify} and the loader's block-break event to removing the fluid or block
      * at {@code pos}.
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
+     * @return whether removal is permitted
      */
     public static boolean mayRemove(
             Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {
@@ -68,6 +79,12 @@ public final class Protections {
     /**
      * Applies {@link #mayModify} to using the bucket on the block at {@code pos}, or releasing a
      * mob or item into it, plus the loader's block-interaction event for automation.
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the interaction takes place
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
+     * @return whether interaction with the block is permitted
      */
     public static boolean mayInteractWithBlock(
             Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {
@@ -89,6 +106,11 @@ public final class Protections {
     /**
      * Authorizes capturing, milking, or feeding {@code target}: the world border for every actor,
      * plus the loader's entity-interaction event for automation.
+     * @param context the authorization context for the action
+     * @param level the level in which the interaction takes place
+     * @param stack the bucket stack used in the interaction
+     * @param target the target entity
+     * @return whether interaction with the entity is permitted
      */
     public static boolean mayInteractWithEntity(
             Level level, ProtectionContext context, Entity target, ItemStack stack) {
@@ -106,6 +128,11 @@ public final class Protections {
      * Authorizes taking {@code item} into storage: the world border plus the loader's item-pickup
      * event. Pickup listeners may change the item entity, so the caller reads it again after a
      * {@code true} result.
+     * @param context the authorization context for the action
+     * @param item the item entity to collect
+     * @param level the level in which the interaction takes place
+     * @param stack the bucket stack used in the interaction
+     * @return whether pickup is permitted
      */
     public static boolean mayPickUp(
             Level level, ProtectionContext context, ItemEntity item, ItemStack stack) {
@@ -123,6 +150,13 @@ public final class Protections {
      * and debits the bucket only after a {@code true} result.
      *
      * @return {@code true} when the placement happened and stands
+     * @param context the authorization context for the action
+     * @param face the face used for the interaction
+     * @param level the level in which the interaction takes place
+     * @param place the action that performs the placement
+     * @param placed the state produced by the placement
+     * @param pos the target block position
+     * @param stack the bucket stack used in the interaction
      */
     public static boolean placeChecked(
             Level level,
@@ -161,6 +195,8 @@ public final class Protections {
      * Whether {@code player} is the automation player dispensers act as. The loader interaction
      * events it posts are protection checks, not uses, so the mod's own interaction listeners
      * ignore them.
+     * @param player the player performing the interaction
+     * @return whether the player is the level's automation actor
      */
     public static boolean isAutomationActor(Player player) {
         return player.level() instanceof ServerLevel server

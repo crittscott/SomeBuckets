@@ -8,7 +8,9 @@ import org.slf4j.Logger;
 
 /** Shared mod identity and setup used by both loader entrypoints and by common code. */
 public final class SomeBuckets {
+    /** Namespace used for the mod registry identifiers. */
     public static final String MODID = "somebuckets";
+    /** Logger for Some Buckets. */
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private SomeBuckets() {}

@@ -108,7 +108,9 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)" class="member-name-link">GameEventRecorder</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relativeTarget)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a recorder for events at a test-relative target.</div>
+</div>
 </div>
 </section>
 </li>
@@ -125,7 +127,9 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#add(net.minecraft.server.level.ServerLevel)" class="member-name-link">add</a><wbr>(net.minecraft.server.level.ServerLevel&nbsp;level)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Registers the event listener with the level.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#affected(net.minecraft.world.level.gameevent.GameEvent,net.minecraft.world.level.block.Block)" class="member-name-link">affected</a><wbr>(net.minecraft.world.level.gameevent.GameEvent&nbsp;event,
  net.minecraft.world.level.block.Block&nbsp;block)</code></div>
@@ -134,7 +138,9 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#count(net.minecraft.world.level.gameevent.GameEvent)" class="member-name-link">count</a><wbr>(net.minecraft.world.level.gameevent.GameEvent&nbsp;event)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Counts recorded instances of an event.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getListenerRadius()" class="member-name-link">getListenerRadius</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -149,7 +155,9 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>(package private) void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remove(net.minecraft.server.level.ServerLevel)" class="member-name-link">remove</a><wbr>(net.minecraft.server.level.ServerLevel&nbsp;level)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Unregisters the event listener from the level.</div>
+</div>
 </div>
 </div>
 </div>
@@ -175,6 +183,12 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <h3>GameEventRecorder</h3>
 <div class="member-signature"><span class="element-name">GameEventRecorder</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relativeTarget)</span></div>
+<div class="block">Creates a recorder for events at a test-relative target.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest context</dd>
+<dd><code>relativeTarget</code> - the target relative to the test structure</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -189,6 +203,11 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <section class="detail" id="add(net.minecraft.server.level.ServerLevel)">
 <h3>add</h3>
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">add</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level)</span></div>
+<div class="block">Registers the event listener with the level.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level to listen in</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -197,12 +216,26 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <div class="member-signature"><span class="return-type">boolean</span>&nbsp;<span class="element-name">affected</span><wbr><span class="parameters">(net.minecraft.world.level.gameevent.GameEvent&nbsp;event,
  net.minecraft.world.level.block.Block&nbsp;block)</span></div>
 <div class="block">Whether any recorded <code>event</code> carried an affected state of <code>block</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the recorded event to find</dd>
+<dd><code>block</code> - the affected block to match</dd>
+<dt>Returns:</dt>
+<dd>whether a matching event was recorded</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="count(net.minecraft.world.level.gameevent.GameEvent)">
 <h3>count</h3>
 <div class="member-signature"><span class="return-type">long</span>&nbsp;<span class="element-name">count</span><wbr><span class="parameters">(net.minecraft.world.level.gameevent.GameEvent&nbsp;event)</span></div>
+<div class="block">Counts recorded instances of an event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event to count</dd>
+<dt>Returns:</dt>
+<dd>the number recorded</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -242,6 +275,11 @@ implements net.minecraft.world.level.gameevent.GameEventListener</span></div>
 <section class="detail" id="remove(net.minecraft.server.level.ServerLevel)">
 <h3>remove</h3>
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">remove</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level)</span></div>
+<div class="block">Unregisters the event listener from the level.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level being observed</dd>
+</dl>
 </section>
 </li>
 </ul>

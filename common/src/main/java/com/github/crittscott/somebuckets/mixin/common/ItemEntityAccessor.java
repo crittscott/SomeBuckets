@@ -12,6 +12,11 @@ import javax.annotation.Nullable;
 /** Reads the player an item entity was dropped for, which vanilla pickup alone may collect. */
 @Mixin(ItemEntity.class)
 public interface ItemEntityAccessor {
+    /**
+     * Reads the player targeted by the item entity.
+     *
+     * @return the target player UUID, or null if untargeted
+     */
     @Nullable
     @Accessor("target")
     UUID somebuckets$getTarget();

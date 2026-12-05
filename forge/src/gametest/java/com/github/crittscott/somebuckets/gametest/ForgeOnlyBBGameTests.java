@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+/** Forge GameTests for Forge-specific Big Bucket behavior. */
 @GameTestHolder(SomeBuckets.MODID)
 @PrefixGameTestTemplate(false)
 public final class ForgeOnlyBBGameTests {
@@ -39,6 +40,8 @@ public final class ForgeOnlyBBGameTests {
      * In game: with a mod that cancels Forge's block-place event at a spot, hold a Big Bucket with
      * one unit of powder snow and place it there; no powder snow appears and the bucket keeps its
      * unit. The click passes straight to the bucket's {@code useOn}, at the clicked air block.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void powder_snow_place_event_cancellation_is_atomic(GameTestHelper helper) {
@@ -85,6 +88,8 @@ public final class ForgeOnlyBBGameTests {
      * No in-game form without a machine mod: guards a slot-filling machine from turning one bucket
      * of fluid into a stack of filled buckets. The item fluid handler of a stack of empty Big or
      * Source Buckets accepts nothing, while a single Big Bucket fills.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void item_fluid_handler_fills_only_a_single_bucket(GameTestHelper helper) {
@@ -119,6 +124,8 @@ public final class ForgeOnlyBBGameTests {
      * In game: with a mod effect that Forge says milk cannot cure active, plus Speed, drink from a
      * milk Big Bucket, then from a milk Source Bucket: the mod effect remains while Speed is
      * removed. The drink is completed directly rather than by holding right-click.
+      *
+      * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void milk_drink_keeps_effects_forge_says_milk_cannot_cure(GameTestHelper helper) {

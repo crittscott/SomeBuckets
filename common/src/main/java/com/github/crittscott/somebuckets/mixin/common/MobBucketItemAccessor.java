@@ -17,6 +17,13 @@ import javax.annotation.Nullable;
  */
 @Mixin(MobBucketItem.class)
 public interface MobBucketItemAccessor {
+    /**
+     * Invokes the mob bucket empty sound.
+     *
+     * @param player the acting player, or null
+     * @param level the level in which to play the sound
+     * @param pos the sound position
+     */
     @Invoker("playEmptySound")
     void somebuckets$playEmptySound(@Nullable Player player, LevelAccessor level, BlockPos pos);
 }

@@ -15,6 +15,12 @@ import javax.annotation.Nullable;
  * bucket.
  */
 public final class ForgeBBItem extends BBItem {
+    /**
+     * Creates a Forge Big or Huge Bucket.
+     *
+     * @param properties the item properties
+     * @param capacityUnits the capacity in bucket volumes
+     */
     public ForgeBBItem(Properties properties, int capacityUnits) {
         super(properties, capacityUnits);
     }
