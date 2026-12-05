@@ -6,14 +6,21 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 
-/** Reduces straight-alpha ARGB pixels to two sampled colors using opacity-weighted Oklab clustering. */
+/**
+ * Reduces straight-alpha ARGB pixels to two sampled colors using opacity-weighted Oklab clustering.
+ */
 public final class TwoColorPalette {
     private static final double CONVERGENCE_DISTANCE_SQUARED = 1.0e-12;
     private static final int MAX_ITERATIONS = 32;
 
     private TwoColorPalette() {}
 
-    /** Opaque sampled colors, with the more populous cluster first. */
+    /**
+     * Opaque sampled colors, with the more populous cluster first by opacity-weighted population.
+     *
+     * @param primary the sampled color of the primary cluster
+     * @param secondary the sampled color of the secondary cluster
+     */
     public record Colors(int primary, int secondary) {}
 
     private record Lab(double lightness, double redGreen, double yellowBlue) {
@@ -27,7 +34,14 @@ public final class TwoColorPalette {
 
     private record Point(int rgb, long weight, Lab lab) {}
 
-    /** Returns no palette for an entirely transparent image. Black, white, and gray are valid colors. */
+    /**
+     * Returns no palette for an entirely transparent image. Black, white, and gray are valid
+     * colors. Visible pixels are clustered with opacity weighting, and the resulting colors are
+     * opaque samples.
+     *
+     * @param pixels the image's straight-alpha ARGB pixels
+     * @return the sampled palette, or an empty optional if all pixels are transparent
+     */
     public static Optional<Colors> extract(int[] pixels) {
         Map<Integer, Long> histogram = new TreeMap<>();
         for (int pixel : pixels) {
@@ -51,7 +65,8 @@ public final class TwoColorPalette {
                 second = point.lab();
             }
         }
-        if (furthest == 0) return Optional.of(new Colors(opaque(dominant.rgb()), opaque(dominant.rgb())));
+        if (furthest == 0)
+            return Optional.of(new Colors(opaque(dominant.rgb()), opaque(dominant.rgb())));
 
         for (int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
             double[][] sums = new double[2][4];
@@ -78,8 +93,10 @@ public final class TwoColorPalette {
             int group = group(point.lab(), first, second);
             weights[group] += point.weight();
             double distance = point.lab().distanceSquared(group == 0 ? first : second);
-            if (distance < distances[group] || (distance == distances[group]
-                    && (nearest[group] == null || point.weight() > nearest[group].weight()))) {
+            if (distance < distances[group]
+                    || (distance == distances[group]
+                            && (nearest[group] == null
+                                    || point.weight() > nearest[group].weight()))) {
                 nearest[group] = point;
                 distances[group] = distance;
             }
@@ -117,7 +134,8 @@ public final class TwoColorPalette {
         double l = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue);
         double m = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue);
         double s = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue);
-        return new Lab(0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+        return new Lab(
+                0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
                 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
                 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s);
     }

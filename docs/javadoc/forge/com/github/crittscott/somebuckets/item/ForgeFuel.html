@@ -80,7 +80,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ForgeFuel</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Forge-only fuel policy for fluid buckets; Forge's item hook provides no current fuel-values context.</div>
+<div class="block">Forge-only fuel policy for fluid buckets; Forge's item hook provides no current fuel-values
+context.</div>
 </div>
 </section>
 <section class="summary">
@@ -96,7 +97,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#LAVA_BUCKET_BURN_TIME_TICKS" class="member-name-link">LAVA_BUCKET_BURN_TIME_TICKS</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Burn time in ticks assigned to eligible lava bucket fuel.</div>
+</div>
 </div>
 </section>
 </li>
@@ -113,7 +116,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#burnTime(net.minecraft.world.item.ItemStack)" class="member-name-link">burnTime</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Determines the burn time for a bucket stack.</div>
+</div>
 </div>
 </div>
 </div>
@@ -136,6 +141,7 @@ loadScripts(document, 'script');</script>
 <h3>LAVA_BUCKET_BURN_TIME_TICKS</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">LAVA_BUCKET_BURN_TIME_TICKS</span></div>
+<div class="block">Burn time in ticks assigned to eligible lava bucket fuel.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -160,6 +166,13 @@ loadScripts(document, 'script');</script>
 <h3>burnTime</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">burnTime</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Determines the burn time for a bucket stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - stack to check for lava fuel eligibility</dd>
+<dt>Returns:</dt>
+<dd>the lava bucket burn time in ticks when eligible, otherwise zero</dd>
+</dl>
 </div>
 </section>
 </li>

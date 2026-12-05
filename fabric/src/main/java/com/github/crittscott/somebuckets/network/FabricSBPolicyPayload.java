@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.network;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.config.SBPolicy;
+
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -17,6 +18,9 @@ import java.util.List;
 /**
  * Compact Fabric server-to-client snapshot of the resolved Source Bucket policy, plus its
  * registration and server-side delivery. The client receiver lives in client code.
+ *
+ * @param fluidIds resolved allowed fluid identifiers
+ * @param milkAllowed whether milk is allowed
  */
 public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllowed)
         implements CustomPacketPayload {
@@ -27,11 +31,20 @@ public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllow
             StreamCodec.composite(
                     Identifier.STREAM_CODEC.apply(ByteBufCodecs.list(MAX_FLUID_IDS)),
                     FabricSBPolicyPayload::fluidIds,
-                    ByteBufCodecs.BOOL, FabricSBPolicyPayload::milkAllowed,
+                    ByteBufCodecs.BOOL,
+                    FabricSBPolicyPayload::milkAllowed,
                     FabricSBPolicyPayload::new);
-    /** Network payload id. */
-    public static final Type<FabricSBPolicyPayload> TYPE = new Type<>(SomeBuckets.id("source_bucket_policy"));
 
+    /** Network payload id. */
+    public static final Type<FabricSBPolicyPayload> TYPE =
+            new Type<>(SomeBuckets.id("source_bucket_policy"));
+
+    /**
+     * Creates a policy payload with a copy of the fluid identifiers.
+     *
+     * @param fluidIds resolved allowed fluid identifiers
+     * @param milkAllowed whether milk is allowed
+     */
     public FabricSBPolicyPayload {
         fluidIds = List.copyOf(fluidIds);
     }
@@ -44,12 +57,19 @@ public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllow
     /**
      * Sends one current-policy snapshot, encoded once, to every connected player. Every connected
      * player has the mod, since registry sync rejects a client without its items.
+     *
+     * @param server server whose connected players receive the snapshot
      */
     public static void broadcast(MinecraftServer server) {
-        server.getPlayerList().broadcastAll(ServerPlayNetworking.createClientboundPacket(current()));
+        server.getPlayerList()
+                .broadcastAll(ServerPlayNetworking.createClientboundPacket(current()));
     }
 
-    /** Captures the current authoritative policy for one send or broadcast. */
+    /**
+     * Captures the current authoritative policy for one send or broadcast.
+     *
+     * @return a payload containing the current resolved fluid identifiers and milk permission
+     */
     public static FabricSBPolicyPayload current() {
         return new FabricSBPolicyPayload(SBPolicy.resolvedFluidIds(), SBPolicy.allowsMilk());
     }

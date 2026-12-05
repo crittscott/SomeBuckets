@@ -9,7 +9,11 @@ import javax.annotation.Nullable;
 
 /** Fabric shell providing the stack-aware recipe remainder for a Source Bucket. */
 public final class FabricSBItem extends SBItem implements FabricItem {
-    /** Creates a Fabric Source Bucket. */
+    /**
+     * Creates a Fabric Source Bucket.
+     *
+     * @param properties item properties
+     */
     public FabricSBItem(Item.Properties properties) {
         super(properties);
     }

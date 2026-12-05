@@ -1,6 +1,7 @@
 package com.github.crittscott.somebuckets.register;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
+
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
@@ -18,7 +19,11 @@ public final class NeoForgeDataComponents {
 
     private NeoForgeDataComponents() {}
 
-    /** Attaches data-component registration to the mod event bus. */
+    /**
+     * Attaches data-component registration to the mod event bus.
+     *
+     * @param eventBus the mod event bus receiving data-component registration
+     */
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

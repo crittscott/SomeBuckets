@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="TwoColorPalette.Colors.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.util">TwoColorPalette.Colors</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Opaque sampled colors, with the more populous cluster first.</div>
+<div class="block">Opaque sampled colors, with the more populous cluster first by opacity-weighted population.</div>
 </div>
 </div>
 </section>
@@ -135,7 +135,15 @@ loadScripts(document, 'script');</script>
 <h3>extract</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="TwoColorPalette.Colors.html" title="class in com.github.crittscott.somebuckets.util">TwoColorPalette.Colors</a>&gt;</span>&nbsp;<span class="element-name">extract</span><wbr><span class="parameters">(int[]&nbsp;pixels)</span></div>
-<div class="block">Returns no palette for an entirely transparent image. Black, white, and gray are valid colors.</div>
+<div class="block">Returns no palette for an entirely transparent image. Black, white, and gray are valid
+colors. Visible pixels are clustered with opacity weighting, and the resulting colors are
+opaque samples.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pixels</code> - the image's straight-alpha ARGB pixels</dd>
+<dt>Returns:</dt>
+<dd>the sampled palette, or an empty optional if all pixels are transparent</dd>
+</dl>
 </div>
 </section>
 </li>

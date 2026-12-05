@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.interaction;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.SomeBucketItem;
+
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
@@ -17,6 +18,7 @@ public final class ForgeHeldTransferEvents {
      * Buckets container in the off hand, runs the held transfer and consumes the interaction.
      *
      * @param event the Forge right-click-item event
+     * @return whether the held transfer handled the interaction
      */
     @SubscribeEvent(priority = Priority.LOWEST)
     public static boolean onRightClickItem(PlayerInteractEvent.RightClickItem event) {

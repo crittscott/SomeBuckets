@@ -35,3 +35,13 @@ Additional platform and integration evidence retained by this mod; the owner may
 ### Architectury and Loom
 
 - 26.2: the no-remap build uses one common access widener. Fabric injects it into `shadowJar` with `loom.injectAccessWidener`; `loom.getForge().convertAccessWideners` and `loom.getNeoForge().convertAccessWideners` convert it to an access transformer on a Shadow task. There is no `remapJar` task. [source: active loader build scripts; owner reports successful builds, production rules not independently inspected]
+
+### Loom build configuration
+
+- 26.2, Loom 1.17.493: Groovy property access `loom.forge` resolves to a Boolean, so it cannot receive `mixinConfig`. Register the common Mixin through the `loom { forge { mixinConfig ... } }` configuration DSL. [source: managed Forge build DSL and the matching 26.1 mod-owned registration; direct property access rejected during 26.2 Gradle configuration]
+
+- 26.2, Fabric API 0.161.0+26.2: the server interaction hook constructs a non-null `EntityHitResult` from the packet location and target position before invoking `UseEntityCallback`. The ordinary entity-interaction fixture supplies the same non-null hit shape at zero local offset. [published Fabric API source: https://raw.githubusercontent.com/FabricMC/fabric/0.161.0%2B26.2/fabric-events-interaction-v0/src/main/java/net/fabricmc/fabric/mixin/event/interaction/ServerGamePacketListenerImplMixin.java]
+
+### Native development mod membership
+
+- 26.2: Forge and NeoForge native data launchers require the common Mixin resource in the declaring main mod. A loader-only `loom.mods.main` composite failed on both loaders despite the common resources being processed. This mod has no Architectury imports or `@ExpectPlatform` stubs; development runs register common main with the loader main source set and remove the separate development-common inheritance, retaining compilation and production bundling. [source: common Java sources and mod-owned build scripts; runtime failure: `.validation/runs/20261203T140109974Z-59cb21/data.log`; the matching 26.1 configuration is supporting evidence; current 26.2 validation outcomes belong to the pilot record]

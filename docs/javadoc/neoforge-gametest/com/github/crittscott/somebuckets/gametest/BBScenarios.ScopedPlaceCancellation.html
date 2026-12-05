@@ -80,6 +80,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/FunctionalInterface.html" title="class or interface in java.lang" class="external-link">@FunctionalInterface</a>
 </span><span class="modifiers">static interface </span><span class="element-name type-name-label">BBScenarios.ScopedPlaceCancellation</span></div>
+<div class="block">Scopes cancellation of placement events at one test target.</div>
 </div>
 </section>
 <section class="summary">
@@ -99,7 +100,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#run(net.minecraft.core.BlockPos,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">run</a><wbr>(net.minecraft.core.BlockPos&nbsp;absoluteTarget,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;onEvent,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;action)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="block">Runs an action with target placement events canceled and observed.</div>
+</div>
 </div>
 </div>
 </div>
@@ -121,6 +124,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="return-type">void</span>&nbsp;<span class="element-name">run</span><wbr><span class="parameters">(net.minecraft.core.BlockPos&nbsp;absoluteTarget,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;onEvent,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;action)</span></div>
+<div class="block">Runs an action with target placement events canceled and observed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>absoluteTarget</code> - absolute block position whose placement events are canceled</dd>
+<dd><code>onEvent</code> - observer invoked for each matching placement event</dd>
+<dd><code>action</code> - action run while the cancellation listener is registered</dd>
+</dl>
 </div>
 </section>
 </li>

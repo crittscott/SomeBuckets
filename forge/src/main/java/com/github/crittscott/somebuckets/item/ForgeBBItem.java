@@ -11,7 +11,12 @@ import javax.annotation.Nullable;
  * burn time.
  */
 public final class ForgeBBItem extends BBItem {
-    /** Creates a Forge finite bucket with the given whole-bucket capacity. */
+    /**
+     * Creates a Forge finite bucket with the given whole-bucket capacity.
+     *
+     * @param properties item properties
+     * @param capacityUnits capacity in whole bucket volumes
+     */
     public ForgeBBItem(Properties properties, int capacityUnits) {
         super(properties, capacityUnits);
     }

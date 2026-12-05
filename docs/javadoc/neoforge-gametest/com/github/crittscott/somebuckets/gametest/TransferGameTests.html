@@ -94,9 +94,9 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">TransferGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Held-item transfer coverage. The loader-neutral cases live in <a href="TransferScenarios.html" title="class in com.github.crittscott.somebuckets.gametest"><code>TransferScenarios</code></a>; this class
-adds the NeoForge-specific paths: <code>PlayerInteractEvent</code> priority around a foreign main-hand
-transfer, and its yield to a targeted block.</div>
+<div class="block">Held-item transfer coverage. The loader-neutral cases live in <a href="TransferScenarios.html" title="class in com.github.crittscott.somebuckets.gametest"><code>TransferScenarios</code></a>; this
+class adds the NeoForge-specific paths: <code>PlayerInteractEvent</code> priority around a foreign
+main-hand transfer, and its yield to a targeted block.</div>
 </div>
 </section>
 <section class="summary">
@@ -161,8 +161,8 @@ foreign-main-hand held transfer.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lowest_priority_foreign_main_hand_transfer_still_succeeds(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">lowest_priority_foreign_main_hand_transfer_still_succeeds</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">No in-game form: lets interaction dispatch reach lowest priority and verifies the foreign-main-hand
-held transfer still completes.</div>
+<div class="block">No in-game form: lets interaction dispatch reach lowest priority and verifies the
+foreign-main-hand held transfer still completes.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">milk_big_bucket_refuses_incompatible_destination</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -182,9 +182,9 @@ held transfer still completes.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#offhand_held_transfer_yields_to_targeted_block(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">offhand_held_transfer_yields_to_targeted_block</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in the off
-hand, look at a stone block, and right-click; neither bucket changes, because the targeted block,
-not a held transfer, takes the click.</div>
+<div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
+the off hand, look at a stone block, and right-click; neither bucket changes, because the
+targeted block, not a held transfer, takes the click.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#settlement_overflow_fills_inventory_before_dropping(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">settlement_overflow_fills_inventory_before_dropping</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -244,6 +244,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_water_fills_empty_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#vanilla_water_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_water_fills_empty_big_bucket(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -253,6 +257,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_milk_adds_to_compatible_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#vanilla_milk_adds_to_compatible_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_milk_adds_to_compatible_big_bucket(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -262,6 +270,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_fluid_refuses_full_big_bucket_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#vanilla_fluid_refuses_full_big_bucket_without_mutation(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -271,6 +283,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_bucket_assigns_source_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#vanilla_bucket_assigns_source_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_bucket_assigns_source_bucket(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -280,6 +296,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -289,6 +309,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -298,6 +322,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_refuses_filled_vanilla_destination</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#big_bucket_refuses_filled_vanilla_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_refuses_filled_vanilla_destination(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -307,6 +335,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_assigns_source_and_final_unit_normalizes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#big_bucket_assigns_source_and_final_unit_normalizes(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -316,6 +348,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_drains_into_compatible_assigned_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#big_bucket_drains_into_compatible_assigned_source(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_drains_into_compatible_assigned_source(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -325,6 +361,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_bucket_fills_big_bucket_to_capacity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#source_bucket_fills_big_bucket_to_capacity(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.source_bucket_fills_big_bucket_to_capacity(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -334,6 +374,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finite_bucket_transfers_to_finite_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#finite_bucket_transfers_to_finite_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.finite_bucket_transfers_to_finite_bucket(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -343,6 +387,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">held_transfer_tries_bucket_to_other_first</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#held_transfer_tries_bucket_to_other_first(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.held_transfer_tries_bucket_to_other_first(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -352,6 +400,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_bucket_fills_vanilla_bucket_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#source_bucket_fills_vanilla_bucket_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -361,6 +413,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">incompatible_big_and_source_buckets_do_not_transfer</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#incompatible_big_and_source_buckets_do_not_transfer(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -370,6 +426,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_big_bucket_refuses_incompatible_destination</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_big_bucket_refuses_incompatible_destination(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -379,6 +439,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_into_stacked_empty_big_buckets_fills_one</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#milk_into_stacked_empty_big_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_into_stacked_empty_big_buckets_fills_one(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -388,6 +452,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_source_into_stacked_empty_source_buckets_fills_one</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#milk_source_into_stacked_empty_source_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_source_into_stacked_empty_source_buckets_fills_one(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -398,6 +466,10 @@ not a held transfer, takes the click.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">earlier_listener_can_veto_foreign_main_hand_transfer</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: registers an earlier interaction listener and verifies its veto prevents the
 foreign-main-hand held transfer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -406,8 +478,12 @@ foreign-main-hand held transfer.</div>
 <h3>lowest_priority_foreign_main_hand_transfer_still_succeeds</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lowest_priority_foreign_main_hand_transfer_still_succeeds</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">No in-game form: lets interaction dispatch reach lowest priority and verifies the foreign-main-hand
-held transfer still completes.</div>
+<div class="block">No in-game form: lets interaction dispatch reach lowest priority and verifies the
+foreign-main-hand held transfer still completes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -416,9 +492,13 @@ held transfer still completes.</div>
 <h3>offhand_held_transfer_yields_to_targeted_block</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">offhand_held_transfer_yields_to_targeted_block</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in the off
-hand, look at a stone block, and right-click; neither bucket changes, because the targeted block,
-not a held transfer, takes the click.</div>
+<div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
+the off hand, look at a stone block, and right-click; neither bucket changes, because the
+targeted block, not a held transfer, takes the click.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -428,6 +508,10 @@ not a held transfer, takes the click.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">settlement_overflow_fills_inventory_before_dropping</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#settlement_overflow_fills_inventory_before_dropping(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.settlement_overflow_fills_inventory_before_dropping(GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>

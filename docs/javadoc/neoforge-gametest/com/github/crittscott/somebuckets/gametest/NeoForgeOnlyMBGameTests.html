@@ -75,8 +75,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NeoForgeOnlyMBGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">NeoForge-only Mob Bucket coverage: an aquatic spawn vetoed through NeoForge's
-<code>EntityJoinLevelEvent</code> leaves the committed water and the stored snapshot intact.</div>
+<div class="block">NeoForge-only Mob Bucket coverage: an aquatic spawn vetoed through NeoForge's <code>EntityJoinLevelEvent</code> leaves the committed water and the stored snapshot intact.</div>
 </div>
 </section>
 <section class="summary">
@@ -100,8 +99,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rejected_aquatic_spawn_preserves_committed_water_and_snapshot(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">rejected_aquatic_spawn_preserves_committed_water_and_snapshot</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">No in-game form: a player sneak-uses a cod-filled Mob Bucket on a block while the cod's entity
-insertion is vetoed after water placement; the committed water and the stored snapshot both remain.</div>
+<div class="block">No in-game form: a player sneak-uses a cod-filled Mob Bucket on a block while the cod's
+entity insertion is vetoed after water placement; the committed water and the stored snapshot
+both remain.</div>
 </div>
 </div>
 </div>
@@ -125,8 +125,13 @@ insertion is vetoed after water placement; the committed water and the stored sn
 <h3>rejected_aquatic_spawn_preserves_committed_water_and_snapshot</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rejected_aquatic_spawn_preserves_committed_water_and_snapshot</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">No in-game form: a player sneak-uses a cod-filled Mob Bucket on a block while the cod's entity
-insertion is vetoed after water placement; the committed water and the stored snapshot both remain.</div>
+<div class="block">No in-game form: a player sneak-uses a cod-filled Mob Bucket on a block while the cod's
+entity insertion is vetoed after water placement; the committed water and the stored snapshot
+both remain.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -136,6 +141,10 @@ insertion is vetoed after water placement; the committed water and the stored sn
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cancelled_place_check_keeps_aquatic_mob_in_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#cancelled_place_check_keeps_aquatic_mob_in_bucket(net.minecraft.gametest.framework.GameTestHelper,com.github.crittscott.somebuckets.gametest.ProtectionScenarios.ScopedPlaceDenial)"><code>MBScenarios.cancelled_place_check_keeps_aquatic_mob_in_bucket(GameTestHelper, ProtectionScenarios.ScopedPlaceDenial)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>

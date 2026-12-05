@@ -74,8 +74,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NeoForgeFluidProvider</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Attaches each fluid-capable Some Buckets item its transactional
-<code>ResourceHandler</code>.
+<div class="block">Attaches each fluid-capable Some Buckets item its transactional <code>ResourceHandler</code>.
 
 <p>Registration is keyed by item through <code>RegisterCapabilitiesEvent</code>. The provider is
 invoked per stack, so no eager construction or invalidation bookkeeping is needed.</div>
@@ -122,6 +121,10 @@ invoked per stack, so no eager construction or invalidation bookkeeping is neede
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(net.neoforged.bus.api.IEventBus&nbsp;modEventBus)</span></div>
 <div class="block">Subscribes the capability registration to the mod event bus.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>modEventBus</code> - the mod event bus receiving the capability registration listener</dd>
+</dl>
 </div>
 </section>
 </li>

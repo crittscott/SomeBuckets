@@ -96,6 +96,11 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-fluidIds">fluidIds</span></code> - resolved allowed fluid identifiers</dd>
+<dd><code><span id="param-milkAllowed">milkAllowed</span></code> - whether milk is allowed</dd>
+</dl>
+<dl class="notes">
 <dt>All Implemented Interfaces:</dt>
 <dd><code>net.minecraft.network.protocol.common.custom.CustomPacketPayload</code></dd>
 </dl>
@@ -152,7 +157,7 @@ registration and server-side delivery. The client receiver lives in client code.
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.List,boolean)" class="member-name-link">FabricSBPolicyPayload</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.resources.Identifier&gt;&nbsp;fluidIds,
  boolean&nbsp;milkAllowed)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>FabricSBPolicyPayload</code> record class.</div>
+<div class="block">Creates a policy payload with a copy of the fluid identifiers.</div>
 </div>
 </div>
 </section>
@@ -191,7 +196,7 @@ registration and server-side delivery. The client receiver lives in client code.
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.minecraft.resources.Identifier&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fluidIds()" class="member-name-link">fluidIds</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>fluidIds</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-fluidIds"><code>fluidIds</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
@@ -201,7 +206,7 @@ registration and server-side delivery. The client receiver lives in client code.
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#milkAllowed()" class="member-name-link">milkAllowed</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>milkAllowed</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-milkAllowed"><code>milkAllowed</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#registerServer()" class="member-name-link">registerServer</a>()</code></div>
@@ -265,11 +270,11 @@ registration and server-side delivery. The client receiver lives in client code.
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FabricSBPolicyPayload</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.resources.Identifier&gt;&nbsp;fluidIds,
  boolean&nbsp;milkAllowed)</span></div>
-<div class="block">Creates an instance of a <code>FabricSBPolicyPayload</code> record class.</div>
+<div class="block">Creates a policy payload with a copy of the fluid identifiers.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>fluidIds</code> - the value for the <code>fluidIds</code> record component</dd>
-<dd><code>milkAllowed</code> - the value for the <code>milkAllowed</code> record component</dd>
+<dd><code>fluidIds</code> - resolved allowed fluid identifiers</dd>
+<dd><code>milkAllowed</code> - whether milk is allowed</dd>
 </dl>
 </div>
 </section>
@@ -298,6 +303,10 @@ registration and server-side delivery. The client receiver lives in client code.
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">broadcast</span><wbr><span class="parameters">(net.minecraft.server.MinecraftServer&nbsp;server)</span></div>
 <div class="block">Sends one current-policy snapshot, encoded once, to every connected player. Every connected
 player has the mod, since registry sync rejects a client without its items.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>server</code> - server whose connected players receive the snapshot</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -307,6 +316,10 @@ player has the mod, since registry sync rejects a client without its items.</div
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="FabricSBPolicyPayload.html" title="class in com.github.crittscott.somebuckets.network">FabricSBPolicyPayload</a></span>&nbsp;<span class="element-name">current</span>()</div>
 <div class="block">Captures the current authoritative policy for one send or broadcast.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a payload containing the current resolved fluid identifiers and milk permission</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -383,10 +396,10 @@ player has the mod, since registry sync rejects a client without its items.</div
 <h3>fluidIds</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.resources.Identifier&gt;</span>&nbsp;<span class="element-name">fluidIds</span>()</div>
-<div class="block">Returns the value of the <code>fluidIds</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-fluidIds"><code>fluidIds</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>fluidIds</code> record component</dd>
+<dd>the value of the <a href="#param-fluidIds"><code>fluidIds</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -396,10 +409,10 @@ player has the mod, since registry sync rejects a client without its items.</div
 <h3>milkAllowed</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">milkAllowed</span>()</div>
-<div class="block">Returns the value of the <code>milkAllowed</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-milkAllowed"><code>milkAllowed</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>milkAllowed</code> record component</dd>
+<dd>the value of the <a href="#param-milkAllowed"><code>milkAllowed</code></a> record component</dd>
 </dl>
 </div>
 </section>

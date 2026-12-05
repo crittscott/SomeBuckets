@@ -24,17 +24,23 @@ public final class ForgeOnlyBBGameTests {
 
     private ForgeOnlyBBGameTests() {}
 
-    /** See {@link BBScenarios#powder_snow_place_event_cancellation_is_atomic}. */
+    /**
+     * See {@link BBScenarios#powder_snow_place_event_cancellation_is_atomic}.
+     *
+     * @param helper the GameTest harness
+     */
     public static void powder_snow_place_event_cancellation_is_atomic(GameTestHelper helper) {
         BBScenarios.powder_snow_place_event_cancellation_is_atomic(
-                helper, (target, onEvent, action) -> {
-                    Predicate<BlockEvent.EntityPlaceEvent> listener = event -> {
-                        if (event.getPos().equals(target)) {
-                            onEvent.run();
-                            return true;
-                        }
-                        return false;
-                    };
+                helper,
+                (target, onEvent, action) -> {
+                    Predicate<BlockEvent.EntityPlaceEvent> listener =
+                            event -> {
+                                if (event.getPos().equals(target)) {
+                                    onEvent.run();
+                                    return true;
+                                }
+                                return false;
+                            };
                     var registration = BlockEvent.EntityPlaceEvent.BUS.addListener(listener);
                     try {
                         action.run();
@@ -47,15 +53,22 @@ public final class ForgeOnlyBBGameTests {
     /**
      * No in-game form: a dispenser placing powder snow from a Big Bucket does not post a player
      * place event, so protection mods do not see a placement by a player who is not there.
+     *
+     * @param helper the GameTest harness
      */
     public static void powder_snow_automation_posts_no_player_place_event(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
-        DispenserBlockEntity dispenser = GameTestSupport.dispenser(helper, dispenserPos, Direction.EAST,
-                GameTestSupport.powder(GameTestSupport.big8(), 1));
+        DispenserBlockEntity dispenser =
+                GameTestSupport.dispenser(
+                        helper,
+                        dispenserPos,
+                        Direction.EAST,
+                        GameTestSupport.powder(GameTestSupport.big8(), 1));
         int[] eventCalls = {0};
-        Consumer<BlockEvent.EntityPlaceEvent> listener = event -> {
-            if (event.getPos().equals(helper.absolutePos(TARGET))) eventCalls[0]++;
-        };
+        Consumer<BlockEvent.EntityPlaceEvent> listener =
+                event -> {
+                    if (event.getPos().equals(helper.absolutePos(TARGET))) eventCalls[0]++;
+                };
 
         var registration = BlockEvent.EntityPlaceEvent.BUS.addListener(listener);
         try {
@@ -64,7 +77,8 @@ public final class ForgeOnlyBBGameTests {
             BlockEvent.EntityPlaceEvent.BUS.removeListener(registration);
         }
 
-        GameTestSupport.check(eventCalls[0] == 0, "Automation powder placement posted a player place event");
+        GameTestSupport.check(
+                eventCalls[0] == 0, "Automation powder placement posted a player place event");
         GameTestSupport.assertBlock(helper, TARGET, Blocks.POWDER_SNOW);
         GameTestSupport.assertEmpty(dispenser.getItem(0));
         helper.succeed();
@@ -72,24 +86,38 @@ public final class ForgeOnlyBBGameTests {
 
     /**
      * No in-game form: needs a machine mod that fills buckets in a slot. Guards such a machine from
-     * turning one bucket of fluid into a stack of filled buckets: filling Forge's item fluid handler on
-     * a stack of 16 empty Big or Source Buckets accepts nothing, while a single empty Big Bucket still
-     * fills.
+     * turning one bucket of fluid into a stack of filled buckets: filling Forge's item fluid
+     * handler on a stack of 16 empty Big or Source Buckets accepts nothing, while a single empty
+     * Big Bucket still fills.
+     *
+     * @param helper the GameTest harness
      */
     public static void item_fluid_handler_refuses_a_stack_of_empties(GameTestHelper helper) {
-        for (ItemStack stack : List.of(GameTestSupport.big8().copyWithCount(16),
-                GameTestSupport.source().copyWithCount(16))) {
-            int filled = fluidHandler(stack).fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME),
-                    IFluidHandler.FluidAction.EXECUTE);
-            GameTestSupport.check(filled == 0, "A stack of empty buckets accepted " + filled + " mB");
-            GameTestSupport.check(stack.getCount() == 16, "The stack of empties changed size: " + stack);
+        for (ItemStack stack :
+                List.of(
+                        GameTestSupport.big8().copyWithCount(16),
+                        GameTestSupport.source().copyWithCount(16))) {
+            int filled =
+                    fluidHandler(stack)
+                            .fill(
+                                    new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME),
+                                    IFluidHandler.FluidAction.EXECUTE);
+            GameTestSupport.check(
+                    filled == 0, "A stack of empty buckets accepted " + filled + " mB");
+            GameTestSupport.check(
+                    stack.getCount() == 16, "The stack of empties changed size: " + stack);
             GameTestSupport.assertEmpty(stack);
         }
 
         ItemStack stack = GameTestSupport.big8();
-        int filled = fluidHandler(stack).fill(new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME),
-                IFluidHandler.FluidAction.EXECUTE);
-        GameTestSupport.check(filled == FluidType.BUCKET_VOLUME, "A single empty Big Bucket accepted " + filled + " mB");
+        int filled =
+                fluidHandler(stack)
+                        .fill(
+                                new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME),
+                                IFluidHandler.FluidAction.EXECUTE);
+        GameTestSupport.check(
+                filled == FluidType.BUCKET_VOLUME,
+                "A single empty Big Bucket accepted " + filled + " mB");
         GameTestSupport.assertFluid(stack, Fluids.WATER, FluidType.BUCKET_VOLUME);
         helper.succeed();
     }

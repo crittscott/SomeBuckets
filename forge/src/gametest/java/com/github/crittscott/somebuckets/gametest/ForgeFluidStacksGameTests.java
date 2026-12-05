@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.fluid.ForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
@@ -10,17 +11,19 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidType;
 
 /**
- * Forge-only conversion coverage for {@link ForgeFluidStacks}. A Forge {@link FluidStack} carries its
- * variant as a tag that bucket storage keeps as custom data, so the tag must survive the conversion,
- * bucket storage, and item-stack persistence unchanged.
+ * Forge-only conversion coverage for {@link ForgeFluidStacks}. A Forge {@link FluidStack} carries
+ * its variant as a tag that bucket storage keeps as custom data, so the tag must survive the
+ * conversion, bucket storage, and item-stack persistence unchanged.
  */
 public final class ForgeFluidStacksGameTests {
 
     private ForgeFluidStacksGameTests() {}
 
     /**
-     * No in-game form: round-trips a Forge fluid tag through bucket storage and item-stack persistence
-     * without losing it.
+     * No in-game form: round-trips a Forge fluid tag through bucket storage and item-stack
+     * persistence without losing it.
+     *
+     * @param helper the GameTest harness
      */
     public static void fluid_tag_survives_round_trip(GameTestHelper helper) {
         CompoundTag marker = new CompoundTag();
@@ -29,19 +32,24 @@ public final class ForgeFluidStacksGameTests {
 
         ItemStack bucket = GameTestSupport.big8();
         BucketState.setStoredFluid(bucket, ForgeFluidStacks.stored(fluidStack));
-        GameTestSupport.check(fluidStack.isFluidEqual(ForgeFluidStacks.get(bucket)),
+        GameTestSupport.check(
+                fluidStack.isFluidEqual(ForgeFluidStacks.get(bucket)),
                 "Fluid tag did not survive BucketState storage and ForgeFluidStacks decoding");
 
-        ItemStack reloaded = GameTestSupport.loadStack(helper, GameTestSupport.saveStack(helper, bucket));
-        GameTestSupport.check(fluidStack.isFluidEqual(ForgeFluidStacks.get(reloaded)),
+        ItemStack reloaded =
+                GameTestSupport.loadStack(helper, GameTestSupport.saveStack(helper, bucket));
+        GameTestSupport.check(
+                fluidStack.isFluidEqual(ForgeFluidStacks.get(reloaded)),
                 "Fluid tag did not survive item-stack persistence");
 
         FluidStack plain = new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME);
         ItemStack plainBucket = GameTestSupport.big8();
         BucketState.setStoredFluid(plainBucket, ForgeFluidStacks.stored(plain));
-        GameTestSupport.check(ForgeFluidStacks.get(plainBucket).getTag() == null,
+        GameTestSupport.check(
+                ForgeFluidStacks.get(plainBucket).getTag() == null,
                 "Plain water gained a tag through bucket storage");
-        GameTestSupport.check(!fluidStack.isFluidEqual(ForgeFluidStacks.get(plainBucket)),
+        GameTestSupport.check(
+                !fluidStack.isFluidEqual(ForgeFluidStacks.get(plainBucket)),
                 "Tagged and plain water compared as the same fluid");
 
         helper.succeed();

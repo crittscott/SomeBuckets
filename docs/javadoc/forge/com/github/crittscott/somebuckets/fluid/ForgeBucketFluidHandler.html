@@ -94,9 +94,10 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements net.minecraftforge.fluids.capability.IFluidHandlerItem</span></div>
 <div class="block">Single-tank item fluid capability for both Some Buckets fluid items. Exposes fluid-mode content,
-and milk as the loader milk fluid when a mod has enabled it, and converts between Forge fluid stacks and the item's own <code>FluidBucketItem</code> container
-rules, which decide capacity, admission, and whether a transfer depletes the bucket. Simulated
-actions never mutate the stack, and only a one-count stack accepts a fill.</div>
+and milk as the loader milk fluid when a mod has enabled it, and converts between Forge fluid
+stacks and the item's own <code>FluidBucketItem</code> container rules, which decide capacity,
+admission, and whether a transfer depletes the bucket. Simulated actions never mutate the stack,
+and only a one-count stack accepts a fill.</div>
 </div>
 </section>
 <section class="summary">
@@ -187,6 +188,10 @@ actions never mutate the stack, and only a one-count stack accepts a fill.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ForgeBucketFluidHandler</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container)</span></div>
 <div class="block">Creates a stack-bound handler for a finite or Source Bucket item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - bucket stack bound to the handler</dd>
+</dl>
 </div>
 </section>
 </li>

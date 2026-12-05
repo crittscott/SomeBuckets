@@ -96,7 +96,8 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">ProtectionScenarios</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Cross-loader protection and authorization scenarios; each loader wraps every method as a GameTest.</div>
+<div class="block">Cross-loader protection and authorization scenarios; each loader wraps every method as a
+GameTest.</div>
 </div>
 </section>
 <section class="summary">
@@ -117,10 +118,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="ProtectionScenarios.ScopedDenial.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedDenial</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Scopes loader-specific block-break denial during a test action.</div>
+</div>
 <div class="col-first even-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="ProtectionScenarios.ScopedPlaceDenial.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Scopes loader-specific placement denial during a test action.</div>
+</div>
 </div>
 </section>
 </li>
@@ -138,94 +143,95 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#adventure_player_without_placement_permission_cannot_collect(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">adventure_player_without_placement_permission_cannot_collect</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: in adventure mode, use an empty Big Bucket without an applicable <code>can_place_on</code>
-component on source water; world and bucket remain unchanged.</div>
+<div class="block">In game: in adventure mode, use an empty Big Bucket without an applicable <code>
+can_place_on</code> component on source water; world and bucket remain unchanged.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_cannot_capture_owned_pet(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_cannot_capture_owned_pet</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: aim a dispenser with an empty Mob Bucket at a tamed wolf and pulse it; the wolf is not
-captured.</div>
+<div class="block">In game: aim a dispenser with an empty Mob Bucket at a tamed wolf and pulse it; the wolf is
+not captured.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_does_not_feed_untamed_cat(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_does_not_feed_untamed_cat</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: aim a dispenser containing a Junk Bucket of cod at an untamed cat and pulse it; the cat
-is not fed or tamed and the cod remains stored.</div>
+<div class="block">In game: aim a dispenser containing a Junk Bucket of cod at an untamed cat and pulse it; the
+cat is not fed or tamed and the cod remains stored.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_ignores_build_permission(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_ignores_build_permission</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">No in-game form: fires a dispenser holding an empty Big Bucket at source water while the
-automation player's build permission is withdrawn, and verifies the pickup still completes, as a
-vanilla dispenser ignores player build permission.</div>
+automation player's build permission is withdrawn, and verifies the pickup still completes,
+as a vanilla dispenser ignores player build permission.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_outside_world_border_cannot_milk(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_outside_world_border_cannot_milk</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: aim a dispenser containing an empty Source Bucket at an adult cow, move the world border
-so they are outside it, and pulse it; the bucket stays empty there but assigns milk after the
-border is restored.</div>
+<div class="block">In game: aim a dispenser containing an empty Source Bucket at an adult cow, move the world
+border so they are outside it, and pulse it; the bucket stays empty there but assigns milk
+after the border is restored.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_outside_world_border_cannot_release(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_outside_world_border_cannot_release</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: place dispensers holding pig- and cod-filled Mob Buckets, move the world border so their
-targets are outside it, and pulse them; neither mob is released, no water appears, and both
-buckets remain filled.</div>
+<div class="block">In game: place dispensers holding pig- and cod-filled Mob Buckets, move the world border so
+their targets are outside it, and pulse them; neither mob is released, no water appears, and
+both buckets remain filled.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_outside_world_border_cannot_take_fluid(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_outside_world_border_cannot_take_fluid</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: build a dispenser aimed at source water, move the world border so both are outside it,
-and pulse the dispenser; the water and empty Big Bucket remain unchanged.</div>
+<div class="block">In game: build a dispenser aimed at source water, move the world border so both are outside
+it, and pulse the dispenser; the water and empty Big Bucket remain unchanged.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_outside_world_border_cannot_use_cauldron(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_outside_world_border_cannot_use_cauldron</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: build a dispenser with an empty Source Bucket aimed at a full water cauldron, move the
-world border so both are outside it, and pulse it; cauldron and bucket remain unchanged.</div>
+<div class="block">In game: build a dispenser with an empty Source Bucket aimed at a full water cauldron, move
+the world border so both are outside it, and pulse it; cauldron and bucket remain unchanged.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cancelled_break_check_denies_player_but_not_automation(net.minecraft.gametest.framework.GameTestHelper,com.github.crittscott.somebuckets.gametest.ProtectionScenarios.ScopedDenial)" class="member-name-link">cancelled_break_check_denies_player_but_not_automation</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="ProtectionScenarios.ScopedDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedDenial</a>&nbsp;denyingBreaks)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: configure a protection mod to deny block breaking, then right-click source water there
-with an empty Big Bucket; the water stays and the bucket stays empty, while a dispenser holding an
-empty Big Bucket in the same area still collects water.</div>
+<div class="block">In game: configure a protection mod to deny block breaking, then right-click source water
+there with an empty Big Bucket; the water stays and the bucket stays empty, while a dispenser
+holding an empty Big Bucket in the same area still collects water.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cancelled_place_check_denies_player_fluid_place(net.minecraft.gametest.framework.GameTestHelper,com.github.crittscott.somebuckets.gametest.ProtectionScenarios.ScopedPlaceDenial)" class="member-name-link">cancelled_place_check_denies_player_fluid_place</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="ProtectionScenarios.ScopedPlaceDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a>&nbsp;denyingPlacements)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: configure a protection mod to deny fluid placement, then right-click the top of a stone
-block there with a full Big Bucket of water; no water appears and the bucket is unchanged.</div>
+<div class="block">In game: configure a protection mod to deny fluid placement, then right-click the top of a
+stone block there with a full Big Bucket of water; no water appears and the bucket is
+unchanged.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cancelled_place_check_restores_replaced_plant_without_drops(net.minecraft.gametest.framework.GameTestHelper,com.github.crittscott.somebuckets.gametest.ProtectionScenarios.ScopedPlaceDenial)" class="member-name-link">cancelled_place_check_restores_replaced_plant_without_drops</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="ProtectionScenarios.ScopedPlaceDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a>&nbsp;denyingPlacements)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: configure a protection mod to deny fluid placement, then pour a water-filled Big Bucket
-onto short grass there; the grass stays, nothing drops, and the bucket is unchanged.</div>
+<div class="block">In game: configure a protection mod to deny fluid placement, then pour a water-filled Big
+Bucket onto short grass there; the grass stays, nothing drops, and the bucket is unchanged.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dispenser_acts_as_stable_automation_player(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">dispenser_acts_as_stable_automation_player</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">No in-game form: fires a dispenser at source water and verifies the pickup completes, the level's
-automation player is stable and named, and it earns no statistic.</div>
+<div class="block">No in-game form: fires a dispenser at source water and verifies the pickup completes, the
+level's automation player is stable and named, and it earns no statistic.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static &lt;R&gt;&nbsp;R</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#outsideWorldBorder(net.minecraft.gametest.framework.GameTestHelper,java.util.function.Supplier)" class="member-name-link">outsideWorldBorder</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Runs <code>action</code> with the level's world border moved far from every test structure, restoring
-it before returning.</div>
+<div class="block">Runs <code>action</code> with the level's world border moved far from every test structure,
+restoring it before returning.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_cannot_capture_another_players_pet(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_cannot_capture_another_players_pet</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: have player A tame a wolf, then have player B right-click it with an empty Mob Bucket;
-nothing happens.</div>
+<div class="block">In game: have player A tame a wolf, then have player B right-click it with an empty Mob
+Bucket; nothing happens.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_outside_world_border_cannot_capture_mob(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_outside_world_border_cannot_capture_mob</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -237,32 +243,35 @@ Bucket on the pig; capture fails there but succeeds after restoring the border.<
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_outside_world_border_cannot_feed_animal(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_outside_world_border_cannot_feed_animal</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">In game: move the world border so a player and adult pig are outside it and use a Junk Bucket
-containing carrots on the pig; it is not fed there but enters love mode after the border is restored.</div>
+containing carrots on the pig; it is not fed there but enters love mode after the border is
+restored.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_outside_world_border_cannot_milk(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_outside_world_border_cannot_milk</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: move the world border so a nearby player and adult cow are outside it; neither an empty
-Big nor Source Bucket milks the cow there, while the Big Bucket does after restoring the border.</div>
+<div class="block">In game: move the world border so a nearby player and adult cow are outside it; neither an
+empty Big nor Source Bucket milks the cow there, while the Big Bucket does after restoring
+the border.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_outside_world_border_cannot_vacuum_items(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_outside_world_border_cannot_vacuum_items</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: move the world border so a player and dropped item are outside it and use Junk and Trash
-Buckets nearby; neither collects there, while each collects after the border is restored.</div>
+<div class="block">In game: move the world border so a player and dropped item are outside it and use Junk and
+Trash Buckets nearby; neither collects there, while each collects after the border is
+restored.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_without_build_permission_cannot_eject(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_without_build_permission_cannot_eject</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: in adventure mode, sneak-use a filled Junk Bucket without an applicable
-<code>can_place_on</code> component on stone; no item is ejected beside the stone and the oldest
-entry remains stored.</div>
+<div class="block">In game: in adventure mode, sneak-use a filled Junk Bucket without an applicable <code>
+can_place_on</code> component on stone; no item is ejected beside the stone and the oldest entry
+remains stored.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#player_without_build_permission_cannot_place_fluid(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_without_build_permission_cannot_place_fluid</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: in adventure mode, use a water-filled Big Bucket without an applicable
-<code>can_place_on</code> component on short grass; the grass and bucket remain unchanged.</div>
+<div class="block">In game: in adventure mode, use a water-filled Big Bucket without an applicable <code>
+can_place_on</code> component on short grass; the grass and bucket remain unchanged.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#source_bucket_stack_on_cauldron_is_block_use_not_placement(net.minecraft.gametest.framework.GameTestHelper,com.github.crittscott.somebuckets.gametest.ProtectionScenarios.ScopedPlaceDenial)" class="member-name-link">source_bucket_stack_on_cauldron_is_block_use_not_placement</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
@@ -276,7 +285,8 @@ empties; no extra bucket appears.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#withoutBuildPermission(net.minecraft.world.entity.player.Player,java.util.function.BooleanSupplier)" class="member-name-link">withoutBuildPermission</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;actor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Runs <code>action</code> with <code>actor</code>'s build permission withdrawn, restoring it before returning.</div>
+<div class="block">Runs <code>action</code> with <code>actor</code>'s build permission withdrawn, restoring it before
+returning.</div>
 </div>
 </div>
 </div>
@@ -301,10 +311,15 @@ empties; no extra bucket appears.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cancelled_break_check_denies_player_but_not_automation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="ProtectionScenarios.ScopedDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedDenial</a>&nbsp;denyingBreaks)</span></div>
-<div class="block">In game: configure a protection mod to deny block breaking, then right-click source water there
-with an empty Big Bucket; the water stays and the bucket stays empty, while a dispenser holding an
-empty Big Bucket in the same area still collects water. Automation: cancels the loader's break
-event and verifies it was posted once, at the player's target only.</div>
+<div class="block">In game: configure a protection mod to deny block breaking, then right-click source water
+there with an empty Big Bucket; the water stays and the bucket stays empty, while a dispenser
+holding an empty Big Bucket in the same area still collects water. Automation: cancels the
+loader's break event and verifies it was posted once, at the player's target only.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+<dd><code>denyingBreaks</code> - cancels break events during the tested action</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -314,10 +329,15 @@ event and verifies it was posted once, at the player's target only.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cancelled_place_check_denies_player_fluid_place</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="ProtectionScenarios.ScopedPlaceDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a>&nbsp;denyingPlacements)</span></div>
-<div class="block">In game: configure a protection mod to deny fluid placement, then right-click the top of a stone
-block there with a full Big Bucket of water; no water appears and the bucket is unchanged.
-Automation: cancels the loader's place event and verifies one event reporting water above the
-stone.</div>
+<div class="block">In game: configure a protection mod to deny fluid placement, then right-click the top of a
+stone block there with a full Big Bucket of water; no water appears and the bucket is
+unchanged. Automation: cancels the loader's place event and verifies one event reporting
+water above the stone.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+<dd><code>denyingPlacements</code> - cancels place events during the tested action</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -327,10 +347,15 @@ stone.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">cancelled_place_check_restores_replaced_plant_without_drops</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="ProtectionScenarios.ScopedPlaceDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a>&nbsp;denyingPlacements)</span></div>
-<div class="block">In game: configure a protection mod to deny fluid placement, then pour a water-filled Big Bucket
-onto short grass there; the grass stays, nothing drops, and the bucket is unchanged.
-Automation: cancels the loader's place event and verifies the replaced grass is restored without
-drops.</div>
+<div class="block">In game: configure a protection mod to deny fluid placement, then pour a water-filled Big
+Bucket onto short grass there; the grass stays, nothing drops, and the bucket is unchanged.
+Automation: cancels the loader's place event and verifies the replaced grass is restored
+without drops.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+<dd><code>denyingPlacements</code> - cancels place events during the tested action</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -342,9 +367,14 @@ drops.</div>
  <a href="ProtectionScenarios.ScopedPlaceDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a>&nbsp;denyingPlacements)</span></div>
 <div class="block">In game: in a claim that allows using blocks but forbids building, right-click a full water
 cauldron with a stack of empty Source Buckets: one bucket is assigned and the cauldron
-empties; no extra bucket appears.
-Automation: drives the server's block-use dispatch while the loader's place event is
-cancelled, and verifies the cauldron take is judged as block use, not as a placement.</div>
+empties; no extra bucket appears. Automation: drives the server's block-use dispatch while
+the loader's place event is cancelled, and verifies the cauldron take is judged as block use,
+not as a placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+<dd><code>denyingPlacements</code> - cancels place events during the tested action</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -354,8 +384,12 @@ cancelled, and verifies the cauldron take is judged as block use, not as a place
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_ignores_build_permission</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: fires a dispenser holding an empty Big Bucket at source water while the
-automation player's build permission is withdrawn, and verifies the pickup still completes, as a
-vanilla dispenser ignores player build permission.</div>
+automation player's build permission is withdrawn, and verifies the pickup still completes,
+as a vanilla dispenser ignores player build permission.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -364,9 +398,13 @@ vanilla dispenser ignores player build permission.</div>
 <h3>automation_outside_world_border_cannot_take_fluid</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_outside_world_border_cannot_take_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: build a dispenser aimed at source water, move the world border so both are outside it,
-and pulse the dispenser; the water and empty Big Bucket remain unchanged. After restoring the
-border, the next pulse collects the water.</div>
+<div class="block">In game: build a dispenser aimed at source water, move the world border so both are outside
+it, and pulse the dispenser; the water and empty Big Bucket remain unchanged. After restoring
+the border, the next pulse collects the water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -375,9 +413,14 @@ border, the next pulse collects the water.</div>
 <h3>automation_outside_world_border_cannot_use_cauldron</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_outside_world_border_cannot_use_cauldron</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: build a dispenser with an empty Source Bucket aimed at a full water cauldron, move the
-world border so both are outside it, and pulse it; cauldron and bucket remain unchanged. After
-restoring the border, the next pulse assigns the bucket to water and empties the cauldron.</div>
+<div class="block">In game: build a dispenser with an empty Source Bucket aimed at a full water cauldron, move
+the world border so both are outside it, and pulse it; cauldron and bucket remain unchanged.
+After restoring the border, the next pulse assigns the bucket to water and empties the
+cauldron.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -386,10 +429,14 @@ restoring the border, the next pulse assigns the bucket to water and empties the
 <h3>automation_outside_world_border_cannot_release</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_outside_world_border_cannot_release</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: place dispensers holding pig- and cod-filled Mob Buckets, move the world border so their
-targets are outside it, and pulse them; neither mob is released, no water appears, and both
-buckets remain filled. After restoring the border, the next pulses release the pig and the cod
-with its water.</div>
+<div class="block">In game: place dispensers holding pig- and cod-filled Mob Buckets, move the world border so
+their targets are outside it, and pulse them; neither mob is released, no water appears, and
+both buckets remain filled. After restoring the border, the next pulses release the pig and
+the cod with its water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -398,8 +445,12 @@ with its water.</div>
 <h3>player_without_build_permission_cannot_place_fluid</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_without_build_permission_cannot_place_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: in adventure mode, use a water-filled Big Bucket without an applicable
-<code>can_place_on</code> component on short grass; the grass and bucket remain unchanged.</div>
+<div class="block">In game: in adventure mode, use a water-filled Big Bucket without an applicable <code>
+can_place_on</code> component on short grass; the grass and bucket remain unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -408,9 +459,13 @@ with its water.</div>
 <h3>player_without_build_permission_cannot_eject</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_without_build_permission_cannot_eject</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: in adventure mode, sneak-use a filled Junk Bucket without an applicable
-<code>can_place_on</code> component on stone; no item is ejected beside the stone and the oldest
-entry remains stored.</div>
+<div class="block">In game: in adventure mode, sneak-use a filled Junk Bucket without an applicable <code>
+can_place_on</code> component on stone; no item is ejected beside the stone and the oldest entry
+remains stored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -419,8 +474,12 @@ entry remains stored.</div>
 <h3>dispenser_acts_as_stable_automation_player</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_acts_as_stable_automation_player</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">No in-game form: fires a dispenser at source water and verifies the pickup completes, the level's
-automation player is stable and named, and it earns no statistic.</div>
+<div class="block">No in-game form: fires a dispenser at source water and verifies the pickup completes, the
+level's automation player is stable and named, and it earns no statistic.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -429,8 +488,12 @@ automation player is stable and named, and it earns no statistic.</div>
 <h3>adventure_player_without_placement_permission_cannot_collect</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adventure_player_without_placement_permission_cannot_collect</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: in adventure mode, use an empty Big Bucket without an applicable <code>can_place_on</code>
-component on source water; world and bucket remain unchanged.</div>
+<div class="block">In game: in adventure mode, use an empty Big Bucket without an applicable <code>
+can_place_on</code> component on source water; world and bucket remain unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -441,6 +504,10 @@ component on source water; world and bucket remain unchanged.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_outside_world_border_cannot_capture_mob</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: move the world border so a nearby player and pig are outside it and use an empty Mob
 Bucket on the pig; capture fails there but succeeds after restoring the border.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -449,8 +516,13 @@ Bucket on the pig; capture fails there but succeeds after restoring the border.<
 <h3>player_outside_world_border_cannot_milk</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_outside_world_border_cannot_milk</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: move the world border so a nearby player and adult cow are outside it; neither an empty
-Big nor Source Bucket milks the cow there, while the Big Bucket does after restoring the border.</div>
+<div class="block">In game: move the world border so a nearby player and adult cow are outside it; neither an
+empty Big nor Source Bucket milks the cow there, while the Big Bucket does after restoring
+the border.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -459,9 +531,13 @@ Big nor Source Bucket milks the cow there, while the Big Bucket does after resto
 <h3>automation_outside_world_border_cannot_milk</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_outside_world_border_cannot_milk</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: aim a dispenser containing an empty Source Bucket at an adult cow, move the world border
-so they are outside it, and pulse it; the bucket stays empty there but assigns milk after the
-border is restored.</div>
+<div class="block">In game: aim a dispenser containing an empty Source Bucket at an adult cow, move the world
+border so they are outside it, and pulse it; the bucket stays empty there but assigns milk
+after the border is restored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -470,8 +546,13 @@ border is restored.</div>
 <h3>player_outside_world_border_cannot_vacuum_items</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_outside_world_border_cannot_vacuum_items</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: move the world border so a player and dropped item are outside it and use Junk and Trash
-Buckets nearby; neither collects there, while each collects after the border is restored.</div>
+<div class="block">In game: move the world border so a player and dropped item are outside it and use Junk and
+Trash Buckets nearby; neither collects there, while each collects after the border is
+restored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -481,7 +562,12 @@ Buckets nearby; neither collects there, while each collects after the border is 
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_outside_world_border_cannot_feed_animal</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: move the world border so a player and adult pig are outside it and use a Junk Bucket
-containing carrots on the pig; it is not fed there but enters love mode after the border is restored.</div>
+containing carrots on the pig; it is not fed there but enters love mode after the border is
+restored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -490,9 +576,13 @@ containing carrots on the pig; it is not fed there but enters love mode after th
 <h3>player_cannot_capture_another_players_pet</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_cannot_capture_another_players_pet</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: have player A tame a wolf, then have player B right-click it with an empty Mob Bucket;
-nothing happens. The owner's control runs the bucket's own entity interaction rather than a whole
-click, because a tamed wolf answers its owner's right-click itself.</div>
+<div class="block">In game: have player A tame a wolf, then have player B right-click it with an empty Mob
+Bucket; nothing happens. The owner's control runs the bucket's own entity interaction rather
+than a whole click, because a tamed wolf answers its owner's right-click itself.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -501,8 +591,12 @@ click, because a tamed wolf answers its owner's right-click itself.</div>
 <h3>automation_cannot_capture_owned_pet</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_cannot_capture_owned_pet</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: aim a dispenser with an empty Mob Bucket at a tamed wolf and pulse it; the wolf is not
-captured. With an untamed pig beside the wolf, the next pulse captures the pig.</div>
+<div class="block">In game: aim a dispenser with an empty Mob Bucket at a tamed wolf and pulse it; the wolf is
+not captured. With an untamed pig beside the wolf, the next pulse captures the pig.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -511,8 +605,12 @@ captured. With an untamed pig beside the wolf, the next pulse captures the pig.<
 <h3>automation_does_not_feed_untamed_cat</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_does_not_feed_untamed_cat</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: aim a dispenser containing a Junk Bucket of cod at an untamed cat and pulse it; the cat
-is not fed or tamed and the cod remains stored.</div>
+<div class="block">In game: aim a dispenser containing a Junk Bucket of cod at an untamed cat and pulse it; the
+cat is not fed or tamed and the cod remains stored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -522,9 +620,16 @@ is not fed or tamed and the cod remains stored.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">withoutBuildPermission</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;actor,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;action)</span></div>
-<div class="block">Runs <code>action</code> with <code>actor</code>'s build permission withdrawn, restoring it before returning.
-The automation player is shared by every test in the level, so the withdrawal must never outlive
-one synchronous call.</div>
+<div class="block">Runs <code>action</code> with <code>actor</code>'s build permission withdrawn, restoring it before
+returning. The automation player is shared by every test in the level, so the withdrawal must
+never outlive one synchronous call.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>actor</code> - the player whose build permission is temporarily withdrawn</dd>
+<dd><code>action</code> - the operation to run without build permission</dd>
+<dt>Returns:</dt>
+<dd>the action's result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -534,9 +639,18 @@ one synchronous call.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="type-parameters">&lt;R&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-name">outsideWorldBorder</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;R&gt;&nbsp;action)</span></div>
-<div class="block">Runs <code>action</code> with the level's world border moved far from every test structure, restoring
-it before returning. The border is shared by every test in the level, so the change must never
-outlive one synchronous call.</div>
+<div class="block">Runs <code>action</code> with the level's world border moved far from every test structure,
+restoring it before returning. The border is shared by every test in the level, so the change
+must never outlive one synchronous call.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="outsideWorldBorder(net.minecraft.gametest.framework.GameTestHelper,java.util.function.Supplier)-type-param-R"><code>R</code> - the action's result type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest harness</dd>
+<dd><code>action</code> - the operation to run with the moved world border</dd>
+<dt>Returns:</dt>
+<dd>the action's result</dd>
+</dl>
 </div>
 </section>
 </li>

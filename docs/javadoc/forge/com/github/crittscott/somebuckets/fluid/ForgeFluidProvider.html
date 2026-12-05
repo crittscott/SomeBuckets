@@ -86,9 +86,8 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ForgeFluidProvider</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements net.minecraftforge.common.capabilities.ICapabilityProvider</span></div>
-<div class="block">Capability provider handing Forge a bucket's <code>IFluidHandlerItem</code>. The wrapped
-<code>LazyOptional</code> defers construction: <code>handlerFactory</code> is not invoked until the
-capability is first requested.</div>
+<div class="block">Capability provider handing Forge a bucket's <code>IFluidHandlerItem</code>. The wrapped <code>LazyOptional</code> defers construction: <code>handlerFactory</code> is not invoked until the capability is
+first requested.</div>
 </div>
 </section>
 <section class="summary">
@@ -154,6 +153,10 @@ capability is first requested.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ForgeFluidProvider</span><wbr><span class="parameters">(net.minecraftforge.common.util.NonNullSupplier&lt;net.minecraftforge.fluids.capability.IFluidHandlerItem&gt;&nbsp;handlerFactory)</span></div>
 <div class="block">Creates a lazily initialized fluid-capability provider.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>handlerFactory</code> - supplier used to initialize the item fluid handler</dd>
+</dl>
 </div>
 </section>
 </li>

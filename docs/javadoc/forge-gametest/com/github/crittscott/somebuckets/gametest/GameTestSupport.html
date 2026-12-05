@@ -131,7 +131,8 @@ block fluid capability.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#craftingRemainder(net.minecraft.world.item.ItemStack)" class="member-name-link">craftingRemainder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports
+it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
@@ -139,7 +140,9 @@ block fluid capability.</div>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Installs a sided fluid tank fixture.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid,int)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
@@ -156,17 +159,15 @@ simulations promise the full amount.</div>
  net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Dispatches a player's right-click on an entity as the server does: Forge's
-<code>PlayerInteractEvent.EntityInteractSpecific</code>, whose cancellation result answers the click, then
-vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<div class="block">Dispatches a player's right-click on an entity as the server does: Forge's <code>PlayerInteractEvent.EntityInteractSpecific</code>, whose cancellation result answers the click,
+then vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#useItem(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">useItem</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Dispatches a player's right-click in air as the server does: Forge's
-<code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then
-the held item's own <code>use</code>.</div>
+<div class="block">Dispatches a player's right-click in air as the server does: Forge's <code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then the
+held item's own <code>use</code>.</div>
 </div>
 </div>
 </div>
@@ -193,7 +194,14 @@ the held item's own <code>use</code>.</div>
 <h3>craftingRemainder</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports
+it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - ingredient stack consumed by the recipe</dd>
+<dt>Returns:</dt>
+<dd>the crafting remainder, or an empty stack when none is reported</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -203,9 +211,15 @@ the held item's own <code>use</code>.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useItem</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Dispatches a player's right-click in air as the server does: Forge's
-<code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then
-the held item's own <code>use</code>.</div>
+<div class="block">Dispatches a player's right-click in air as the server does: Forge's <code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then the
+held item's own <code>use</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - player performing the click</dd>
+<dd><code>hand</code> - hand used for the click</dd>
+<dt>Returns:</dt>
+<dd>the event cancellation result or the held item's use result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -216,9 +230,16 @@ the held item's own <code>use</code>.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">interactWithEntity</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Dispatches a player's right-click on an entity as the server does: Forge's
-<code>PlayerInteractEvent.EntityInteractSpecific</code>, whose cancellation result answers the click, then
-vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<div class="block">Dispatches a player's right-click on an entity as the server does: Forge's <code>PlayerInteractEvent.EntityInteractSpecific</code>, whose cancellation result answers the click,
+then vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - player performing the interaction</dd>
+<dd><code>entity</code> - entity being clicked</dd>
+<dd><code>hand</code> - hand used for the interaction</dd>
+<dt>Returns:</dt>
+<dd>the event cancellation result or the player interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -231,6 +252,17 @@ vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</span></div>
+<div class="block">Installs a sided fluid tank fixture.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - GameTest harness</dd>
+<dd><code>relative</code> - tank position relative to the test structure</dd>
+<dd><code>exposedFace</code> - face exposing the tank handler</dd>
+<dd><code>capacity</code> - tank capacity</dd>
+<dd><code>contents</code> - initial tank contents</dd>
+<dt>Returns:</dt>
+<dd>the installed tank block entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -246,6 +278,17 @@ vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
  int&nbsp;executeLimitMb)</span></div>
 <div class="block">A sided tank whose executed fills and drains move at most <code>executeLimitMb</code>, while its
 simulations promise the full amount.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - GameTest harness</dd>
+<dd><code>relative</code> - tank position relative to the test structure</dd>
+<dd><code>exposedFace</code> - face exposing the tank handler</dd>
+<dd><code>capacity</code> - tank capacity</dd>
+<dd><code>contents</code> - initial tank contents</dd>
+<dd><code>executeLimitMb</code> - maximum millibuckets moved by an executed fill or drain</dd>
+<dt>Returns:</dt>
+<dd>the installed tank block entity</dd>
+</dl>
 </div>
 </section>
 </li>

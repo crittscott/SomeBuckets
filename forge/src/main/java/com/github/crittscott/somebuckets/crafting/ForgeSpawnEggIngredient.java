@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.crafting;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.item.Item;
@@ -18,16 +19,20 @@ import net.minecraftforge.registries.ForgeRegistries;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Stream;
+
 import javax.annotation.Nullable;
 
 /** Matches every loaded item that participates in Minecraft's standard spawn-egg system. */
 public final class ForgeSpawnEggIngredient extends AbstractIngredient {
     /** Stateless ingredient instance shared by every recipe. */
     public static final ForgeSpawnEggIngredient INSTANCE = new ForgeSpawnEggIngredient();
+
     /** Unit map codec for the stateless ingredient. */
     public static final MapCodec<ForgeSpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
+
     /** Forge serializer for spawn-egg ingredients. */
-    public static final IIngredientSerializer<ForgeSpawnEggIngredient> SERIALIZER = new Serializer();
+    public static final IIngredientSerializer<ForgeSpawnEggIngredient> SERIALIZER =
+            new Serializer();
 
     private static final DeferredRegister<IIngredientSerializer<?>> SERIALIZERS =
             DeferredRegister.create(ForgeRegistries.Keys.INGREDIENT_SERIALIZERS, SomeBuckets.MODID);
@@ -36,15 +41,18 @@ public final class ForgeSpawnEggIngredient extends AbstractIngredient {
         SERIALIZERS.register(BucketDefinitions.SPAWN_EGG_INGREDIENT_ID.getPath(), () -> SERIALIZER);
     }
 
-    /** Subscribes the ingredient-serializer registration to the mod event bus. */
+    /**
+     * Subscribes the ingredient-serializer registration to the mod event bus.
+     *
+     * @param modEventBus mod bus group for serializer registration
+     */
     public static void register(BusGroup modEventBus) {
         SERIALIZERS.register(modEventBus);
     }
 
-    private List<Holder<Item>> items;
+    @Nullable private List<Holder<Item>> items;
 
-    private ForgeSpawnEggIngredient() {
-    }
+    private ForgeSpawnEggIngredient() {}
 
     @Override
     public boolean test(@Nullable ItemStack input) {
@@ -56,12 +64,16 @@ public final class ForgeSpawnEggIngredient extends AbstractIngredient {
      * other mods' items are registered; a constructor-baked list would miss modded spawn eggs.
      */
     @Override
+    // The 26.2 native ingredient requires registered holders and its native item stream.
+    @SuppressWarnings("deprecation")
     public Stream<Holder<Item>> items() {
         if (items == null) {
-            items = Collections.unmodifiableList(ForgeRegistries.ITEMS.getValues().stream()
-                    .filter(SpawnEggItem.class::isInstance)
-                    .<Holder<Item>>map(Item::builtInRegistryHolder)
-                    .toList());
+            items =
+                    Collections.unmodifiableList(
+                            ForgeRegistries.ITEMS.getValues().stream()
+                                    .filter(SpawnEggItem.class::isInstance)
+                                    .<Holder<Item>>map(Item::builtInRegistryHolder)
+                                    .toList());
         }
         return items.stream();
     }
@@ -76,7 +88,8 @@ public final class ForgeSpawnEggIngredient extends AbstractIngredient {
         return SERIALIZER;
     }
 
-    private static final class Serializer implements IIngredientSerializer<ForgeSpawnEggIngredient> {
+    private static final class Serializer
+            implements IIngredientSerializer<ForgeSpawnEggIngredient> {
         private Serializer() {}
 
         @Override

@@ -3,6 +3,7 @@ package com.github.crittscott.somebuckets.crafting;
 import com.github.crittscott.somebuckets.SomeBuckets;
 import com.github.crittscott.somebuckets.item.BucketDefinitions;
 import com.mojang.serialization.MapCodec;
+
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -25,9 +26,10 @@ public final class NeoForgeSpawnEggIngredient implements ICustomIngredient {
 
     /** Unit map codec for the stateless ingredient. */
     public static final MapCodec<NeoForgeSpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
+
     /** Network codec for the stateless ingredient. */
-    public static final StreamCodec<RegistryFriendlyByteBuf, NeoForgeSpawnEggIngredient> STREAM_CODEC =
-            StreamCodec.unit(INSTANCE);
+    public static final StreamCodec<RegistryFriendlyByteBuf, NeoForgeSpawnEggIngredient>
+            STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
     /** Registered NeoForge ingredient type. */
     public static final IngredientType<NeoForgeSpawnEggIngredient> TYPE =
@@ -42,7 +44,11 @@ public final class NeoForgeSpawnEggIngredient implements ICustomIngredient {
 
     private NeoForgeSpawnEggIngredient() {}
 
-    /** Subscribes the ingredient-type registration to the mod event bus. */
+    /**
+     * Subscribes the ingredient-type registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus receiving ingredient-type registration
+     */
     public static void register(IEventBus modEventBus) {
         TYPES.register(modEventBus);
     }
@@ -53,6 +59,8 @@ public final class NeoForgeSpawnEggIngredient implements ICustomIngredient {
     }
 
     @Override
+    // The 26.2 native ingredient uses registered item holders and the loader item-stream contract.
+    @SuppressWarnings("deprecation")
     public Stream<Holder<Item>> items() {
         return BuiltInRegistries.ITEM.stream()
                 .filter(SpawnEggItem.class::isInstance)

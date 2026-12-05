@@ -11,7 +11,11 @@ import javax.annotation.Nullable;
  * burn time.
  */
 public final class ForgeSBItem extends SBItem {
-    /** Creates a Forge Source Bucket. */
+    /**
+     * Creates a Forge Source Bucket.
+     *
+     * @param properties item properties
+     */
     public ForgeSBItem(Properties properties) {
         super(properties);
     }

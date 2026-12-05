@@ -18,6 +18,7 @@ These decisions apply across release checkouts where the relevant behavior exist
 - Manual play-testing uses MultiMC, not the development runServer environment. GameTest worlds under the loader's `run/` directory are disposable. `cleanDev` is an explicit reset of local build and loader run contents.
 - Keep build environments and documentation structure as close across Minecraft versions as reasonable. Modkit owns platform pins and derived compatibility declarations; preserve the mod's optional integration versions and loader selection.
 - Common owns production `pack.mcmeta`. Forge and NeoForge development runs receive transformed common through their development configurations. Production bundling includes transformed common. Keep the loader's access rules, Mixins, and common classpath arrangement together when considering changes.
+- **26.2 superseding clarification:** This checkout's common code has no Architectury imports or `@ExpectPlatform` stubs and shares packages with the native implementations. Forge and NeoForge development launches register common main in the loader's main mod and remove the separate development-common inheritance, so declared common Mixin resources belong to that same development mod. Compilation dependencies and transformed common production Shadow bundling remain unchanged. Establish native data and GameTest results for 26.2 through its own change record; another release's results are supporting evidence.
 - Forge and NeoForge use native loot generation with loader-specific data templates and the shared isolated launcher. Archive tasks use fresh generated modifiers, and resource processing provides the baseline needed to launch datagen. Keep that dependency direction.
 
 ## Loader integration
@@ -26,6 +27,3 @@ These decisions apply across release checkouts where the relevant behavior exist
 - Common Protection API is an optional Fabric protection integration. It is available to development runs and is excluded from the production artifact.
 - Keep loader-native storage and protection adapters at their respective boundaries. Common owns transaction rules, authorization orchestration, and bucket state.
 
-## Validation ownership
-
-The owner runs Gradle and the staged validation runner, as specified in mod-notes.md.

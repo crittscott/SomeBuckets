@@ -26,8 +26,10 @@ Forge retains its mod-owned accesstransformer.cfg. verifyCommonAccessMirror, att
 
 Forge production and GameTest sources use the EventBus validator annotation processor; development runs enable strict EventBus checks.
 
+Forge and NeoForge development launches register common's main source set as part of the main mod and remove the separate development-common inheritance. Common shares packages with the loader implementations and has no ExpectPlatform stubs; the unified mod membership makes its classes and declared Mixin resources available together. Compilation and production Shadow dependencies remain separate.
+
 Forge and NeoForge GameTests additionally load common/src/gametest/registered-tests. Their disposable world is run/gametestserver/gametestworld; the mod extends the shared cleanup to clear it before each test run. Fabric uses the shared run/world setup.
 
 The mod still uses javax.annotation.Nullable, so mod.gradle adds JSR 305 compile-only annotations alongside the shared JSpecify annotations.
 
-The owner runs all builds and validation. No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.
+No build-environment snapshot is maintained; modkit owns the managed files and the companions above hold the mod additions.

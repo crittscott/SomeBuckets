@@ -1,16 +1,17 @@
 package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.SomeBuckets;
-import com.github.crittscott.somebuckets.loot.BucketLootTables.Reward;
 import com.github.crittscott.somebuckets.loot.BucketLootTables;
+import com.github.crittscott.somebuckets.loot.BucketLootTables.Reward;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.resources.Identifier;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -27,42 +28,65 @@ public final class LootGameTests {
 
     private LootGameTests() {}
 
-    /** See {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps}. */
+    /**
+     * See {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps}.
+     *
+     * @param helper the GameTest harness
+     */
     public static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         LootScenarios.loot_manifest_has_intended_targets_and_overlaps(helper);
     }
 
-    /** See {@link LootScenarios#loot_injection_reaches_target_tables}. */
+    /**
+     * See {@link LootScenarios#loot_injection_reaches_target_tables}.
+     *
+     * @param helper the GameTest harness
+     */
     public static void loot_injection_reaches_target_tables(GameTestHelper helper) {
         LootScenarios.loot_injection_reaches_target_tables(helper);
     }
 
     /**
-     * No in-game form: decodes Forge global-loot-modifier resources and compares their targets
-     * and inject tables with the shared manifest.
+     * No in-game form: decodes Forge global-loot-modifier resources and compares their targets and
+     * inject tables with the shared manifest.
+     *
+     * @param helper the GameTest harness
      */
     public static void forge_loot_modifier_resources_match_shared_manifest(GameTestHelper helper) {
         for (Reward reward : BucketLootTables.rewards()) assertModifier(reward);
 
-        JsonArray entries = readJson("forge/loot_modifiers/global_loot_modifiers.json")
-                .getAsJsonArray("entries");
+        JsonArray entries =
+                readJson("forge/loot_modifiers/global_loot_modifiers.json")
+                        .getAsJsonArray("entries");
         List<String> actualEntries = new ArrayList<>();
         for (JsonElement entry : entries) actualEntries.add(entry.getAsString());
-        List<String> expectedEntries = BucketLootTables.rewards().stream()
-                .map(reward -> SomeBuckets.MODID + ":" + reward.id())
-                .toList();
-        GameTestSupport.check(actualEntries.stream().sorted().toList()
+        List<String> expectedEntries =
+                BucketLootTables.rewards().stream()
+                        .map(reward -> SomeBuckets.MODID + ":" + reward.id())
+                        .toList();
+        GameTestSupport.check(
+                actualEntries.stream()
+                        .sorted()
+                        .toList()
                         .equals(expectedEntries.stream().sorted().toList()),
-                "Global loot modifier entries were " + actualEntries + " instead of " + expectedEntries);
+                "Global loot modifier entries were "
+                        + actualEntries
+                        + " instead of "
+                        + expectedEntries);
         helper.succeed();
     }
 
     private static void assertModifier(Reward reward) {
         String name = reward.id();
         JsonObject modifier = readJson("somebuckets/loot_modifiers/" + name + ".json");
-        GameTestSupport.check("somebuckets:add_table".equals(modifier.get("type").getAsString()),
+        GameTestSupport.check(
+                "somebuckets:add_table".equals(modifier.get("type").getAsString()),
                 name + " used the wrong modifier type");
-        GameTestSupport.check(reward.injectTable().identifier().toString().equals(modifier.get("table").getAsString()),
+        GameTestSupport.check(
+                reward.injectTable()
+                        .identifier()
+                        .toString()
+                        .equals(modifier.get("table").getAsString()),
                 name + " referenced the wrong inject table");
 
         JsonArray conditions = modifier.getAsJsonArray("conditions");
@@ -70,23 +94,28 @@ public final class LootGameTests {
         JsonArray terms = conditions.get(0).getAsJsonObject().getAsJsonArray("terms");
         Set<Identifier> actualTargets = new LinkedHashSet<>();
         for (JsonElement term : terms) {
-            actualTargets.add(Identifier.parse(term.getAsJsonObject()
-                    .get("loot_table_id").getAsString()));
+            actualTargets.add(
+                    Identifier.parse(term.getAsJsonObject().get("loot_table_id").getAsString()));
         }
-        GameTestSupport.check(actualTargets.equals(reward.targets()),
+        GameTestSupport.check(
+                actualTargets.equals(reward.targets()),
                 name + " target mismatch: " + actualTargets);
     }
 
     private static JsonObject readJson(String path) {
         String resourcePath = DATA_ROOT + path;
         try (InputStream input = SomeBuckets.class.getResourceAsStream(resourcePath)) {
-            if (input == null) throw new GameTestAssertException(Component.literal("Missing resource " + resourcePath), 0);
+            if (input == null)
+                throw new GameTestAssertException(
+                        Component.literal("Missing resource " + resourcePath), 0);
             try (InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8)) {
                 return JsonParser.parseReader(reader).getAsJsonObject();
             }
         } catch (IOException exception) {
-            throw new GameTestAssertException(Component.literal("Could not read " + resourcePath + ": "
-                    + exception.getMessage()), 0);
+            throw new GameTestAssertException(
+                    Component.literal(
+                            "Could not read " + resourcePath + ": " + exception.getMessage()),
+                    0);
         }
     }
 }

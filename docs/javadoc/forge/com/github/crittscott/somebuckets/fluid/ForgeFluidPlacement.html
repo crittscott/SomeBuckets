@@ -101,7 +101,8 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;allowFaceOffset)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Places exactly one bucket-volume through Forge's fluid type and placement helper, under
-<code>FluidTransactions.placeFluidChecked(Level, ProtectionContext, BlockPos, Direction, Fluid, BooleanSupplier)</code> unless it vaporizes, then drains it from the bucket.</div>
+<code>FluidTransactions.placeFluidChecked(Level, ProtectionContext, BlockPos, Direction, Fluid, BooleanSupplier)</code> unless it vaporizes, then drains it from the
+bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.core.BlockPos</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolveTarget(net.minecraft.world.level.Level,net.minecraft.world.phys.BlockHitResult,net.minecraft.world.item.ItemStack,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraftforge.fluids.FluidStack,boolean)" class="member-name-link">resolveTarget</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
@@ -145,11 +146,17 @@ loadScripts(document, 'script');</script>
 <div class="block">Resolves the same direct-or-neighbor target later passed to <code>FluidUtil</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - level containing the target</dd>
+<dd><code>hit</code> - clicked block and face</dd>
+<dd><code>stack</code> - bucket stack driving placement</dd>
+<dd><code>player</code> - player used for the placement check</dd>
+<dd><code>hand</code> - hand used for the placement check</dd>
+<dd><code>stored</code> - fluid from which the placement unit is taken</dd>
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor along
-                       the hit face</dd>
+    the hit face</dd>
 <dt>Returns:</dt>
 <dd>the clicked position, or the neighbor when it is allowed and the clicked position
-        cannot be targeted</dd>
+    cannot be targeted</dd>
 </dl>
 </div>
 </section>
@@ -166,11 +173,14 @@ loadScripts(document, 'script');</script>
  net.minecraftforge.fluids.FluidStack&nbsp;stored,
  boolean&nbsp;allowFaceOffset)</span></div>
 <div class="block">Places exactly one bucket-volume through Forge's fluid type and placement helper, under
-<code>FluidTransactions.placeFluidChecked(Level, ProtectionContext, BlockPos, Direction, Fluid, BooleanSupplier)</code> unless it vaporizes, then drains it from the bucket.
-The helper places from a scratch tank holding that unit, so the bucket is untouched until the
-placement stands; the item handler determines whether the drain is finite or infinite.</div>
+<code>FluidTransactions.placeFluidChecked(Level, ProtectionContext, BlockPos, Direction, Fluid, BooleanSupplier)</code> unless it vaporizes, then drains it from the
+bucket. The helper places from a scratch tank holding that unit, so the bucket is untouched
+until the placement stands; the item handler determines whether the drain is finite or
+infinite.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - level in which fluid is placed</dd>
+<dd><code>hit</code> - clicked block and face</dd>
 <dd><code>stack</code> - the bucket stack driving the placement</dd>
 <dd><code>source</code> - item fluid handler drained for the placed unit</dd>
 <dd><code>context</code> - authorization identity</dd>
@@ -178,7 +188,7 @@ placement stands; the item handler determines whether the drain is finite or inf
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server placement;
-        <code>false</code> leaves the world unchanged</dd>
+    <code>false</code> leaves the world unchanged</dd>
 </dl>
 </div>
 </section>

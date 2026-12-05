@@ -165,7 +165,8 @@ repeats on each load until the holder saves the current form.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;A&gt;&nbsp;com.mojang.serialization.Codec<wbr>&lt;A&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#capturedMobs(com.mojang.serialization.Codec)" class="member-name-link">capturedMobs</a><wbr>(com.mojang.serialization.Codec&lt;A&gt;&nbsp;current)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Wraps the current captured-mob codec, data-fixing each entity snapshot to the current version.</div>
+<div class="block">Wraps the current captured-mob codec, data-fixing each entity snapshot to the current
+version.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;A&gt;&nbsp;com.mojang.serialization.codecs.RecordCodecBuilder<wbr>&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dataVersionField()" class="member-name-link">dataVersionField</a>()</code></div>
@@ -181,14 +182,14 @@ Minecraft data version and required to equal it when read.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;A&gt;&nbsp;com.mojang.serialization.Codec<wbr>&lt;A&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#junkContents(com.mojang.serialization.Codec)" class="member-name-link">junkContents</a><wbr>(com.mojang.serialization.Codec&lt;A&gt;&nbsp;current)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to the
-current version.</div>
+<div class="block">Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to
+the current version.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;A&gt;&nbsp;com.mojang.serialization.codecs.RecordCodecBuilder<wbr>&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#schemaField()" class="member-name-link">schemaField</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The <a href="#SCHEMA">"schema"</a> field of a current-format record codec: written as the current schema and
-required to equal it when read.</div>
+<div class="block">The <a href="#SCHEMA">"schema"</a> field of a current-format record codec: written as the current schema
+and required to equal it when read.</div>
 </div>
 </div>
 </div>
@@ -343,6 +344,8 @@ required to equal it when read.</div>
 tag on Forge, which now travels as the patch's <code>minecraft:custom_data</code>; NeoForge and
 Fabric already wrote an encoded component patch.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="fluidContent(com.mojang.serialization.Codec)-type-param-A"><code>A</code> - type encoded by the fluid-content codec</span></dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -356,8 +359,11 @@ Fabric already wrote an encoded component patch.</div>
 <h3>capturedMobs</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;A&gt;</span>&nbsp;<span class="element-name">capturedMobs</span><wbr><span class="parameters">(com.mojang.serialization.Codec&lt;A&gt;&nbsp;current)</span></div>
-<div class="block">Wraps the current captured-mob codec, data-fixing each entity snapshot to the current version.</div>
+<div class="block">Wraps the current captured-mob codec, data-fixing each entity snapshot to the current
+version.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="capturedMobs(com.mojang.serialization.Codec)-type-param-A"><code>A</code> - type encoded by the captured-mob codec</span></dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -371,9 +377,11 @@ Fabric already wrote an encoded component patch.</div>
 <h3>junkContents</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>&nbsp;<span class="return-type">com.mojang.serialization.Codec&lt;A&gt;</span>&nbsp;<span class="element-name">junkContents</span><wbr><span class="parameters">(com.mojang.serialization.Codec&lt;A&gt;&nbsp;current)</span></div>
-<div class="block">Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to the
-current version.</div>
+<div class="block">Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to
+the current version.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="junkContents(com.mojang.serialization.Codec)-type-param-A"><code>A</code> - type encoded by the junk-contents codec</span></dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -388,8 +396,14 @@ current version.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;A&gt;</span>
 <span class="return-type">com.mojang.serialization.codecs.RecordCodecBuilder&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">schemaField</span>()</div>
-<div class="block">The <a href="#SCHEMA">"schema"</a> field of a current-format record codec: written as the current schema and
-required to equal it when read.</div>
+<div class="block">The <a href="#SCHEMA">"schema"</a> field of a current-format record codec: written as the current schema
+and required to equal it when read.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="schemaField()-type-param-A"><code>A</code> - record type containing the schema field</span></dd>
+<dt>Returns:</dt>
+<dd>a record codec builder for the current schema field</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -401,6 +415,12 @@ required to equal it when read.</div>
 <span class="return-type">com.mojang.serialization.codecs.RecordCodecBuilder&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">dataVersionField</span>()</div>
 <div class="block">The <a href="#DATA_VERSION">"data_version"</a> field of a current-format record codec: written as the running
 Minecraft data version and required to equal it when read.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="dataVersionField()-type-param-A"><code>A</code> - record type containing the data-version field</span></dd>
+<dt>Returns:</dt>
+<dd>a record codec builder for the current data-version field</dd>
+</dl>
 </div>
 </section>
 </li>

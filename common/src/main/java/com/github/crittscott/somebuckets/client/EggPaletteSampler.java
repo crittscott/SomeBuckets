@@ -1,7 +1,6 @@
 package com.github.crittscott.somebuckets.client;
 
 import com.github.crittscott.somebuckets.util.TwoColorPalette;
-
 import com.mojang.blaze3d.GpuFormat;
 import com.mojang.blaze3d.ProjectionType;
 import com.mojang.blaze3d.buffers.GpuBuffer;
@@ -18,7 +17,6 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeStorage;
-import net.minecraft.client.renderer.feature.FeatureRenderDispatcher;
 import net.minecraft.client.renderer.fog.FogRenderer;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -32,10 +30,13 @@ import org.joml.Vector4f;
 import org.lwjgl.system.MemoryStack;
 
 import java.nio.ByteBuffer;
+import java.util.Objects;
 import java.util.function.Consumer;
 
-
-/** Owns a reusable GUI-item target and one asynchronous readback; all calls run on the render thread. */
+/**
+ * Owns a reusable GUI-item target and one asynchronous readback; all calls run on the render
+ * thread.
+ */
 @Environment(EnvType.CLIENT)
 final class EggPaletteSampler implements AutoCloseable {
     static final int IMAGE_SIZE = 32;
@@ -47,9 +48,15 @@ final class EggPaletteSampler implements AutoCloseable {
 
     private final FogRenderer fog = new FogRenderer();
     private final GpuBuffer projection = createProjection();
-    private final GpuBuffer readback = RenderSystem.getDevice().createBuffer(() -> "SomeBuckets egg pixels",
-            GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, IMAGE_SIZE * IMAGE_SIZE * CHANNELS);
-    private final TextureTarget target = new TextureTarget("SomeBuckets egg palette", IMAGE_SIZE, IMAGE_SIZE, true, GpuFormat.RGBA8_UNORM);
+    private final GpuBuffer readback =
+            RenderSystem.getDevice()
+                    .createBuffer(
+                            () -> "SomeBuckets egg pixels",
+                            GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST,
+                            IMAGE_SIZE * IMAGE_SIZE * CHANNELS);
+    private final TextureTarget target =
+            new TextureTarget(
+                    "SomeBuckets egg palette", IMAGE_SIZE, IMAGE_SIZE, true, GpuFormat.RGBA8_UNORM);
     private boolean busy;
     private boolean closed;
     private boolean retired;
@@ -60,8 +67,16 @@ final class EggPaletteSampler implements AutoCloseable {
         render(egg);
         busy = true;
         try {
-            RenderSystem.getDevice().createCommandEncoder().copyTextureToBuffer(target.getColorTexture(),
-                    readback, 0, () -> finish(complete), 0);
+            RenderSystem.getDevice()
+                    .createCommandEncoder()
+                    .copyTextureToBuffer(
+                            Objects.requireNonNull(
+                                    target.getColorTexture(),
+                                    "Sampler color target is initialized"),
+                            readback,
+                            0,
+                            () -> finish(complete),
+                            0);
         } catch (RuntimeException | LinkageError exception) {
             busy = false;
             throw exception;
@@ -84,8 +99,11 @@ final class EggPaletteSampler implements AutoCloseable {
         try (MemoryStack stack = MemoryStack.stackPush()) {
             ByteBuffer data = stack.malloc(RenderSystem.PROJECTION_MATRIX_UBO_SIZE);
             new Matrix4f().setOrtho(0, IMAGE_SIZE, IMAGE_SIZE, 0, 0, PROJECTION_FAR).get(data);
-            return RenderSystem.getDevice().createBuffer(() -> "SomeBuckets egg projection",
-                    GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST, data);
+            return RenderSystem.getDevice()
+                    .createBuffer(
+                            () -> "SomeBuckets egg projection",
+                            GpuBuffer.USAGE_UNIFORM | GpuBuffer.USAGE_COPY_DST,
+                            data);
         }
     }
 
@@ -98,9 +116,12 @@ final class EggPaletteSampler implements AutoCloseable {
         MobEggColors.Sample sample;
         try (GpuBufferSlice.MappedView view = readback.map(true, false)) {
             int[] pixels = pixels(view.data());
-            sample = TwoColorPalette.extract(pixels)
-                    .map(colors -> new MobEggColors.Sample(colors, pixels, null))
-                    .orElseGet(() -> new MobEggColors.Sample(null, pixels, "rendered egg is entirely transparent"));
+            sample =
+                    TwoColorPalette.extract(pixels)
+                            .map(colors -> new MobEggColors.Sample(colors, pixels, null))
+                            .orElseGet(() ->
+                                    new MobEggColors.Sample(
+                                            null, pixels, "rendered egg is entirely transparent"));
         } catch (RuntimeException | LinkageError exception) {
             sample = new MobEggColors.Sample(null, new int[0], exception.toString());
         } finally {
@@ -130,18 +151,38 @@ final class EggPaletteSampler implements AutoCloseable {
     private void render(Item egg) {
         Minecraft minecraft = Minecraft.getInstance();
         ItemStackRenderState item = new ItemStackRenderState();
-        minecraft.getItemModelResolver().updateForTopItem(item, egg.getDefaultInstance(),
-                ItemDisplayContext.GUI, minecraft.level, null, 0);
+        minecraft
+                .getItemModelResolver()
+                .updateForTopItem(
+                        item,
+                        egg.getDefaultInstance(),
+                        ItemDisplayContext.GUI,
+                        minecraft.level,
+                        null,
+                        0);
         CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
-        encoder.clearColorAndDepthTextures(target.getColorTexture(), new Vector4f(),
-                target.getDepthTexture(), RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE);
+        encoder.clearColorAndDepthTextures(
+                Objects.requireNonNull(
+                        target.getColorTexture(), "Sampler color target is initialized"),
+                new Vector4f(),
+                Objects.requireNonNull(
+                        target.getDepthTexture(), "Sampler depth target is initialized"),
+                RenderSystem.DEFAULT_DEPTH_CLEAR_VALUE);
 
         GpuTextureView color = RenderSystem.outputColorTextureOverride;
         GpuTextureView depth = RenderSystem.outputDepthTextureOverride;
-        GpuBufferSlice oldProjection = RenderSystem.getProjectionMatrixBuffer();
+        GpuBufferSlice oldProjection =
+                Objects.requireNonNull(
+                        RenderSystem.getProjectionMatrixBuffer(),
+                        "Sampling requires initialized frame projection");
         ProjectionType projectionType = RenderSystem.getProjectionType();
-        GpuBufferSlice lights = RenderSystem.getShaderLights();
-        GpuBufferSlice oldFog = RenderSystem.getShaderFog();
+        GpuBufferSlice lights =
+                Objects.requireNonNull(
+                        RenderSystem.getShaderLights(),
+                        "Sampling requires initialized frame lights");
+        GpuBufferSlice oldFog =
+                Objects.requireNonNull(
+                        RenderSystem.getShaderFog(), "Sampling requires initialized frame fog");
         ScissorState scissor = RenderSystem.getScissorStateForRenderTypeDraws();
         boolean scissored = scissor.enabled();
         int sx = scissor.x(), sy = scissor.y(), sw = scissor.width(), sh = scissor.height();
@@ -154,8 +195,13 @@ final class EggPaletteSampler implements AutoCloseable {
             RenderSystem.setProjectionMatrix(projection.slice(), ProjectionType.ORTHOGRAPHIC);
             RenderSystem.disableScissorForRenderTypeDraws();
             RenderSystem.setShaderFog(fog.getBuffer(FogRenderer.FogMode.NONE));
-            minecraft.gameRenderer.lighting().setupFor(item.usesBlockLight()
-                    ? Lighting.Entry.ITEMS_3D : Lighting.Entry.ITEMS_FLAT);
+            minecraft
+                    .gameRenderer
+                    .lighting()
+                    .setupFor(
+                            item.usesBlockLight()
+                                    ? Lighting.Entry.ITEMS_3D
+                                    : Lighting.Entry.ITEMS_FLAT);
             PoseStack pose = new PoseStack();
             pose.translate(IMAGE_SIZE / 2.0F, IMAGE_SIZE / 2.0F, ITEM_Z);
             pose.scale(ITEM_SIZE, -ITEM_SIZE, ITEM_SIZE);

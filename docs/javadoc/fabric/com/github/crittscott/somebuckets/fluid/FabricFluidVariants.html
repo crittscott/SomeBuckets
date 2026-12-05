@@ -101,7 +101,9 @@ variants, and droplet amounts to and from whole millibuckets. Both values carry 
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final long</code></div>
 <div class="col-second even-row-color"><code><a href="#DROPLETS_PER_MB" class="member-name-link">DROPLETS_PER_MB</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Number of Fabric droplets per millibucket.</div>
+</div>
 </div>
 </section>
 </li>
@@ -159,6 +161,7 @@ variants, and droplet amounts to and from whole millibuckets. Both values carry 
 <h3>DROPLETS_PER_MB</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">DROPLETS_PER_MB</span></div>
+<div class="block">Number of Fabric droplets per millibucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -184,6 +187,12 @@ variants, and droplet amounts to and from whole millibuckets. Both values carry 
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">droplets</span><wbr><span class="parameters">(int&nbsp;mb)</span></div>
 <div class="block">The droplet amount of <code>mb</code> millibuckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>mb</code> - amount in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the corresponding amount in droplets</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -209,6 +218,13 @@ variants, and droplet amounts to and from whole millibuckets. Both values carry 
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">com.github.crittscott.somebuckets.util.StoredFluid</span>&nbsp;<span class="element-name">stored</span><wbr><span class="parameters">(net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  int&nbsp;amountMb)</span></div>
 <div class="block">Converts a nonblank Fabric variant and millibucket amount to the common value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>variant</code> - Fabric fluid variant and its components</dd>
+<dd><code>amountMb</code> - fluid amount in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the common stored fluid, or empty for a blank variant or nonpositive amount</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -218,6 +234,12 @@ variants, and droplet amounts to and from whole millibuckets. Both values carry 
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">wholeMb</span><wbr><span class="parameters">(long&nbsp;droplets)</span></div>
 <div class="block">Whole millibuckets in a droplet amount, capped to the int range the item rules work in.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>droplets</code> - amount in Fabric droplets</dd>
+<dt>Returns:</dt>
+<dd>the whole millibucket amount, capped at the maximum integer</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -72,15 +72,18 @@ loadScripts(document, 'script');</script>
 <div class="block">Cross-loader Big and Huge Bucket scenarios; each loader wraps every method as a GameTest.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/github/crittscott/somebuckets/gametest/BBScenarios.ScopedPlaceCancellation.html" title="interface in com.github.crittscott.somebuckets.gametest">BBScenarios.ScopedPlaceCancellation</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Scopes cancellation of placement events at one test target.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/BlockCapabilityGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">BlockCapabilityGameTests</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">NeoForge GameTest wrappers for <a href="com/github/crittscott/somebuckets/gametest/BlockCapabilityScenarios.html" title="class in com.github.crittscott.somebuckets.gametest"><code>BlockCapabilityScenarios</code></a>.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/BlockCapabilityScenarios.html" title="class in com.github.crittscott.somebuckets.gametest">BlockCapabilityScenarios</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Block fluid-storage scenarios against each loader's sided test tank (<code>GameTestSupport.fluidTank</code>),
-which exposes native storage on one face and reports its contents as <code>StoredFluid</code>.</div>
+<div class="block">Block fluid-storage scenarios against each loader's sided test tank (<code>
+GameTestSupport.fluidTank</code>), which exposes native storage on one face and reports its contents as
+<code>StoredFluid</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/CauldronGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">CauldronGameTests</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -119,29 +122,33 @@ which exposes native storage on one face and reports its contents as <code>Store
 <div class="block">Cross-loader Mob Bucket scenarios; each loader wraps every method as a GameTest.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/github/crittscott/somebuckets/gametest/MBScenarios.SpawnVeto.html" title="interface in com.github.crittscott.somebuckets.gametest">MBScenarios.SpawnVeto</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Scopes the spawn veto used by aquatic-release tests.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/NativeFluidStorageScenarios.html" title="class in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
 <div class="block">Shared behavioral contract for each loader's native item-fluid storage API.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/github/crittscott/somebuckets/gametest/NativeFluidStorageScenarios.FluidProbe.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.FluidProbe</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Provides test access to an item stack's native fluid storage.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/github/crittscott/somebuckets/gametest/NativeFluidStorageScenarios.ProbeFactory.html" title="interface in com.github.crittscott.somebuckets.gametest">NativeFluidStorageScenarios.ProbeFactory</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Creates probes for native fluid storage on item stacks.</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/NeoForgeFluidStacksGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">NeoForgeFluidStacksGameTests</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">NeoForge-only conversion coverage for <code>NeoForgeFluidStacks</code>.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/NeoForgeOnlyBBGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">NeoForgeOnlyBBGameTests</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
-<div class="block">NeoForge-only Big Bucket coverage: powder-snow block output posts NeoForge's
-<code>BlockEvent.EntityPlaceEvent</code> and honors its cancellation atomically, and the item fluid
-handler refuses to fill a stack of empties.</div>
+<div class="block">NeoForge-only Big Bucket coverage: powder-snow block output posts NeoForge's <code>BlockEvent.EntityPlaceEvent</code> and honors its cancellation atomically, and the item fluid handler
+refuses to fill a stack of empties.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/NeoForgeOnlyMBGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">NeoForgeOnlyMBGameTests</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">NeoForge-only Mob Bucket coverage: an aquatic spawn vetoed through NeoForge's
-<code>EntityJoinLevelEvent</code> leaves the committed water and the stored snapshot intact.</div>
+<div class="block">NeoForge-only Mob Bucket coverage: an aquatic spawn vetoed through NeoForge's <code>EntityJoinLevelEvent</code> leaves the committed water and the stored snapshot intact.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/PresentationGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">PresentationGameTests</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab2">
@@ -157,16 +164,21 @@ handler refuses to fill a stack of empties.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/ProtectionScenarios.html" title="class in com.github.crittscott.somebuckets.gametest">ProtectionScenarios</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
-<div class="block">Cross-loader protection and authorization scenarios; each loader wraps every method as a GameTest.</div>
+<div class="block">Cross-loader protection and authorization scenarios; each loader wraps every method as a
+GameTest.</div>
 </div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab4"><a href="com/github/crittscott/somebuckets/gametest/ProtectionScenarios.DeniedPlacement.html" title="class in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.DeniedPlacement</a></div>
 <div class="col-last odd-row-color all-classes-table all-classes-table-tab4">
 <div class="block">A refused loader place event: its absolute position and the block it reported as placed.</div>
 </div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab1"><a href="com/github/crittscott/somebuckets/gametest/ProtectionScenarios.ScopedDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedDenial</a></div>
-<div class="col-last even-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-last even-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Scopes loader-specific block-break denial during a test action.</div>
+</div>
 <div class="col-first odd-row-color all-classes-table all-classes-table-tab1"><a href="com/github/crittscott/somebuckets/gametest/ProtectionScenarios.ScopedPlaceDenial.html" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a></div>
-<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">&nbsp;</div>
+<div class="col-last odd-row-color all-classes-table all-classes-table-tab1">
+<div class="block">Scopes loader-specific placement denial during a test action.</div>
+</div>
 <div class="col-first even-row-color all-classes-table all-classes-table-tab2"><a href="com/github/crittscott/somebuckets/gametest/RecipeAndFuelGameTests.html" title="class in com.github.crittscott.somebuckets.gametest">RecipeAndFuelGameTests</a></div>
 <div class="col-last even-row-color all-classes-table all-classes-table-tab2">
 <div class="block">NeoForge GameTest wrappers for shared recipe and furnace-fuel scenarios.</div>

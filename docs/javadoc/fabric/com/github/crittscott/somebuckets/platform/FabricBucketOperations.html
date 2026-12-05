@@ -139,7 +139,9 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">FabricBucketOperations</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a <code>FabricBucketOperations</code> instance.</div>
+</div>
 </div>
 </section>
 </li>
@@ -238,8 +240,8 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Fabric API has no block-place event; Common Protection API, when installed, is consulted before a
-real player's placement runs.</div>
+<div class="block">Fabric API has no block-place event; Common Protection API, when installed, is consulted
+before a real player's placement runs.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#releasedFluidVariantIsRawTag()" class="member-name-link">releasedFluidVariantIsRawTag</a>()</code></div>
@@ -281,6 +283,7 @@ real player's placement runs.</div>
 <h3>FabricBucketOperations</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FabricBucketOperations</span>()</div>
+<div class="block">Creates a <code>FabricBucketOperations</code> instance.</div>
 </div>
 </section>
 </li>
@@ -298,6 +301,10 @@ real player's placement runs.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">activeIntegrations</span>()</div>
 <div class="block">The optional protection integrations this class consults, by display name.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the display names of active optional protection integrations</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -432,8 +439,8 @@ real player's placement runs.</div>
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</span></div>
-<div class="block">Fabric API has no block-place event; Common Protection API, when installed, is consulted before a
-real player's placement runs.</div>
+<div class="block">Fabric API has no block-place event; Common Protection API, when installed, is consulted
+before a real player's placement runs.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>placeChecked</code>&nbsp;in interface&nbsp;<code>com.github.crittscott.somebuckets.platform.BucketOperations</code></dd>

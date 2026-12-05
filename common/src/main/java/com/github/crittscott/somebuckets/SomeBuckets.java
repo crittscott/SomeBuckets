@@ -3,19 +3,27 @@ package com.github.crittscott.somebuckets;
 import com.github.crittscott.somebuckets.interaction.Cauldrons;
 import com.github.crittscott.somebuckets.interaction.Dispensers;
 import com.mojang.logging.LogUtils;
+
 import net.minecraft.resources.Identifier;
+
 import org.slf4j.Logger;
 
 /** Shared mod identity and setup used by all three loader entrypoints and by common code. */
 public final class SomeBuckets {
     /** Mod namespace used for every registered id. */
     public static final String MODID = "somebuckets";
+
     /** Shared logger for lifecycle state and runtime anomalies. */
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private SomeBuckets() {}
 
-    /** Creates an id in the Some Buckets namespace. */
+    /**
+     * Creates an id in the Some Buckets namespace.
+     *
+     * @param path path within the Some Buckets namespace
+     * @return the identifier for the path
+     */
     public static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(MODID, path);
     }

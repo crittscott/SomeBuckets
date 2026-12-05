@@ -119,12 +119,14 @@ tasks.named('assemble') {
     dependsOn shadowJar
 }
 
-if (loom.accessWidenerPath.isPresent()) {
+// A supplied transformer is authoritative; Loom cannot merge converted rules into it.
+if (loom.accessWidenerPath.isPresent() &&
+        !file('src/main/resources/META-INF/accesstransformer.cfg').exists()) {
     loom.getForge().convertAccessWideners(tasks.named('shadowJar'), 'somebuckets.accesswidener')
 }
 
 // Architectury launches common from its development JAR, including its processed resources.
-tasks.matching { it.name in ['runClient', 'runServer', 'runGameTestServer'] }.configureEach {
+tasks.matching { it.name in ['runClient', 'runServer', 'runGameTestServer', 'runData'] }.configureEach {
     dependsOn project(':common').tasks.named('jar')
 }
 

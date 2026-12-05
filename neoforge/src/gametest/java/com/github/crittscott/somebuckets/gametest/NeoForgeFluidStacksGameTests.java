@@ -2,6 +2,7 @@ package com.github.crittscott.somebuckets.gametest;
 
 import com.github.crittscott.somebuckets.fluid.NeoForgeFluidStacks;
 import com.github.crittscott.somebuckets.util.BucketState;
+
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -14,8 +15,9 @@ import net.neoforged.neoforge.fluids.FluidType;
 
 /**
  * NeoForge-only conversion coverage for {@link NeoForgeFluidStacks}. NeoForge's {@link FluidStack}
- * and {@code StoredFluid} both carry a {@link DataComponentPatch}, so a fluid's components must survive
- * the conversion, bucket storage, and item-stack persistence with registry context unchanged.
+ * and {@code StoredFluid} both carry a {@link DataComponentPatch}, so a fluid's components must
+ * survive the conversion, bucket storage, and item-stack persistence with registry context
+ * unchanged.
  */
 public final class NeoForgeFluidStacksGameTests {
 
@@ -24,28 +26,35 @@ public final class NeoForgeFluidStacksGameTests {
     /**
      * No in-game form: round-trips a NeoForge fluid component through bucket storage and item-stack
      * persistence without losing it.
+     *
+     * @param helper the GameTest harness
      */
     public static void fluid_components_survive_round_trip(GameTestHelper helper) {
         CompoundTag marker = new CompoundTag();
         marker.putString("sb_variant_probe", "kept");
         FluidStack fluidStack = new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME);
-        fluidStack.applyComponents(DataComponentPatch.builder()
-                .set(DataComponents.CUSTOM_DATA, CustomData.of(marker))
-                .build());
+        fluidStack.applyComponents(
+                DataComponentPatch.builder()
+                        .set(DataComponents.CUSTOM_DATA, CustomData.of(marker))
+                        .build());
 
         ItemStack bucket = GameTestSupport.big8();
         BucketState.setStoredFluid(bucket, NeoForgeFluidStacks.stored(fluidStack));
-        GameTestSupport.check(FluidStack.isSameFluidSameComponents(fluidStack, NeoForgeFluidStacks.get(bucket)),
+        GameTestSupport.check(
+                FluidStack.isSameFluidSameComponents(fluidStack, NeoForgeFluidStacks.get(bucket)),
                 "Fluid components did not survive BucketState storage and NeoForgeFluidStacks decoding");
 
-        ItemStack reloaded = GameTestSupport.loadStack(helper, GameTestSupport.saveStack(helper, bucket));
-        GameTestSupport.check(FluidStack.isSameFluidSameComponents(fluidStack, NeoForgeFluidStacks.get(reloaded)),
+        ItemStack reloaded =
+                GameTestSupport.loadStack(helper, GameTestSupport.saveStack(helper, bucket));
+        GameTestSupport.check(
+                FluidStack.isSameFluidSameComponents(fluidStack, NeoForgeFluidStacks.get(reloaded)),
                 "Fluid components did not survive item-stack persistence");
 
         FluidStack plain = new FluidStack(Fluids.WATER, FluidType.BUCKET_VOLUME);
         ItemStack plainBucket = GameTestSupport.big8();
         BucketState.setStoredFluid(plainBucket, NeoForgeFluidStacks.stored(plain));
-        GameTestSupport.check(NeoForgeFluidStacks.get(plainBucket).getComponentsPatch().isEmpty(),
+        GameTestSupport.check(
+                NeoForgeFluidStacks.get(plainBucket).getComponentsPatch().isEmpty(),
                 "Plain water gained components through bucket storage");
 
         helper.succeed();
