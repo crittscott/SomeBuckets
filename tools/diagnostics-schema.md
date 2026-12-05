@@ -1,47 +1,42 @@
-# Structured stage diagnostics: schema 1
+# Structured diagnostics and finding baselines
 
-`diagnostics.py` is a standard-library-only Python collector called by the staged runner. It reads saved evidence and emits `<stage>-findings.json` and `<stage>-brief.txt`. It does not run builds, edit source, accept findings, or read/write diagnostic baselines. Python 3.10 or newer is required, matching the formatter's existing Python prerequisite.
+`diagnostics.py` collects stage evidence without accepting findings. `finding_baseline.py` computes identities/deltas and exposes the acceptance operation used by Assess. Both use Python 3.10+ standard-library modules. Collection preserves original logs and emits a bounded brief, full findings, a comparison, and a new/changed-only review queue.
 
-## Stage artifact
+## Stage evidence: schema 2
 
-| Field | Meaning |
-| --- | --- |
-| `schema` | Integer `1`. |
-| `run`, `stage` | Runner attempt ID and stage name. |
-| `nativeExitCode` | Actual tool exit code before report validation. |
-| `failed` | Native failure, missing/incomplete required report, or fresh structured test failure. Review/fingerprint validity is enforced separately by the runner. |
-| `compilerCoverage` | `unknown`: compiler log silence does not establish which units compiled. |
-| `coverage` | Declared analyzer reports and observed test reports, with status and context. |
-| `findings` | Individual compiler/runtime/Gradle observations, PMD violations, CPD groups, test failures and collection errors. |
-| `legacyNewDiagnostics` | Existing runner baseline comparison, or `null` without a baseline. This is not a comparison of structured analyzer findings. |
-| `analyzerBaselineComparison` | `not-performed`: finding-level baseline comparisons are a later stage of the tooling work. |
+`<stage>-findings.json` contains `schema: 2`, run/stage, native exit code, failure status, input fingerprint, compiler coverage, analyzer/test coverage, findings, legacy text-index differences and `findingComparison`. The runner validates the artifact contract and paths; collector failures produce explicit failed evidence. A report error or fresh failed test fails the stage even if the native process returned zero.
 
-A finding has `id`, `tool`, `kind`, `severity`, `rule`, `module`, `sourceSet`, `task`, `file`, `line`, `column`, `message`, and `evidence`. Unknown values are `null`. `evidence.path` points to the original log or XML report; log evidence also has a line number. IDs identify exact evidence records in this artifact and are not persistent finding identities or approvals.
+Each finding retains its tool, kind/severity, rule, loader/module, source set, observed task, source location, message and original evidence path. PMD adds priority/end line/tool version; CPD adds mode, every location, tokens/lines and the code fragment. JUnit failures retain test class/name. Evidence `id` identifies this exact record and is not its cross-run identity. Task context comes from observed log headers and can be unknown; it is not a compilation receipt.
 
-Compiler observations retain bounded continuation details (source excerpt, caret and symbol/location context) and the raw diagnostic line. Task/module/source-set context comes from observed task headers and may be unknown; it is not a compilation-coverage receipt. Standalone uppercase runtime warnings are distinguished from javac warnings. Raw logs retain all original output.
+`baselineKey` identifies context and source anchor (or CPD fragment/file multiset). `baselineContent` includes message/severity, normalized source content, tool version and configuration. Java tokens preserve literals/identifiers while ignoring whitespace/comments. Formatting, comments and line movement do not create changes. For compiler/PMD observations, a semantic edit elsewhere in the same file conservatively reopens its observed warnings, even when their own expressions are unchanged. This is deliberately conservative, not an AST equivalence claim. Moved/renamed files are not automatically matched.
 
-PMD violations also carry priority, end line and tool version where supplied. CPD groups carry every location, token/line counts, exact/approximate mode, tool version and code fragment. Test failures carry class/name and failure kind. A report that cannot be read or validated creates `kind: report-error`, never an empty clean result. A collector process failure produces a minimal failed artifact and a collector-log reference through the runner.
+Analyzer configuration fingerprints cover PMD version, Java version, rules content, and CPD mode/minimum tokens. Compiler fingerprints include platform version declarations and project build/mod scripts. Unknown source anchors or analyzer configuration prevent baseline matching. Source-less tooling observations use context/message. Errors are always actionable, never accepted as known.
 
-## Expected analyzer reports
+## Analyzer and test coverage
 
-The Gradle `analysisReportPlan` task writes `build/reports/analysis-manifest.json` before PMD/CPD tasks, including when an analyzer subsequently fails. The runner supplies `-PmodkitAnalysisRun=<attempt>`; a missing manifest or mismatched run ID is an explicit failure.
+`analysisReportPlan` writes `build/reports/analysis-manifest.json` before analyzers. Its schema remains 1, with the supplied run ID and report declarations: tool, task, module, sourceSet, mode, version, configuration fingerprint, sourceCount, required flag and relative report path. Positive source counts require fresh reports; empty sets explicitly declare `no-sources`. Duplicate/escaping paths, contradictory declarations, missing or stale reports, wrong XML roots, malformed findings, and processing/configuration errors fail collection.
 
-The manifest has `schema: 1`, `run`, and `reports`. Each report declares `tool` (`pmd`/`cpd`), `task`, `module`, `sourceSet`, `mode`, `version`, `sourceCount`, `required`, and checkout-relative `path`. A source count greater than zero requires a report. Empty source sets have `required: false` and coverage `no-sources`; old reports for those sets are ignored. Duplicate paths, escaping paths, unsupported tools, and contradictory required/source-count declarations fail collection.
+Only fresh complete PMD/CPD scopes (`reported` or `no-sources`) in a successful stage can resolve old findings. A valid zero-finding report is evidence; an absent report is not. Failed stages resolve nothing and cannot be accepted. Compiler-unit coverage remains `unknown`; neither silence nor another warning from the same file establishes that a previous warning disappeared. Optional test XML is observed only when fresh; absence remains unknown. This phase adds no compiler-unit or native GameTest XML producer.
 
-A required report must exist, have been written during this stage, have the expected XML root, and contain parseable findings without processing/configuration errors. The current analyzer tasks force execution; timestamp freshness is appropriate to that contract. Supporting cached analyzer output will require explicit reuse evidence rather than silently accepting old reports.
+## Comparison artifacts
 
-Report coverage is `reported`, `no-sources`, `error`, or `unknown`. `reported` means a fresh, structurally valid report was read, not that it contained no findings. PMD and CPD findings remain advisory. Processing/configuration errors and required-report failures fail the stage even when Gradle returned zero.
+`<stage>-finding-delta.json` has schema 1, baseline attempt, new and changed finding arrays, known current IDs, resolved prior entries, notObserved prior entries, and counts. Exact matches are reserved before pairing changed content, so XML/log ordering cannot steal a later known match. Multiplicity is retained: one extra copy is new. CPD changes cannot hide behind unchanged report totals or file sets.
 
-Fresh JUnit/GameTest XML is read from the runner's existing report locations. Old failures are not replayed. A missing optional test report has `unknown` coverage; it does not establish that tests ran or passed. This change adds no new test-report production contract and does not infer passed-test counts from missing XML.
+`<stage>-finding-new.json` contains only new and changed full records. Read it and the brief first. Known findings need not be re-reviewed without new evidence. Resolved means fresh analyzer evidence establishes absence; notObserved means no such proof exists. Neither status is a new approval.
 
-## Compact brief
+The brief shows status/counts, at most eight errors (first four/last four for deep failures), and six new/changed previews. Failed stages include an eight-line bounded log tail. Individual values and the complete brief (12,000 characters) are capped. Full evidence stays on disk. A nonzero exit with no recognized error remains explicitly unclassified.
 
-The brief reports native/report status, finding counts, at most eight failure observations with evidence and bounded context, at most six legacy-new diagnostics (or compiler warning previews without a baseline), and at most six analyzer findings. It names omitted entries and points to the full findings artifact through the runner. Failed stages also include the last eight log lines. Each displayed value is bounded; the entire file is capped at 12,000 characters. Full log and structured findings remain on disk. A nonzero native exit with no recognized error is explicitly unclassified.
+## Acceptance and migration
 
-The legacy `<stage>-diagnostics.json`, `<stage>-new.json`, baseline comparison and Assess behavior remain in place. Structured report errors are also added to the legacy index. Individual PMD/CPD findings are not silently added to or accepted by that baseline.
+`.validation/finding-baseline.json` has schema 1, accepted change/attempt/fingerprint, and stage entries containing an exemplar finding and occurrence count. Begin freezes it into the active change; Analyze writes that frozen input beside its artifacts and never reloads a later accepted baseline during retries. Comparison does not write the accepted file.
 
-## Tests
+Assess requires the current Ready receipt, both passed schema-2 Analyze stage artifacts with matching attempt/fingerprint, and complete validated structured decisions with an Accepted receipt. It atomically writes the merged structured baseline: fresh analyzer scopes replace prior observations, while unobserved compiler/other scopes remain. Unknown-anchor observations are still reviewable but are not accumulated as accepted identities. Acceptance uses the latest accepted baseline for conservative carry-forward; comparisons still use Begin's frozen snapshot. Failed or corrupt artifacts cannot update it.
 
-- `python tests/diagnostics.tests.py`: saved/synthetic evidence, namespaces, positive/empty findings, missing/stale/malformed/incomplete reports, run IDs, compiler loader context, test failures, bounded briefs and baseline non-mutation; no Gradle.
-- `./tests/validation-runner.tests.ps1`: gating, receipts, collector invocation and missing report failures through fake Gradle.
-- `./tests/analysis-manifest.tests.ps1`: the actual report-plan task in an isolated Java-only Gradle fixture, offline with an available wrapper distribution; no Minecraft plugins, compilation, PMD/CPD execution or analyzer dependency resolution.
+The old text `.validation/analysis-baseline.json`, indexes and `*-new.json` remain compatibility artifacts. Compiler text counts are retained conservatively even if another diagnostic names the same file. Text-only PMD totals are not individual approvals: the first phase-2 Analyze requires a structured assessment. Old active changes without `findingBaseline` behave as unbaselined; their history is preserved. Schema-1 saved evidence is not silently imported as accepted schema-2 findings. Structured decisions and an evidence-bound assessment receipt now gate acceptance; see `assessment-schema.md`. The readable Markdown report is generated output, not the approval input.
+
+## Isolated checks
+
+- `python tests/diagnostics.tests.py`: parser/CLI/report failure and brief checks.
+- `python tests/finding-baseline.tests.py`: identity, counts, context/configuration changes, report ordering, coverage, compiler retention, corrupt data and acceptance checks.
+- `./tests/validation-runner.tests.ps1`: fake Gradle workflow and baseline integration.
+- `./tests/analysis-manifest.tests.ps1`: actual report-plan task in an offline Java-only fixture; no Minecraft compilation or analyzer execution.

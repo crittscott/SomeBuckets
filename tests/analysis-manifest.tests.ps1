@@ -10,6 +10,7 @@ $root = Join-Path $projectRoot ('tmp/analysis-manifest-tests/' + [guid]::NewGuid
 foreach ($directory in @('common/src/main/java', 'common/src/gametest/java', 'fabric', 'config/pmd')) {
     [void](New-Item -ItemType Directory -Path (Join-Path $root $directory) -Force)
 }
+'<ruleset name="fixture" />' | Set-Content -LiteralPath (Join-Path $root 'config/pmd/trial.xml') -Encoding UTF8
 "rootProject.name = 'analysis-fixture'`ninclude 'common', 'fabric'" |
     Set-Content -LiteralPath (Join-Path $root 'settings.gradle') -Encoding UTF8
 'class Example {}' | Set-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java')
@@ -34,6 +35,7 @@ function Assert-True {
     $script:assertions++
     if (!$Condition) { throw "Assertion failed: $Message" }
 }
+$previousPmd = $null; $previousCpd = $null
 foreach ($run in @('fixture-first', 'fixture-next')) {
     $log = Join-Path $root ($run + '.log')
     & (Join-Path $projectRoot 'gradlew.bat') -p $root analysisReportPlan "-PmodkitAnalysisRun=$run" --offline --console=plain *> $log
@@ -41,9 +43,17 @@ foreach ($run in @('fixture-first', 'fixture-next')) {
     $manifest = Get-Content -LiteralPath (Join-Path $root 'build/reports/analysis-manifest.json') -Raw | ConvertFrom-Json
     Assert-True ($manifest.run -eq $run) 'Every invocation writes its current run ID'
     Assert-True ($manifest.schema -eq 1) 'Manifest schema is explicit'
+    Assert-True (@($manifest.reports | Where-Object { $_.configuration -notmatch '^[a-f0-9]{64}$' }).Count -eq 0) 'Every report records its analyzer configuration fingerprint'
     Assert-True ($manifest.reports.Count -eq 11) 'All standard/custom source sets and four CPD passes are declared'
     $main = @($manifest.reports | Where-Object { $_.task -eq ':common:pmdMain' })
     Assert-True ($main.Count -eq 1 -and $main[0].required -and $main[0].sourceCount -eq 1) 'Main sources require their report'
+    $cpdConfig = @($manifest.reports | Where-Object { $_.task -eq ':cpdProductionExact' })[0].configuration
+    if ($null -ne $previousPmd) {
+        Assert-True ($main[0].configuration -ne $previousPmd) 'Changing PMD rules invalidates its prior configuration'
+        Assert-True ($cpdConfig -eq $previousCpd) 'PMD-only rule edits do not invalidate CPD configuration'
+    }
+    $previousPmd = $main[0].configuration; $previousCpd = $cpdConfig
+    '<ruleset name="fixture-next" />' | Set-Content -LiteralPath (Join-Path $root 'config/pmd/trial.xml') -Encoding UTF8
     $empty = @($manifest.reports | Where-Object { $_.task -eq ':fabric:pmdMain' })
     Assert-True (!$empty[0].required -and $empty[0].sourceCount -eq 0) 'Empty sources declare no required report'
     $shared = @($manifest.reports | Where-Object { $_.tool -eq 'pmd' -and $_.sourceSet -eq 'gametest' })

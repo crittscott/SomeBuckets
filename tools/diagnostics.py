@@ -14,6 +14,8 @@ from pathlib import Path
 import re
 import xml.etree.ElementTree as ET
 
+import finding_baseline
+
 
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 JAVA = re.compile(r"^(.+\.java):(\d+):(?:(\d+):)?\s*(warning|error):\s*(?:\[([^]]+)\]\s*)?(.*)$")
@@ -35,7 +37,7 @@ def origin(task):
     return module, source_set
 
 
-def collect(root, stage, log, started, run, native_exit, new_index=None):
+def collect(root, stage, log, started, run, native_exit, new_index=None, baseline=None, fingerprint=None):
     findings, coverage, seen = [], [], set()
 
     def add(tool, kind, message, *, task=None, module=None, source_set=None,
@@ -121,6 +123,7 @@ def collect(root, stage, log, started, run, native_exit, new_index=None):
                 report_paths.add(path)
                 item = dict(tool=tool, task=entry.get("task"), module=entry.get("module"),
                             sourceSet=entry.get("sourceSet"), path=relative(root, path),
+                            mode=entry.get("mode"), configuration=entry.get("configuration"),
                             sourceCount=entry["sourceCount"], status="no-sources" if not entry["required"] else "unknown")
                 coverage.append(item)
                 if not entry["required"]:
@@ -209,9 +212,12 @@ def collect(root, stage, log, started, run, native_exit, new_index=None):
     if new_index and new_index.is_file():
         novel = json.loads(new_index.read_text(encoding="utf-8-sig"))
     failed = native_exit != 0 or any(f["kind"] in ("report-error", "test-failure") for f in findings)
-    return dict(schema=1, run=run, stage=stage, nativeExitCode=native_exit, failed=failed,
+    data = dict(schema=2, run=run, stage=stage, nativeExitCode=native_exit, failed=failed,
                 compilerCoverage="unknown", coverage=coverage, findings=findings,
-                legacyNewDiagnostics=novel, analyzerBaselineComparison="not-performed")
+                legacyNewDiagnostics=novel, analyzerBaselineComparison="unavailable", inputFingerprint=fingerprint)
+    finding_baseline.identify(data, root)
+    finding_baseline.compare(data, baseline)
+    return data
 
 
 def brief(data):
@@ -232,24 +238,17 @@ def brief(data):
             lines.extend("  " + clip(detail, 220) for detail in finding.get("details", [])[:3])
         if len(errors) > 8:
             lines.append(f"{len(errors) - 8} additional error entries in structured findings.")
-    novel = data["legacyNewDiagnostics"]
-    lines.append("Legacy baseline: unavailable; assess indexed diagnostics." if novel is None else f"Legacy baseline: {len(novel)} new diagnostic entries.")
-    for entry in (novel or [])[:6]:
-        lines.append("- NEW " + clip(entry["message"]))
-    if novel is None:
-        warnings = [f for f in findings if f["tool"] == "javac" and f["kind"] == "warning"]
-        for finding in warnings[:6]:
-            lines.append("- UNASSESSED " + clip(f'{finding["file"] or finding["task"]} [{finding["rule"]}]: {finding["message"]}'))
-        if len(warnings) > 6:
-            lines.append(f"{len(warnings) - 6} additional compiler warnings in structured findings.")
-    analyzer = [f for f in findings if f["tool"] in ("pmd", "cpd") and f["kind"] == "warning"]
-    if analyzer:
-        lines.append("Analyzer findings (not baseline-compared in this schema):")
-        for finding in analyzer[:6]:
-            lines.append("- " + clip(f'{finding["tool"]}/{finding["rule"]} {finding["file"] or finding.get("locations")}: {finding["message"]}'))
-        if len(analyzer) > 6:
-            lines.append(f"{len(analyzer) - 6} additional analyzer findings in structured findings.")
-    if not errors and not analyzer and data["failed"]:
+    comparison = data['findingComparison']
+    lines.append('Finding baseline: ' + (comparison['baselineAttempt'] or 'unavailable; assess all observed findings'))
+    lines.append('Finding delta: ' + json.dumps(comparison['counts'], sort_keys=True))
+    novel = comparison['new'] + comparison['changed']
+    for finding in novel[:6]:
+        lines.append('- ' + finding['baselineStatus'].upper() + ' ' + clip(
+            f'{finding["tool"]}/{finding["rule"]} {finding["file"] or finding.get("locations") or finding["task"]}: {finding["message"]}'))
+    if len(novel) > 6:
+        lines.append(f'{len(novel) - 6} additional new/changed findings in the finding-new artifact.')
+    analyzer = [f for f in findings if f['tool'] in ('pmd', 'cpd')]
+    if not errors and data["nativeExitCode"] != 0:
         lines.append("Unclassified native failure; inspect the bounded log tail below and the full log.")
     lines.append("Report coverage: " + json.dumps(dict(collections.Counter(c["status"] for c in data["coverage"])), sort_keys=True))
     lines.append("Compiler-unit coverage is unknown. Missing optional test reports do not establish that tests passed.")
@@ -272,12 +271,18 @@ def main():
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--exit-code", type=int, required=True)
     parser.add_argument("--new-index")
+    parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--fingerprint")
     args = parser.parse_args()
     root, output = Path(args.root).resolve(), Path(args.output)
     started = started_timestamp(args.started)
     data = collect(root, args.stage, Path(args.log), started, args.run, args.exit_code,
-                   Path(args.new_index) if args.new_index else None)
+                   Path(args.new_index) if args.new_index else None,
+                   finding_baseline.read_baseline(args.baseline), args.fingerprint)
     output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    delta = data["findingComparison"]
+    output.with_name(args.stage + "-finding-delta.json").write_text(json.dumps(delta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    output.with_name(args.stage + "-finding-new.json").write_text(json.dumps(delta["new"] + delta["changed"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = brief(data)
     if data["failed"]:
         tail = Path(args.log).read_text(encoding="utf-8-sig", errors="replace").splitlines()[-8:]

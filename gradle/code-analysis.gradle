@@ -32,7 +32,13 @@ def analysisReportPlan = tasks.register('analysisReportPlan') {
         destination.parentFile.mkdirs()
         def reports = analysisReports.collect { entry ->
             def count = entry.sources.files.size()
-            [tool: entry.tool, task: entry.task, module: entry.module, sourceSet: entry.sourceSet,
+            def options = [version: rootProject.pmd_version.toString(), java: rootProject.java_version.toString(),
+                           mode: entry.mode]
+            if (entry.tool == 'pmd') options.rules = file('config/pmd/trial.xml').getText('UTF-8')
+            else options.minimumTokens = rootProject.cpd_minimum_tokens.toString()
+            def configuration = java.security.MessageDigest.getInstance('SHA-256')
+                    .digest(JsonOutput.toJson(options).getBytes('UTF-8')).encodeHex().toString()
+            [configuration: configuration, tool: entry.tool, task: entry.task, module: entry.module, sourceSet: entry.sourceSet,
              mode: entry.mode, version: rootProject.pmd_version.toString(), sourceCount: count,
              required: count > 0, path: rootProject.relativePath(entry.report.get()).replace('\\', '/')]
         }

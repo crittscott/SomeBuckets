@@ -12,6 +12,7 @@ import unittest
 
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT / 'tools'))
 SPEC = importlib.util.spec_from_file_location("diagnostics", PROJECT / "tools/diagnostics.py")
 DIAGNOSTICS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DIAGNOSTICS)
@@ -169,10 +170,10 @@ class DiagnosticsTests(unittest.TestCase):
         self.log.write_text("warning: [FixtureRule] Inspect this value\nWARNING: A native-access advisory\n", encoding="utf-8")
         data = self.collect("compile")
         self.assertEqual(["javac", "runtime"], [f["tool"] for f in data["findings"]])
-        self.assertIn("UNASSESSED", DIAGNOSTICS.brief(data))
+        self.assertIn("NEW", DIAGNOSTICS.brief(data))
         new_index = self.write("compile-new.json", "[]")
         data = DIAGNOSTICS.collect(self.root, "compile", self.log, self.started, "attempt", 0, new_index)
-        self.assertNotIn("UNASSESSED", DIAGNOSTICS.brief(data))
+        self.assertIn("NEW", DIAGNOSTICS.brief(data))  # Legacy totals do not accept structured findings.
 
     def test_old_test_failures_are_not_replayed_and_absence_is_unknown(self):
         path = self.write("fabric/build/gametest-report.xml", '<testsuite><testcase><failure/></testcase></testsuite>')
