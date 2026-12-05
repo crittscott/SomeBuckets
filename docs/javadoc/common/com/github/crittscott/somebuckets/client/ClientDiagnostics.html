@@ -76,22 +76,23 @@ loadScripts(document, 'script');</script>
 </span><span class="modifiers">public final class </span><span class="element-name type-name-label">ClientDiagnostics</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">The client <code>/sb</code> operator diagnostics. They read client resources and the loader's client
-fluid data, so they exist only on the physical client; on a dedicated server an operator runs them
-from a connected client and the report lands there.
+fluid data, so they exist only on the physical client; on a dedicated server an operator runs
+them from a connected client and the report lands there.
 
 <ul>
   <li><code>/sb fluids</code> walks every registered source fluid and computes its Big and Huge Bucket
       bar color through <a href="ClientPlatform.html#barColor(com.github.crittscott.somebuckets.util.StoredFluid,int)"><code>ClientPlatform.barColor(StoredFluid, int)</code></a>, so a modpack's fluids can be checked for
-      ones that render as the fallback color or collapse to near-black.</li>
-  <li><code>/sb eggs</code> renders every spawn egg, samples the two-color palette the Mob Bucket tints
-      its overlays with, and reports each entity type's colors, flagging capturable types that have
-      no egg or whose egg could not be sampled. Types listed in <code>mob_egg_colors.json</code> report
-      their override colors and are not flagged. It also writes a thumbnail contact sheet of the
-      sampled eggs; sampling waits on GPU readbacks, so this report completes asynchronously.</li>
+      ones that render as the fallback color or collapse to near-black.
+  <li><code>/sb eggs</code> renders every spawn egg, samples the two-color palette the Mob Bucket
+      tints its overlays with, and reports each entity type's colors, flagging capturable types
+      that have no egg or whose egg could not be sampled. Types listed in <code>
+      mob_egg_colors.json</code> report their override colors and are not flagged. It also writes a
+      thumbnail contact sheet of the sampled eggs; sampling waits on GPU readbacks, so this
+      report completes asynchronously.
 </ul>
 
-<p>Each writes <code>&lt;configDir&gt;/somebuckets/&lt;report&gt;</code>, overwriting any previous run, and sends a
-summary to the command source. Every finding reaches the operator through that summary and the
+<p>Each writes <code>&lt;configDir&gt;/somebuckets/&lt;report&gt;</code>, overwriting any previous run, and sends
+a summary to the command source. Every finding reaches the operator through that summary and the
 written report; none is logged.</div>
 </div>
 </section>
