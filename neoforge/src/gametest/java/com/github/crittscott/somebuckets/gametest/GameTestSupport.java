@@ -44,6 +44,8 @@ final class GameTestSupport extends SharedGameTestSupport {
      * position; the provider returns {@code null} unless a {@link SidedFluidBlockEntity} is
      * installed there and the queried side matches its exposed face. Wired from {@link
      * SomeBucketsGameTestMod}.
+     *
+     * @param event the capability registration event
      */
     static void registerTestCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlock(
@@ -59,6 +61,9 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as NeoForge
      * reports it.
+     *
+     * @param stack the bucket stack
+     * @return the remaining stack
      */
     static ItemStack craftingRemainder(ItemStack stack) {
         ItemStackTemplate remainder = stack.getItem().getCraftingRemainder(stack);
@@ -69,6 +74,10 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click in air as the server does: NeoForge's {@link
      * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
      * held item's own {@code use}.
+     *
+     * @param player the player using the bucket
+     * @param hand the hand holding the bucket
+     * @return the interaction result
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         PlayerInteractEvent.RightClickItem event =
@@ -81,6 +90,11 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click on an entity as the server does: NeoForge's {@link
      * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn}.
+     *
+     * @param player the player using the bucket
+     * @param entity the entity being clicked
+     * @param hand the hand holding the bucket
+     * @return the interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -92,6 +106,16 @@ final class GameTestSupport extends SharedGameTestSupport {
                 : player.interactOn(entity, hand, Vec3.ZERO);
     }
 
+    /**
+     * A sided tank whose fills and drains are not limited.
+     *
+     * @param helper the game test helper
+     * @param relative the position relative to the test structure
+     * @param exposedFace the face that exposes the fluid handler
+     * @param capacity the tank capacity in millibuckets
+     * @param contents the initial stored fluid
+     * @return the installed test tank
+     */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
             BlockPos relative,
@@ -104,6 +128,14 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * A sided tank whose executed fills and drains move at most {@code executeLimitMb}, while its
      * simulations promise the full amount.
+     *
+     * @param helper the game test helper
+     * @param relative the position relative to the test structure
+     * @param exposedFace the face that exposes the fluid handler
+     * @param capacity the tank capacity in millibuckets
+     * @param contents the initial stored fluid
+     * @param executeLimitMb the most millibuckets one executed transfer moves
+     * @return the installed test tank
      */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -129,6 +161,12 @@ final class GameTestSupport extends SharedGameTestSupport {
         return blockEntity;
     }
 
+    /**
+     * The stack's native item fluid handler.
+     *
+     * @param stack the bucket stack
+     * @return the fluid handler
+     */
     static ResourceHandler<FluidResource> fluidHandler(ItemStack stack) {
         ResourceHandler<FluidResource> handler =
                 ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
@@ -136,6 +174,14 @@ final class GameTestSupport extends SharedGameTestSupport {
         return handler;
     }
 
+    /**
+     * Offers fluid to a bucket through its native item fluid handler.
+     *
+     * @param stack the bucket stack
+     * @param offered the fluid to offer
+     * @param execute whether to commit the transfer instead of simulating it
+     * @return the amount accepted in millibuckets
+     */
     static int fill(ItemStack stack, StoredFluid offered, boolean execute) {
         try (Transaction transaction = Transaction.open(null)) {
             int moved =
@@ -149,6 +195,14 @@ final class GameTestSupport extends SharedGameTestSupport {
         }
     }
 
+    /**
+     * Drains fluid from a bucket through its native item fluid handler.
+     *
+     * @param stack the bucket stack
+     * @param amount the most millibuckets to drain
+     * @param execute whether to commit the transfer instead of simulating it
+     * @return the fluid drained, or empty when nothing moved
+     */
     static StoredFluid drain(ItemStack stack, int amount, boolean execute) {
         ResourceHandler<FluidResource> handler = fluidHandler(stack);
         for (int index = 0; index < handler.size(); index++) {
@@ -165,7 +219,13 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     /** Structure-block fixture exposing a native transactional tank through one face. */
     static final class SidedFluidBlockEntity extends BlockEntity {
+        /**
+         * The face that exposes the fluid handler.
+         */
         final Direction exposedFace;
+        /**
+         * The native tank handler.
+         */
         final Tank handler;
 
         private SidedFluidBlockEntity(
@@ -180,6 +240,11 @@ final class GameTestSupport extends SharedGameTestSupport {
             this.handler = new Tank(capacity, contents, executeLimitMb);
         }
 
+        /**
+         * Returns the fluid held by the tank.
+         *
+         * @return the stored fluid
+         */
         StoredFluid contents() {
             return handler.contents;
         }

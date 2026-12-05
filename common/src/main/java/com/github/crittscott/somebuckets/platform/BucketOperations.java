@@ -64,12 +64,16 @@ public interface BucketOperations {
         /**
          * The fluids the store may yield, in the order it offers them. Only identity and variant
          * are meaningful; amounts are not. Empty when the store holds no fluid.
+         *
+         * @return the offered fluids
          */
         List<StoredFluid> offered();
 
         /**
          * Removes up to {@code request.amount()} of exactly {@code request}'s variant.
          *
+         * @param request the fluid and amount requested
+         * @param simulate whether to only preview without changing anything
          * @return the fluid removed, or {@link StoredFluid#EMPTY}
          */
         StoredFluid drain(StoredFluid request, boolean simulate);
@@ -77,6 +81,8 @@ public interface BucketOperations {
         /**
          * Inserts up to {@code offered.amount()} of {@code offered}.
          *
+         * @param offered the fluid and amount offered
+         * @param simulate whether to only preview without changing anything
          * @return the millibuckets accepted
          */
         int fill(StoredFluid offered, boolean simulate);
@@ -122,6 +128,10 @@ public interface BucketOperations {
      * One held-container fluid move: the fluid moved and both containers as they stand afterward. A
      * Some Buckets container is edited in place and reported as the same stack; a foreign container
      * may be reported as a different stack, such as a filled bucket for an empty one.
+     *
+     * @param fluid the fluid moved
+     * @param from the source container as it stands afterward
+     * @param to the destination container as it stands afterward
      */
     record HeldMove(StoredFluid fluid, ItemStack from, ItemStack to) {}
 
@@ -129,6 +139,8 @@ public interface BucketOperations {
      * Moves as much fluid as the pair allows from one one-count container item to another through
      * the loader's item fluid storage. At least one side is a Big, Huge, or Source Bucket.
      *
+     * @param from the source container stack
+     * @param to the destination container stack
      * @param unlimited whether {@code from} is an assigned, allowed Source Bucket, which fills
      *     {@code to} to capacity with its fluid without depleting
      * @return the move, or {@code null} when nothing moved and neither stack changed
@@ -136,12 +148,19 @@ public interface BucketOperations {
     @Nullable
     HeldMove moveHeldFluid(ItemStack from, ItemStack to, boolean unlimited);
 
-    /** Whether {@code stack} exposes item fluid storage that currently holds fluid. */
+    /**
+     * Whether {@code stack} exposes item fluid storage that currently holds fluid.
+     *
+     * @param stack the stack to inspect
+     * @return {@code true} when the stack holds fluid
+     */
     boolean holdsFluid(ItemStack stack);
 
     /**
      * The loader's shared milk fluid when another mod has enabled it, or {@code null}. Buckets hold
      * milk in their own milk mode and exchange it with fluid storage as this fluid.
+     *
+     * @return the shared milk fluid, or {@code null}
      */
     @Nullable
     Fluid milkFluid();
@@ -153,6 +172,9 @@ public interface BucketOperations {
      * cauldrons never report one, since {@code Cauldrons} owns them on every loader. A present
      * store owns the interaction even when it refuses.
      *
+     * @param level the level
+     * @param pos the block position
+     * @param face the side of the block being accessed
      * @return the store, or {@code null} when the face exposes none
      */
     @Nullable
@@ -163,6 +185,7 @@ public interface BucketOperations {
      * crates). Junk and Trash Bucket intake consults this so a modded portable container is refused
      * even when it leaves {@link net.minecraft.world.item.Item#canFitInsideContainerItems()} set.
      *
+     * @param stack the stack to inspect
      * @return {@code true} when the stack exposes an item-inventory handler
      */
     boolean carriesItemContainer(ItemStack stack);
@@ -172,6 +195,8 @@ public interface BucketOperations {
      * player collecting a dropped item. Junk and Trash Bucket intake by a real player consults this
      * before taking from {@code entity}.
      *
+     * @param entity the item entity being picked up
+     * @param player the acting player
      * @return {@code false} when a listener denies the pickup
      */
     boolean allowsItemPickup(ItemEntity entity, Player player);
@@ -181,6 +206,8 @@ public interface BucketOperations {
      * shrunk {@code entity}'s stack, as vanilla pickup does before the entity is discarded. Fabric
      * has no such event.
      *
+     * @param player the acting player
+     * @param entity the picked-up item entity
      * @param original copy of the entity's stack before intake
      * @param count number of items collected
      */
@@ -190,6 +217,8 @@ public interface BucketOperations {
      * Throws {@code stack} from {@code player} the way the drop-item key does, posting the loader's
      * toss event where one exists.
      *
+     * @param player the acting player
+     * @param stack the stack being tossed
      * @return {@code true} when the stack entered the world; {@code false} when nothing was thrown,
      *     including a cancelled toss
      */
@@ -201,6 +230,9 @@ public interface BucketOperations {
      * Posts the loader's block-break check for a real player removing the fluid or block at {@code
      * pos}, the event claim and protection mods observe. Server-only.
      *
+     * @param level the level
+     * @param player the acting player
+     * @param pos the block position
      * @return {@code false} when a listener denies the removal
      */
     boolean permitsBlockBreak(ServerLevel level, ServerPlayer player, BlockPos pos);
@@ -212,6 +244,10 @@ public interface BucketOperations {
      * and client prediction run {@code place} unchecked, as vanilla dispensers post no check.
      * Callers debit the bucket only after success.
      *
+     * @param level the level
+     * @param context the protection context
+     * @param pos the block position
+     * @param face the block face
      * @param place performs the placement, returning {@code false} when it did not happen
      * @return {@code true} when the placement happened and stands
      */
@@ -228,6 +264,8 @@ public interface BucketOperations {
      * Forge and NeoForge suspend, on the server, the block-snapshot recording they arm around
      * {@code useOn}; Fabric has no such recording and just runs the action.
      *
+     * @param level the level
+     * @param action the action to run
      * @return what {@code action} returns
      */
     boolean asBlockInteraction(Level level, BooleanSupplier action);
@@ -239,6 +277,10 @@ public interface BucketOperations {
      * filled bucket for a Some Buckets item. The supplier may return {@code null} when no block
      * operation should be announced.
      *
+     * @param player the acting player
+     * @param level the level
+     * @param stack the bucket stack
+     * @param hit supplies the block hit when it is resolved
      * @return {@link InteractionResult#FAIL} when a Forge listener cancelled the use, or {@code
      *     null} to continue
      */
@@ -252,27 +294,44 @@ public interface BucketOperations {
      * Whether this loader's 1.21.1 release saved a stored fluid's variant as the loader's native
      * raw tag rather than an encoded component patch. Only Forge does, because its fluid stack
      * carried a free-form tag; NeoForge and Fabric return {@code false}.
+     *
+     * @return {@code true} when the release stored the variant as a raw tag
      */
     boolean releasedFluidVariantIsRawTag();
 
     // ---- Fluid presentation ----
 
-    /** The loader-native display name for the stored fluid and its variant payload. */
+    /**
+     * The loader-native display name for the stored fluid and its variant payload.
+     *
+     * @param fluid the fluid
+     * @return the display name
+     */
     Component fluidDisplayName(StoredFluid fluid);
 
     /**
      * The bucket fill sound the loader declares for {@code fluid}, or empty when it declares none.
+     *
+     * @param fluid the fluid
+     * @return the fill sound, or empty
      */
     Optional<SoundEvent> fillSound(StoredFluid fluid);
 
     /**
      * The pickup sound {@code pickup} declares for {@code state}, through the loader's state-aware
      * lookup where one exists.
+     *
+     * @param pickup the bucket pickup block
+     * @param state the block state
+     * @return the pickup sound, or empty
      */
     Optional<SoundEvent> pickupSound(BucketPickup pickup, BlockState state);
 
     /**
      * The bucket empty sound the loader declares for {@code fluid}, or empty when it declares none.
+     *
+     * @param fluid the fluid
+     * @return the empty sound, or empty
      */
     Optional<SoundEvent> emptySound(StoredFluid fluid);
 
@@ -284,6 +343,11 @@ public interface BucketOperations {
      * {@link #placeChecked}, emits the fluid-place game event, and on server success debits a
      * finite bucket while leaving a Source Bucket unchanged.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param context the protection context
+     * @param stored the fluid being placed
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a completed server placement
      */
@@ -299,6 +363,12 @@ public interface BucketOperations {
      * Resolves the position an arbitrary-fluid placement would target without checking protection
      * or changing state.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack
+     * @param player the acting player
+     * @param hand the hand holding the item
+     * @param stored the fluid being placed
      * @param allowFaceOffset whether placement may target the neighbor along the clicked face
      * @return the candidate target; placement is not guaranteed to succeed there
      */

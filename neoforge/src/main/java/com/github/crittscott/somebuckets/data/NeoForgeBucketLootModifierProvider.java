@@ -18,6 +18,12 @@ import java.util.concurrent.CompletableFuture;
 
 /** Generates NeoForge global loot modifiers from the cross-loader bucket-loot manifest. */
 public final class NeoForgeBucketLootModifierProvider extends GlobalLootModifierProvider {
+    /**
+     * Creates the provider for the mod id.
+     *
+     * @param output the pack output
+     * @param registries the registries lookup provider
+     */
     public NeoForgeBucketLootModifierProvider(
             PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, SomeBuckets.MODID);

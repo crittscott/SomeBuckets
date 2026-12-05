@@ -26,6 +26,8 @@ public final class NeoForgeFluidStacksGameTests {
     /**
      * No in-game form: round-trips a NeoForge fluid component through bucket storage and item-stack
      * persistence without losing it.
+     *
+     * @param helper the game test helper
      */
     public static void fluid_components_survive_round_trip(GameTestHelper helper) {
         CompoundTag marker = new CompoundTag();

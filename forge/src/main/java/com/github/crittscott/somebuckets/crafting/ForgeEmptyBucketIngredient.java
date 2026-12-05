@@ -56,7 +56,11 @@ public final class ForgeEmptyBucketIngredient extends AbstractIngredient {
                 BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID.getPath(), () -> SERIALIZER);
     }
 
-    /** Subscribes the ingredient-serializer registration to the mod event bus. */
+    /**
+     * Subscribes the ingredient-serializer registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus group
+     */
     public static void register(BusGroup modEventBus) {
         SERIALIZERS.register(modEventBus);
     }

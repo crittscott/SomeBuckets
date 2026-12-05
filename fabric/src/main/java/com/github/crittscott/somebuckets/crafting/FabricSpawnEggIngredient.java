@@ -60,6 +60,9 @@ public final class FabricSpawnEggIngredient implements CustomIngredient {
         private static final StreamCodec<RegistryFriendlyByteBuf, FabricSpawnEggIngredient>
                 STREAM_CODEC = StreamCodec.unit(INSTANCE);
 
+        /** Creates the serializer. */
+        public Serializer() {}
+
         @Override
         public Identifier getIdentifier() {
             return BucketDefinitions.SPAWN_EGG_INGREDIENT_ID;

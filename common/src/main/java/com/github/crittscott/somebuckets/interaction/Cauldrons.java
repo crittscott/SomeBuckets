@@ -68,12 +68,20 @@ public final class Cauldrons {
             this.fluid = fluid;
         }
 
-        /** The vanilla fluid this cauldron content represents. */
+        /**
+         * The vanilla fluid this cauldron content represents.
+         *
+         * @return the fluid
+         */
         public Fluid fluid() {
             return fluid;
         }
 
-        /** The cauldron state that holds one bucket-volume of this content. */
+        /**
+         * The cauldron state that holds one bucket-volume of this content.
+         *
+         * @return the full cauldron state
+         */
         public BlockState fullState() {
             return this == WATER
                     ? fullLayeredState(Blocks.WATER_CAULDRON)
@@ -83,6 +91,7 @@ public final class Cauldrons {
         /**
          * Maps a fluid to its cauldron content.
          *
+         * @param fluid the fluid to map
          * @return the cauldron content, or {@code null} when no vanilla cauldron holds {@code
          *     fluid}
          */
@@ -99,6 +108,7 @@ public final class Cauldrons {
     /**
      * Reports which fluid a vanilla cauldron holds as one full bucket-volume.
      *
+     * @param state the block state to inspect
      * @return the content of a full water cauldron or a lava cauldron, or {@code null} for any
      *     other state, including a partly filled water cauldron
      */
@@ -110,12 +120,22 @@ public final class Cauldrons {
         return null;
     }
 
-    /** Whether {@code state} is an empty vanilla cauldron, the only cauldron a bucket fills. */
+    /**
+     * Whether {@code state} is an empty vanilla cauldron, the only cauldron a bucket fills.
+     *
+     * @param state the block state to inspect
+     * @return whether the state is an empty cauldron
+     */
     public static boolean isEmptyCauldron(BlockState state) {
         return state.is(Blocks.CAULDRON);
     }
 
-    /** Whether {@code state} is one of the four vanilla cauldron blocks handled by this class. */
+    /**
+     * Whether {@code state} is one of the four vanilla cauldron blocks handled by this class.
+     *
+     * @param state the block state to inspect
+     * @return whether the state is a vanilla cauldron
+     */
     public static boolean isVanillaCauldron(BlockState state) {
         return state.is(Blocks.CAULDRON)
                 || state.is(Blocks.WATER_CAULDRON)
@@ -144,6 +164,12 @@ public final class Cauldrons {
      * bucket, emptying the cauldron. Checks {@link Protections#mayModify}, plays the fill sound,
      * and on server success credits a finite bucket while leaving a Source Bucket unchanged.
      *
+     * @param level the level
+     * @param pos the cauldron position
+     * @param face the face that was clicked
+     * @param stack the bucket stack receiving the fluid
+     * @param fluid the cauldron content to drain
+     * @param context the protection context
      * @return {@code true} when the transition happened
      */
     public static boolean take(
@@ -162,6 +188,12 @@ public final class Cauldrons {
      * finite bucket while leaving a Source Bucket unchanged. A Source Bucket at an already full
      * cauldron of {@code fluid} reports success without changing either side.
      *
+     * @param level the level
+     * @param pos the cauldron position
+     * @param face the face that was clicked
+     * @param stack the bucket stack providing the fluid
+     * @param fluid the cauldron content to fill
+     * @param context the protection context
      * @return {@code true} when the transition happened
      */
     public static boolean place(

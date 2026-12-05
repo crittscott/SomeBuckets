@@ -44,7 +44,12 @@ import java.util.function.Predicate;
  * and settlement run client-side for prediction; the server remains authoritative.
  */
 public final class HeldTransfers {
-    /** Result of an entity interaction performed with a temporary hand stack. */
+    /**
+     * Result of an entity interaction performed with a temporary hand stack.
+     *
+     * @param result the interaction result
+     * @param remaining the stack left in the hand afterward
+     */
     public record HeldInteraction(InteractionResult result, ItemStack remaining) {}
 
     private HeldTransfers() {}
@@ -81,6 +86,8 @@ public final class HeldTransfers {
      * Attempts {@code bucket} to {@code other} first, then {@code other} to {@code bucket} only
      * when the first direction accepts no transfer.
      *
+     * @param level the level
+     * @param player the acting player
      * @param bucketHand hand holding the Some Buckets container
      * @param bucket the Some Buckets container
      * @param otherHand hand holding the other container
@@ -372,7 +379,15 @@ public final class HeldTransfers {
         return true;
     }
 
-    /** Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}. */
+    /**
+     * Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}.
+     *
+     * @param player the acting player
+     * @param hand the hand to present the probe in
+     * @param probe the stack to present in the hand
+     * @param target the entity to interact with
+     * @return the interaction result and the stack left in the hand
+     */
     public static HeldInteraction interactHolding(
             Player player, InteractionHand hand, ItemStack probe, Entity target) {
         ItemStack restore = player.getItemInHand(hand);

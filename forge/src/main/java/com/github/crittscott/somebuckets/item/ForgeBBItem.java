@@ -7,7 +7,12 @@ import javax.annotation.Nullable;
 
 /** Forge item shell providing the stack-aware crafting remainder for a finite bucket. */
 public final class ForgeBBItem extends BBItem {
-    /** Creates a Forge finite bucket with the given whole-bucket capacity. */
+    /**
+     * Creates a Forge finite bucket with the given whole-bucket capacity.
+     *
+     * @param properties the item properties
+     * @param capacityUnits the capacity in bucket-volume units
+     */
     public ForgeBBItem(Properties properties, int capacityUnits) {
         super(properties, capacityUnits);
     }

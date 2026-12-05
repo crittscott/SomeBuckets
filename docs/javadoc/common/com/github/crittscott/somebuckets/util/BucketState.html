@@ -100,12 +100,12 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BucketState</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Serializes, deserializes, and normalizes the persistent state of all bucket families. Every payload
-lives in a registered data component from <a href="../register/ModDataComponentTypes.html" title="class in com.github.crittscott.somebuckets.register"><code>ModDataComponentTypes</code></a>; runtime bucket behavior
-reads and writes that state through this class. Mutators edit the supplied stack in place, leave
-canonical empty state behind (an exhausted payload's component removed), and never touch unrelated
-components. They trust their callers to have checked that each payload sits on an item that can
-hold it and fits that item's capacity; load admission checks decoded state.</div>
+<div class="block">Serializes, deserializes, and normalizes the persistent state of all bucket families. Every
+payload lives in a registered data component from <a href="../register/ModDataComponentTypes.html" title="class in com.github.crittscott.somebuckets.register"><code>ModDataComponentTypes</code></a>; runtime bucket
+behavior reads and writes that state through this class. Mutators edit the supplied stack in
+place, leave canonical empty state behind (an exhausted payload's component removed), and never
+touch unrelated components. They trust their callers to have checked that each payload sits on an
+item that can hold it and fits that item's capacity; load admission checks decoded state.</div>
 </div>
 </section>
 <section class="summary">
@@ -198,7 +198,9 @@ with <a href="../item/JBItem.html#isStorableEntry(net.minecraft.world.item.ItemS
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BucketState.Mode.html" title="enum class in com.github.crittscott.somebuckets.util">BucketState.Mode</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getMode(net.minecraft.world.item.ItemStack)" class="member-name-link">getMode</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the content mode of the stack.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getPowderUnits(net.minecraft.world.item.ItemStack)" class="member-name-link">getPowderUnits</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -285,8 +287,8 @@ payload first so the stack is left holding only this fluid.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setStoredItems(net.minecraft.world.item.ItemStack,java.util.List)" class="member-name-link">setStoredItems</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;container,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;items)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Replaces stored junk contents with the nonempty entries in <code>items</code>, keeping the existing
-layout seed and set-aside entries.</div>
+<div class="block">Replaces stored junk contents with the nonempty entries in <code>items</code>, keeping the
+existing layout seed and set-aside entries.</div>
 </div>
 </div>
 </div>
@@ -310,6 +312,13 @@ layout seed and set-aside entries.</div>
 <h3>getMode</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BucketState.Mode.html" title="enum class in com.github.crittscott.somebuckets.util">BucketState.Mode</a></span>&nbsp;<span class="element-name">getMode</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Returns the content mode of the stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd>the mode implied by the stack's content components</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -387,7 +396,7 @@ first. The caller has checked that the stack can hold the amount.</div>
 <dt>Parameters:</dt>
 <dd><code>stack</code> - bucket stack to mutate in place</dd>
 <dd><code>mb</code> - milk amount in millibuckets, a whole number of buckets; zero clears the stack to
-          canonical empty state</dd>
+    canonical empty state</dd>
 </dl>
 </div>
 </section>
@@ -398,6 +407,12 @@ first. The caller has checked that the stack can hold the amount.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getPowderUnits</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Returns the stored powder-snow block count, or zero when the stack is not in powder mode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd>the stored powder-snow block count</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -423,16 +438,16 @@ first. The caller has checked that the stack can hold the count.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">drainFiniteContent</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;requestedAmount)</span></div>
-<div class="block">Removes up to <code>requestedAmount</code> millibuckets from fluid or milk mode. Removing the final
-amount clears the content payload while preserving stored-item state. The caller has checked
-that a milk request leaves a whole number of buckets.</div>
+<div class="block">Removes up to <code>requestedAmount</code> millibuckets from fluid or milk mode. Removing the
+final amount clears the content payload while preserving stored-item state. The caller has
+checked that a milk request leaves a whole number of buckets.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stack</code> - bucket stack to mutate in place</dd>
 <dd><code>requestedAmount</code> - millibuckets to remove; a nonpositive value is a no-op</dd>
 <dt>Returns:</dt>
 <dd>the amount actually removed in millibuckets; zero for any other mode or a nonpositive
-        request, with no mutation</dd>
+    request, with no mutation</dd>
 </dl>
 </div>
 </section>
@@ -443,6 +458,12 @@ that a milk request leaves a whole number of buckets.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getEntityCount</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Returns the number of stored mob snapshots, or zero when the stack is not in entity mode.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd>the number of stored mob snapshots</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -595,8 +616,8 @@ stacks and must be treated as read-only.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">discardInvalidStructure</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Removes malformed Some Buckets state as a fail-closed admission action, checking stored items
-with <a href="../item/JBItem.html#isStorableEntry(net.minecraft.world.item.ItemStack)"><code>JBItem.isStorableEntry(ItemStack)</code></a> rather than the loader item-inventory lookup.
-Independent of loader and level state, so it is safe while a stack is being decoded.</div>
+with <a href="../item/JBItem.html#isStorableEntry(net.minecraft.world.item.ItemStack)"><code>JBItem.isStorableEntry(ItemStack)</code></a> rather than the loader item-inventory lookup. Independent
+of loader and level state, so it is safe while a stack is being decoded.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>stack</code> - stack to normalize</dd>
@@ -610,14 +631,14 @@ Independent of loader and level state, so it is safe while a stack is being deco
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setStoredItems</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;items)</span></div>
-<div class="block">Replaces stored junk contents with the nonempty entries in <code>items</code>, keeping the existing
-layout seed and set-aside entries.</div>
+<div class="block">Replaces stored junk contents with the nonempty entries in <code>items</code>, keeping the
+existing layout seed and set-aside entries.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>container</code> - storage-bucket stack to mutate in place</dd>
 <dd><code>items</code> - new contents; each nonempty entry is stored as a copy, and an empty list removes
-             the junk payload unless set-aside entries remain; the caller has checked that
-             the bucket can hold them</dd>
+    the junk payload unless set-aside entries remain; the caller has checked that the bucket
+    can hold them</dd>
 </dl>
 </div>
 </section>
@@ -629,6 +650,11 @@ layout seed and set-aside entries.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setJunkLayoutSeed</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container,
  long&nbsp;layoutSeed)</span></div>
 <div class="block">Replaces the render-layout seed without changing stored items.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the storage bucket stack</dd>
+<dd><code>layoutSeed</code> - the new render-layout seed</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -638,6 +664,12 @@ layout seed and set-aside entries.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">getJunkLayoutSeed</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container)</span></div>
 <div class="block">Returns the stored render-layout seed, or zero for an empty storage bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the storage bucket stack</dd>
+<dt>Returns:</dt>
+<dd>the stored render-layout seed</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -648,8 +680,14 @@ layout seed and set-aside entries.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">advanceJunkLayout</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;container,
  net.minecraft.world.item.ItemStack&nbsp;incoming,
  int&nbsp;amountMoved)</span></div>
-<div class="block">Advances the render-layout seed from insertion state shared by client and server.
-Registry-id characters are mixed directly, avoiding identity-dependent object hashes.</div>
+<div class="block">Advances the render-layout seed from insertion state shared by client and server. Registry-id
+characters are mixed directly, avoiding identity-dependent object hashes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the storage bucket stack</dd>
+<dd><code>incoming</code> - the stack being inserted</dd>
+<dd><code>amountMoved</code> - the number of items moved into the container</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -662,6 +700,15 @@ Registry-id characters are mixed directly, avoiding identity-dependent object ha
  int&nbsp;amountMoved,
  int&nbsp;resultingEntryCount)</span></div>
 <div class="block">Pure transition used when several insertions are accumulated before storage is committed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>previousSeed</code> - the seed before the insertion</dd>
+<dd><code>incoming</code> - the stack being inserted</dd>
+<dd><code>amountMoved</code> - the number of items moved into the container</dd>
+<dd><code>resultingEntryCount</code> - the number of stored entries after the insertion</dd>
+<dt>Returns:</dt>
+<dd>the next render-layout seed</dd>
+</dl>
 </div>
 </section>
 </li>

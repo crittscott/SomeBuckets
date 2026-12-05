@@ -30,7 +30,14 @@ import java.util.List;
 public final class SBGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
-    /** See {@link SBScenarios#empty_source_acquires_world_fluid}. */
+    /** Creates an instance. */
+    public SBGameTests() {}
+
+    /**
+     * See {@link SBScenarios#empty_source_acquires_world_fluid}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_source_acquires_world_fluid(GameTestHelper helper) {
         SBScenarios.empty_source_acquires_world_fluid(helper);
@@ -39,6 +46,8 @@ public final class SBGameTests {
     /**
      * See {@link
      * SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion}.
+     *
+     * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
@@ -46,106 +55,174 @@ public final class SBGameTests {
         SBScenarios.player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
 
-    /** See {@link SBScenarios#waterlogged_block_assigns_source_and_survives}. */
+    /**
+     * See {@link SBScenarios#waterlogged_block_assigns_source_and_survives}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void waterlogged_block_assigns_source_and_survives(GameTestHelper helper) {
         SBScenarios.waterlogged_block_assigns_source_and_survives(helper);
     }
 
-    /** See {@link SBScenarios#assigned_source_refuses_reassignment}. */
+    /**
+     * See {@link SBScenarios#assigned_source_refuses_reassignment}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_refuses_reassignment(GameTestHelper helper) {
         SBScenarios.assigned_source_refuses_reassignment(helper);
     }
 
-    /** See {@link SBScenarios#assigned_source_sneak_right_click_takes_matching_world_source}. */
+    /**
+     * See {@link SBScenarios#assigned_source_sneak_right_click_takes_matching_world_source}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_sneak_right_click_takes_matching_world_source(
             GameTestHelper helper) {
         SBScenarios.assigned_source_sneak_right_click_takes_matching_world_source(helper);
     }
 
-    /** See {@link SBScenarios#assigned_source_sneak_right_click_ignores_different_world_fluid}. */
+    /**
+     * See {@link SBScenarios#assigned_source_sneak_right_click_ignores_different_world_fluid}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_sneak_right_click_ignores_different_world_fluid(
             GameTestHelper helper) {
         SBScenarios.assigned_source_sneak_right_click_ignores_different_world_fluid(helper);
     }
 
-    /** See {@link SBScenarios#assigned_source_normal_right_click_places_without_consumption}. */
+    /**
+     * See {@link SBScenarios#assigned_source_normal_right_click_places_without_consumption}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_normal_right_click_places_without_consumption(
             GameTestHelper helper) {
         SBScenarios.assigned_source_normal_right_click_places_without_consumption(helper);
     }
 
-    /** See {@link SBScenarios#assigned_source_takes_matching_waterlogged_source}. */
+    /**
+     * See {@link SBScenarios#assigned_source_takes_matching_waterlogged_source}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_takes_matching_waterlogged_source(GameTestHelper helper) {
         SBScenarios.assigned_source_takes_matching_waterlogged_source(helper);
     }
 
-    /** See {@link SBScenarios#source_places_repeatedly_without_consumption}. */
+    /**
+     * See {@link SBScenarios#source_places_repeatedly_without_consumption}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_places_repeatedly_without_consumption(GameTestHelper helper) {
         SBScenarios.source_places_repeatedly_without_consumption(helper);
     }
 
-    /** See {@link SBScenarios#source_serves_cauldron_from_block_use}. */
+    /**
+     * See {@link SBScenarios#source_serves_cauldron_from_block_use}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_serves_cauldron_from_block_use(GameTestHelper helper) {
         SBScenarios.source_serves_cauldron_from_block_use(helper);
     }
 
-    /** See {@link SBScenarios#empty_source_acquires_full_water_cauldron}. */
+    /**
+     * See {@link SBScenarios#empty_source_acquires_full_water_cauldron}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_source_acquires_full_water_cauldron(GameTestHelper helper) {
         SBScenarios.empty_source_acquires_full_water_cauldron(helper);
     }
 
-    /** See {@link SBScenarios#source_fills_empty_cauldron_without_consumption}. */
+    /**
+     * See {@link SBScenarios#source_fills_empty_cauldron_without_consumption}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_fills_empty_cauldron_without_consumption(GameTestHelper helper) {
         SBScenarios.source_fills_empty_cauldron_without_consumption(helper);
     }
 
-    /** See {@link SBScenarios#adult_cow_assigns_milk_but_baby_does_not}. */
+    /**
+     * See {@link SBScenarios#adult_cow_assigns_milk_but_baby_does_not}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void adult_cow_assigns_milk_but_baby_does_not(GameTestHelper helper) {
         SBScenarios.adult_cow_assigns_milk_but_baby_does_not(helper);
     }
 
-    /** See {@link SBScenarios#source_milk_is_not_consumed_by_drinking}. */
+    /**
+     * See {@link SBScenarios#source_milk_is_not_consumed_by_drinking}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_milk_is_not_consumed_by_drinking(GameTestHelper helper) {
         SBScenarios.source_milk_is_not_consumed_by_drinking(helper);
     }
 
-    /** See {@link SBScenarios#normal_use_in_air_preserves_source_assignment}. */
+    /**
+     * See {@link SBScenarios#normal_use_in_air_preserves_source_assignment}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void normal_use_in_air_preserves_source_assignment(GameTestHelper helper) {
         SBScenarios.normal_use_in_air_preserves_source_assignment(helper);
     }
 
-    /** See {@link SBScenarios#sneak_use_in_air_clears_source_assignment}. */
+    /**
+     * See {@link SBScenarios#sneak_use_in_air_clears_source_assignment}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void sneak_use_in_air_clears_source_assignment(GameTestHelper helper) {
         SBScenarios.sneak_use_in_air_clears_source_assignment(helper);
     }
 
-    /** See {@link SBScenarios#sneak_use_in_air_clears_source_milk_assignment}. */
+    /**
+     * See {@link SBScenarios#sneak_use_in_air_clears_source_milk_assignment}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void sneak_use_in_air_clears_source_milk_assignment(GameTestHelper helper) {
         SBScenarios.sneak_use_in_air_clears_source_milk_assignment(helper);
     }
 
-    /** See {@link SBScenarios#normal_use_in_air_on_source_milk_preserves_assignment}. */
+    /**
+     * See {@link SBScenarios#normal_use_in_air_on_source_milk_preserves_assignment}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void normal_use_in_air_on_source_milk_preserves_assignment(GameTestHelper helper) {
         SBScenarios.normal_use_in_air_on_source_milk_preserves_assignment(helper);
     }
 
-    /** See {@link SBScenarios#source_does_not_support_powder_snow}. */
+    /**
+     * See {@link SBScenarios#source_does_not_support_powder_snow}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_does_not_support_powder_snow(GameTestHelper helper) {
         SBScenarios.source_does_not_support_powder_snow(helper);
@@ -159,6 +236,8 @@ public final class SBGameTests {
      * each other; Big Buckets still take lava. Then set the list to lava, an unknown id, and milk
      * and reload; lava and milk become allowed and water does not. Automation: applies each
      * resolved list directly and checks every path in one scenario.
+     *
+     * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_allow_list_blocks_input_and_output_without_affecting_big_buckets(
@@ -266,7 +345,11 @@ public final class SBGameTests {
         }
     }
 
-    /** See {@link SBScenarios#empty_allow_list_disables_all_source_contents}. */
+    /**
+     * See {@link SBScenarios#empty_allow_list_disables_all_source_contents}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_allow_list_disables_all_source_contents(GameTestHelper helper) {
         SBScenarios.empty_allow_list_disables_all_source_contents(helper);
@@ -277,6 +360,8 @@ public final class SBGameTests {
      * config/somebuckets-server.json}, restart, and verify only lava is allowed; then stop the
      * server, delete the file, restart, and verify it is recreated with the shipped defaults.
      * Automation: restores the original file and resolved policy after exercising both loads.
+     *
+     * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void server_config_file_loads_entries_and_recreates_defaults(GameTestHelper helper) {

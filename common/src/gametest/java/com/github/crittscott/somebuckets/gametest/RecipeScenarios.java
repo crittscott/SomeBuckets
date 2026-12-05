@@ -36,6 +36,8 @@ final class RecipeScenarios {
     /**
      * In game: craft a Big, Huge, Junk, Trash, Source, and Mob Bucket from their recipes; each
      * recipe is available and yields an empty bucket.
+     *
+     * @param helper the game test helper
      */
     static void all_shipped_recipe_ids_load(GameTestHelper helper) {
         checkRecipeResult(helper, "big_bucket_8", GameTestSupport.big8());
@@ -50,6 +52,8 @@ final class RecipeScenarios {
     /**
      * In game: smelt cobblestone with a Big or Huge Bucket holding two lava units. Each furnace
      * lights and returns the same bucket with one unit left.
+     *
+     * @param helper the game test helper
      */
     static void furnace_burns_one_lava_unit_and_returns_the_big_bucket(GameTestHelper helper) {
         assertFiniteRemainder(helper, FURNACE_POS, GameTestSupport.big8(), 2);
@@ -60,6 +64,8 @@ final class RecipeScenarios {
     /**
      * In game: feed a Big Bucket with one lava unit into the side of a furnace; smelting returns an
      * empty Big Bucket.
+     *
+     * @param helper the game test helper
      */
     static void lava_big_bucket_is_furnace_fuel_at_one_unit_or_more(GameTestHelper helper) {
         assertFiniteRemainder(helper, FURNACE_POS, GameTestSupport.big8(), 1);
@@ -69,6 +75,8 @@ final class RecipeScenarios {
     /**
      * In game: try an empty, water, milk, or partly filled lava bucket in a furnace; none supplies
      * fuel.
+     *
+     * @param helper the game test helper
      */
     static void subunit_lava_and_nonlava_buckets_are_not_fuel(GameTestHelper helper) {
         FurnaceBlockEntity furnace = placeFurnace(helper, FURNACE_POS);
@@ -86,6 +94,8 @@ final class RecipeScenarios {
     /**
      * In game: smelt with an allowed lava Source Bucket; the furnace lights and the lava assignment
      * stays.
+     *
+     * @param helper the game test helper
      */
     static void lava_source_bucket_is_permanent_fuel(GameTestHelper helper) {
         FurnaceBlockEntity furnace = placeFurnace(helper, FURNACE_POS);
@@ -104,10 +114,22 @@ final class RecipeScenarios {
     static final class FurnaceAssertions {
         private FurnaceAssertions() {}
 
+        /**
+         * Asserts a Source Bucket stack is refused as furnace fuel.
+         *
+         * @param helper the game test helper
+         * @param stack the stack to test
+         */
         static void assertSourceDeniedAsFuel(GameTestHelper helper, ItemStack stack) {
             assertRejectsFuel(helper, placeFurnace(helper, FURNACE_POS), stack);
         }
 
+        /**
+         * Asserts a lava stack is accepted and burns as furnace fuel.
+         *
+         * @param helper the game test helper
+         * @param stack the stack to test
+         */
         static void assertLavaBurns(GameTestHelper helper, ItemStack stack) {
             FurnaceBlockEntity furnace = placeFurnace(helper, FURNACE_POS.east());
             GameTestSupport.check(
@@ -184,6 +206,8 @@ final class RecipeScenarios {
     /**
      * In game: craft the Huge Bucket ring with empty Big Buckets, then repeat with one filled
      * bucket; only the empty ring matches.
+     *
+     * @param helper the game test helper
      */
     static void huge_bucket_recipe_accepts_only_empty_big_buckets(GameTestHelper helper) {
         CraftingRecipe recipe = recipe(helper, "big_bucket_64");
@@ -202,6 +226,8 @@ final class RecipeScenarios {
     /**
      * In game: shapeless-craft an empty Source Bucket with a spawn egg; a Mob Bucket is produced,
      * but a filled source is rejected.
+     *
+     * @param helper the game test helper
      */
     static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
             GameTestHelper helper) {
@@ -230,6 +256,8 @@ final class RecipeScenarios {
     /**
      * In game: shapeless-craft the Trash Bucket ingredients with an empty and then nonempty Junk
      * Bucket; only the empty one matches.
+     *
+     * @param helper the game test helper
      */
     static void trash_bucket_recipe_accepts_only_empty_junk_buckets(GameTestHelper helper) {
         CraftingRecipe recipe = recipe(helper, "trash_bucket");
@@ -249,6 +277,8 @@ final class RecipeScenarios {
     /**
      * In game: shapeless-craft the Source Bucket ingredients with an empty and then nonempty Trash
      * Bucket; only the empty one matches.
+     *
+     * @param helper the game test helper
      */
     static void source_bucket_recipe_accepts_only_empty_trash_buckets(GameTestHelper helper) {
         CraftingRecipe recipe = recipe(helper, "source_bucket");

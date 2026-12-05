@@ -33,6 +33,12 @@ public final class NeoForgeFluidPlacement {
     /**
      * Resolves the same direct-or-neighbor target later passed to {@link FluidUtil}.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param stack the bucket stack driving the placement
+     * @param player the player
+     * @param hand the hand holding the item
+     * @param stored the bucket's stored fluid
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
      *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
@@ -61,6 +67,8 @@ public final class NeoForgeFluidPlacement {
      * bucket. The helper places the resource without touching its source. The source extraction
      * remains uncommitted until placement stands, including the loader's protection checks.
      *
+     * @param level the level
+     * @param hit the block hit result of the click
      * @param stack the bucket stack driving the placement
      * @param source item fluid handler drained for the placed unit
      * @param context authorization identity

@@ -63,7 +63,14 @@ public final class FabricBucketOperations implements BucketOperations {
     private static final boolean COMMON_PROTECTION =
             FabricLoader.getInstance().isModLoaded("common-protection-api");
 
-    /** The optional protection integrations this class consults, by display name. */
+    /** Creates the Fabric bucket operations. */
+    public FabricBucketOperations() {}
+
+    /**
+     * The optional protection integrations this class consults, by display name.
+     *
+     * @return the display names of the active integrations
+     */
     public static List<String> activeIntegrations() {
         return COMMON_PROTECTION ? List.of("Common Protection API") : List.of();
     }

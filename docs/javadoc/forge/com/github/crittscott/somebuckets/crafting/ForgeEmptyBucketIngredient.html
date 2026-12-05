@@ -93,9 +93,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">ForgeEmptyBucketIngredient</span>
 <span class="extends-implements">extends net.minecraftforge.common.crafting.ingredients.AbstractIngredient</span></div>
 <div class="block">Matches one of this mod's buckets only while it is empty.
-<p>
-A bucket holding content returns itself as a crafting remainder, so a recipe that consumes a bucket as
-material must reject filled ones or the ingredient would survive the craft.</div>
+
+<p>A bucket holding content returns itself as a crafting remainder, so a recipe that consumes a
+bucket as material must reject filled ones or the ingredient would survive the craft.</div>
 </div>
 </section>
 <section class="summary">
@@ -139,7 +139,8 @@ material must reject filled ones or the ingredient would survive the craft.</div
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSimple()" class="member-name-link">isSimple</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Component-sensitive, so the recipe system must call <a href="#test(net.minecraft.world.item.ItemStack)"><code>test(ItemStack)</code></a> rather than match by item id alone.</div>
+<div class="block">Component-sensitive, so the recipe system must call <a href="#test(net.minecraft.world.item.ItemStack)"><code>test(ItemStack)</code></a> rather than match by item
+id alone.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register(net.minecraftforge.eventbus.api.bus.BusGroup)" class="member-name-link">register</a><wbr>(net.minecraftforge.eventbus.api.bus.BusGroup&nbsp;modEventBus)</code></div>
@@ -210,6 +211,10 @@ material must reject filled ones or the ingredient would survive the craft.</div
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(net.minecraftforge.eventbus.api.bus.BusGroup&nbsp;modEventBus)</span></div>
 <div class="block">Subscribes the ingredient-serializer registration to the mod event bus.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>modEventBus</code> - the mod event bus group</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -233,7 +238,8 @@ material must reject filled ones or the ingredient would survive the craft.</div
 <h3>isSimple</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSimple</span>()</div>
-<div class="block">Component-sensitive, so the recipe system must call <a href="#test(net.minecraft.world.item.ItemStack)"><code>test(ItemStack)</code></a> rather than match by item id alone.</div>
+<div class="block">Component-sensitive, so the recipe system must call <a href="#test(net.minecraft.world.item.ItemStack)"><code>test(ItemStack)</code></a> rather than match by item
+id alone.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>isSimple</code>&nbsp;in class&nbsp;<code>net.minecraftforge.common.crafting.ingredients.AbstractIngredient</code></dd>

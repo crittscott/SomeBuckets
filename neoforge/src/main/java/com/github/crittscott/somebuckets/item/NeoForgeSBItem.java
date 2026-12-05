@@ -7,7 +7,11 @@ import javax.annotation.Nullable;
 
 /** NeoForge item shell providing the stack-aware crafting remainder for a Source Bucket. */
 public final class NeoForgeSBItem extends SBItem {
-    /** Creates a NeoForge Source Bucket. */
+    /**
+     * Creates a NeoForge Source Bucket.
+     *
+     * @param properties the item properties
+     */
     public NeoForgeSBItem(Properties properties) {
         super(properties);
     }

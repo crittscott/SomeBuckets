@@ -42,6 +42,9 @@ import javax.annotation.Nullable;
 /** Reload-scoped Mob Bucket palettes, sampled lazily from rendered spawn eggs on the client. */
 @Environment(EnvType.CLIENT)
 public final class MobEggColors {
+    /**
+     * Edge length in pixels of a sampled spawn egg image.
+     */
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Identifier OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
@@ -63,17 +66,28 @@ public final class MobEggColors {
     /** Only override JSON is prepared in the resource-reload worker. GPU work starts on demand. */
     record Loaded(Map<Identifier, Colors> overrides) {}
 
-    /** Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only. */
+    /**
+     * Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only.
+     *
+     * @param overrides samples for overridden eggs, by override id
+     * @param eggs samples for registered spawn eggs, by item
+     */
     public record ReportSamples(Map<Identifier, Colors> overrides, Map<Item, Sample> eggs) {}
 
     /**
      * Straight-alpha, top-to-bottom ARGB thumbnail and either its palette or a failure explanation.
+     *
+     * @param colors the sampled colors, or {@code null} when sampling failed
+     * @param pixels the sampled image pixels
+     * @param error the failure message, or {@code null}
      */
     public record Sample(@Nullable Colors colors, int[] pixels, @Nullable String error) {}
 
     /**
      * The two overlay colors of the captured mob, with gray used while a sample is pending or
      * absent.
+     *
+     * @param index the tint index
      */
     public record Tint(int index) implements ItemTintSource {
         public static final MapCodec<Tint> MAP_CODEC =
@@ -199,6 +213,8 @@ public final class MobEggColors {
 
     /**
      * Queues every registered egg, including overridden ones, and completes after their readbacks.
+     *
+     * @return a future completing with the collected samples
      */
     public static CompletableFuture<ReportSamples> sampleAll() {
         State state = current;

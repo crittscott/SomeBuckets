@@ -138,7 +138,9 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">NeoForgeBucketOperations</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the NeoForge bucket operations.</div>
+</div>
 </div>
 </section>
 </li>
@@ -228,10 +230,10 @@ implements com.github.crittscott.somebuckets.platform.BucketOperations</span></d
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts
-<code>EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around
-<code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
-block placement and neighbor updates that capture deferred.</div>
+<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts <code>
+EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around <code>
+useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+placement and neighbor updates that capture deferred.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#releasedFluidVariantIsRawTag()" class="member-name-link">releasedFluidVariantIsRawTag</a>()</code></div>
@@ -271,6 +273,7 @@ block placement and neighbor updates that capture deferred.</div>
 <h3>NeoForgeBucketOperations</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">NeoForgeBucketOperations</span>()</div>
+<div class="block">Creates the NeoForge bucket operations.</div>
 </div>
 </section>
 </li>
@@ -425,10 +428,10 @@ block placement and neighbor updates that capture deferred.</div>
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.core.Direction&nbsp;face,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BooleanSupplier.html" title="class or interface in java.util.function" class="external-link">BooleanSupplier</a>&nbsp;place)</span></div>
-<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts
-<code>EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around
-<code>useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the
-block placement and neighbor updates that capture deferred. Capture the loader armed around an
+<div class="block">Records a real player's placement with NeoForge's block-snapshot capture and posts <code>
+EntityPlaceEvent</code> for it, as <code>CommonHooks.onPlaceItemIntoWorld</code> does around <code>
+useOn</code>: a refusal restores the recorded blocks, and an accepted placement then runs the block
+placement and neighbor updates that capture deferred. Capture the loader armed around an
 enclosing <code>useOn</code> is suspended with its snapshots set aside, so that hook sees none of
 this placement.</div>
 <dl class="notes">

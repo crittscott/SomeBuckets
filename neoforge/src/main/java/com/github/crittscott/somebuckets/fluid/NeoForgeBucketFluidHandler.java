@@ -16,7 +16,11 @@ import java.util.Objects;
 public final class NeoForgeBucketFluidHandler implements ResourceHandler<FluidResource> {
     private final ItemAccess access;
 
-    /** Uses the caller's inventory access so container changes participate in its transaction. */
+    /**
+     * Uses the caller's inventory access so container changes participate in its transaction.
+     *
+     * @param access the item access backing the bucket stack
+     */
     public NeoForgeBucketFluidHandler(ItemAccess access) {
         this.access = access;
     }

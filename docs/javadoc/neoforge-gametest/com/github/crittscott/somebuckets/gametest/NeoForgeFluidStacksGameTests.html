@@ -75,8 +75,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NeoForgeFluidStacksGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">NeoForge-only conversion coverage for <code>NeoForgeFluidStacks</code>. NeoForge's <code>FluidStack</code>
-and <code>StoredFluid</code> both carry a <code>DataComponentPatch</code>, so a fluid's components must survive
-the conversion, bucket storage, and item-stack persistence with registry context unchanged.</div>
+and <code>StoredFluid</code> both carry a <code>DataComponentPatch</code>, so a fluid's components must
+survive the conversion, bucket storage, and item-stack persistence with registry context
+unchanged.</div>
 </div>
 </section>
 <section class="summary">
@@ -122,6 +123,10 @@ persistence without losing it.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">fluid_components_survive_round_trip</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: round-trips a NeoForge fluid component through bucket storage and item-stack
 persistence without losing it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>

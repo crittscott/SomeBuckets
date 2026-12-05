@@ -69,7 +69,13 @@ public final class FluidBucketModel implements ItemModel {
         this.mask = mask;
     }
 
-    /** The fluid layer's still sprite, stack-aware ARGB tint, and emissiveness. */
+    /**
+     * The fluid layer's still sprite, stack-aware ARGB tint, and emissiveness.
+     *
+     * @param sprite the fluid texture sprite
+     * @param tint the tint color
+     * @param emissive whether the fluid layer renders full bright
+     */
     public record Look(TextureAtlasSprite sprite, int tint, boolean emissive) {}
 
     @Override
@@ -150,6 +156,8 @@ public final class FluidBucketModel implements ItemModel {
 
     /**
      * Item-definition form: {@code {"type": "somebuckets:fluid_bucket", "model": <vessel model>}}.
+     *
+     * @param model the identifier of the wrapped item model
      */
     public record Unbaked(Identifier model) implements ItemModel.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC =

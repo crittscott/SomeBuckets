@@ -65,7 +65,11 @@ public class BBItem extends FluidBucketItem {
         fluidBarColor = resolver;
     }
 
-    /** Returns this bucket's capacity in whole bucket-volume units. */
+    /**
+     * Returns this bucket's capacity in whole bucket-volume units.
+     *
+     * @return the capacity in bucket-volume units
+     */
     public int getCapacityUnits() {
         return capacityUnits;
     }
@@ -141,6 +145,9 @@ public class BBItem extends FluidBucketItem {
     /**
      * Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
      * capacity.
+     *
+     * @param stack the bucket stack
+     * @return whether one more powder-snow unit fits
      */
     public boolean canTakePowderUnit(ItemStack stack) {
         BucketState.Mode mode = BucketState.getMode(stack);
@@ -149,7 +156,11 @@ public class BBItem extends FluidBucketItem {
                         && BucketState.getPowderUnits(stack) < capacityUnits);
     }
 
-    /** Adds one powder-snow block to a bucket {@link #canTakePowderUnit} admitted. */
+    /**
+     * Adds one powder-snow block to a bucket {@link #canTakePowderUnit} admitted.
+     *
+     * @param stack the bucket stack
+     */
     public void addPowderUnit(ItemStack stack) {
         int held =
                 BucketState.getMode(stack) == BucketState.Mode.POWDER_SNOW

@@ -110,7 +110,9 @@ block-capability scenarios.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static final class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="GameTestSupport.SidedFluidBlockEntity.html" class="type-name-link" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Test block entity exposing a single-fluid tank on one side.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="nested-classes-inherited-from-class-com.github.crittscott.somebuckets.gametest.SharedGameTestSupport">Nested classes/interfaces inherited from class&nbsp;<a href="SharedGameTestSupport.html#nested-class-summary" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></h3>
@@ -128,10 +130,14 @@ block-capability scenarios.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>(package private) static final long</code></div>
 <div class="col-second even-row-color"><code><a href="#DROPLETS_PER_MB" class="member-name-link">DROPLETS_PER_MB</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Droplets in one millibucket.</div>
+</div>
 <div class="col-first odd-row-color"><code>(package private) static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#TEMPLATE" class="member-name-link">TEMPLATE</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Structure template shared by the Fabric game tests.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-com.github.crittscott.somebuckets.gametest.SharedGameTestSupport">Fields inherited from class&nbsp;<a href="SharedGameTestSupport.html#field-summary" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport</a></h3>
@@ -152,31 +158,38 @@ block-capability scenarios.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.SimpleContainer</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#containerOf(net.minecraft.world.item.ItemStack)" class="member-name-link">containerOf</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so a
-bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code only ever
-does through a real container context.</div>
+<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so
+a bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code
+only ever does through a real container context.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#craftingRemainder(net.minecraft.world.item.ItemStack)" class="member-name-link">craftingRemainder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports
+it.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extract(net.fabricmc.fabric.api.transfer.v1.storage.Storage,net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant,long,boolean)" class="member-name-link">extract</a><wbr>(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage,
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Extracts from <code>storage</code> inside its own transaction.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.fabricmc.fabric.api.transfer.v1.storage.Storage<wbr>&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidStorage(net.minecraft.world.SimpleContainer)" class="member-name-link">fluidStorage</a><wbr>(net.minecraft.world.SimpleContainer&nbsp;container)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Finds the item fluid storage of the stack in slot 0 of <code>container</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacityMb,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a sided tank with no limit on executed transfers.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid,int)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
@@ -193,24 +206,26 @@ simulations promise the full amount.</div>
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Inserts into <code>storage</code> inside its own transaction.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#interactWithEntity(net.minecraft.world.entity.player.Player,net.minecraft.world.entity.Entity,net.minecraft.world.InteractionHand)" class="member-name-link">interactWithEntity</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's
-<code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's <code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isEmpty(net.fabricmc.fabric.api.transfer.v1.storage.Storage)" class="member-name-link">isEmpty</a><wbr>(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Reports whether <code>storage</code> holds no fluid.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#useItem(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">useItem</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>,
-then, when every listener passes, the held item's own <code>use</code>.</div>
+<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>, then, when every listener passes, the held item's own <code>use</code>.</div>
 </div>
 </div>
 </div>
@@ -237,6 +252,7 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 <h3>TEMPLATE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">TEMPLATE</span></div>
+<div class="block">Structure template shared by the Fabric game tests.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -253,6 +269,7 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 <h3>DROPLETS_PER_MB</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">DROPLETS_PER_MB</span></div>
+<div class="block">Droplets in one millibucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -281,6 +298,17 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacityMb,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</span></div>
+<div class="block">Creates a sided tank with no limit on executed transfers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the tank position relative to the test structure</dd>
+<dd><code>exposedFace</code> - the face the tank exposes its storage on</dd>
+<dd><code>capacityMb</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the initial contents</dd>
+<dt>Returns:</dt>
+<dd>the tank block entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -298,6 +326,17 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 simulations promise the full amount. A Transfer API storage cannot tell a simulation from an
 execution, so this one honors its first insert or extract in full and caps every later one,
 matching one simulate-then-execute block-store transfer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the tank position relative to the test structure</dd>
+<dd><code>exposedFace</code> - the face the tank exposes its storage on</dd>
+<dd><code>capacityMb</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the initial contents</dd>
+<dd><code>executeLimitMb</code> - the most each executed transfer after the first moves, in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the tank block entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -306,9 +345,15 @@ matching one simulate-then-execute block-store transfer.</div>
 <h3>containerOf</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.SimpleContainer</span>&nbsp;<span class="element-name">containerOf</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so a
-bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code only ever
-does through a real container context.</div>
+<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so
+a bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code
+only ever does through a real container context.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to wrap</dd>
+<dt>Returns:</dt>
+<dd>a container holding the stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -317,7 +362,14 @@ does through a real container context.</div>
 <h3>craftingRemainder</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports
+it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to craft with</dd>
+<dt>Returns:</dt>
+<dd>the crafting remainder stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -327,8 +379,14 @@ does through a real container context.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useItem</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>,
-then, when every listener passes, the held item's own <code>use</code>.</div>
+<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>, then, when every listener passes, the held item's own <code>use</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the hand holding the item</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -339,8 +397,15 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">interactWithEntity</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's
-<code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's <code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>entity</code> - the entity to interact with</dd>
+<dd><code>hand</code> - the hand to interact with</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -349,6 +414,13 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 <h3>fluidStorage</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;</span>&nbsp;<span class="element-name">fluidStorage</span><wbr><span class="parameters">(net.minecraft.world.SimpleContainer&nbsp;container)</span></div>
+<div class="block">Finds the item fluid storage of the stack in slot 0 of <code>container</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>container</code> - the single-slot container</dd>
+<dt>Returns:</dt>
+<dd>the item fluid storage</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -360,6 +432,16 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</span></div>
+<div class="block">Inserts into <code>storage</code> inside its own transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storage</code> - the fluid storage</dd>
+<dd><code>variant</code> - the fluid variant</dd>
+<dd><code>amountDroplets</code> - the amount in droplets</dd>
+<dd><code>execute</code> - whether to commit rather than simulate</dd>
+<dt>Returns:</dt>
+<dd>the amount inserted in droplets</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -371,6 +453,16 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
  net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&nbsp;variant,
  long&nbsp;amountDroplets,
  boolean&nbsp;execute)</span></div>
+<div class="block">Extracts from <code>storage</code> inside its own transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storage</code> - the fluid storage</dd>
+<dd><code>variant</code> - the fluid variant</dd>
+<dd><code>amountDroplets</code> - the amount in droplets</dd>
+<dd><code>execute</code> - whether to commit rather than simulate</dd>
+<dt>Returns:</dt>
+<dd>the amount extracted in droplets</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -379,6 +471,13 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 <h3>isEmpty</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span><wbr><span class="parameters">(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage)</span></div>
+<div class="block">Reports whether <code>storage</code> holds no fluid.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>storage</code> - the fluid storage</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when every view is empty</dd>
+</dl>
 </div>
 </section>
 </li>

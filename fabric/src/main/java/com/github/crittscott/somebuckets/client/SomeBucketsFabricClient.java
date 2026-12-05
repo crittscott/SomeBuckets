@@ -29,6 +29,9 @@ import net.minecraft.server.packs.PackType;
 public final class SomeBucketsFabricClient implements ClientModInitializer {
     private static final Identifier COLOR_CACHE_RELOADER = SomeBuckets.id("color_caches");
 
+    /** Creates the Fabric client initializer. */
+    public SomeBucketsFabricClient() {}
+
     /**
      * Registers the policy receiver, client item-definition types, colors, reload listeners, and
      * diagnostic commands.

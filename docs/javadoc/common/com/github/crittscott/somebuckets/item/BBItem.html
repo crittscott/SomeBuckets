@@ -113,10 +113,10 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">BBItem</span>
 <span class="extends-implements">extends <a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></span></div>
 <div class="block">Finite, single-content container shared by the Big and Huge Bucket tiers. Stacks like a vanilla
-bucket: up to <a href="SomeBucketItem.html#EMPTY_STACK_SIZE">16</a> while empty, one once filled.
-Capacity is expressed in whole bucket units, while loader fluid transfers retain mB
-precision; fluid, milk, and powder-snow modes remain mutually exclusive.
-Dynamic names append a content suffix to the registered description ID.</div>
+bucket: up to <a href="SomeBucketItem.html#EMPTY_STACK_SIZE">16</a> while empty, one once filled. Capacity is
+expressed in whole bucket units, while loader fluid transfers retain mB precision; fluid, milk,
+and powder-snow modes remain mutually exclusive. Dynamic names append a content suffix to the
+registered description ID.</div>
 </div>
 </section>
 <section class="summary">
@@ -213,7 +213,8 @@ capacity.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#canTakePowderUnit(net.minecraft.world.item.ItemStack)" class="member-name-link">canTakePowderUnit</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below capacity.</div>
+<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
+capacity.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drainsOnDrink()" class="member-name-link">drainsOnDrink</a>()</code></div>
@@ -356,6 +357,10 @@ capacity.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacityUnits</span>()</div>
 <div class="block">Returns this bucket's capacity in whole bucket-volume units.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the capacity in bucket-volume units</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -368,6 +373,8 @@ capacity.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getCapacityMb()">getCapacityMb</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>the capacity in millibuckets</dd>
 </dl>
 </div>
 </section>
@@ -382,6 +389,10 @@ capacity.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptsFluid(net.minecraft.world.level.material.Fluid)">acceptsFluid</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when the fluid is admitted</dd>
 </dl>
 </div>
 </section>
@@ -397,6 +408,9 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>offered</code> - the fluid and amount offered</dd>
 <dt>Returns:</dt>
 <dd>accepted millibuckets, from zero to <code>offered.amount()</code></dd>
 </dl>
@@ -416,6 +430,8 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)">insert</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
 <dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>offered</code> - the fluid and amount offered</dd>
 <dd><code>amount</code> - accepted millibuckets, no more than <code>acceptable(stack, offered)</code> returned</dd>
 </dl>
 </div>
@@ -432,6 +448,9 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extractable(net.minecraft.world.item.ItemStack,int)">extractable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>maxMb</code> - the most to extract, in millibuckets</dd>
 <dt>Returns:</dt>
 <dd>the fluid and amount the stack would yield, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a></dd>
 </dl>
@@ -450,6 +469,7 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extract(net.minecraft.world.item.ItemStack,int)">extract</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
 <dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
 <dd><code>amount</code> - yielded millibuckets, no more than <code>extractable</code> returned</dd>
 </dl>
 </div>
@@ -460,7 +480,14 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <h3>canTakePowderUnit</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canTakePowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below capacity.</div>
+<div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
+capacity.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd>whether one more powder-snow unit fits</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -470,6 +497,10 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addPowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Adds one powder-snow block to a bucket <a href="#canTakePowderUnit(net.minecraft.world.item.ItemStack)"><code>canTakePowderUnit(ItemStack)</code></a> admitted.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -486,8 +517,8 @@ Read-only; checks neither protection nor the world.</div>
 <dd><code>stack</code> - candidate bucket stack</dd>
 <dd><code>incoming</code> - fluid the caller wants to add one unit of</dd>
 <dt>Returns:</dt>
-<dd><code>true</code> when the stack is a <a href="BBItem.html" title="class in com.github.crittscott.somebuckets.item"><code>BBItem</code></a> that carries no mode yet, or is already
-        in fluid mode holding a compatible variant with room for one more unit</dd>
+<dd><code>true</code> when the stack is a <a href="BBItem.html" title="class in com.github.crittscott.somebuckets.item"><code>BBItem</code></a> that carries no mode yet, or is
+    already in fluid mode holding a compatible variant with room for one more unit</dd>
 </dl>
 </div>
 </section>
@@ -551,10 +582,10 @@ Read-only; checks neither protection nor the world.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useOn</span><wbr><span class="parameters">(net.minecraft.world.item.context.UseOnContext&nbsp;context)</span></div>
 <div class="block">Handles a use against a block. A clicked loader fluid store is served here, after vanilla
 dispatch posted the block-interaction event: an empty bucket takes, a full one places, and a
-partial one takes when it can and places otherwise. For a powder-snow-filled bucket, sneaking,
-or a target that cannot be collected, places one block, unless the target is a fluid store or
-a vanilla cauldron the cauldron interaction map already handled. Every other use passes so
-<a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(Level, Player, InteractionHand)</code></a> can run the take-then-place order.</div>
+partial one takes when it can and places otherwise. For a powder-snow-filled bucket,
+sneaking, or a target that cannot be collected, places one block, unless the target is a
+fluid store or a vanilla cauldron the cauldron interaction map already handled. Every other
+use passes so <a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>use(Level, Player, InteractionHand)</code></a> can run the take-then-place order.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>useOn</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -569,11 +600,11 @@ a vanilla cauldron the cauldron interaction map already handled. Every other use
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">use</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority; then
-a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible and
-places one unit when not, resolving take and place targets with separate raytraces for vanilla
-parity and posting the fill-bucket event at the position dispatch will act on. A fluid store,
-and a vanilla cauldron unless sneaking, is left to block-side handling.</div>
+<div class="block">Drives the main gesture. A held-container transfer or a sneak-clear on air takes priority;
+then a milk-filled bucket drinks; otherwise the bucket takes compatible content when possible
+and places one unit when not, resolving take and place targets with separate raytraces for
+vanilla parity and posting the fill-bucket event at the position dispatch will act on. A
+fluid store, and a vanilla cauldron unless sneaking, is left to block-side handling.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>use</code>&nbsp;in class&nbsp;<code>net.minecraft.world.item.Item</code></dd>
@@ -590,6 +621,10 @@ and a vanilla cauldron unless sneaking, is left to block-side handling.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#canMilkInto(net.minecraft.world.item.ItemStack)">canMilkInto</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when a cow can fill the bucket with milk</dd>
 </dl>
 </div>
 </section>
@@ -604,6 +639,8 @@ and a vanilla cauldron unless sneaking, is left to block-side handling.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#drainsOnDrink()">drainsOnDrink</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when drinking drains the bucket</dd>
 </dl>
 </div>
 </section>
@@ -617,6 +654,10 @@ and a vanilla cauldron unless sneaking, is left to block-side handling.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#holdsDrinkableMilk(net.minecraft.world.item.ItemStack)">holdsDrinkableMilk</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when the stack holds drinkable milk</dd>
 </dl>
 </div>
 </section>
@@ -634,8 +675,8 @@ and a vanilla cauldron unless sneaking, is left to block-side handling.</div>
 <dd><code>stack</code> - the bucket stack consumed by the recipe</dd>
 <dt>Returns:</dt>
 <dd>a 1-count copy with one bucket volume of fluid or milk, or one powder-snow block,
-        removed and its empty state canonicalized; <code>ItemStack.EMPTY</code> for an already-empty
-        bucket</dd>
+    removed and its empty state canonicalized; <code>ItemStack.EMPTY</code> for an already-empty
+    bucket</dd>
 </dl>
 </div>
 </section>

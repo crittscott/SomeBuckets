@@ -31,6 +31,8 @@ final class BlockCapabilityScenarios {
      * No in-game form: needs a modded fluid tank. Guards that a player's Big Bucket used on a tank
      * drains exactly one unit, emits one fluid-pickup game event, and awards the item-use statistic
      * once.
+     *
+     * @param helper the game test helper
      */
     static void player_big_bucket_take_is_exact_observable_and_accounted(GameTestHelper helper) {
         GameTestSupport.SidedFluidBlockEntity tank =
@@ -66,6 +68,8 @@ final class BlockCapabilityScenarios {
     /**
      * No in-game form: needs a modded fluid tank. Guards that a Source Bucket filling a tank adds
      * one unit without losing its assignment and, for automation, emits one fluid-place game event.
+     *
+     * @param helper the game test helper
      */
     static void source_bucket_place_uses_handler_infinity_and_automation_event(
             GameTestHelper helper) {
@@ -96,6 +100,8 @@ final class BlockCapabilityScenarios {
     /**
      * No in-game form: needs a modded tank with sided storage. Guards that a bucket reaches a
      * tank's storage only through the face that exposes it.
+     *
+     * @param helper the game test helper
      */
     static void block_capability_uses_contacted_side(GameTestHelper helper) {
         GameTestSupport.SidedFluidBlockEntity tank =
@@ -133,6 +139,8 @@ final class BlockCapabilityScenarios {
     /**
      * No in-game form: needs a modded fluid tank. Guards that a tank able to give up or accept less
      * than one whole unit is refused outright, leaving tank and bucket unchanged.
+     *
+     * @param helper the game test helper
      */
     static void partial_block_transactions_refuse_without_mutation(GameTestHelper helper) {
         GameTestSupport.SidedFluidBlockEntity sourceTank =
@@ -180,6 +188,8 @@ final class BlockCapabilityScenarios {
      * promised, and verifies the bucket is credited with what the tank actually gave up and debited
      * a whole unit for any fill, so no fluid is duplicated. Needs a misbehaving modded tank to see
      * in-game.
+     *
+     * @param helper the game test helper
      */
     static void short_executed_block_transfers_move_what_actually_moved(GameTestHelper helper) {
         GameTestSupport.SidedFluidBlockEntity sourceTank =
@@ -228,6 +238,8 @@ final class BlockCapabilityScenarios {
     /**
      * No in-game form: needs a modded fluid tank. Guards that a protection refusal of a tank
      * transfer leaves tank and bucket exactly as they were.
+     *
+     * @param helper the game test helper
      */
     static void protection_denial_keeps_tank_and_bucket_atomic(GameTestHelper helper) {
         GameTestSupport.SidedFluidBlockEntity tank =
@@ -257,6 +269,8 @@ final class BlockCapabilityScenarios {
     /**
      * No in-game form: needs a modded fluid tank. Guards that a dispenser's Source Bucket fills the
      * tank it faces by one unit and keeps its assignment.
+     *
+     * @param helper the game test helper
      */
     static void dispenser_source_bucket_fills_sided_tank_without_consumption(
             GameTestHelper helper) {
@@ -279,6 +293,8 @@ final class BlockCapabilityScenarios {
     /**
      * No in-game form: needs a modded fluid tank. Guards that a dispenser's assigned Source Bucket
      * drains one unit of matching fluid from the tank it faces and keeps its assignment.
+     *
+     * @param helper the game test helper
      */
     static void dispenser_assigned_source_bucket_drains_matching_sided_tank(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();

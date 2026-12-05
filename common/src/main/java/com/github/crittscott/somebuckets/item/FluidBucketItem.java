@@ -47,6 +47,9 @@ import javax.annotation.Nullable;
  * identity, and supplies or sinks one bucket volume per call without depleting.
  */
 public abstract class FluidBucketItem extends SomeBucketItem {
+    /**
+     * Millibuckets in one bucket volume.
+     */
     public static final int BUCKET_VOLUME_MB = 1_000;
 
     /**
@@ -55,24 +58,52 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      */
     public static final String NAME_SUFFIX_WATER = ".water";
 
+    /**
+     * Name suffix for lava contents.
+     */
     public static final String NAME_SUFFIX_LAVA = ".lava";
+    /**
+     * Name suffix for other fluid contents.
+     */
     public static final String NAME_SUFFIX_FLUID = ".fluid";
+    /**
+     * Name suffix for milk contents.
+     */
     public static final String NAME_SUFFIX_MILK = ".milk";
+    /**
+     * Name suffix for powder snow contents.
+     */
     public static final String NAME_SUFFIX_POWDER_SNOW = ".powder_snow";
 
+    /**
+     * Creates a fluid bucket item.
+     *
+     * @param properties the item properties
+     */
     protected FluidBucketItem(Properties properties) {
         super(properties);
     }
 
-    /** The container's reported fluid capacity in millibuckets. */
+    /**
+     * The container's reported fluid capacity in millibuckets.
+     *
+     * @return the capacity in millibuckets
+     */
     public abstract int getCapacityMb();
 
-    /** Whether the container admits {@code fluid} at all, regardless of its current content. */
+    /**
+     * Whether the container admits {@code fluid} at all, regardless of its current content.
+     *
+     * @param fluid the fluid
+     * @return {@code true} when the fluid is admitted
+     */
     public abstract boolean acceptsFluid(Fluid fluid);
 
     /**
      * Previews filling: how much of {@code offered} the stack would take.
      *
+     * @param stack the bucket stack
+     * @param offered the fluid and amount offered
      * @return accepted millibuckets, from zero to {@code offered.amount()}
      */
     public abstract int acceptable(ItemStack stack, StoredFluid offered);
@@ -80,6 +111,8 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Commits a fill that {@link #acceptable} allowed.
      *
+     * @param stack the bucket stack
+     * @param offered the fluid and amount offered
      * @param amount accepted millibuckets, no more than {@code acceptable(stack, offered)} returned
      */
     public abstract void insert(ItemStack stack, StoredFluid offered, int amount);
@@ -87,6 +120,8 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Previews draining up to {@code maxMb} of whatever the stack holds.
      *
+     * @param stack the bucket stack
+     * @param maxMb the most to extract, in millibuckets
      * @return the fluid and amount the stack would yield, or {@link StoredFluid#EMPTY}
      */
     public abstract StoredFluid extractable(ItemStack stack, int maxMb);
@@ -94,6 +129,7 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Commits a drain that {@link #extractable} allowed.
      *
+     * @param stack the bucket stack
      * @param amount yielded millibuckets, no more than {@code extractable} returned
      */
     public abstract void extract(ItemStack stack, int amount);
@@ -106,7 +142,12 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      */
     public abstract ItemStack getUnitRemainder(ItemStack stack);
 
-    /** Adapts the bucket's one-use remainder to the loaders' crafting hook. */
+    /**
+     * Adapts the bucket's one-use remainder to the loaders' crafting hook.
+     *
+     * @param instance the item instance, either a live stack or a template
+     * @return the remainder template, or {@code null} when none remains
+     */
     @Nullable
     protected final ItemStackTemplate unitRemainderTemplate(ItemInstance instance) {
         ItemStack stack =
@@ -124,18 +165,33 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Whether the bucket can take one bucket volume of milk from a cow: room in a Big or Huge
      * Bucket, or an unassigned Source Bucket while the allowlist permits milk.
+     *
+     * @param stack the bucket stack
+     * @return {@code true} when a cow can fill the bucket with milk
      */
     public abstract boolean canMilkInto(ItemStack stack);
 
-    /** Whether the stack holds milk the player can drink now. */
+    /**
+     * Whether the stack holds milk the player can drink now.
+     *
+     * @param stack the bucket stack
+     * @return {@code true} when the stack holds drinkable milk
+     */
     protected abstract boolean holdsDrinkableMilk(ItemStack stack);
 
-    /** Whether drinking milk drains one bucket volume; an infinite Source Bucket does not. */
+    /**
+     * Whether drinking milk drains one bucket volume; an infinite Source Bucket does not.
+     *
+     * @return {@code true} when drinking drains the bucket
+     */
     protected abstract boolean drainsOnDrink();
 
     /**
      * Room for milk in millibuckets: the capacity when empty, what remains when holding milk, and
      * none when holding anything else.
+     *
+     * @param stack the bucket stack
+     * @return the room for milk in millibuckets
      */
     public int milkRoomMb(ItemStack stack) {
         return switch (BucketState.getMode(stack)) {
@@ -148,6 +204,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Adds {@code mb} of milk to an empty or milk-holding bucket. The caller has checked {@link
      * #milkRoomMb}.
+     *
+     * @param stack the bucket stack
+     * @param mb the amount in millibuckets
      */
     public void addMilk(ItemStack stack, int mb) {
         int held =
@@ -160,6 +219,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * The content the stack exposes to loader fluid storage: its fluid in fluid mode, its milk as
      * the loader milk fluid in milk mode when a mod has enabled one, otherwise empty.
+     *
+     * @param stack the bucket stack
+     * @return the fluid the stack exposes, or empty
      */
     public static StoredFluid exposedFluid(ItemStack stack) {
         return switch (BucketState.getMode(stack)) {
@@ -169,7 +231,12 @@ public abstract class FluidBucketItem extends SomeBucketItem {
         };
     }
 
-    /** Whether {@code fluid} is the loader milk fluid, which these buckets hold in milk mode. */
+    /**
+     * Whether {@code fluid} is the loader milk fluid, which these buckets hold in milk mode.
+     *
+     * @param fluid the fluid
+     * @return {@code true} when the fluid is milk
+     */
     protected static boolean isMilk(StoredFluid fluid) {
         Fluid milk = BucketOperations.get().milkFluid();
         return milk != null && !fluid.isEmpty() && fluid.fluid().isSame(milk);
@@ -177,6 +244,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
 
     /**
      * {@code amount} millibuckets of the loader milk fluid, or empty when no mod has enabled it.
+     *
+     * @param amount the amount in millibuckets
+     * @return the milk as a stored fluid
      */
     protected static StoredFluid milkAsFluid(int amount) {
         Fluid milk = BucketOperations.get().milkFluid();
@@ -198,6 +268,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Reports whether {@code stack} currently provides bucket-grade lava fuel. Finite buckets need
      * at least one full unit; a Source Bucket must also retain an allowed lava assignment.
+     *
+     * @param stack the stack to check
+     * @return {@code true} when the stack provides lava fuel
      */
     public static boolean isLavaFuel(ItemStack stack) {
         if (stack.getCount() != 1
@@ -253,6 +326,13 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Re-targets {@code placeHit} at the position the loader's world placement of the stored fluid
      * would write, for announcing a placement before it happens. {@code placeHit} has already had
      * block targets removed ({@link #withoutBlockTarget}), so only world placement can serve it.
+     *
+     * @param level the level
+     * @param player the acting player
+     * @param hand the hand holding the item
+     * @param stack the bucket stack
+     * @param placeHit the hit with block targets removed
+     * @return the hit re-targeted at the world placement position
      */
     protected static BlockHitResult worldPlaceHit(
             Level level,
@@ -294,6 +374,7 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * for Big and Huge Buckets. Vanilla dispatch posts the loader's block-interaction event before
      * either, which is where claim mods decide whether a player may use a block.
      *
+     * @param level the level
      * @param hit candidate hit; a miss is never a block target
      * @param includeCauldrons whether vanilla cauldrons count as block targets
      * @return {@code true} when the hit's block is left to block-side handling
@@ -310,6 +391,9 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Converts a hit on a block target (see {@link #isBlockTarget}) into a miss, so {@code use}
      * leaves that block to block-side handling.
      *
+     * @param level the level
+     * @param hit the block hit result
+     * @param includeCauldrons whether vanilla cauldrons count as block targets
      * @return {@code hit} unchanged, or a miss at the same location
      */
     protected static BlockHitResult withoutBlockTarget(
@@ -323,6 +407,12 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Lazily posts Forge's world bucket-use event when {@code hitSupplier} resolves a block hit.
      * Other loaders return without resolving the supplier, so loader-neutral item code does not pay
      * for Forge-only target selection.
+     *
+     * @param player the acting player
+     * @param level the level
+     * @param stack the bucket stack
+     * @param hitSupplier supplies the block hit when it is needed
+     * @return the result that ends the use, or {@code null} to continue
      */
     @Nullable
     protected static InteractionResult beforeWorldBucketUse(
@@ -412,6 +502,11 @@ public abstract class FluidBucketItem extends SomeBucketItem {
     /**
      * Starts drinking held milk through vanilla's use, which starts the stack's {@link
      * DataComponents#CONSUMABLE}, or passes when the stack holds no milk the player can drink.
+     *
+     * @param level the level
+     * @param player the acting player
+     * @param hand the hand holding the item
+     * @return the result of starting the drink, or pass when there is nothing to drink
      */
     protected final InteractionResult startMilkDrink(
             Level level, Player player, InteractionHand hand) {

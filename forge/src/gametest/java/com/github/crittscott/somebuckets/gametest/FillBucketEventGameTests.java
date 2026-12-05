@@ -73,6 +73,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: cancels Forge FillBucketEvent during Big Bucket pickup and verifies world
      * and bucket remain unchanged.
+     *
+     * @param helper the game test helper
      */
     public static void cancelled_event_prevents_big_bucket_take(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -92,6 +94,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: cancels Forge FillBucketEvent during Source Bucket placement and verifies
      * world and assignment remain unchanged.
+     *
+     * @param helper the game test helper
      */
     public static void cancelled_event_prevents_source_bucket_place(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -116,6 +120,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: returns an ALLOW result with a listener-supplied bucket and verifies it is
      * ignored, so normal Some Buckets dispatch still decides the interaction.
+     *
+     * @param helper the game test helper
      */
     public static void allow_result_uses_normal_bucket_dispatch(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -142,6 +148,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: returns a non-canceling DENY result and verifies normal Some Buckets
      * dispatch still decides the interaction.
+     *
+     * @param helper the game test helper
      */
     public static void non_canceling_deny_uses_normal_bucket_dispatch(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -161,6 +169,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: makes a partial bucket unable to collect and verifies FillBucketEvent names
      * the actual placement target.
+     *
+     * @param helper the game test helper
      */
     public static void partial_bucket_posts_event_at_place_target_when_take_impossible(
             GameTestHelper helper) {
@@ -198,6 +208,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: places through a solid clicked block and verifies FillBucketEvent names the
      * mutated neighboring position.
+     *
+     * @param helper the game test helper
      */
     public static void full_bucket_placement_posts_event_at_fallthrough_neighbor(
             GameTestHelper helper) {
@@ -233,6 +245,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: places powder snow and verifies it uses the native block-place event without
      * posting Forge FillBucketEvent.
+     *
+     * @param helper the game test helper
      */
     public static void powder_snow_output_uses_block_place_event_instead_of_fill_bucket_event(
             GameTestHelper helper) {
@@ -264,6 +278,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: drives Source Bucket block use and verifies its world interaction posts one
      * Forge FillBucketEvent.
+     *
+     * @param helper the game test helper
      */
     public static void source_bucket_block_interaction_posts_event_through_use(
             GameTestHelper helper) {
@@ -292,6 +308,8 @@ public final class FillBucketEventGameTests {
     /**
      * No in-game form: drains a block fluid capability and verifies {@code use()} leaves the tank
      * to {@code useOn}, which drains it without posting Forge FillBucketEvent.
+     *
+     * @param helper the game test helper
      */
     public static void capability_drain_runs_from_use_on_without_fill_bucket_event(
             GameTestHelper helper) {
