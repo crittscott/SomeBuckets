@@ -90,6 +90,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BlockCapabilityGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">GameTests for block capability.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -175,6 +176,10 @@ loadScripts(document, 'script');</script>
  Bucket; the bucket takes exactly one unit, the tank keeps one, and the Big Bucket use
  statistic rises by one. The test also checks that one fluid-pickup game event is emitted at
  the tank.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -185,6 +190,10 @@ loadScripts(document, 'script');</script>
  Guards that it fills an empty tank with one unit through its fluid handler, stays assigned,
  and emits one fluid-place game event at the tank; the in-game dispenser form is <code>
  dispenser_source_bucket_fills_sided_tank_without_consumption</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -194,6 +203,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: calls the Big Bucket take transaction directly as unowned automation. Guards
  that a tank exposing its fluid handler only on its north side is not reached through its top
  and is reached through its north face, as a player or dispenser touching that face would.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -204,6 +217,10 @@ loadScripts(document, 'script');</script>
  automation. Guards that a Big Bucket neither takes from a tank holding less than one unit nor
  places into a tank with less than one unit of room, and that both refusals leave tank and
  bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -213,6 +230,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: calls the Big Bucket take transaction directly as unowned automation while a
  registered protection provider refuses block interaction at the tank, standing in for a claim
  mod. Guards that the refusal leaves tank and bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -222,6 +243,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: put a water Source Bucket in a dispenser facing a modded tank (for example, any tank
  exposing NeoForge's fluid-handler capability) and pulse it; the tank gains one bucket of
  water and the Source Bucket stays assigned to water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,6 +256,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: put a water Source Bucket in a dispenser facing a modded tank (for example, any tank
  exposing NeoForge's fluid-handler capability) holding two buckets of water and pulse it; the
  tank loses one bucket and the Source Bucket stays assigned to water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

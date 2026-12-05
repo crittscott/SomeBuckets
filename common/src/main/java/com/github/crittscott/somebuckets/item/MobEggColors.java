@@ -48,7 +48,11 @@ public final class MobEggColors {
         return new int[] {0xFF000000 | egg.getColor(0), 0xFF000000 | egg.getColor(1)};
     }
 
-    /** Whether the shipped table supplies colors for {@code entityId}. */
+    /** Whether the shipped table supplies colors for {@code entityId}.
+     *
+     * @param entityId the entity id
+     * @return whether override
+     */
     public static boolean hasOverride(ResourceLocation entityId) {
         return OVERRIDES.containsKey(entityId);
     }
@@ -57,6 +61,8 @@ public final class MobEggColors {
      * The override colors for {@code entityId}.
      *
      * @return {@code {primaryARGB, secondaryARGB}}, or {@code null} when the table has no entry
+      *
+      * @param entityId the entity id
      */
     @Nullable
     public static int[] override(ResourceLocation entityId) {

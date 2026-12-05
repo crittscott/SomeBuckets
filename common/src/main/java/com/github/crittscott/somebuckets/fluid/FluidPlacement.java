@@ -198,7 +198,17 @@ public final class FluidPlacement {
         return true;
     }
 
-    /** Defers drops from a replaced block until its replacement passes the native place check. */
+    /**
+     * Defers drops from a replaced block until its replacement passes the native place check.
+     *
+     * @param level the world
+     * @param context the protection context
+     * @param pos the placement position
+     * @param fluid the fluid to place
+     * @param placeChecked the native placement check
+     * @param place the placement operation
+     * @return whether placement succeeded
+     */
     // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
     // not a waterlogging or collision test.
     @SuppressWarnings("deprecation")

@@ -19,10 +19,14 @@ import java.util.Set;
  * configured content list to {@link #refresh}.
  */
 public final class SBPolicy {
+    /** Milk id. */
     public static final ResourceLocation MILK_ID =
             ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "milk");
+    /** Config section. */
     public static final String CONFIG_SECTION = "sourceBucket";
+    /** Allowed contents key. */
     public static final String ALLOWED_CONTENTS_KEY = "allowedContents";
+    /** Default allowed content ids. */
     public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS =
             List.of("minecraft:water", "minecraft:lava", MILK_ID.toString());
 
@@ -59,6 +63,9 @@ public final class SBPolicy {
     /**
      * Whether {@code id} is a well-formed content id. Loader configs admit only such entries, since
      * policy resolution parses each one as a resource location.
+      *
+      * @param id the identifier
+      * @return whether valid content id
      */
     public static boolean isValidContentId(String id) {
         return ResourceLocation.tryParse(id) != null;

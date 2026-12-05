@@ -11,6 +11,9 @@ import javax.annotation.Nullable;
 
 /** Forge {@link DiagnosticsSupport}: config path and modded-aware spawn-egg lookup. */
 public final class ForgeDiagnosticsSupport implements DiagnosticsSupport {
+
+    /** Creates a forge diagnostics support. */
+    public ForgeDiagnosticsSupport() {}
     @Override
     public Path configDir() {
         return FMLPaths.CONFIGDIR.get();

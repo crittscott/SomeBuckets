@@ -45,6 +45,8 @@ public final class NeoForgeOnlyBBGameTests {
      * In game: with a mod that cancels NeoForge's block-place event at a spot, hold a Big Bucket
      * with one unit of powder snow and place it there; no powder snow appears and the bucket keeps
      * its unit. The test drives the bucket's {@code useOn} at the clicked block directly.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void powder_snow_place_event_cancellation_is_atomic(GameTestHelper helper) {
@@ -90,6 +92,8 @@ public final class NeoForgeOnlyBBGameTests {
     /**
      * No in-game form without a machine mod; guards a slot-filling machine from turning one bucket
      * of fluid into a stack of filled Big or Source Buckets through the item fluid capability.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void item_fluid_handler_fills_only_a_single_bucket(GameTestHelper helper) {
@@ -124,6 +128,8 @@ public final class NeoForgeOnlyBBGameTests {
      * In game: with a mod effect that NeoForge says milk cannot cure active, plus Speed, drink from
      * a milk Big Bucket, then from a milk Source Bucket: the mod effect remains while Speed is
      * removed. The drink is completed directly rather than by holding right-click.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void milk_drink_keeps_effects_neoforge_says_milk_cannot_cure(

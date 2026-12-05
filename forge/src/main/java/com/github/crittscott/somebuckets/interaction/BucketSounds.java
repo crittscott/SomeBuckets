@@ -28,6 +28,9 @@ public final class BucketSounds {
     /**
      * The bucket fill sound for {@code fluid}, from the fluid type's stack-aware lookup, then the
      * lava fallback.
+      *
+      * @param fluid the fluid
+      * @return the result of resolve fill sound
      */
     public static SoundEvent resolveFillSound(FluidStack fluid) {
         return resolveBucketSound(
@@ -39,6 +42,9 @@ public final class BucketSounds {
     /**
      * The bucket empty sound for {@code fluid}, from the fluid type's stack-aware lookup, then the
      * lava fallback.
+      *
+      * @param fluid the fluid
+      * @return the result of resolve empty sound
      */
     public static SoundEvent resolveEmptySound(FluidStack fluid) {
         return resolveBucketSound(
@@ -47,13 +53,25 @@ public final class BucketSounds {
                 false);
     }
 
-    /** Broadcasts one server-authoritative bucket sound, including the acting player. */
+    /** Broadcasts one server-authoritative bucket sound, including the acting player.
+     *
+     * @param context the protection context
+     * @param level the world
+     * @param pos the block position
+     * @param sound the sound
+     */
     public static void playBucketSound(
             Level level, ProtectionContext context, BlockPos pos, SoundEvent sound) {
         playBucketSound(level, context.player(), pos, sound);
     }
 
-    /** Broadcasts one server-authoritative bucket sound for a nullable player identity. */
+    /** Broadcasts one server-authoritative bucket sound for a nullable player identity.
+     *
+     * @param level the world
+     * @param player the player
+     * @param pos the block position
+     * @param sound the sound
+     */
     public static void playBucketSound(
             Level level, @Nullable Player player, BlockPos pos, SoundEvent sound) {
         if (level.isClientSide) return;
@@ -61,7 +79,11 @@ public final class BucketSounds {
         notifyActor(player, sound);
     }
 
-    /** Sends the actor the sound excluded from a normal server broadcast. */
+    /** Sends the actor the sound excluded from a normal server broadcast.
+     *
+     * @param player the player
+     * @param sound the sound
+     */
     public static void notifyActor(@Nullable Player player, SoundEvent sound) {
         if (player instanceof ServerPlayer serverPlayer && serverPlayer.connection != null) {
             serverPlayer.playNotifySound(sound, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -71,13 +93,21 @@ public final class BucketSounds {
     /**
      * Selects a bucket sound using the common registered-sound, lava-fallback, and direction
      * precedence contract.
+      *
+      * @param filling the filling
+      * @param lava the lava
+      * @param registeredSound the registered sound
+      * @return the resolved bucket sound
      */
     public static SoundEvent resolveBucketSound(
             @Nullable SoundEvent registeredSound, boolean lava, boolean filling) {
         return FluidPlacement.resolveBucketSound(registeredSound, lava, filling);
     }
 
-    /** The sound a dispenser plays when it milks a cow with a Some Buckets bucket. */
+    /** The sound a dispenser plays when it milks a cow with a Some Buckets bucket.
+     *
+     * @return the result of automated milking sound
+     */
     public static SoundEvent automatedMilkingSound() {
         return SoundEvents.COW_MILK;
     }

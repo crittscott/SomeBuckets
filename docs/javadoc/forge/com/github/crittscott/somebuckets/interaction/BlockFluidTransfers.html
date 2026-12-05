@@ -204,6 +204,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the mod bucket's own fluid handler, which is an invariant rather than an optional
  dispatch signal.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd>the stack's fluid-handler-item capability</dd>
 <dt>Throws:</dt>
@@ -219,6 +221,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;face,
  net.minecraftforge.fluids.capability.IFluidHandlerItem&nbsp;bucketHandler)</span></div>
 <div class="block">Read-only preview of an exact one-bucket-volume block drain.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dd><code>bucketHandler</code> - the bucket handler</dd>
+<dt>Returns:</dt>
+<dd>the result of preview take from block</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -229,6 +240,15 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;face,
  net.minecraftforge.fluids.capability.IFluidHandlerItem&nbsp;bucketHandler)</span></div>
 <div class="block">Classifies the contents of a present sided block handler for Source Bucket dispatch.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dd><code>bucketHandler</code> - the bucket handler</dd>
+<dt>Returns:</dt>
+<dd>the result of classify source target</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -242,6 +262,17 @@ loadScripts(document, 'script');</script>
  com.github.crittscott.somebuckets.protection.ProtectionContext&nbsp;context)</span></div>
 <div class="block">Takes exactly one bucket volume from the sided block capability into the supplied BB/SB item
  handler. A present handler owns dispatch even when it refuses the transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dd><code>bucketStack</code> - the bucket stack</dd>
+<dd><code>bucketHandler</code> - the bucket handler</dd>
+<dd><code>context</code> - the protection context</dd>
+<dt>Returns:</dt>
+<dd>the result of try take from block</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -255,6 +286,17 @@ loadScripts(document, 'script');</script>
  com.github.crittscott.somebuckets.protection.ProtectionContext&nbsp;context)</span></div>
 <div class="block">Places exactly one bucket volume from the supplied BB/SB item handler into the sided block
  capability. Finite versus infinite consumption is expressed by that item handler's drain.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dd><code>bucketStack</code> - the bucket stack</dd>
+<dd><code>bucketHandler</code> - the bucket handler</dd>
+<dd><code>context</code> - the protection context</dd>
+<dt>Returns:</dt>
+<dd>the result of try place into block</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -264,6 +306,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.core.Direction&nbsp;face)</span></div>
 <div class="block">Whether the block at <code>pos</code> exposes a fluid handler on <code>face</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dt>Returns:</dt>
+<dd>whether block handler</dd>
+</dl>
 </section>
 </li>
 </ul>

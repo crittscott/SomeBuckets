@@ -110,7 +110,9 @@ implements net.minecraftforge.common.capabilities.ICapabilityProvider</span></di
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraftforge.common.util.NonNullSupplier)" class="member-name-link">FluidProvider</a><wbr>(net.minecraftforge.common.util.NonNullSupplier&lt;net.minecraftforge.fluids.capability.IFluidHandlerItem&gt;&nbsp;handlerFactory)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates fluid provider.</div>
+</div>
 </div>
 </section>
 </li>
@@ -158,6 +160,11 @@ implements net.minecraftforge.common.capabilities.ICapabilityProvider</span></di
 <section class="detail" id="&lt;init&gt;(net.minecraftforge.common.util.NonNullSupplier)">
 <h3>FluidProvider</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FluidProvider</span><wbr><span class="parameters">(net.minecraftforge.common.util.NonNullSupplier&lt;net.minecraftforge.fluids.capability.IFluidHandlerItem&gt;&nbsp;handlerFactory)</span></div>
+<div class="block">Creates fluid provider.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>handlerFactory</code> - the handler factory</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -173,6 +180,10 @@ implements net.minecraftforge.common.capabilities.ICapabilityProvider</span></di
 <h3>attach</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">attach</span><wbr><span class="parameters">(net.minecraftforge.event.AttachCapabilitiesEvent&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;event)</span></div>
 <div class="block">Attaches one stack-bound handler to each fluid-capable Some Buckets item stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>

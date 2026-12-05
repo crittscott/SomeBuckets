@@ -144,7 +144,9 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties,int)" class="member-name-link">BBItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;properties,
  int&nbsp;capacityUnits)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates bbitem.</div>
+</div>
 </div>
 </section>
 </li>
@@ -194,10 +196,14 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapacityMb()" class="member-name-link">getCapacityMb</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns capacity mb.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapacityUnits()" class="member-name-link">getCapacityUnits</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns capacity units.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.network.chat.Component</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getName(net.minecraft.world.item.ItemStack)" class="member-name-link">getName</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -236,7 +242,9 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty(net.minecraft.world.item.ItemStack)" class="member-name-link">isEmpty</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Checks whether empty.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.world.InteractionResultHolder<wbr>&lt;net.minecraft.world.item.ItemStack&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#use(net.minecraft.world.level.Level,net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">use</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.player.Player&nbsp;player,
@@ -279,6 +287,12 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <h3>BBItem</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BBItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties,
  int&nbsp;capacityUnits)</span></div>
+<div class="block">Creates bbitem.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properties</code> - the item properties</dd>
+<dd><code>capacityUnits</code> - the capacity units</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -293,9 +307,15 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <section class="detail" id="isEmpty(net.minecraft.world.item.ItemStack)">
 <h3>isEmpty</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isEmpty</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from interface:&nbsp;<code><a href="VariableStackItem.html#isEmpty(net.minecraft.world.item.ItemStack)">VariableStackItem</a></code></span></div>
+<div class="block">Checks whether empty.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="VariableStackItem.html#isEmpty(net.minecraft.world.item.ItemStack)">isEmpty</a></code>&nbsp;in interface&nbsp;<code><a href="VariableStackItem.html" title="interface in com.github.crittscott.somebuckets.item">VariableStackItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>whether empty</dd>
 </dl>
 </section>
 </li>
@@ -318,12 +338,22 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <section class="detail" id="getCapacityUnits()">
 <h3>getCapacityUnits</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacityUnits</span>()</div>
+<div class="block">Returns capacity units.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the capacity in bucket units</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="getCapacityMb()">
 <h3>getCapacityMb</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacityMb</span>()</div>
+<div class="block">Returns capacity mb.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the capacity in millibuckets</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -350,6 +380,8 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="block">Reports whether a Big or Huge Bucket can take one more powder-snow block. Read-only; checks
  neither protection nor the world.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the stack is a <a href="BBItem.html" title="class in com.github.crittscott.somebuckets.item"><code>BBItem</code></a> that carries no mode yet, or holds
      powder snow below its capacity</dd>
@@ -362,6 +394,10 @@ implements <a href="FluidBucketItem.html" title="interface in com.github.crittsc
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addPowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Credits one powder-snow block, selecting powder-snow mode on an empty bucket. The caller has
  checked <a href="#canAcceptPowderUnit(net.minecraft.world.item.ItemStack)"><code>canAcceptPowderUnit(net.minecraft.world.item.ItemStack)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+</dl>
 </section>
 </li>
 <li>

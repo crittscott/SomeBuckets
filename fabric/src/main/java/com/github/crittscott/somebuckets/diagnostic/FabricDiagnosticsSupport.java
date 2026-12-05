@@ -10,6 +10,9 @@ import javax.annotation.Nullable;
 
 /** Fabric {@link DiagnosticsSupport}: config path and spawn-egg lookup. */
 public final class FabricDiagnosticsSupport implements DiagnosticsSupport {
+
+    /** Creates a fabric diagnostics support. */
+    public FabricDiagnosticsSupport() {}
     @Override
     public Path configDir() {
         return FabricLoader.getInstance().getConfigDir();

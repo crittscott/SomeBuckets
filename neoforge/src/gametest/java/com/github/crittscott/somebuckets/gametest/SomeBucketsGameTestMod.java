@@ -11,6 +11,11 @@ import net.neoforged.fml.common.Mod;
  */
 @Mod("somebuckets_gametest")
 public final class SomeBucketsGameTestMod {
+    /**
+     * Creates some buckets game test mod.
+     *
+     * @param modEventBus the mod event bus
+     */
     public SomeBucketsGameTestMod(IEventBus modEventBus) {
         modEventBus.addListener(GameTestSupport::registerTestCapabilities);
     }

@@ -21,6 +21,9 @@ import java.util.Objects;
 
 /** Fabric client bootstrap for predicates, item tints, fluid colors, and dynamic item rendering. */
 public final class SomeBucketsFabricClient implements ClientModInitializer {
+
+    /** Creates a some buckets fabric client. */
+    public SomeBucketsFabricClient() {}
     private static final int DEFAULT_FLUID_COLOR = 0x4A90E2;
     private static final ResourceLocation JUNK_BUCKET_VESSEL_MODEL =
             ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "item/junk_bucket_vessel");

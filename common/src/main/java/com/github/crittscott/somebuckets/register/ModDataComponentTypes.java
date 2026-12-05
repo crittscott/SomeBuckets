@@ -31,17 +31,26 @@ import java.util.Optional;
  */
 public final class ModDataComponentTypes {
     private ModDataComponentTypes() {}
+    /** Fluid content id. */
 
     public static final ResourceLocation FLUID_CONTENT_ID = id("fluid_content");
+    /** Milk amount id. */
     public static final ResourceLocation MILK_AMOUNT_ID = id("milk_amount");
+    /** Powder units id. */
     public static final ResourceLocation POWDER_UNITS_ID = id("powder_units");
+    /** Captured mobs id. */
     public static final ResourceLocation CAPTURED_MOBS_ID = id("captured_mobs");
+    /** Junk contents id. */
     public static final ResourceLocation JUNK_CONTENTS_ID = id("junk_contents");
 
     /**
      * Fluid identity, amount in millibuckets, and an optional detached loader variant payload. This
      * is the loader-neutral on-disk shape; {@code ForgeFluidStacks} / {@code NeoForgeFluidStacks} /
      * {@code FabricFluidVariants} convert between it and their native fluid values.
+      *
+      * @param amount the amount
+      * @param fluid the fluid
+      * @param variant the variant
      */
     public record FluidContent(Fluid fluid, int amount, Optional<CompoundTag> variant) {
         public static final Codec<FluidContent> CODEC =
@@ -68,8 +77,13 @@ public final class ModDataComponentTypes {
                         FluidContent::new);
     }
 
-    /** The stored entity type plus the FIFO list of bucket-format entity snapshots. */
+    /** The stored entity type plus the FIFO list of bucket-format entity snapshots.
+     *
+     * @param entities the entity data
+     * @param entityType the entity type
+     */
     public record CapturedMobs(ResourceLocation entityType, List<CompoundTag> entities) {
+        /** Creates captured mobs. */
         public CapturedMobs {
             if (entities.size() > MBItem.MAX_MOBS) {
                 throw new IllegalArgumentException("Too many captured mobs: " + entities.size());
@@ -100,6 +114,9 @@ public final class ModDataComponentTypes {
 
     /**
      * The Junk/Trash Bucket stack list together with the render-layout seed it lives and dies with.
+      *
+      * @param items the items
+      * @param layoutSeed the layout seed
      */
     public record JunkContents(List<ItemStack> items, long layoutSeed) {
         public static final Codec<JunkContents> CODEC =
@@ -122,30 +139,35 @@ public final class ModDataComponentTypes {
                         JunkContents::layoutSeed,
                         JunkContents::new);
     }
+    /** Fluid content. */
 
     public static final DataComponentType<FluidContent> FLUID_CONTENT =
             DataComponentType.<FluidContent>builder()
                     .persistent(FluidContent.CODEC)
                     .networkSynchronized(FluidContent.STREAM_CODEC)
                     .build();
+    /** Milk amount. */
 
     public static final DataComponentType<Integer> MILK_AMOUNT =
             DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build();
+    /** Powder units. */
 
     public static final DataComponentType<Integer> POWDER_UNITS =
             DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build();
+    /** Captured mobs. */
 
     public static final DataComponentType<CapturedMobs> CAPTURED_MOBS =
             DataComponentType.<CapturedMobs>builder()
                     .persistent(CapturedMobs.CODEC)
                     .networkSynchronized(CapturedMobs.STREAM_CODEC)
                     .build();
+    /** Junk contents. */
 
     public static final DataComponentType<JunkContents> JUNK_CONTENTS =
             DataComponentType.<JunkContents>builder()

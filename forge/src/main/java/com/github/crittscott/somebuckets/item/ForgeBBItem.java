@@ -13,6 +13,12 @@ import javax.annotation.Nullable;
  * burn time.
  */
 public final class ForgeBBItem extends BBItem {
+    /**
+     * Creates forge bbitem.
+     *
+     * @param properties the item properties
+     * @param capacityUnits the capacity units
+     */
     public ForgeBBItem(Properties properties, int capacityUnits) {
         super(properties, capacityUnits);
     }

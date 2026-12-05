@@ -16,11 +16,17 @@ public final class ModLootModifiers {
             DeferredRegister.create(
                     NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, SomeBuckets.MODID);
 
+    /** Registered codec for the bucket loot modifier. */
     public static final DeferredHolder<
                     MapCodec<? extends IGlobalLootModifier>, MapCodec<AddBucketLootModifier>>
             ADD_BUCKET = TYPES.register("add_bucket", () -> AddBucketLootModifier.CODEC);
 
     private ModLootModifiers() {}
+    /**
+     * Register.
+     *
+     * @param eventBus the event bus
+     */
 
     public static void register(IEventBus eventBus) {
         TYPES.register(eventBus);

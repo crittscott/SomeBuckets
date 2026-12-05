@@ -24,6 +24,7 @@ import javax.annotation.Nullable;
  * bucket as material must reject filled ones or the ingredient would survive the craft.
  */
 public final class EmptyBucketIngredient extends AbstractIngredient {
+    /** Codec. */
 
     public static final MapCodec<EmptyBucketIngredient> CODEC =
             RecordCodecBuilder.mapCodec(instance ->
@@ -33,6 +34,7 @@ public final class EmptyBucketIngredient extends AbstractIngredient {
                                             .fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
                                             .forGetter(ingredient -> ingredient.item))
                             .apply(instance, EmptyBucketIngredient::new));
+    /** Creates serializer. */
     public static final IIngredientSerializer<EmptyBucketIngredient> SERIALIZER = new Serializer();
 
     private final Item item;

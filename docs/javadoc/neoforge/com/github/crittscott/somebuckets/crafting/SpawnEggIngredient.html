@@ -111,16 +111,24 @@ implements net.neoforged.neoforge.common.crafting.ICustomIngredient</span></div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final com.mojang.serialization.MapCodec<wbr>&lt;<a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Codec for the singleton spawn egg ingredient.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#INSTANCE" class="member-name-link">INSTANCE</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Creates spawn egg ingredient.</div>
+</div>
 <div class="col-first even-row-color"><code>static final net.minecraft.network.codec.StreamCodec<wbr>&lt;net.minecraft.network.RegistryFriendlyByteBuf,<wbr><a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#STREAM_CODEC" class="member-name-link">STREAM_CODEC</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Stream codec.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final net.neoforged.neoforge.common.crafting.IngredientType<wbr>&lt;<a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#TYPE" class="member-name-link">TYPE</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Type.</div>
+</div>
 </div>
 </section>
 </li>
@@ -176,24 +184,28 @@ implements net.neoforged.neoforge.common.crafting.ICustomIngredient</span></div>
 <section class="detail" id="INSTANCE">
 <h3>INSTANCE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a></span>&nbsp;<span class="element-name">INSTANCE</span></div>
+<div class="block">Creates spawn egg ingredient.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="CODEC">
 <h3>CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">com.mojang.serialization.MapCodec&lt;<a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+<div class="block">Codec for the singleton spawn egg ingredient.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="STREAM_CODEC">
 <h3>STREAM_CODEC</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.codec.StreamCodec&lt;net.minecraft.network.RegistryFriendlyByteBuf,<wbr><a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a>&gt;</span>&nbsp;<span class="element-name">STREAM_CODEC</span></div>
+<div class="block">Stream codec.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="TYPE">
 <h3>TYPE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.neoforged.neoforge.common.crafting.IngredientType&lt;<a href="SpawnEggIngredient.html" title="class in com.github.crittscott.somebuckets.crafting">SpawnEggIngredient</a>&gt;</span>&nbsp;<span class="element-name">TYPE</span></div>
+<div class="block">Type.</div>
 </section>
 </li>
 </ul>
@@ -209,6 +221,10 @@ implements net.neoforged.neoforge.common.crafting.ICustomIngredient</span></div>
 <h3>register</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(net.neoforged.bus.api.IEventBus&nbsp;modEventBus)</span></div>
 <div class="block">Subscribes the ingredient-type registration to the mod event bus.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>modEventBus</code> - the mod event bus</dd>
+</dl>
 </section>
 </li>
 <li>

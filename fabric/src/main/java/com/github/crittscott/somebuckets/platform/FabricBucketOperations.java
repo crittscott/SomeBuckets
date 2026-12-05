@@ -62,6 +62,9 @@ import javax.annotation.Nullable;
 
 /** Fabric Transfer API implementation of the shared bucket fluid primitives. */
 public final class FabricBucketOperations implements BucketOperations {
+
+    /** Creates a fabric bucket operations. */
+    public FabricBucketOperations() {}
     private static final long BUCKET = FluidConstants.BUCKET;
     private static final int MAX_CONTEXT_REPLACEMENTS = 64;
 

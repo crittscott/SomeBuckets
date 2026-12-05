@@ -8,7 +8,9 @@ import net.minecraft.world.item.ItemStack;
  * component from the serialized state whenever content changes.
  */
 public interface VariableStackItem {
+    /** Empty stack size. */
     int EMPTY_STACK_SIZE = 16;
+    /** Filled stack size. */
     int FILLED_STACK_SIZE = 1;
 
     /** Pixel width of a full item-durability-style bar, shared by every content-bearing bucket. */
@@ -16,6 +18,12 @@ public interface VariableStackItem {
 
     /** Fallback bar color used when content has no fluid-derived tint. */
     int DEFAULT_BUCKET_BAR_COLOR = 0x4A90E2;
+    /**
+     * Checks whether empty.
+     *
+     * @param stack the item stack
+     * @return whether empty
+     */
 
     boolean isEmpty(ItemStack stack);
 }

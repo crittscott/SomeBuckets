@@ -206,6 +206,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Tries to assign an empty Source Bucket or sink matching fluid for a real player.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or completed server intake</dd>
 </dl>
@@ -225,6 +231,11 @@ loadScripts(document, 'script');</script>
  protected before mutation. An empty bucket records the acquired identity; an assigned bucket
  accepts only matching input and retains its identity.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>context</code> - the protection context</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or completed server intake</dd>
 </dl>
@@ -238,6 +249,10 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Classifies the exact target for an assigned Source Bucket's take-or-place decision.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd>whether the target holds the matching fluid, a blocking fluid, or no fluid</dd>
 </dl>
@@ -254,6 +269,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Tries infinite output from an assigned Source Bucket for a real player, allowing vanilla
  face-offset target selection.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -273,6 +294,12 @@ loadScripts(document, 'script');</script>
  blocks world fall-through. A cauldron is served by <a href="../platform/BucketOperations.html#cauldronPlace(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack,net.minecraft.world.level.material.Fluid,com.github.crittscott.somebuckets.protection.ProtectionContext)"><code>BucketOperations.cauldronPlace(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack, net.minecraft.world.level.material.Fluid, com.github.crittscott.somebuckets.protection.ProtectionContext)</code></a>.
  Otherwise the loader's arbitrary-fluid world placement runs. The bucket is never debited.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>context</code> - the protection context</dd>
+<dd><code>allowFaceOffset</code> - the allow face offset</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -291,6 +318,11 @@ loadScripts(document, 'script');</script>
  protection or changing state. The caller has already routed sided block stores elsewhere.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
 <dd><code>allowFaceOffset</code> - whether world placement may target the neighbor along the clicked face</dd>
 <dt>Returns:</dt>
 <dd>the candidate target; placement is not guaranteed to succeed there</dd>
@@ -303,6 +335,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canAssignMilk</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits
  milk.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>whether milk can be assigned</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -317,6 +355,12 @@ loadScripts(document, 'script');</script>
  front block. Server-only; checks entity-interaction protection and plays the automated
  milking sound after assignment.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>front</code> - the front</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>context</code> - the protection context</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> only when the bucket was assigned</dd>
 </dl>

@@ -9,6 +9,7 @@ import net.minecraftforge.registries.DeferredRegister;
 
 /** Enters the shared bucket-state {@link DataComponentType}s into the game registry on Forge. */
 public final class ModDataComponents {
+    /** Components. */
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS =
             DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, SomeBuckets.MODID);
 
@@ -17,6 +18,11 @@ public final class ModDataComponents {
     }
 
     private ModDataComponents() {}
+    /**
+     * Register.
+     *
+     * @param eventBus the event bus
+     */
 
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);

@@ -166,6 +166,10 @@ loadScripts(document, 'script');</script>
 <h3>configDir</h3>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/file/Path.html" title="class or interface in java.nio.file" class="external-link">Path</a></span>&nbsp;<span class="element-name">configDir</span>()</div>
 <div class="block">The loader config directory; reports are written under <code>&lt;configDir&gt;/somebuckets/</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the result of config dir</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -176,6 +180,12 @@ loadScripts(document, 'script');</script>
 <div class="block">The vanilla-style spawn egg registered for <code>type</code>, or <code>null</code> when it has none.
  Forge resolves modded eggs through <code>ForgeSpawnEggItem</code>; NeoForge and Fabric use <code>
  SpawnEggItem.byId</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the type</dd>
+<dt>Returns:</dt>
+<dd>the result of spawn egg for</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -183,6 +193,10 @@ loadScripts(document, 'script');</script>
 <h3>loaderName</h3>
 <div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">loaderName</span>()</div>
 <div class="block">Short loader name for the report header ("Forge", "NeoForge", "Fabric").</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the result of loader name</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -191,6 +205,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">install</span><wbr><span class="parameters">(<a href="DiagnosticsSupport.html" title="interface in com.github.crittscott.somebuckets.diagnostic">DiagnosticsSupport</a>&nbsp;support)</span></div>
 <div class="block">Installs the loader implementation, replacing any previous instance. Called once during
  single-threaded mod bootstrap.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>support</code> - the support</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -198,6 +216,10 @@ loadScripts(document, 'script');</script>
 <h3>get</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="DiagnosticsSupport.html" title="interface in com.github.crittscott.somebuckets.diagnostic">DiagnosticsSupport</a></span>&nbsp;<span class="element-name">get</span>()</div>
 <div class="block">Returns the installed implementation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the result of get</dd>
+</dl>
 </section>
 </li>
 </ul>

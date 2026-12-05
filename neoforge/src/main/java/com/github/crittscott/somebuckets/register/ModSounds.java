@@ -11,8 +11,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registers the mod's custom sound events. */
 public final class ModSounds {
+    /** Sounds. */
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, SomeBuckets.MODID);
+    /** Tb eject. */
 
     public static final DeferredHolder<SoundEvent, SoundEvent> TB_EJECT =
             SOUNDS.register(
@@ -22,6 +24,11 @@ public final class ModSounds {
                                     BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID));
 
     private ModSounds() {}
+    /**
+     * Register.
+     *
+     * @param eventBus the event bus
+     */
 
     public static void register(IEventBus eventBus) {
         SOUNDS.register(eventBus);

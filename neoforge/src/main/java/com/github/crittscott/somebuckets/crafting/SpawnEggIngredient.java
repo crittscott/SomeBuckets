@@ -19,11 +19,15 @@ import java.util.stream.Stream;
 
 /** Matches every loaded item that participates in Minecraft's standard spawn-egg system. */
 public final class SpawnEggIngredient implements ICustomIngredient {
+    /** Creates spawn egg ingredient. */
     public static final SpawnEggIngredient INSTANCE = new SpawnEggIngredient();
+    /** Codec for the singleton spawn egg ingredient. */
 
     public static final MapCodec<SpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
+    /** Stream codec. */
     public static final StreamCodec<RegistryFriendlyByteBuf, SpawnEggIngredient> STREAM_CODEC =
             StreamCodec.unit(INSTANCE);
+    /** Type. */
 
     public static final IngredientType<SpawnEggIngredient> TYPE =
             new IngredientType<>(CODEC, STREAM_CODEC);
@@ -37,7 +41,10 @@ public final class SpawnEggIngredient implements ICustomIngredient {
 
     private SpawnEggIngredient() {}
 
-    /** Subscribes the ingredient-type registration to the mod event bus. */
+    /** Subscribes the ingredient-type registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus
+     */
     public static void register(IEventBus modEventBus) {
         TYPES.register(modEventBus);
     }

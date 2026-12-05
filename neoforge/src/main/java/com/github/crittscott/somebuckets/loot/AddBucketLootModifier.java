@@ -20,6 +20,7 @@ import org.jetbrains.annotations.NotNull;
 
 /** Adds one bucket stack after its data-driven target and chance conditions pass. */
 public final class AddBucketLootModifier extends LootModifier {
+    /** Codec. */
     public static final MapCodec<AddBucketLootModifier> CODEC =
             RecordCodecBuilder.mapCodec(instance ->
                     codecStart(instance)
@@ -40,7 +41,12 @@ public final class AddBucketLootModifier extends LootModifier {
     private final Item item;
     private final int powderUnits;
 
-    /** Creates a modifier for the native data provider and resource codec. */
+    /** Creates a modifier for the native data provider and resource codec.
+     *
+     * @param conditions the conditions
+     * @param item the item
+     * @param powderUnits the powder units
+     */
     public AddBucketLootModifier(LootItemCondition[] conditions, Item item, int powderUnits) {
         super(conditions);
         this.item = item;

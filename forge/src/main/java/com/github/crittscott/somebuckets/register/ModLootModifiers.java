@@ -15,11 +15,17 @@ public final class ModLootModifiers {
     private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> TYPES =
             DeferredRegister.create(
                     ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, SomeBuckets.MODID);
+    /** Add bucket. */
 
     public static final RegistryObject<MapCodec<AddBucketLootModifier>> ADD_BUCKET =
             TYPES.register("add_bucket", () -> AddBucketLootModifier.CODEC);
 
     private ModLootModifiers() {}
+    /**
+     * Register.
+     *
+     * @param eventBus the event bus
+     */
 
     public static void register(IEventBus eventBus) {
         TYPES.register(eventBus);

@@ -23,6 +23,15 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Fabric-native arbitrary-fluid world placement and variant-aware bucket sounds. */
 public final class FabricFluidPlacement {
     private FabricFluidPlacement() {}
+    /**
+     * Resolve target.
+     *
+     * @param level the world
+     * @param hit the block hit result
+     * @param stored the stored
+     * @param allowFaceOffset the allow face offset
+     * @return the target position
+     */
 
     public static BlockPos resolveTarget(
             Level level, BlockHitResult hit, StoredFluid stored, boolean allowFaceOffset) {
@@ -37,6 +46,17 @@ public final class FabricFluidPlacement {
 
     // The fixed 1.21.1 bucket-placement rule uses the existing material-liquid/solidity predicate,
     // not a waterlogging or collision test.
+    /**
+     * Place.
+     *
+     * @param level the world
+     * @param hit the block hit result
+     * @param stack the item stack
+     * @param context the protection context
+     * @param stored the stored
+     * @param allowFaceOffset the allow face offset
+     * @return whether placement succeeds
+     */
     @SuppressWarnings("deprecation")
     public static boolean place(
             Level level,

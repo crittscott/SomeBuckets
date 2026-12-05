@@ -59,9 +59,12 @@ public final class StoredFluidContainerModel
                 new StoredFluidOverrides(overrides, delegate, context, baker);
         return new OverrideSwap(emptyModel, directOverrides);
     }
+    /** Loader class. */
 
     public static final class Loader implements IGeometryLoader<StoredFluidContainerModel> {
+        /** Creates loader. */
         public static final Loader INSTANCE = new Loader();
+        /** Id. */
         public static final ResourceLocation ID =
                 ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "stored_fluid_container");
 

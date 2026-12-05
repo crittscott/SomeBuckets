@@ -13,6 +13,11 @@ import javax.annotation.Nullable;
  * burn time.
  */
 public final class ForgeSBItem extends SBItem {
+    /**
+     * Creates forge sbitem.
+     *
+     * @param properties the item properties
+     */
     public ForgeSBItem(Properties properties) {
         super(properties);
     }

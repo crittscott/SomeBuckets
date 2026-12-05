@@ -105,7 +105,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">CauldronGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a cauldron game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -205,6 +207,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CauldronGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CauldronGameTests</span>()</div>
+<div class="block">Creates a cauldron game tests.</div>
 </section>
 </li>
 </ul>
@@ -222,6 +225,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: guards that both Big Bucket sizes are registered in the empty and
  powder-snow cauldron interaction maps, through which a click on those cauldrons reaches the
  bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -230,6 +237,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_water_cauldron_fills_empty_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a full water cauldron with an empty Big Bucket; the bucket holds one
  unit of water and the cauldron is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,6 +249,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_big_bucket_takes_from_full_water_cauldron_first</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a full water cauldron with a Big Bucket holding one unit of water; the
  bucket takes the cauldron's water (two units) instead of pouring into it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,6 +261,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_water_cauldron_is_not_collected</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a two-thirds full water cauldron with an empty Big Bucket; nothing
  happens.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -254,6 +273,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_fills_empty_water_cauldron_and_consumes_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click an empty cauldron with a Big Bucket holding two units of water; the
  cauldron fills to the brim and the bucket has one unit left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -262,6 +285,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lava_cauldron_round_trip_normalizes_final_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: right-click a lava cauldron with an empty Big Bucket, then right-click the now empty
  cauldron again; the cauldron holds lava again and the bucket is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -272,6 +299,10 @@ loadScripts(document, 'script');</script>
  the now empty cauldron again; the cauldron is full of powder snow again and the bucket is
  empty. Drives the cauldron's registered interactions, which the cauldron block runs for the
  click.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -281,6 +312,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: right-click an empty cauldron with a Big Bucket of milk; the cauldron stays empty
  and the bucket keeps its milk. Drives the empty cauldron's registered interaction, which the
  cauldron block runs for the click.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -290,6 +325,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: with a sculk sensor nearby, right-click a full water cauldron with an empty Big
  Bucket and then right-click it again; the sensor reacts to a fluid pickup and then a fluid
  placement, the cauldron is full again, and the bucket's "times used" statistic rises by two.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -299,6 +338,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: right-click a lava cauldron with an empty Source Bucket, then right-click the now
  empty cauldron again; the Source Bucket becomes and stays a lava Source Bucket, the cauldron
  holds lava again, and the bucket's "times used" statistic rises by two.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -23,6 +23,7 @@ import net.minecraftforge.gametest.GameTestHolder;
 
 import java.util.UUID;
 import java.util.function.Consumer;
+/** GameTests for forge only mb. */
 
 @GameTestHolder(SomeBuckets.MODID)
 public final class ForgeOnlyMBGameTests {
@@ -36,6 +37,8 @@ public final class ForgeOnlyMBGameTests {
      * No in-game form without a mod that refuses the mob: a sneaking player's cod release whose
      * entity join a Forge {@code EntityJoinLevelEvent} listener cancels keeps the cod in the
      * bucket, leaves the water it placed, and awards no Mob Bucket use.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(

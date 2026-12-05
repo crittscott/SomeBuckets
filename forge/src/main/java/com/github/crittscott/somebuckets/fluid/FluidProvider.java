@@ -28,12 +28,20 @@ public class FluidProvider implements ICapabilityProvider {
             ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "fluid_handler");
 
     private final LazyOptional<IFluidHandlerItem> opt;
+    /**
+     * Creates fluid provider.
+     *
+     * @param handlerFactory the handler factory
+     */
 
     public FluidProvider(NonNullSupplier<IFluidHandlerItem> handlerFactory) {
         this.opt = LazyOptional.of(handlerFactory);
     }
 
-    /** Attaches one stack-bound handler to each fluid-capable Some Buckets item stack. */
+    /** Attaches one stack-bound handler to each fluid-capable Some Buckets item stack.
+     *
+     * @param event the event
+     */
     public static void attach(AttachCapabilitiesEvent<ItemStack> event) {
         ItemStack stack = event.getObject();
         if (!(stack.getItem() instanceof ForgeBBItem)

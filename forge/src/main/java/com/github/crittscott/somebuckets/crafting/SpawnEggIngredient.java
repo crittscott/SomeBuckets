@@ -17,8 +17,11 @@ import javax.annotation.Nullable;
 
 /** Matches every loaded item that participates in Minecraft's standard spawn-egg system. */
 public final class SpawnEggIngredient extends AbstractIngredient {
+    /** Creates spawn egg ingredient. */
     public static final SpawnEggIngredient INSTANCE = new SpawnEggIngredient();
+    /** Codec. */
     public static final MapCodec<SpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
+    /** Creates serializer. */
     public static final IIngredientSerializer<SpawnEggIngredient> SERIALIZER = new Serializer();
 
     private SpawnEggIngredient() {

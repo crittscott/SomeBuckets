@@ -14,6 +14,13 @@ import net.minecraft.world.level.block.DispenserBlock;
 /** Fabric fluid and powder dispenser behavior backed by the shared bucket fluid logic. */
 public final class FabricFluidDispensers {
     private FabricFluidDispensers() {}
+    /**
+     * Register.
+     *
+     * @param big8 the big8
+     * @param big64 the big64
+     * @param sourceBucket the source bucket
+     */
 
     public static void register(Item big8, Item big64, Item sourceBucket) {
         DefaultDispenseItemBehavior finite = new FiniteBehavior();

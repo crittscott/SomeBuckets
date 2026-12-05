@@ -6,7 +6,9 @@ import org.slf4j.Logger;
 
 /** Shared mod identity used by both loader entrypoints and by common code. */
 public final class SomeBuckets {
+    /** Modid. */
     public static final String MODID = "somebuckets";
+    /** Logger. */
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private SomeBuckets() {}

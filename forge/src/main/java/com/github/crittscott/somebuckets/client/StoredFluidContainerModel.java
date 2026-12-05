@@ -57,9 +57,12 @@ public final class StoredFluidContainerModel
                 new StoredFluidOverrides(overrides, delegate, context, baker);
         return new OverrideSwap(emptyModel, directOverrides);
     }
+    /** Loader class. */
 
     public static final class Loader implements IGeometryLoader<StoredFluidContainerModel> {
+        /** Creates loader. */
         public static final Loader INSTANCE = new Loader();
+        /** Name. */
         public static final String NAME = "stored_fluid_container";
 
         private Loader() {}

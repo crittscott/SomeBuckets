@@ -40,6 +40,13 @@ public final class NeoForgeFluidPlacement {
      *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
      *     cannot be targeted
+      *
+      * @param hand the hand
+      * @param hit the block hit result
+      * @param level the world
+      * @param player the player
+      * @param stack the item stack
+      * @param stored the stored
      */
     public static BlockPos resolveTarget(
             Level level,
@@ -62,6 +69,8 @@ public final class NeoForgeFluidPlacement {
      * Places and drains exactly one bucket-volume through NeoForge's fluid type and placement
      * helper. The item handler determines whether that drain is finite or infinite.
      *
+     * @param level the world
+     * @param hit the targeted block hit
      * @param stack the bucket stack driving the placement
      * @param source item fluid handler drained for the placed unit
      * @param context authorization identity

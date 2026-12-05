@@ -56,6 +56,9 @@ import javax.annotation.Nullable;
 
 /** NeoForge fluid primitives behind the shared bucket interaction flow. */
 public final class NeoForgeBucketOperations implements BucketOperations {
+
+    /** Creates a neo forge bucket operations. */
+    public NeoForgeBucketOperations() {}
     @Override
     public boolean tryHeldTransfer(
             Level level,

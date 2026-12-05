@@ -90,6 +90,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">ProtectionScenarios</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">GameTest scenarios for protection.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -210,6 +211,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unowned_automation_is_permitted_without_providers</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards the protection rule itself, that automation with no claim mod
  installed may act inside the world border and a dispenser may not edit outside it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -219,6 +224,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: in a claim you may not edit, hold an empty Big Bucket in each hand, look down at a
  water source, and right-click; neither bucket collects the water, and the claim mod is asked
  once for each hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -228,6 +237,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: in a claim where the dispenser's owner may not interact with entities, power a
  dispenser holding an empty Junk Bucket with two diamonds lying in front of it; the diamonds
  stay on the ground and the bucket stays empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -237,6 +250,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: in a claim where the dispenser's owner may not place fluids, power a dispenser
  holding a Mob Bucket with a cod facing open air; no cod and no water appear, and the cod
  stays in the bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,6 +263,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: in a claim where the dispenser's owner may not break or place blocks, power a
  dispenser holding a Mob Bucket with a cod facing short grass; the grass stays, and the cod
  stays in the bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -254,6 +275,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">blockedit_denial_stops_arbitrary_fluid_placement</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in a claim where you may not break or place blocks, hold a full Big Bucket of water
  and right-click short grass; the grass stays and the bucket stays full.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -262,6 +287,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_player_provider_is_installed</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that the loader installed the fake player dispensers act as, which
  the FTB Chunks claim check asks about. Wrapped only on loaders with that integration.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -270,6 +299,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adventure_player_without_placement_permission_cannot_collect</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in adventure mode, hold an empty Big Bucket and right-click a water source; the
  bucket stays empty and the water stays, as with a vanilla bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -279,6 +312,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: stand outside a claim and, with a Big Bucket of water, right-click the side of a
  stone block whose neighbor on that side is inside a claim you may not edit; no water appears
  there and the bucket keeps its water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -287,6 +324,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">registered_provider_denies_player_storage_absorption_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in a claim where you may not pick up items, hold an empty Junk Bucket next to two
  dropped diamonds and right-click; the diamonds stay on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -295,6 +336,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">registered_provider_denies_player_trash_absorption_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in a claim where you may not pick up items, hold an empty Trash Bucket next to five
  dropped dirt and right-click; the dirt stays on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,6 +349,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: in a claim where you may not drop items, sneak and right-click the side of a block
  with a Junk Bucket holding carrots; no carrots come out. The claim mod is asked first about
  the space beside the clicked face.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -312,6 +361,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">registered_provider_denies_player_feeding_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in a claim where you may not interact with animals, right-click a pig with a Junk
  Bucket holding carrots; the pig is not fed and the carrots stay in the bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

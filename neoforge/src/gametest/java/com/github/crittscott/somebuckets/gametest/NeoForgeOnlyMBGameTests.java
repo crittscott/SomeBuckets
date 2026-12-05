@@ -42,6 +42,8 @@ public final class NeoForgeOnlyMBGameTests {
      * No in-game form without a mod that refuses the mob: a sneaking player's cod release whose
      * entity join a NeoForge {@code EntityJoinLevelEvent} listener cancels keeps the cod in the
      * bucket, leaves the water it placed, and awards no Mob Bucket use.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(

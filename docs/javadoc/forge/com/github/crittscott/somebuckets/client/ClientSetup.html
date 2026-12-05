@@ -110,10 +110,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent)" class="member-name-link">onClientSetup</a><wbr>(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent&nbsp;event)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Registers client setup work.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onItemColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item)" class="member-name-link">onItemColors</a><wbr>(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item&nbsp;event)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">On item colors.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onModifyBakingResult(net.minecraftforge.client.event.ModelEvent.ModifyBakingResult)" class="member-name-link">onModifyBakingResult</a><wbr>(net.minecraftforge.client.event.ModelEvent.ModifyBakingResult&nbsp;event)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -121,10 +125,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onRegisterClientReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent)" class="member-name-link">onRegisterClientReloadListeners</a><wbr>(net.minecraftforge.client.event.RegisterClientReloadListenersEvent&nbsp;event)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">On register client reload listeners.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#onRegisterGeometryLoaders(net.minecraftforge.client.event.ModelEvent.RegisterGeometryLoaders)" class="member-name-link">onRegisterGeometryLoaders</a><wbr>(net.minecraftforge.client.event.ModelEvent.RegisterGeometryLoaders&nbsp;event)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">On register geometry loaders.</div>
+</div>
 </div>
 </div>
 </div>
@@ -146,12 +154,22 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="onClientSetup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent)">
 <h3>onClientSetup</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onClientSetup</span><wbr><span class="parameters">(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent&nbsp;event)</span></div>
+<div class="block">Registers client setup work.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the client setup event</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="onItemColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item)">
 <h3>onItemColors</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onItemColors</span><wbr><span class="parameters">(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item&nbsp;event)</span></div>
+<div class="block">On item colors.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -159,18 +177,32 @@ loadScripts(document, 'script');</script>
 <h3>onModifyBakingResult</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onModifyBakingResult</span><wbr><span class="parameters">(net.minecraftforge.client.event.ModelEvent.ModifyBakingResult&nbsp;event)</span></div>
 <div class="block">Retains the baked vessel for the BEWLR and marks the inventory model as custom-rendered.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="onRegisterClientReloadListeners(net.minecraftforge.client.event.RegisterClientReloadListenersEvent)">
 <h3>onRegisterClientReloadListeners</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onRegisterClientReloadListeners</span><wbr><span class="parameters">(net.minecraftforge.client.event.RegisterClientReloadListenersEvent&nbsp;event)</span></div>
+<div class="block">On register client reload listeners.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="onRegisterGeometryLoaders(net.minecraftforge.client.event.ModelEvent.RegisterGeometryLoaders)">
 <h3>onRegisterGeometryLoaders</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onRegisterGeometryLoaders</span><wbr><span class="parameters">(net.minecraftforge.client.event.ModelEvent.RegisterGeometryLoaders&nbsp;event)</span></div>
+<div class="block">On register geometry loaders.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 </ul>

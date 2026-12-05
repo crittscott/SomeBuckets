@@ -243,6 +243,11 @@ loadScripts(document, 'script');</script>
  int&nbsp;mb)</span></div>
 <div class="block">Adds milk to a Some Buckets container, selecting milk mode on an empty one. The caller has
  checked <a href="#milkRoomMb(net.minecraft.world.item.ItemStack)"><code>milkRoomMb(net.minecraft.world.item.ItemStack)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>mb</code> - the mb</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -252,6 +257,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty,
  the unfilled part when it holds milk, and none when it holds anything else. A Source Bucket's
  capacity is one bucket, so an assigned milk Source Bucket reports none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>the result of milk room mb</dd>
+</dl>
 </section>
 </li>
 </ul>

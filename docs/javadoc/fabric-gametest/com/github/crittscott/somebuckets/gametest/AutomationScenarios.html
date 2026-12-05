@@ -90,6 +90,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">final class </span><span class="element-name type-name-label">AutomationScenarios</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<div class="block">GameTest scenarios for automation.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -315,6 +316,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_big_bucket_collects_world_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding an empty Big Bucket that faces a water source; the source
  disappears and the Big Bucket, still in the dispenser, holds one unit of water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -323,6 +328,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_huge_bucket_collects_world_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding an empty Huge Bucket that faces a water source; the source
  disappears and the Huge Bucket, still in the dispenser, holds one unit of water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -331,6 +340,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_big_bucket_places_world_fluid_and_consumes_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Big Bucket with two units of lava that faces air; lava
  appears in front and the bucket keeps one unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -339,6 +352,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_fluid_does_not_fall_through_solid_front_block</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Big Bucket of water with stone in front; no water
  appears beyond the stone and the bucket keeps its water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -347,6 +364,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_powder_does_not_fall_through_solid_front_block</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Big Bucket of powder snow with stone in front; no powder
  snow appears beyond the stone and the bucket keeps both units.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -355,6 +376,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_source_does_not_fall_through_solid_front_block</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a water Source Bucket with stone in front; no water
  appears beyond the stone and the Source Bucket is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -364,6 +389,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: power a dispenser holding an empty Big Bucket that faces a powder snow block; the
  block goes into the bucket. Power it again; the powder snow is placed back and the bucket is
  empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -373,6 +402,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: power a dispenser holding an empty Big Bucket that faces a full water cauldron; the
  cauldron empties into the bucket. Power it again; the cauldron is full again and the bucket
  empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -382,6 +415,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: power a dispenser holding an empty Source Bucket that faces a lava cauldron; the
  bucket becomes a lava Source Bucket and the cauldron empties. Power it again; the cauldron
  fills with lava and the Source Bucket stays assigned to lava.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -391,6 +428,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: power a dispenser holding an empty Big Bucket that faces a full powder snow
  cauldron; the powder snow goes into the bucket. Power it again; the bucket does not put it
  back in the empty cauldron.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -399,6 +440,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_source_places_repeatedly_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a water Source Bucket that faces air; water appears.
  Remove it and power again; water appears again and the Source Bucket is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -407,6 +452,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_assigned_source_takes_matching_world_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a water Source Bucket that faces a water source; the
  source disappears and the Source Bucket is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -415,6 +464,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_empty_source_milks_adult_cow</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding an empty Source Bucket that faces an adult cow; the bucket
  becomes a milk Source Bucket and the cow is unharmed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -423,6 +476,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_empty_mob_bucket_captures_one_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding an empty Mob Bucket that faces a pig; the pig disappears
  and the Mob Bucket in the dispenser holds one pig.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -433,6 +490,10 @@ loadScripts(document, 'script');</script>
  captured, one empty Mob Bucket stays, and the filled one goes to another slot. Power a
  dispenser holding only that filled bucket; exactly one pig comes out. (The test pig has no AI
  or gravity so it stays where it is observed.)</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -443,6 +504,10 @@ loadScripts(document, 'script');</script>
  pig is captured, the filled Mob Bucket is thrown out of the dispenser because no slot has
  room, and seventeen empty buckets remain. (The test pig has no AI or gravity so it stays in
  front.)</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -452,6 +517,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: give dispensers two stacked empty Big, Huge, Source, Mob, Junk and Trash Buckets,
  facing water, water, a cow, a pig, a diamond and an emerald; after one pulse each keeps one
  empty bucket and one separate filled bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -460,6 +529,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_nonempty_mob_bucket_captures_matching_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Mob Bucket with one pig that faces another pig; the
  second pig is captured and the bucket holds two.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -468,6 +541,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Mob Bucket with eight pigs that faces a pig; nothing
  happens: the pig stays and none is released.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -476,6 +553,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_nonempty_mob_bucket_releases_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Mob Bucket with one pig that faces empty space; the pig
  is released in front and the bucket is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -484,6 +565,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_mob_bucket_releases_aquatic_entity_with_water</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Mob Bucket with one cod that faces air; a water source
  appears in front with the cod in it, and the bucket is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -493,6 +578,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: power a dispenser holding a Mob Bucket with two cod that faces air; one cod is
  released with its water. Remove that cod and power again; the second cod is released and the
  bucket is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -501,6 +590,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_nonempty_mob_bucket_does_not_capture_another_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Mob Bucket with a pig that faces a cow; the cow is not
  captured and no pig is released into the occupied space.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -509,6 +602,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_junk_bucket_absorbs_and_merges_front_items</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Junk Bucket with 20 apples that faces 10 dropped apples;
  the dropped apples disappear and the bucket holds one stack of 30.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -517,6 +614,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Junk Bucket full of nine different stacks that faces a
  dropped dirt block; the dirt stays, and the bucket throws nothing out.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -525,6 +626,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_trash_bucket_replaces_one_front_item</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Trash Bucket with diamonds that faces two dropped stacks
  of other items; exactly one of them is taken in and the bucket still holds one stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -533,6 +638,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_junk_bucket_feeds_one_adult_animal</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Junk Bucket with three carrots that faces an adult pig;
  the pig enters love mode and the bucket keeps two carrots.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -541,6 +650,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_feeding_precedes_item_collection</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Junk Bucket with carrots that faces an adult pig
  standing on a dropped diamond; the pig is fed and the diamond stays on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -549,6 +662,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_junk_bucket_grows_one_baby_animal</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Junk Bucket with carrots that faces a baby pig; the
  piglet grows a little and one carrot is used.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -557,6 +674,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: power a dispenser holding a Junk Bucket with carrots that faces a pig that was just
  bred; the pig is not fed, and the dispenser does not throw the carrots out instead.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -566,6 +687,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: inside a claim that denies automation, power dispensers that would pick up water,
  empty a cauldron, feed a pig, throw out a stored diamond, capture a pig and release a pig;
  none of them changes the world or its bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

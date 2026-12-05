@@ -16,6 +16,9 @@ import net.minecraft.world.level.block.DispenserBlock;
  * elsewhere or ejected when the dispenser is full.
  */
 public abstract class BucketDispenseBehavior extends OptionalDispenseItemBehavior {
+
+    /** Creates a bucket dispense behavior. */
+    public BucketDispenseBehavior() {}
     private static final int RESULT_EJECTION_SPEED = 6;
 
     @Override
@@ -46,6 +49,11 @@ public abstract class BucketDispenseBehavior extends OptionalDispenseItemBehavio
         return false;
     }
 
-    /** Mutates {@code stack} only when the corresponding world operation succeeds. */
+    /** Mutates {@code stack} only when the corresponding world operation succeeds.
+     *
+     * @param source the source
+     * @param stack the item stack
+     * @return whether the bucket operation succeeded
+     */
     protected abstract boolean executeBucket(BlockSource source, ItemStack stack);
 }

@@ -243,6 +243,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">player</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Creates a context for a real player using the specified hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
+<dt>Returns:</dt>
+<dd>the result of player</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -250,6 +257,12 @@ loadScripts(document, 'script');</script>
 <h3>dispenser</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">dispenser</span><wbr><span class="parameters">(net.minecraft.core.BlockPos&nbsp;source)</span></div>
 <div class="block">Creates an automation context attributed to the dispenser at <code>source</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>source</code> - the source</dd>
+<dt>Returns:</dt>
+<dd>the result of dispenser</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -257,6 +270,10 @@ loadScripts(document, 'script');</script>
 <h3>unownedAutomation</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">unownedAutomation</span>()</div>
 <div class="block">Creates an explicitly unattributed automation context.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the result of unowned automation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -265,6 +282,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionHand</span>&nbsp;<span class="element-name">interactionHand</span>()</div>
 <div class="block">The hand the actor uses: the player's hand, or the main hand for automation, where an
  automation player is given the bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the result of interaction hand</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -272,6 +293,10 @@ loadScripts(document, 'script');</script>
 <h3>isAutomation</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAutomation</span>()</div>
 <div class="block">Returns whether this context represents automation rather than a real player.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether automation</dd>
+</dl>
 </section>
 </li>
 <li>

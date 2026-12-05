@@ -75,25 +75,56 @@ public final class Cauldrons {
 
     /**
      * Drains one bucket-volume of water from a full water cauldron into the bucket, emptying it.
+      *
+      * @param context the protection context
+      * @param face the targeted face
+      * @param level the world
+      * @param pos the block position
+      * @param stack the item stack
+      * @return whether the cauldron operation succeeded
      */
     public static boolean takeWater(
             Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
         return takeFluid(level, pos, face, stack, context, Fluids.WATER);
     }
 
-    /** Drains one bucket-volume of lava from a lava cauldron into the bucket, emptying it. */
+    /** Drains one bucket-volume of lava from a lava cauldron into the bucket, emptying it.
+     *
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
+     * @return whether the cauldron operation succeeded
+     */
     public static boolean takeLava(
             Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
         return takeFluid(level, pos, face, stack, context, Fluids.LAVA);
     }
 
-    /** Fills an empty cauldron to a full water cauldron from one bucket-volume in the bucket. */
+    /** Fills an empty cauldron to a full water cauldron from one bucket-volume in the bucket.
+     *
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
+     * @return whether the cauldron operation succeeded
+     */
     public static boolean placeWater(
             Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
         return placeFluid(level, pos, face, stack, context, Fluids.WATER);
     }
 
-    /** Converts an empty cauldron into a lava cauldron from one bucket-volume in the bucket. */
+    /** Converts an empty cauldron into a lava cauldron from one bucket-volume in the bucket.
+     *
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
+     * @return whether the cauldron operation succeeded
+     */
     public static boolean placeLava(
             Level level, BlockPos pos, Direction face, ItemStack stack, ProtectionContext context) {
         return placeFluid(level, pos, face, stack, context, Fluids.LAVA);
@@ -103,6 +134,14 @@ public final class Cauldrons {
      * Source Bucket only: a full cauldron of the assigned fluid accepts nothing, but a normal place
      * gesture still reports success with the empty sound, matching placement onto an existing
      * source block.
+      *
+      * @param context the protection context
+      * @param face the targeted face
+      * @param fluid the fluid
+      * @param level the world
+      * @param pos the block position
+      * @param stack the item stack
+      * @return whether the cauldron operation succeeded
      */
     public static boolean placeOntoFullCauldron(
             Level level,

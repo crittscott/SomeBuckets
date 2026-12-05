@@ -40,6 +40,11 @@ import net.minecraft.world.phys.HitResult;
  * FluidBucketItem#CONTENT_PROPERTY} for the shared content-state protocol.
  */
 public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
+    /**
+     * Creates sbitem.
+     *
+     * @param props the props
+     */
 
     public SBItem(Properties props) {
         super(props.stacksTo(EMPTY_STACK_SIZE).rarity(Rarity.RARE));

@@ -21,6 +21,8 @@ final class RecipeScenarios {
     /**
      * In game: open the recipe book; each of the six buckets has a crafting recipe that makes an
      * empty bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void all_shipped_recipe_ids_load(GameTestHelper helper) {
         checkRecipeResult(helper, "big_bucket_8", GameTestSupport.big8());
@@ -46,6 +48,8 @@ final class RecipeScenarios {
     /**
      * In game: try the Huge Bucket recipe with a Big Bucket of water in place of an empty one; no
      * result appears. With empty Big Buckets it crafts.
+     *
+     * @param helper the GameTest helper
      */
     static void huge_bucket_recipe_accepts_only_empty_big_buckets(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "big_bucket_64");
@@ -64,6 +68,8 @@ final class RecipeScenarios {
     /**
      * In game: the Mob Bucket recipe crafts from an empty Source Bucket and a pig spawn egg, but
      * not from a water Source Bucket or with a porkchop in place of the egg.
+     *
+     * @param helper the GameTest helper
      */
     static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
             GameTestHelper helper) {
@@ -92,6 +98,8 @@ final class RecipeScenarios {
     /**
      * In game: the Trash Bucket recipe crafts from an empty Junk Bucket but not from one holding an
      * apple.
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_recipe_accepts_only_empty_junk_buckets(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "trash_bucket");
@@ -111,6 +119,8 @@ final class RecipeScenarios {
     /**
      * In game: the Source Bucket recipe crafts from an empty Trash Bucket but not from one holding
      * an apple.
+     *
+     * @param helper the GameTest helper
      */
     static void source_bucket_recipe_accepts_only_empty_trash_buckets(GameTestHelper helper) {
         Recipe<?> recipe = recipe(helper, "source_bucket");

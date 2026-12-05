@@ -41,6 +41,12 @@ final class PresentationScenarios {
     /**
      * In game: hover over a Big or Huge Bucket holding water, lava, milk, or powder snow and over
      * assigned Source Buckets; each name names its contents, such as "Big Water Bucket".
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the big
+      * @param huge the huge
+      * @param source the source
      */
     static void dynamic_bucket_names_match_registered_identity_and_language(
             GameTestHelper helper, Item big, Item huge, Item source) {
@@ -63,6 +69,8 @@ final class PresentationScenarios {
      * Every mod sound event declares a subtitle whose key the language file translates. In game:
      * turn on subtitles, put an item in a Trash Bucket, pick up a different item with it, and see
      * "Trash Bucket ejects item".
+     *
+     * @param helper the GameTest helper
      */
     static void every_sound_event_has_a_translated_subtitle(GameTestHelper helper) {
         JsonObject sounds = readJson("sounds.json");
@@ -88,6 +96,12 @@ final class PresentationScenarios {
      * In game: an empty, water, milk, and powder snow Big Bucket and an empty and filled Mob Bucket
      * each show their own model. Guards that the item-model predicate values the code reports match
      * the overrides in the shipped model files.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the big
+      * @param explicitFluidOverrides the explicit fluid overrides
+      * @param mob the mob
      */
     static void model_predicates_match_java_protocol(
             GameTestHelper helper, Item big, Item mob, boolean explicitFluidOverrides) {
@@ -151,6 +165,15 @@ final class PresentationScenarios {
      * In game: open the Some Buckets creative tab; it lists empty Big and Huge Buckets, then full
      * water, lava, milk, and powder snow variants, then empty and assigned Source Buckets, then the
      * Junk, Mob, and Trash Buckets.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the big
+      * @param huge the huge
+      * @param junk the junk
+      * @param mob the mob
+      * @param source the source
+      * @param trash the trash
      */
     static void creative_catalog_has_shared_order_and_full_variants(
             GameTestHelper helper,

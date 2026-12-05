@@ -28,14 +28,22 @@ import net.minecraft.world.phys.HitResult;
  * shared home for the behavior and item-model state protocol they have in common.
  */
 public interface FluidBucketItem {
+    /** Content property. */
     ResourceLocation CONTENT_PROPERTY =
             ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "bb_content");
+    /** Content empty. */
     float CONTENT_EMPTY = 0.0F;
+    /** Content fluid. */
     float CONTENT_FLUID = 0.1F;
+    /** Content milk. */
     float CONTENT_MILK = 0.2F;
+    /** Content powder snow. */
     float CONTENT_POWDER_SNOW = 0.3F;
+    /** Drink duration ticks. */
     int DRINK_DURATION_TICKS = 32;
+    /** Bucket volume mb. */
     int BUCKET_VOLUME_MB = 1_000;
+    /** Lava bucket burn time ticks. */
     int LAVA_BUCKET_BURN_TIME_TICKS = 20_000;
 
     /**
@@ -43,10 +51,14 @@ public interface FluidBucketItem {
      * Each has a matching {@code item.somebuckets.<bucket><suffix>} entry in {@code en_us.json}.
      */
     String NAME_SUFFIX_WATER = ".water";
+    /** Name suffix lava. */
 
     String NAME_SUFFIX_LAVA = ".lava";
+    /** Name suffix fluid. */
     String NAME_SUFFIX_FLUID = ".fluid";
+    /** Name suffix milk. */
     String NAME_SUFFIX_MILK = ".milk";
+    /** Name suffix powder snow. */
     String NAME_SUFFIX_POWDER_SNOW = ".powder_snow";
 
     /**
@@ -79,6 +91,10 @@ public interface FluidBucketItem {
      * item: the use is a main-hand one with a foreign item, the off hand holds a Some Buckets fluid
      * container, and the player aims at air. A spectator never transfers. Each loader's use-item
      * adapter asks this before running the transfer.
+      *
+      * @param hand the hand
+      * @param player the player
+      * @return whether the off-hand transfer has priority
      */
     static boolean offHandTransferHasPriority(Player player, InteractionHand hand) {
         if (player.isSpectator() || hand != InteractionHand.MAIN_HAND) return false;

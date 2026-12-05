@@ -13,6 +13,12 @@ import javax.annotation.Nullable;
  * lava-fuel burn time.
  */
 public final class NeoForgeBBItem extends BBItem {
+    /**
+     * Creates neo forge bbitem.
+     *
+     * @param properties the item properties
+     * @param capacityUnits the capacity units
+     */
     public NeoForgeBBItem(Properties properties, int capacityUnits) {
         super(properties, capacityUnits);
     }

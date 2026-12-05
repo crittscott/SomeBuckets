@@ -51,6 +51,12 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
     private static final int POWDER_SNOW_BAR_COLOR = 0xE0F8FF;
 
     private final int capacityUnits; // tier: 8 or 64
+    /**
+     * Creates bbitem.
+     *
+     * @param properties the item properties
+     * @param capacityUnits the capacity units
+     */
 
     public BBItem(Properties properties, int capacityUnits) {
         super(properties.stacksTo(EMPTY_STACK_SIZE).rarity(Rarity.UNCOMMON));
@@ -72,10 +78,20 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
             LegacyBucketMigration.migrate(stack, level.registryAccess());
         }
     }
+    /**
+     * Returns capacity units.
+     *
+     * @return the capacity in bucket units
+     */
 
     public int getCapacityUnits() {
         return capacityUnits;
     }
+    /**
+     * Returns capacity mb.
+     *
+     * @return the capacity in millibuckets
+     */
 
     public int getCapacityMb() {
         return capacityUnits * BUCKET_VOLUME_MB;
@@ -107,6 +123,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
      *
      * @return {@code true} when the stack is a {@link BBItem} that carries no mode yet, or holds
      *     powder snow below its capacity
+      *
+      * @param stack the item stack
      */
     public static boolean canAcceptPowderUnit(ItemStack stack) {
         if (!(stack.getItem() instanceof BBItem item)) return false;
@@ -119,6 +137,8 @@ public class BBItem extends Item implements FluidBucketItem, VariableStackItem {
     /**
      * Credits one powder-snow block, selecting powder-snow mode on an empty bucket. The caller has
      * checked {@link #canAcceptPowderUnit}.
+      *
+      * @param stack the item stack
      */
     public static void addPowderUnit(ItemStack stack) {
         int units =

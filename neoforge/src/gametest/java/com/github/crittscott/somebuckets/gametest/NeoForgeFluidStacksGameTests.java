@@ -31,6 +31,8 @@ public final class NeoForgeFluidStacksGameTests {
      * No in-game form without a mod fluid that carries component data: guards that a fluid
      * variant's custom data survives conversion to and from NeoForge's {@code FluidStack} and
      * storage in a Big Bucket, while plain water stays variantless.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void custom_data_fluid_variant_survives_round_trip(GameTestHelper helper) {

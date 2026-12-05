@@ -80,7 +80,17 @@ public final class Protections {
                 || claimsAllow(serverLevel, context, action, pos, face, stack, targetEntity);
     }
 
-    /** Authorizes removal from the world through the claim provider and native break hook. */
+    /** Authorizes removal from the world through the claim provider and native break hook.
+     *
+     * @param action the action
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
+     * @param target the target
+     * @return whether removal is permitted
+     */
     public static boolean mayRemove(
             Level level,
             ProtectionContext context,
@@ -95,7 +105,15 @@ public final class Protections {
                         || BucketOperations.get().permitsBlockBreak(server, player, pos));
     }
 
-    /** Authorizes bucket intake through the claim provider and the loader's player pickup hook. */
+    /** Authorizes bucket intake through the claim provider and the loader's player pickup hook.
+     *
+     * @param context the protection context
+     * @param face the targeted face
+     * @param item the item
+     * @param level the world
+     * @param stack the item stack
+     * @return whether pickup is permitted
+     */
     public static boolean mayPickUp(
             Level level,
             ProtectionContext context,

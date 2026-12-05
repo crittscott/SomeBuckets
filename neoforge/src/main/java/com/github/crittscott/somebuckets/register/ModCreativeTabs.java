@@ -14,8 +14,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
  * Registers the mod's creative tab, populated with representative empty and filled bucket variants.
  */
 public final class ModCreativeTabs {
+    /** Tabs. */
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SomeBuckets.MODID);
+    /** Bb tab. */
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BB_TAB =
             TABS.register(
@@ -31,6 +33,11 @@ public final class ModCreativeTabs {
                                     .build());
 
     private ModCreativeTabs() {}
+    /**
+     * Register.
+     *
+     * @param bus the bus
+     */
 
     public static void register(IEventBus bus) {
         TABS.register(bus);

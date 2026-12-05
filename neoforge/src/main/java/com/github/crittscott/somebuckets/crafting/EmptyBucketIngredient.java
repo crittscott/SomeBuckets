@@ -28,6 +28,8 @@ import java.util.stream.Stream;
  * bucket as material must reject filled ones or the ingredient would survive the craft. The
  * ingredient is component-sensitive, so {@link #isSimple()} is {@code false} and the recipe system
  * calls {@link #test}.
+  *
+  * @param item the item
  */
 public record EmptyBucketIngredient(Item item) implements ICustomIngredient {
     public static final MapCodec<EmptyBucketIngredient> CODEC =
@@ -53,7 +55,10 @@ public record EmptyBucketIngredient(Item item) implements ICustomIngredient {
         TYPES.register(BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID.getPath(), () -> TYPE);
     }
 
-    /** Subscribes the ingredient-type registration to the mod event bus. */
+    /** Subscribes the ingredient-type registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus
+     */
     public static void register(IEventBus modEventBus) {
         TYPES.register(modEventBus);
     }

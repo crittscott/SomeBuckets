@@ -41,6 +41,12 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 @Mod(SomeBuckets.MODID)
 public final class SomeBucketsNeoForge {
     private final String version;
+    /**
+     * Creates some buckets neo forge.
+     *
+     * @param modEventBus the mod event bus
+     * @param modContainer the mod container
+     */
 
     public SomeBucketsNeoForge(IEventBus modEventBus, ModContainer modContainer) {
         AutomationPlayers.install(

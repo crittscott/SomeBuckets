@@ -8,10 +8,12 @@ import net.minecraft.sounds.SoundEvent;
 
 /** Registers Fabric sound events. */
 public final class FabricSounds {
+    /** Tb eject. */
     public static final SoundEvent TB_EJECT =
             SoundEvent.createVariableRangeEvent(BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID);
 
     private FabricSounds() {}
+    /** Register. */
 
     public static void register() {
         Registry.register(

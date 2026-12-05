@@ -29,12 +29,17 @@ import java.util.Objects;
  * interaction maps.
  */
 public final class CauldronGameTests {
+
+    /** Creates a cauldron game tests. */
+    public CauldronGameTests() {}
     private static final BlockPos CAULDRON = new BlockPos(4, 2, 4);
 
     /**
      * No in-game form: guards that both Big Bucket sizes are registered in the empty and
      * powder-snow cauldron interaction maps, through which a click on those cauldrons reaches the
      * bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void both_big_bucket_tiers_register_powder_cauldron_interactions(GameTestHelper helper) {
@@ -46,6 +51,8 @@ public final class CauldronGameTests {
     /**
      * In game: right-click a full water cauldron with an empty Big Bucket; the bucket holds one
      * unit of water and the cauldron is empty.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void full_water_cauldron_fills_empty_big_bucket(GameTestHelper helper) {
@@ -68,6 +75,8 @@ public final class CauldronGameTests {
     /**
      * In game: right-click a full water cauldron with a Big Bucket holding one unit of water; the
      * bucket takes the cauldron's water (two units) instead of pouring into it.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper helper) {
@@ -92,6 +101,8 @@ public final class CauldronGameTests {
     /**
      * In game: right-click a two-thirds full water cauldron with an empty Big Bucket; nothing
      * happens.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void partial_water_cauldron_is_not_collected(GameTestHelper helper) {
@@ -113,6 +124,8 @@ public final class CauldronGameTests {
     /**
      * In game: right-click an empty cauldron with a Big Bucket holding two units of water; the
      * cauldron fills to the brim and the bucket has one unit left.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper helper) {
@@ -137,6 +150,8 @@ public final class CauldronGameTests {
     /**
      * In game: right-click a lava cauldron with an empty Big Bucket, then right-click the now empty
      * cauldron again; the cauldron holds lava again and the bucket is empty.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void lava_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
@@ -159,6 +174,8 @@ public final class CauldronGameTests {
      * the now empty cauldron again; the cauldron is full of powder snow again and the bucket is
      * empty. Drives the cauldron's registered interactions, which the cauldron block runs for the
      * click.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void powder_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
@@ -186,6 +203,8 @@ public final class CauldronGameTests {
      * In game: right-click an empty cauldron with a Big Bucket of milk; the cauldron stays empty
      * and the bucket keeps its milk. Drives the empty cauldron's registered interaction, which the
      * cauldron block runs for the click.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void milk_does_not_fill_empty_cauldron(GameTestHelper helper) {
@@ -207,6 +226,8 @@ public final class CauldronGameTests {
      * In game: with a sculk sensor nearby, right-click a full water cauldron with an empty Big
      * Bucket and then right-click it again; the sensor reacts to a fluid pickup and then a fluid
      * placement, the cauldron is full again, and the bucket's "times used" statistic rises by two.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void player_big_bucket_cauldron_round_trip_awards_item_use_and_emits_fluid_events(
@@ -256,6 +277,8 @@ public final class CauldronGameTests {
      * In game: right-click a lava cauldron with an empty Source Bucket, then right-click the now
      * empty cauldron again; the Source Bucket becomes and stays a lava Source Bucket, the cauldron
      * holds lava again, and the bucket's "times used" statistic rises by two.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void player_source_cauldron_round_trip_assigns_and_remains_infinite(

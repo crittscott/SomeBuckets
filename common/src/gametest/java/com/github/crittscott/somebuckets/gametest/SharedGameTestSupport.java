@@ -69,33 +69,69 @@ import javax.annotation.Nullable;
 
 /** Supplies vanilla and loader-neutral setup and assertions to both GameTest suites. */
 abstract class SharedGameTestSupport {
+    /** Short timeout. */
     static final int SHORT_TIMEOUT = 20;
 
     /** A full stack of empty Some Buckets, the most a player can hold in one slot. */
     static final int STACKED_EMPTIES = 16;
+    /** World timeout. */
 
     static final int WORLD_TIMEOUT = 40;
+    /** Creates shared game test support. */
 
     protected SharedGameTestSupport() {}
+    /**
+     * Check.
+     *
+     * @param condition the condition
+     * @param message the message
+     */
 
     static void check(boolean condition, String message) {
         if (!condition) throw new GameTestAssertException(message);
     }
+    /**
+     * Fluid.
+     *
+     * @param stack the item stack
+     * @param fluid the fluid
+     * @param amount the amount
+     * @return the stack with stored fluid
+     */
 
     static ItemStack fluid(ItemStack stack, Fluid fluid, int amount) {
         BucketState.setStoredFluid(stack, new StoredFluid(fluid, amount, null));
         return stack;
     }
+    /**
+     * Milk.
+     *
+     * @param stack the item stack
+     * @param amount the amount
+     * @return the stack with stored milk
+     */
 
     static ItemStack milk(ItemStack stack, int amount) {
         BucketState.setMilkAmount(stack, amount);
         return stack;
     }
+    /**
+     * Powder.
+     *
+     * @param stack the item stack
+     * @param units the units
+     * @return the stack with stored powder snow
+     */
 
     static ItemStack powder(ItemStack stack, int units) {
         BucketState.setPowderUnits(stack, units);
         return stack;
     }
+    /**
+     * Checks empty.
+     *
+     * @param stack the item stack
+     */
 
     static void assertEmpty(ItemStack stack) {
         check(BucketState.isEmptyBucket(stack), "Expected empty bucket, got " + stack);
@@ -104,7 +140,11 @@ abstract class SharedGameTestSupport {
                 "Expected mode none, got " + BucketState.getMode(stack));
     }
 
-    /** Asserts the stack carries no bucket-state component and reports as an empty bucket. */
+    /** Asserts the stack carries no bucket-state component and reports as an empty bucket.
+     *
+     * @param context the protection context
+     * @param stack the item stack
+     */
     static void assertNoBucketState(ItemStack stack, String context) {
         check(BucketState.isEmptyBucket(stack), context + ": expected empty bucket, got " + stack);
         check(
@@ -115,6 +155,13 @@ abstract class SharedGameTestSupport {
                         && !stack.has(ModDataComponentTypes.JUNK_CONTENTS),
                 context + ": a bucket-state component is still present on " + stack);
     }
+    /**
+     * Checks fluid.
+     *
+     * @param stack the item stack
+     * @param fluid the fluid
+     * @param amount the amount
+     */
 
     static void assertFluid(ItemStack stack, Fluid fluid, int amount) {
         StoredFluid stored = BucketState.getStoredFluid(stack);
@@ -125,6 +172,12 @@ abstract class SharedGameTestSupport {
         check(stored.fluid() == fluid, "Expected fluid " + fluid + ", got " + stored.fluid());
         check(stored.amount() == amount, "Expected " + amount + " mB, got " + stored.amount());
     }
+    /**
+     * Checks milk.
+     *
+     * @param stack the item stack
+     * @param amount the amount
+     */
 
     static void assertMilk(ItemStack stack, int amount) {
         check(
@@ -134,6 +187,12 @@ abstract class SharedGameTestSupport {
                 BucketState.getAmount(stack) == amount,
                 "Expected " + amount + " mB of milk, got " + BucketState.getAmount(stack));
     }
+    /**
+     * Checks powder.
+     *
+     * @param stack the item stack
+     * @param units the units
+     */
 
     static void assertPowder(ItemStack stack, int units) {
         check(
@@ -143,6 +202,13 @@ abstract class SharedGameTestSupport {
                 BucketState.getPowderUnits(stack) == units,
                 "Expected " + units + " powder units, got " + BucketState.getPowderUnits(stack));
     }
+    /**
+     * Checks same stack.
+     *
+     * @param expected the expected
+     * @param actual the actual
+     * @param message the message
+     */
 
     static void assertSameStack(ItemStack expected, ItemStack actual, String message) {
         boolean same =
@@ -150,12 +216,24 @@ abstract class SharedGameTestSupport {
                         && ItemStack.isSameItemSameComponents(expected, actual);
         check(same, message + "; expected=" + expected + ", actual=" + actual);
     }
+    /**
+     * Copies custom data.
+     *
+     * @param stack the item stack
+     * @return a copy of the custom data, or null when absent
+     */
 
     @Nullable
     static CompoundTag copyCustomData(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         return data == null ? null : data.copyTag();
     }
+    /**
+     * Updates custom data.
+     *
+     * @param stack the item stack
+     * @param updater the updater
+     */
 
     static void updateCustomData(ItemStack stack, Consumer<CompoundTag> updater) {
         CompoundTag tag = copyCustomData(stack);
@@ -172,6 +250,11 @@ abstract class SharedGameTestSupport {
      * Asserts that the stack of {@link #STACKED_EMPTIES} empty {@code item} buckets the player held
      * in {@code hand} filled exactly one: the hand keeps the other empties, and the inventory holds
      * exactly one {@code item} with content, a single bucket, which is returned.
+      *
+      * @param hand the hand
+      * @param item the item
+      * @param player the player
+      * @return the result of assert one filled from stack
      */
     static ItemStack assertOneFilledFromStack(Player player, InteractionHand hand, Item item) {
         ItemStack held = player.getItemInHand(hand);
@@ -200,6 +283,13 @@ abstract class SharedGameTestSupport {
                 "Expected one filled " + item + " in inventory, got " + filled);
         return filled;
     }
+    /**
+     * Checks stored.
+     *
+     * @param helper the GameTest helper
+     * @param bucket the bucket
+     * @param expected the expected
+     */
 
     static void assertStored(GameTestHelper helper, ItemStack bucket, ItemStack... expected) {
         List<ItemStack> actual = BucketState.getStoredItems(bucket);
@@ -215,15 +305,37 @@ abstract class SharedGameTestSupport {
             assertSameStack(expected[i], actual.get(i), "Stored stack mismatch at index " + i);
         }
     }
+    /**
+     * Hit.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     * @param face the targeted face
+     * @return the block hit result
+     */
 
     static BlockHitResult hit(GameTestHelper helper, BlockPos relative, Direction face) {
         BlockPos absolute = helper.absolutePos(relative);
         return new BlockHitResult(Vec3.atCenterOf(absolute), face, absolute, false);
     }
+    /**
+     * Survival player.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     * @return the player
+     */
 
     static Player survivalPlayer(GameTestHelper helper, BlockPos relative) {
         return serverPlayer(helper, relative);
     }
+    /**
+     * Server player.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     * @return the server player
+     */
 
     static ServerPlayer serverPlayer(GameTestHelper helper, BlockPos relative) {
         ServerLevel level = helper.getLevel();
@@ -240,7 +352,13 @@ abstract class SharedGameTestSupport {
         return player;
     }
 
-    /** A synthetic player with the minimal packet connection needed by effect synchronization. */
+    /**
+     * Creates a synthetic player with the minimal packet connection needed by effect synchronization.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     * @return the connected synthetic player
+     */
     // This 1.21.1 registry-aware packet fixture preserves the registry context required by its
     // component codec.
     @SuppressWarnings("deprecation")
@@ -267,14 +385,27 @@ abstract class SharedGameTestSupport {
         return player;
     }
 
-    /** A survival player at {@code aboveTarget} looking straight down. */
+    /** A survival player at {@code aboveTarget} looking straight down.
+     *
+     * @param aboveTarget the above target
+     * @return the result of survival player looking down
+      *
+      * @param helper the GameTest helper
+     */
     static Player survivalPlayerLookingDown(GameTestHelper helper, BlockPos aboveTarget) {
         Player player = survivalPlayer(helper, aboveTarget);
         player.setXRot(90.0F);
         return player;
     }
 
-    /** A synthetic player aimed at a known block, with the resulting ray trace checked up front. */
+    /** A synthetic player aimed at a known block, with the resulting ray trace checked up front.
+     *
+     * @param playerPosition the player position
+     * @param target the target
+     * @return the result of survival player looking at
+      *
+      * @param helper the GameTest helper
+     */
     static Player survivalPlayerLookingAt(
             GameTestHelper helper, BlockPos playerPosition, BlockPos target) {
         Player player = survivalPlayer(helper, playerPosition);
@@ -288,7 +419,13 @@ abstract class SharedGameTestSupport {
         return player;
     }
 
-    /** A synthetic player aimed through a cleared vertical column, guaranteeing an air use. */
+    /** A synthetic player aimed through a cleared vertical column, guaranteeing an air use.
+     *
+     * @param playerPosition the player position
+     * @return the result of survival player looking at air
+      *
+      * @param helper the GameTest helper
+     */
     static Player survivalPlayerLookingAtAir(GameTestHelper helper, BlockPos playerPosition) {
         for (int offset = 0; offset <= 8; offset++) {
             helper.setBlock(playerPosition.above(offset), Blocks.AIR);
@@ -325,6 +462,15 @@ abstract class SharedGameTestSupport {
         player.setYHeadRot(yaw);
         player.setXRot((float) -(Math.atan2(deltaY, horizontal) * degrees));
     }
+    /**
+     * Spawn.
+     *
+     * @param <T> the entity type
+     * @param helper the GameTest helper
+     * @param type the type
+     * @param relative the position relative to the test
+     * @return the spawned entity
+     */
 
     static <T extends Entity> T spawn(
             GameTestHelper helper, EntityType<T> type, BlockPos relative) {
@@ -335,6 +481,14 @@ abstract class SharedGameTestSupport {
         check(level.addFreshEntity(entity), "Could not add entity " + type);
         return entity;
     }
+    /**
+     * Spawn item.
+     *
+     * @param helper the GameTest helper
+     * @param stack the item stack
+     * @param relative the position relative to the test
+     * @return the spawned item entity
+     */
 
     static ItemEntity spawnItem(GameTestHelper helper, ItemStack stack, BlockPos relative) {
         Vec3 position = Vec3.atCenterOf(helper.absolutePos(relative));
@@ -343,6 +497,16 @@ abstract class SharedGameTestSupport {
         check(helper.getLevel().addFreshEntity(entity), "Could not add item entity " + stack);
         return entity;
     }
+    /**
+     * Entities.
+     *
+     * @param <T> the entity type
+     * @param helper the GameTest helper
+     * @param type the type
+     * @param relative the position relative to the test
+     * @param radius the radius
+     * @return the matching entities
+     */
 
     static <T extends Entity> List<T> entities(
             GameTestHelper helper, Class<T> type, BlockPos relative, double radius) {
@@ -351,6 +515,15 @@ abstract class SharedGameTestSupport {
                 .getEntitiesOfClass(
                         type, new AABB(center, center).inflate(radius), Entity::isAlive);
     }
+    /**
+     * Dispenser.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     * @param facing the facing
+     * @param stack the item stack
+     * @return the dispenser block entity
+     */
 
     static DispenserBlockEntity dispenser(
             GameTestHelper helper, BlockPos relative, Direction facing, ItemStack stack) {
@@ -364,10 +537,23 @@ abstract class SharedGameTestSupport {
         dispenser.setItem(0, stack);
         return dispenser;
     }
+    /**
+     * Trigger dispenser.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     */
 
     static void triggerDispenser(GameTestHelper helper, BlockPos relative) {
         helper.pulseRedstone(relative.above(), 2L);
     }
+    /**
+     * Checks block.
+     *
+     * @param helper the GameTest helper
+     * @param relative the position relative to the test
+     * @param block the block
+     */
 
     static void assertBlock(GameTestHelper helper, BlockPos relative, Block block) {
         Block actual = helper.getBlockState(relative).getBlock();
@@ -377,6 +563,10 @@ abstract class SharedGameTestSupport {
     /**
      * Runs the held item's own {@code use} as the server does once the loader's item-use event has
      * passed: a stack the use returns in place of the held one replaces it in the hand.
+      *
+      * @param hand the hand
+      * @param player the player
+      * @return the result of use held item
      */
     static InteractionResult useHeldItem(Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
@@ -390,6 +580,11 @@ abstract class SharedGameTestSupport {
      * skipped (sneaking with an item in hand, or a block that does nothing on use): the held item's
      * {@code useOn}, then, when that passes, {@link GameTestSupport#useItem}. The loader's
      * block-use event and the block's own use do not run.
+      *
+      * @param hand the hand
+      * @param hit the block hit result
+      * @param player the player
+      * @return the result of click block
      */
     static InteractionResult clickBlock(Player player, InteractionHand hand, BlockHitResult hit) {
         InteractionResult result =
@@ -400,6 +595,10 @@ abstract class SharedGameTestSupport {
     /**
      * Runs {@code action} with a filled-bucket criterion listening on {@code player}, and reports
      * whether the action completed it.
+      *
+      * @param action the action
+      * @param player the player
+      * @return whether the filled bucket criterion fires
      */
     static boolean firesFilledBucket(ServerPlayer player, Runnable action) {
         Criterion<FilledBucketTrigger.TriggerInstance> criterion =
@@ -424,6 +623,11 @@ abstract class SharedGameTestSupport {
     /**
      * A freshly created {@code type} mob's saved data, tagged {@code TestMarker} when {@code
      * marker} is given.
+      *
+      * @param level the world
+      * @param marker the marker
+      * @param type the type
+      * @return the result of mob snapshot
      */
     static CompoundTag mobSnapshot(Level level, EntityType<?> type, @Nullable String marker) {
         Entity entity =
@@ -435,7 +639,12 @@ abstract class SharedGameTestSupport {
         return snapshot;
     }
 
-    /** Stores one freshly created {@code type} mob in {@code bucket}. */
+    /** Stores one freshly created {@code type} mob in {@code bucket}.
+     *
+     * @param bucket the bucket
+     * @param level the world
+     * @param type the type
+     */
     static void addSnapshot(ItemStack bucket, Level level, EntityType<?> type) {
         BucketState.addEntitySnapshot(
                 bucket, EntityType.getKey(type).toString(), mobSnapshot(level, type, null));
@@ -444,6 +653,11 @@ abstract class SharedGameTestSupport {
     /**
      * A Mob Bucket holding one freshly created {@code type} mob, tagged as {@link #mobSnapshot}
      * does.
+      *
+      * @param level the world
+      * @param marker the marker
+      * @param type the type
+      * @return the result of stored mob
      */
     static ItemStack storedMob(Level level, EntityType<?> type, @Nullable String marker) {
         ItemStack bucket = GameTestSupport.mob();
@@ -461,25 +675,52 @@ abstract class SharedGameTestSupport {
         private final List<GameEvent.Context> contexts = new ArrayList<>();
         private final DynamicGameEventListener<GameEventRecorder> dynamicListener;
         private final List<Holder<GameEvent>> events = new ArrayList<>();
+        /**
+         * Creates game event recorder.
+         *
+         * @param helper the GameTest helper
+         * @param relativeTarget the relative target
+         */
 
         GameEventRecorder(GameTestHelper helper, BlockPos relativeTarget) {
             absoluteTarget = helper.absolutePos(relativeTarget);
             dynamicListener = new DynamicGameEventListener<>(this);
         }
+        /**
+         * Add.
+         *
+         * @param level the world
+         */
 
         void add(ServerLevel level) {
             dynamicListener.add(level);
         }
+        /**
+         * Remove.
+         *
+         * @param level the world
+         */
 
         void remove(ServerLevel level) {
             dynamicListener.remove(level);
         }
+        /**
+         * Count.
+         *
+         * @param event the event
+         * @return the number of recorded events
+         */
 
         long count(Holder<GameEvent> event) {
             return events.stream().filter(observed -> observed == event).count();
         }
 
-        /** Whether any recorded {@code event} carried an affected state of {@code block}. */
+        /** Whether any recorded {@code event} carried an affected state of {@code block}.
+         *
+         * @param block the block
+         * @param event the event
+         * @return whether the event affected the block
+         */
         boolean affected(Holder<GameEvent> event, Block block) {
             for (int i = 0; i < events.size(); i++) {
                 GameEvent.Context context = contexts.get(i);

@@ -113,7 +113,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#installProbe(com.github.crittscott.somebuckets.client.FluidDiagnostics.Probe)" class="member-name-link">installProbe</a><wbr>(com.github.crittscott.somebuckets.client.FluidDiagnostics.Probe&nbsp;installed)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Install probe.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#registerCommand(com.mojang.brigadier.CommandDispatcher)" class="member-name-link">registerCommand</a><wbr>(com.mojang.brigadier.CommandDispatcher&lt;net.minecraft.commands.CommandSourceStack&gt;&nbsp;dispatcher)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -146,6 +148,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="installProbe(com.github.crittscott.somebuckets.client.FluidDiagnostics.Probe)">
 <h3>installProbe</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">installProbe</span><wbr><span class="parameters">(com.github.crittscott.somebuckets.client.FluidDiagnostics.Probe&nbsp;installed)</span></div>
+<div class="block">Install probe.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>installed</code> - the installed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -155,6 +162,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Client registration: the whole <code>/sb</code> tree (<code>eggs</code> and <code>fluids</code>). Both live
  on the client dispatcher so a client never parses a half-populated <code>/sb</code> that the
  server dispatcher would have completed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>dispatcher</code> - the dispatcher</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -164,6 +175,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Runs the sweep, writes <code>config/somebuckets/fluids-report.txt</code>, and routes the summary
  lines to <code>feedback</code>.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>feedback</code> - the feedback</dd>
 <dt>Returns:</dt>
 <dd><code>false</code> only when no client fluid probe is installed</dd>
 </dl>

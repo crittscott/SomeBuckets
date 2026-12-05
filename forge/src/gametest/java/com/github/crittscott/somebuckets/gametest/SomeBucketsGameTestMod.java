@@ -8,4 +8,9 @@ import net.minecraftforge.fml.common.Mod;
  * {@code @GameTestHolder}-annotated test classes alone do not satisfy that.
  */
 @Mod("somebuckets_gametest")
-public final class SomeBucketsGameTestMod {}
+public final class SomeBucketsGameTestMod {
+
+
+    /** Creates a some buckets game test mod. */
+    public SomeBucketsGameTestMod() {}
+}

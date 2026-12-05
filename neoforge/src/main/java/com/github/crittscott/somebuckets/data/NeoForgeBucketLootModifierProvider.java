@@ -18,13 +18,20 @@ import java.util.concurrent.CompletableFuture;
 
 /** Generates NeoForge loot modifiers from the shared reward manifest. */
 public final class NeoForgeBucketLootModifierProvider extends GlobalLootModifierProvider {
-    /** Writes loot modifiers and their global registration index to the pack output. */
+    /** Writes loot modifiers and their global registration index to the pack output.
+     *
+     * @param output the output
+     * @param registries the registry access
+     */
     public NeoForgeBucketLootModifierProvider(
             PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
         super(output, registries, SomeBuckets.MODID);
     }
 
-    /** Registers the provider when server data generation is requested. */
+    /** Registers the provider when server data generation is requested.
+     *
+     * @param event the event
+     */
     public static void gatherData(GatherDataEvent event) {
         event.getGenerator()
                 .addProvider(

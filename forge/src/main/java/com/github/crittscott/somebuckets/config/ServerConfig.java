@@ -10,7 +10,9 @@ import java.util.List;
  * and reloads.
  */
 public final class ServerConfig {
+    /** Spec. */
     public static final ForgeConfigSpec SPEC;
+    /** Configured fluid and milk identifiers allowed in Source Buckets. */
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>>
             SOURCE_BUCKET_ALLOWED_CONTENTS;
 

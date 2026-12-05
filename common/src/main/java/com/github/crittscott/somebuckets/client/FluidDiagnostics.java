@@ -67,6 +67,11 @@ public final class FluidDiagnostics {
     @Nullable private static Probe probe;
 
     private FluidDiagnostics() {}
+    /**
+     * Install probe.
+     *
+     * @param installed the installed
+     */
 
     public static void installProbe(Probe installed) {
         probe = installed;
@@ -76,6 +81,8 @@ public final class FluidDiagnostics {
      * Client registration: the whole {@code /sb} tree ({@code eggs} and {@code fluids}). Both live
      * on the client dispatcher so a client never parses a half-populated {@code /sb} that the
      * server dispatcher would have completed.
+      *
+      * @param dispatcher the dispatcher
      */
     public static void registerCommand(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
@@ -104,6 +111,8 @@ public final class FluidDiagnostics {
      * lines to {@code feedback}.
      *
      * @return {@code false} only when no client fluid probe is installed
+      *
+      * @param feedback the feedback
      */
     public static boolean run(Consumer<Component> feedback) {
         Probe current = probe;

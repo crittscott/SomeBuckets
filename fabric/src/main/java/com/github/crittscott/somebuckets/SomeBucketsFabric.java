@@ -33,6 +33,9 @@ import net.fabricmc.loader.api.FabricLoader;
  * registered so every runtime interaction observes a complete platform environment.
  */
 public final class SomeBucketsFabric implements ModInitializer {
+
+    /** Creates a some buckets fabric. */
+    public SomeBucketsFabric() {}
     @Override
     public void onInitialize() {
         AutomationPlayers.install(

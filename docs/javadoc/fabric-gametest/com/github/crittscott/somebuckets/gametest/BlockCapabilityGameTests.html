@@ -104,7 +104,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">BlockCapabilityGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a block capability game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -189,6 +191,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>BlockCapabilityGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BlockCapabilityGameTests</span>()</div>
+<div class="block">Creates a block capability game tests.</div>
 </section>
 </li>
 </ul>
@@ -207,6 +210,10 @@ loadScripts(document, 'script');</script>
  of water, and a sculk sensor nearby, right-click the tank's top with an empty Big Bucket; the
  bucket takes exactly one unit, the tank keeps one, the sensor reacts to a fluid pickup, and
  the bucket's "times used" statistic rises by one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -216,6 +223,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: guards that an unowned automated Source Bucket placement into a
  fluid-storage block (for example, any tank exposing Fabric's fluid storage) fills it with one
  unit, keeps the Source Bucket assigned, and emits one fluid-place game event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -225,6 +236,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: guards that a Big Bucket reaches a block's Fabric fluid storage only through
  the face it touches; for example, a modded tank exposing storage only on its north side gives
  nothing to a bucket used on its top and one unit to a bucket used on its north face.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -234,6 +249,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: guards that a Big Bucket refuses a fluid-storage block (for example, any
  tank exposing Fabric's fluid storage) that can give or take less than a full unit, leaving
  both sides unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -242,6 +261,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">protection_denial_keeps_tank_and_bucket_atomic</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that a claim provider refusing interaction with a fluid-storage block
  leaves both the block's contents and the Big Bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -251,6 +274,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: with a modded tank that exposes Fabric fluid storage on its west side, put a water
  Source Bucket in a dispenser facing that side and power it; the tank gains one unit of water
  and the Source Bucket stays in the dispenser, still assigned.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -260,6 +287,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: with a modded tank holding two units of water and exposing Fabric fluid storage on
  its west side, put a water Source Bucket in a dispenser facing that side and power it; the
  tank drops to one unit and the Source Bucket is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>
