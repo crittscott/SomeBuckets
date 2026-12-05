@@ -19,7 +19,11 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.stream.Stream;
 
-/** Fabric custom ingredient matching one specified Some Buckets item only while empty. */
+/**
+ * Fabric custom ingredient matching one specified Some Buckets item only while empty.
+ *
+ * @param item the item
+ */
 public record FabricEmptyBucketIngredient(Item item) implements CustomIngredient {
     /** Fabric serializer for empty-bucket ingredients. */
     public static final Serializer SERIALIZER = new Serializer();
@@ -54,6 +58,9 @@ public record FabricEmptyBucketIngredient(Item item) implements CustomIngredient
     /** Serializer for an empty-bucket ingredient's configured item. */
     public static final class Serializer
             implements CustomIngredientSerializer<FabricEmptyBucketIngredient> {
+
+        /** Creates the serializer. */
+        public Serializer() {}
         private static final MapCodec<FabricEmptyBucketIngredient> CODEC =
                 RecordCodecBuilder.mapCodec(instance ->
                         instance.group(

@@ -263,6 +263,11 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#canIntakeCandidate(java.util.List,net.minecraft.world.item.ItemStack)">canIntakeCandidate</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the existing stored contents</dd>
+<dd><code>incoming</code> - the incoming item stack</dd>
+<dt>Returns:</dt>
+<dd>whether this already-storable candidate can contribute anything without changing storage</dd>
 </dl>
 </section>
 </li>
@@ -274,6 +279,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="JBItem.html#canIntakeAnything(java.util.List)">canIntakeAnything</a></code>&nbsp;in class&nbsp;<code><a href="JBItem.html" title="class in com.github.crittscott.somebuckets.item">JBItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the existing stored contents</dd>
+<dt>Returns:</dt>
+<dd>whether some possible storable input could still contribute to the current contents</dd>
 </dl>
 </section>
 </li>

@@ -54,6 +54,9 @@ import javax.annotation.Nullable;
 
 /** Fabric Transfer API implementation of the shared bucket fluid primitives. */
 public final class FabricBucketOperations implements BucketOperations {
+
+    /** Creates the fabric bucket operations. */
+    public FabricBucketOperations() {}
     private static final long BUCKET = FluidConstants.BUCKET;
     private static final int MAX_CONTEXT_REPLACEMENTS = 64;
 
@@ -61,7 +64,11 @@ public final class FabricBucketOperations implements BucketOperations {
     private static final boolean COMMON_PROTECTION =
             FabricLoader.getInstance().isModLoaded("common-protection-api");
 
-    /** The optional protection integrations this class consults, by display name. */
+    /**
+     * The optional protection integrations this class consults, by display name.
+     *
+     * @return the optional protection integrations this class consults, by display name
+     */
     public static List<String> activeIntegrations() {
         return COMMON_PROTECTION ? List.of("Common Protection API") : List.of();
     }

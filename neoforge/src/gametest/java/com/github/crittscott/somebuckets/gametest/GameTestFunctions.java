@@ -13,6 +13,11 @@ import java.util.function.Consumer;
 final class GameTestFunctions {
     private GameTestFunctions() {}
 
+    /**
+     * Registers the NeoForge GameTest functions on the mod event bus.
+     *
+     * @param bus the mod event bus
+     */
     static void register(IEventBus bus) {
         DeferredRegister<Consumer<GameTestHelper>> tests =
                 DeferredRegister.create(Registries.TEST_FUNCTION, SomeBuckets.MODID);

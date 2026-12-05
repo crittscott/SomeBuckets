@@ -91,6 +91,11 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-id">id</span></code> - the reward identifier in the mod namespace</dd>
+<dd><code><span id="param-targets">targets</span></code> - the loot tables receiving this reward</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="BucketLootTables.html" title="class in com.github.crittscott.somebuckets.loot">BucketLootTables</a></code></dd>
 </dl>
@@ -112,7 +117,7 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.util.Set)" class="member-name-link">Reward</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;net.minecraft.resources.Identifier&gt;&nbsp;targets)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>Reward</code> record class.</div>
+<div class="block">Creates a loot reward with an immutable ordered set of target tables.</div>
 </div>
 </div>
 </section>
@@ -141,7 +146,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#id()" class="member-name-link">id</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>id</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-id"><code>id</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.resources.ResourceKey<wbr>&lt;net.minecraft.world.level.storage.loot.LootTable&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#injectTable()" class="member-name-link">injectTable</a>()</code></div>
@@ -151,7 +156,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;net.minecraft.resources.Identifier&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#targets()" class="member-name-link">targets</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>targets</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-targets"><code>targets</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -180,11 +185,11 @@ loadScripts(document, 'script');</script>
 <h3>Reward</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Reward</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;net.minecraft.resources.Identifier&gt;&nbsp;targets)</span></div>
-<div class="block">Creates an instance of a <code>Reward</code> record class.</div>
+<div class="block">Creates a loot reward with an immutable ordered set of target tables.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>id</code> - the value for the <code>id</code> record component</dd>
-<dd><code>targets</code> - the value for the <code>targets</code> record component</dd>
+<dd><code>id</code> - the reward identifier in the mod namespace</dd>
+<dd><code>targets</code> - the loot tables receiving this reward</dd>
 </dl>
 </section>
 </li>
@@ -201,6 +206,10 @@ loadScripts(document, 'script');</script>
 <h3>injectTable</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.resources.ResourceKey&lt;net.minecraft.world.level.storage.loot.LootTable&gt;</span>&nbsp;<span class="element-name">injectTable</span>()</div>
 <div class="block">Returns the data-pack loot table that performs this roll.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the data-pack loot table that performs this roll</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -248,10 +257,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="id()">
 <h3>id</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">id</span>()</div>
-<div class="block">Returns the value of the <code>id</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-id"><code>id</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>id</code> record component</dd>
+<dd>the value of the <a href="#param-id"><code>id</code></a> record component</dd>
 </dl>
 </section>
 </li>
@@ -259,10 +268,10 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="targets()">
 <h3>targets</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;net.minecraft.resources.Identifier&gt;</span>&nbsp;<span class="element-name">targets</span>()</div>
-<div class="block">Returns the value of the <code>targets</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-targets"><code>targets</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>targets</code> record component</dd>
+<dd>the value of the <a href="#param-targets"><code>targets</code></a> record component</dd>
 </dl>
 </section>
 </li>

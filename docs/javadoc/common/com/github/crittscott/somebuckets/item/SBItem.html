@@ -291,6 +291,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getCapacityMb()">getCapacityMb</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>the container's reported fluid capacity in millibuckets</dd>
 </dl>
 </section>
 </li>
@@ -303,6 +305,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptsFluid(net.minecraft.world.level.material.Fluid)">acceptsFluid</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid being examined or transferred</dd>
+<dt>Returns:</dt>
+<dd>whether the container admits <code>fluid</code> at all, regardless of its current content</dd>
 </dl>
 </section>
 </li>
@@ -317,6 +323,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket or item stack involved</dd>
+<dd><code>offered</code> - the fluid offered to the store</dd>
 <dt>Returns:</dt>
 <dd>accepted millibuckets, from zero to <code>offered.amount()</code></dd>
 </dl>
@@ -334,6 +343,8 @@ loadScripts(document, 'script');</script>
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)">insert</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
 <dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket or item stack involved</dd>
+<dd><code>offered</code> - the fluid offered to the store</dd>
 <dd><code>amount</code> - accepted millibuckets, no more than <code>acceptable(stack, offered)</code> returned</dd>
 </dl>
 </section>
@@ -347,6 +358,9 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extractable(net.minecraft.world.item.ItemStack,int)">extractable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket or item stack involved</dd>
+<dd><code>maxMb</code> - the most millibuckets to drain</dd>
 <dt>Returns:</dt>
 <dd>the fluid and amount the stack would yield, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a></dd>
 </dl>
@@ -362,6 +376,7 @@ loadScripts(document, 'script');</script>
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extract(net.minecraft.world.item.ItemStack,int)">extract</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
 <dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket or item stack involved</dd>
 <dd><code>amount</code> - yielded millibuckets, no more than <code>extractable</code> returned</dd>
 </dl>
 </section>
@@ -405,6 +420,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#canMilkInto(net.minecraft.world.item.ItemStack)">canMilkInto</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket or item stack involved</dd>
+<dt>Returns:</dt>
+<dd>whether the bucket can take one bucket volume of milk from a cow: room in a Big or Huge Bucket, or an unassigned Source Bucket while the allowlist permits milk</dd>
 </dl>
 </section>
 </li>
@@ -417,6 +436,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#drainsOnDrink()">drainsOnDrink</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>whether drinking milk drains one bucket volume; an infinite Source Bucket does not</dd>
 </dl>
 </section>
 </li>
@@ -428,6 +449,10 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#holdsDrinkableMilk(net.minecraft.world.item.ItemStack)">holdsDrinkableMilk</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket or item stack involved</dd>
+<dt>Returns:</dt>
+<dd>whether the stack holds milk the player can drink now</dd>
 </dl>
 </section>
 </li>

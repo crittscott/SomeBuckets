@@ -42,7 +42,12 @@ import java.util.function.Predicate;
  * and settlement run client-side for prediction; the server remains authoritative.
  */
 public final class HeldTransfers {
-    /** Result of an entity interaction performed with a temporary hand stack. */
+    /**
+     * Result of an entity interaction performed with a temporary hand stack.
+     *
+     * @param result the interaction result
+     * @param remaining the hand stack left after the interaction
+     */
     public record HeldInteraction(InteractionResult result, ItemStack remaining) {}
 
     private HeldTransfers() {}
@@ -84,6 +89,8 @@ public final class HeldTransfers {
      * @param otherHand hand holding the other container
      * @param other the other container
      * @return {@code true} when either ordered one-way attempt succeeds
+      * @param level the world in which the operation occurs
+      * @param player the player performing or affected by the operation
      */
     public static boolean tryTransfer(
             Level level,
@@ -370,7 +377,15 @@ public final class HeldTransfers {
         return true;
     }
 
-    /** Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}. */
+    /**
+     * Interacts with {@code target} while temporarily presenting {@code probe} in {@code hand}.
+     *
+     * @param hand the player's hand involved in the interaction
+     * @param player the player performing or affected by the operation
+     * @param probe the item stack temporarily presented for the interaction
+     * @param target the target of the operation
+     * @return the held-item interaction outcome
+     */
     public static HeldInteraction interactHolding(
             Player player, InteractionHand hand, ItemStack probe, Entity target) {
         ItemStack restore = player.getItemInHand(hand);

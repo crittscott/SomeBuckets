@@ -196,6 +196,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Applies <a href="#mayModify(net.minecraft.world.level.Level,com.github.crittscott.somebuckets.protection.ProtectionContext,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack)"><code>mayModify(net.minecraft.world.level.Level, com.github.crittscott.somebuckets.protection.ProtectionContext, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack)</code></a> and, for a real player on the server, the loader's block-break
  check to removing the fluid or block at <code>pos</code>.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>context</code> - the protection context</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> when the actor may remove the block at <code>pos</code></dd>
 </dl>

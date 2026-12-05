@@ -73,6 +73,7 @@ public final class BucketStateMigration {
      *
      * @param current codec for the current format
      * @return a codec that upgrades released data before decoding and writes the current format
+      * @param <A> the enclosing codec object type
      */
     public static <A> Codec<A> fluidContent(Codec<A> current) {
         return upgrading(current, BucketStateMigration::upgradeFluidContent);
@@ -84,6 +85,7 @@ public final class BucketStateMigration {
      *
      * @param current codec for the current format
      * @return a codec that upgrades older data before decoding and writes the current format
+      * @param <A> the enclosing codec object type
      */
     public static <A> Codec<A> capturedMobs(Codec<A> current) {
         return upgrading(current, BucketStateMigration::upgradeCapturedMobs);
@@ -95,6 +97,7 @@ public final class BucketStateMigration {
      *
      * @param current codec for the current format
      * @return a codec that upgrades older data before decoding and writes the current format
+      * @param <A> the enclosing codec object type
      */
     public static <A> Codec<A> junkContents(Codec<A> current) {
         return upgrading(current, BucketStateMigration::upgradeJunkContents);
@@ -103,6 +106,8 @@ public final class BucketStateMigration {
     /**
      * The {@value #SCHEMA} field of a current-format record codec: written as the current schema
      * and required to equal it when read.
+      * @param <A> the enclosing codec object type
+      * @return the {@value #SCHEMA} field of a current-format record codec: written as the current schema and required to equal it when read
      */
     public static <A> RecordCodecBuilder<A, Integer> schemaField() {
         return Codec.INT
@@ -118,6 +123,8 @@ public final class BucketStateMigration {
     /**
      * The {@value #DATA_VERSION} field of a current-format record codec: written as the running
      * Minecraft data version and required to equal it when read.
+      * @param <A> the enclosing codec object type
+      * @return the {@value #DATA_VERSION} field of a current-format record codec: written as the running Minecraft data version and required to equal it when read
      */
     public static <A> RecordCodecBuilder<A, Integer> dataVersionField() {
         return Codec.INT

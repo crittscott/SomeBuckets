@@ -214,6 +214,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: with a Big Bucket and then a Huge Bucket, collect from full water, lava, and powder
  snow cauldrons and right-click an empty cauldron with each filled bucket; every interaction
  works with both tiers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -222,6 +226,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_water_cauldron_fills_empty_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use an empty Big Bucket on a full water cauldron; the cauldron empties and the
  bucket gains one unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -230,6 +238,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_big_bucket_takes_from_full_water_cauldron_first</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use a partly water-filled Big Bucket on a full water cauldron; it collects before
  considering placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,6 +250,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_water_cauldron_is_not_collected</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use an empty Big Bucket on a partially filled water cauldron; neither cauldron nor
  bucket changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -246,6 +262,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_use_on_partial_water_cauldron_places_nothing</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: hold a Big Bucket of water and right-click a partly filled water cauldron; nothing
  is poured.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -254,6 +274,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sneaking_big_bucket_use_on_partial_water_cauldron_places_above</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: sneak while holding a Big Bucket of water and right-click a partly filled water
  cauldron; one unit is poured on top of it, as a vanilla water bucket does.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -262,6 +286,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">powder_big_bucket_on_water_cauldron_places_nothing</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: hold a Big Bucket of powder snow and right-click a full water cauldron; no powder
  snow is placed on top of it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -270,6 +298,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_fills_empty_water_cauldron_and_consumes_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use a water-filled Big Bucket on an empty cauldron; it becomes full and the bucket
  spends one unit.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -279,6 +311,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: right-click a lava cauldron with an empty Big Bucket, then right-click the now-empty
  cauldron; the cauldron is full of lava again and the bucket is empty and stacks with fresh
  empty Big Buckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -288,6 +324,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: right-click a full powder snow cauldron with an empty Big Bucket, then right-click
  the now-empty cauldron; the cauldron is full of powder snow again and the bucket is empty and
  stacks with fresh empty Big Buckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -296,6 +336,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_does_not_fill_empty_cauldron</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use a milk-filled Big Bucket on an empty cauldron; neither cauldron nor bucket
  changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -306,6 +350,10 @@ loadScripts(document, 'script');</script>
  now-empty cauldron; the cauldron empties and refills, the Big Bucket's "used" statistic rises
  by two, the cauldron-use and cauldron-fill statistics each rise by one, a nearby sculk sensor
  hears both, and no filled-bucket advancement fires, as with vanilla buckets.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -316,6 +364,10 @@ loadScripts(document, 'script');</script>
  now-empty cauldron; the bucket is assigned to lava and stays assigned after refilling the
  cauldron, its "used" statistic rises by two, and the cauldron-use and cauldron-fill
  statistics each rise by one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

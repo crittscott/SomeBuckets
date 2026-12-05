@@ -147,22 +147,30 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#drain(net.minecraft.world.item.ItemStack,int,boolean)" class="member-name-link">drain</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;amount,
  boolean&nbsp;execute)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Drains the first fluid a stack holds in a one-shot transaction.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fill(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,boolean)" class="member-name-link">fill</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;offered,
  boolean&nbsp;execute)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Inserts a fluid into a stack in a one-shot transaction.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.neoforged.neoforge.transfer.ResourceHandler<wbr>&lt;net.neoforged.neoforge.transfer.fluid.FluidResource&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidHandler(net.minecraft.world.item.ItemStack)" class="member-name-link">fluidHandler</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns a stack's item fluid handler.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Fluid tank.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid,int)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
@@ -223,6 +231,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Attaches the sided-tank fixture's fluid handler to every <code>Blocks.STRUCTURE_BLOCK</code>
  position; the provider returns <code>null</code> unless a <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest"><code>GameTestSupport.SidedFluidBlockEntity</code></a> is
  installed there and the queried side matches its exposed face. Wired from <a href="SomeBucketsGameTestMod.html" title="class in com.github.crittscott.somebuckets.gametest"><code>SomeBucketsGameTestMod</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,6 +243,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as NeoForge
  reports it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>the stack left in the crafting grid</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -240,6 +258,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click in air as the server does: NeoForge's <code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then the
  held item's own <code>use</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
+<dt>Returns:</dt>
+<dd>the item interaction result</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -250,6 +275,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click on an entity as the server does: NeoForge's <code>PlayerInteractEvent.EntityInteract</code>, whose cancellation result answers the click, then
  vanilla's <code>Player.interactOn(net.minecraft.world.entity.Entity, net.minecraft.world.InteractionHand)</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player performing or affected by the operation</dd>
+<dd><code>entity</code> - the entity involved in the interaction</dd>
+<dd><code>hand</code> - the player's hand involved in the interaction</dd>
+<dt>Returns:</dt>
+<dd>the entity interaction result</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -260,6 +293,17 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</span></div>
+<div class="block">Fluid tank.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>relative</code> - the position relative to the test</dd>
+<dd><code>exposedFace</code> - the exposed face</dd>
+<dd><code>capacity</code> - the capacity</dd>
+<dd><code>contents</code> - the contents</dd>
+<dt>Returns:</dt>
+<dd>the fluid tank block entity</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -273,12 +317,30 @@ loadScripts(document, 'script');</script>
  int&nbsp;executeLimitMb)</span></div>
 <div class="block">A sided tank whose executed fills and drains move at most <code>executeLimitMb</code>, while its
  simulations promise the full amount.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>relative</code> - the position relative to the test</dd>
+<dd><code>exposedFace</code> - the exposed face</dd>
+<dd><code>capacity</code> - the capacity</dd>
+<dd><code>contents</code> - the contents</dd>
+<dd><code>executeLimitMb</code> - maximum fluid moved by an executed transfer, in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the fluid tank block entity</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="fluidHandler(net.minecraft.world.item.ItemStack)">
 <h3>fluidHandler</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.neoforged.neoforge.transfer.ResourceHandler&lt;net.neoforged.neoforge.transfer.fluid.FluidResource&gt;</span>&nbsp;<span class="element-name">fluidHandler</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Returns a stack's item fluid handler.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to inspect</dd>
+<dt>Returns:</dt>
+<dd>the stack's fluid handler</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -287,6 +349,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">fill</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;offered,
  boolean&nbsp;execute)</span></div>
+<div class="block">Inserts a fluid into a stack in a one-shot transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the container stack</dd>
+<dd><code>offered</code> - the fluid to insert</dd>
+<dd><code>execute</code> - whether to commit rather than only simulate</dd>
+<dt>Returns:</dt>
+<dd>the millibuckets accepted</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -295,6 +366,15 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">com.github.crittscott.somebuckets.util.StoredFluid</span>&nbsp;<span class="element-name">drain</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;amount,
  boolean&nbsp;execute)</span></div>
+<div class="block">Drains the first fluid a stack holds in a one-shot transaction.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the container stack</dd>
+<dd><code>amount</code> - the millibuckets to drain</dd>
+<dd><code>execute</code> - whether to commit rather than only simulate</dd>
+<dt>Returns:</dt>
+<dd>the fluid removed, or <code>StoredFluid.EMPTY</code></dd>
+</dl>
 </section>
 </li>
 </ul>

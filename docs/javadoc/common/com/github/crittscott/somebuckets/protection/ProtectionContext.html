@@ -235,6 +235,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">player</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Creates a context for a real player using the specified hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
+<dt>Returns:</dt>
+<dd>a context for the player and hand</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -242,6 +249,12 @@ loadScripts(document, 'script');</script>
 <h3>dispenser</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="ProtectionContext.html" title="class in com.github.crittscott.somebuckets.protection">ProtectionContext</a></span>&nbsp;<span class="element-name">dispenser</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;automationPlayer)</span></div>
 <div class="block">Creates an automation context for a dispenser acting as <code>automationPlayer</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>automationPlayer</code> - the automation player acting for the dispenser</dd>
+<dt>Returns:</dt>
+<dd>a context for dispenser automation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -250,6 +263,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionHand</span>&nbsp;<span class="element-name">interactionHand</span>()</div>
 <div class="block">Returns the hand the action is performed with: the player's hand, or the main hand for
  automation.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the acting hand, or the main hand for automation</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -257,6 +274,10 @@ loadScripts(document, 'script');</script>
 <h3>isAutomation</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isAutomation</span>()</div>
 <div class="block">Returns whether this context represents automation rather than a real player.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether automation</dd>
+</dl>
 </section>
 </li>
 <li>

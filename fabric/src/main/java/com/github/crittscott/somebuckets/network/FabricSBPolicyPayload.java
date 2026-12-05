@@ -18,6 +18,9 @@ import java.util.List;
 /**
  * Compact Fabric server-to-client snapshot of the resolved Source Bucket policy, plus its
  * registration and server-side delivery. The client receiver lives in client code.
+ *
+ * @param fluidIds the allowed fluid identifiers
+ * @param milkAllowed whether milk is permitted
  */
 public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllowed)
         implements CustomPacketPayload {
@@ -36,6 +39,12 @@ public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllow
     public static final Type<FabricSBPolicyPayload> TYPE =
             new Type<>(SomeBuckets.id("source_bucket_policy"));
 
+    /**
+     * Creates a policy payload with an immutable list of fluid identifiers.
+     *
+     * @param fluidIds the permitted fluid identifiers
+     * @param milkAllowed whether milk is permitted
+     */
     public FabricSBPolicyPayload {
         fluidIds = List.copyOf(fluidIds);
     }
@@ -48,12 +57,18 @@ public record FabricSBPolicyPayload(List<Identifier> fluidIds, boolean milkAllow
     /**
      * Sends one current-policy snapshot, encoded once, to every connected player. Every connected
      * player has the mod, since registry sync rejects a client without its items.
+     *
+     * @param server the server whose players receive the snapshot
      */
     public static void broadcast(MinecraftServer server) {
         server.getPlayerList().broadcastAll(ServerPlayNetworking.createS2CPacket(current()));
     }
 
-    /** Captures the current authoritative policy for one send or broadcast. */
+    /**
+     * Captures the current authoritative policy for one send or broadcast.
+     *
+     * @return a payload containing the current authoritative policy
+     */
     public static FabricSBPolicyPayload current() {
         return new FabricSBPolicyPayload(SBPolicy.resolvedFluidIds(), SBPolicy.allowsMilk());
     }

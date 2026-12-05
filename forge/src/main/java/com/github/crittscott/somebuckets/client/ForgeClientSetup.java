@@ -40,6 +40,7 @@ public final class ForgeClientSetup {
      * META-INF/accesstransformer.cfg} makes public. Item registration dispatches mod by mod after
      * construction and before the first resource load, so these unsynchronized maps are not written
      * concurrently with other mods and the codecs are known when item definitions load.
+      * @param event the loader event being handled
      */
     @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
@@ -54,7 +55,11 @@ public final class ForgeClientSetup {
                         reload.registerReloadListener(new ClientPlatform.ColorReloadListener()));
     }
 
-    /** Installs the client platform seam and the client {@code /sb} tree. */
+    /**
+     * Installs the client platform seam and the client {@code /sb} tree.
+     *
+     * @param event the loader event being handled
+     */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         ClientPlatform.install(ForgeClientSetup::fluidFacts, FMLPaths.CONFIGDIR.get(), "Forge");

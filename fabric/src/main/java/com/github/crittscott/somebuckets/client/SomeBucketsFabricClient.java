@@ -28,6 +28,9 @@ import net.minecraft.server.packs.PackType;
  * reloads, the Source Bucket policy receiver, and diagnostic commands.
  */
 public final class SomeBucketsFabricClient implements ClientModInitializer {
+
+    /** Creates the some buckets fabric client. */
+    public SomeBucketsFabricClient() {}
     private static final Identifier COLOR_CACHE_RELOADER = SomeBuckets.id("color_caches");
 
     /**

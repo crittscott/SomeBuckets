@@ -31,13 +31,19 @@ public final class ForgeAutomationPlayer extends ServerPlayer {
         GameType.SURVIVAL.updatePlayerAbilities(getAbilities());
     }
 
-    /** Returns this mod's cached automation player for the supplied server level. */
+    /**
+     * Returns this mod's cached automation player for the supplied server level.
+     *
+     * @param level the world in which the operation occurs
+     * @return this mod's cached automation player for the supplied server level
+     */
     public static ServerPlayer get(ServerLevel level) {
         return PLAYERS.computeIfAbsent(level, ForgeAutomationPlayer::new);
     }
 
     /**
      * Drops the unloading level's cached player, which would otherwise keep that level reachable.
+      * @param event the loader event being handled
      */
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) PLAYERS.remove(level);

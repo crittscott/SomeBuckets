@@ -14,9 +14,13 @@ import net.minecraft.resources.Identifier;
  */
 @Environment(EnvType.CLIENT)
 public final class ClientModelTypes {
+    /** Identifier for the fluid bucket item model. */
     public static final Identifier FLUID_BUCKET = SomeBuckets.id("fluid_bucket");
+    /** Identifier for the junk bucket contents model. */
     public static final Identifier JUNK_CONTENTS = SomeBuckets.id("junk_contents");
+    /** Identifier for the mob bucket item model. */
     public static final Identifier MOB_BUCKET = SomeBuckets.id("mob_bucket");
+    /** Identifier for the mob egg item model. */
     public static final Identifier MOB_EGG = SomeBuckets.id("mob_egg");
 
     private ClientModelTypes() {}

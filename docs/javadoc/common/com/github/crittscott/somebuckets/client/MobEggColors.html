@@ -135,7 +135,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#SAMPLE_SIZE" class="member-name-link">SAMPLE_SIZE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Width and height of the square egg texture sample in pixels.</div>
+</div>
 </div>
 </section>
 </li>
@@ -176,6 +178,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="SAMPLE_SIZE">
 <h3>SAMPLE_SIZE</h3>
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">SAMPLE_SIZE</span></div>
+<div class="block">Width and height of the square egg texture sample in pixels.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -199,6 +202,10 @@ loadScripts(document, 'script');</script>
 <h3>sampleAll</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a>&lt;<a href="MobEggColors.ReportSamples.html" title="class in com.github.crittscott.somebuckets.client">MobEggColors.ReportSamples</a>&gt;</span>&nbsp;<span class="element-name">sampleAll</span>()</div>
 <div class="block">Queues every registered egg, including overridden ones, and completes after their readbacks.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a future completing with the sampled egg colors</dd>
+</dl>
 </section>
 </li>
 </ul>

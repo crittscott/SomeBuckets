@@ -29,6 +29,8 @@ import java.util.stream.Stream;
  * bucket as material must reject filled ones or the ingredient would survive the craft. The
  * ingredient is component-sensitive, so {@link #isSimple()} is {@code false} and the recipe system
  * calls {@link #test}.
+ *
+ * @param item the bucket item this ingredient matches
  */
 public record NeoForgeEmptyBucketIngredient(Item item) implements ICustomIngredient {
     /** Map codec for the configured bucket item. */
@@ -60,7 +62,11 @@ public record NeoForgeEmptyBucketIngredient(Item item) implements ICustomIngredi
         TYPES.register(BucketDefinitions.EMPTY_BUCKET_INGREDIENT_ID.getPath(), () -> TYPE);
     }
 
-    /** Subscribes the ingredient-type registration to the mod event bus. */
+    /**
+     * Subscribes the ingredient-type registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus used for registration
+     */
     public static void register(IEventBus modEventBus) {
         TYPES.register(modEventBus);
     }

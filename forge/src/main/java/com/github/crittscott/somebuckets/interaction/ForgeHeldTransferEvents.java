@@ -18,6 +18,7 @@ public final class ForgeHeldTransferEvents {
      * Buckets container in the off hand, runs the held transfer and consumes the interaction.
      *
      * @param event the Forge right-click-item event
+     * @return whether the held transfer consumed the right-click
      */
     @SubscribeEvent(priority = Priority.LOWEST)
     public static boolean onRightClickItem(PlayerInteractEvent.RightClickItem event) {

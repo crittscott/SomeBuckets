@@ -74,6 +74,9 @@ public final class JunkContentsRenderer
 
     /**
      * Independently extracted child models and placements, retained through deferred submission.
+     *
+     * @param children the extracted child item render states
+     * @param placements the placement of each child
      */
     public record Frame(
             List<ItemStackRenderState> children, List<JunkBucketIcons.Placement> placements) {}
@@ -216,6 +219,8 @@ public final class JunkContentsRenderer
     /**
      * Item-definition form: {@code {"type": "somebuckets:junk_contents", "texture": <vessel sprite
      * for the cover>}}.
+     *
+     * @param texture the vessel sprite identifier for the cover
      */
     public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC =

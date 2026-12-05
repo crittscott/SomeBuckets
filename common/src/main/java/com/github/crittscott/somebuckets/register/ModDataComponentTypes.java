@@ -118,8 +118,19 @@ public final class ModDataComponentTypes {
                                                     .getOrThrow(IllegalArgumentException::new),
                                     content -> content);
 
-    /** Captured entity type and FIFO entity snapshots. */
+    /**
+     * Captured entity type and FIFO entity snapshots.
+     *
+     * @param entityType the captured entity type
+     * @param entities the entity snapshots in FIFO order
+     */
     public record CapturedMobs(Identifier entityType, List<CompoundTag> entities) {
+        /**
+         * Creates captured-mob data with an immutable snapshot list.
+         *
+         * @param entityType the captured entity type
+         * @param entities the entity snapshots in FIFO order
+         */
         public CapturedMobs {
             entities = List.copyOf(entities);
         }
@@ -181,8 +192,19 @@ public final class ModDataComponentTypes {
      * plus saved entries that cannot currently be stored. Set-aside entries take no part in
      * capacity, FIFO order, rendering, intake, or ejection; they only keep the bucket from counting
      * as empty.
+     *
+     * @param items the stored item stacks
+     * @param layoutSeed the render-layout seed
+     * @param setAside the saved entries that cannot currently be stored
      */
     public record JunkContents(List<ItemStack> items, long layoutSeed, List<SetAside> setAside) {
+        /**
+         * Creates storage contents with immutable entry lists.
+         *
+         * @param items the stored item stacks
+         * @param layoutSeed the render-layout seed
+         * @param setAside entries that cannot currently be stored
+         */
         public JunkContents {
             items = List.copyOf(items);
             setAside = List.copyOf(setAside);

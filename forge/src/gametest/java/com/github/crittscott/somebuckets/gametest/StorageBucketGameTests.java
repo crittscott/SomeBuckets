@@ -21,74 +21,120 @@ public final class StorageBucketGameTests {
 
     private StorageBucketGameTests() {}
 
-    /** See {@link StorageBucketScenarios#junk_bucket_absorbs_and_merges_nearby_items}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_absorbs_and_merges_nearby_items}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_absorbs_and_merges_nearby_items(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_absorbs_and_merges_nearby_items(helper);
     }
 
     /**
      * See {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation}.
+      * @param helper the GameTest helper
      */
     public static void junk_bucket_absorbs_multiple_entities_in_one_activation(
             GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_absorbs_multiple_entities_in_one_activation(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_world_collect_is_bounded_by_pickup_radius}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_world_collect_is_bounded_by_pickup_radius}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_world_collect_is_bounded_by_pickup_radius(
             GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_world_collect_is_bounded_by_pickup_radius(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_honors_pickup_delay}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_honors_pickup_delay}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_honors_pickup_delay(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_honors_pickup_delay(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_respects_item_target_and_records_pickup}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_respects_item_target_and_records_pickup}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_respects_item_target_and_records_pickup(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_respects_item_target_and_records_pickup(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_splits_large_input_across_entries}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_splits_large_input_across_entries}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_splits_large_input_across_entries(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_splits_large_input_across_entries(helper);
     }
 
     /**
      * See {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry}.
+      * @param helper the GameTest helper
      */
     public static void full_junk_bucket_still_merges_compatible_partial_entry(
             GameTestHelper helper) {
         StorageBucketScenarios.full_junk_bucket_still_merges_compatible_partial_entry(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_world_ejection_is_fifo}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_world_ejection_is_fifo}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_world_ejection_is_fifo(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_world_ejection_is_fifo(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_sneak_use_in_air_throws_oldest}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_sneak_use_in_air_throws_oldest}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_sneak_use_in_air_throws_oldest(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_sneak_use_in_air_throws_oldest(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_feeds_adult_animal}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_feeds_adult_animal}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_feeds_adult_animal(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_feeds_adult_animal(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_feeds_baby_animal}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_feeds_baby_animal}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_feeds_baby_animal(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_feeds_baby_animal(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_heals_tamed_wolf_on_breeding_cooldown}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_heals_tamed_wolf_on_breeding_cooldown}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_heals_tamed_wolf_on_breeding_cooldown(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_heals_tamed_wolf_on_breeding_cooldown(helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_replaces_incompatible_world_stack}. */
+    /**
+     * See {@link StorageBucketScenarios#trash_bucket_replaces_incompatible_world_stack}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void trash_bucket_replaces_incompatible_world_stack(GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_replaces_incompatible_world_stack(helper);
     }
@@ -96,6 +142,7 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging}.
+      * @param helper the GameTest helper
      */
     public static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
             GameTestHelper helper) {
@@ -106,6 +153,7 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake}.
+      * @param helper the GameTest helper
      */
     public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
             GameTestHelper helper) {
@@ -115,26 +163,36 @@ public final class StorageBucketGameTests {
 
     /**
      * See {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items}.
+      * @param helper the GameTest helper
      */
     public static void trash_bucket_world_intake_preserves_excess_entity_items(
             GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_world_intake_preserves_excess_entity_items(helper);
     }
 
-    /** See {@link StorageBucketScenarios#trash_bucket_processes_only_one_world_entity_per_use}. */
+    /**
+     * See {@link StorageBucketScenarios#trash_bucket_processes_only_one_world_entity_per_use}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void trash_bucket_processes_only_one_world_entity_per_use(GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_processes_only_one_world_entity_per_use(helper);
     }
 
     /**
      * See {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts}.
+      * @param helper the GameTest helper
      */
     public static void junk_bucket_inventory_right_click_inserts_and_extracts(
             GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_inventory_right_click_inserts_and_extracts(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_inventory_prediction_is_deterministic}. */
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_inventory_prediction_is_deterministic}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void junk_bucket_inventory_prediction_is_deterministic(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_inventory_prediction_is_deterministic(helper);
     }
@@ -142,6 +200,7 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#storage_eligibility_rule_accepts_buckets_and_refuses_containers}.
+      * @param helper the GameTest helper
      */
     public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
             GameTestHelper helper) {
@@ -149,12 +208,20 @@ public final class StorageBucketGameTests {
                 helper);
     }
 
-    /** See {@link StorageBucketScenarios#stacked_storage_buckets_refuse_inventory_gestures}. */
+    /**
+     * See {@link StorageBucketScenarios#stacked_storage_buckets_refuse_inventory_gestures}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void stacked_storage_buckets_refuse_inventory_gestures(GameTestHelper helper) {
         StorageBucketScenarios.stacked_storage_buckets_refuse_inventory_gestures(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_buckets_honor_slot_take_rules}. */
+    /**
+     * See {@link StorageBucketScenarios#storage_buckets_honor_slot_take_rules}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void storage_buckets_honor_slot_take_rules(GameTestHelper helper) {
         StorageBucketScenarios.storage_buckets_honor_slot_take_rules(helper);
     }
@@ -162,6 +229,7 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory}.
+      * @param helper the GameTest helper
      */
     public static void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
             GameTestHelper helper) {
@@ -169,22 +237,38 @@ public final class StorageBucketGameTests {
                 helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal}. */
+    /**
+     * See {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void storage_bucket_with_stored_food_tempts_animal(GameTestHelper helper) {
         StorageBucketScenarios.storage_bucket_with_stored_food_tempts_animal(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_bucket_tempting_follows_content_changes}. */
+    /**
+     * See {@link StorageBucketScenarios#storage_bucket_tempting_follows_content_changes}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void storage_bucket_tempting_follows_content_changes(GameTestHelper helper) {
         StorageBucketScenarios.storage_bucket_tempting_follows_content_changes(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_bucket_with_stored_wheat_tempts_goat}. */
+    /**
+     * See {@link StorageBucketScenarios#storage_bucket_with_stored_wheat_tempts_goat}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void storage_bucket_with_stored_wheat_tempts_goat(GameTestHelper helper) {
         StorageBucketScenarios.storage_bucket_with_stored_wheat_tempts_goat(helper);
     }
 
-    /** See {@link StorageBucketScenarios#empty_storage_bucket_does_not_tempt_goat}. */
+    /**
+     * See {@link StorageBucketScenarios#empty_storage_bucket_does_not_tempt_goat}.
+     *
+     * @param helper the GameTest helper
+     */
     public static void empty_storage_bucket_does_not_tempt_goat(GameTestHelper helper) {
         StorageBucketScenarios.empty_storage_bucket_does_not_tempt_goat(helper);
     }
@@ -192,6 +276,7 @@ public final class StorageBucketGameTests {
     /**
      * No in-game form: vetoes {@code EntityItemPickupEvent} and verifies a Junk Bucket leaves the
      * item in the world, then collects it once the veto is removed.
+      * @param helper the GameTest helper
      */
     public static void junk_bucket_honors_item_pickup_veto(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();

@@ -7,6 +7,11 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 /** Registers GameTest functions and enables loader-specific test fixtures. */
 @Mod("somebuckets_gametest")
 public final class SomeBucketsGameTestMod {
+    /**
+    * Creates some buckets game test mod.
+    *
+    * @param modEventBus the mod event bus
+    */
     public SomeBucketsGameTestMod(IEventBus modEventBus) {
         GameTestFunctions.register(modEventBus);
         modEventBus.addListener(GameTestSupport::registerTestCapabilities);

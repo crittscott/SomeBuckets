@@ -23,7 +23,15 @@ public final class FluidMaskGeometry {
 
     private FluidMaskGeometry() {}
 
-    /** One outward-facing quad in normalized item-model coordinates. */
+    /**
+     * One outward-facing quad in normalized item-model coordinates.
+     *
+     * @param direction the direction the quad faces
+     * @param first the first vertex
+     * @param second the second vertex
+     * @param third the third vertex
+     * @param fourth the fourth vertex
+     */
     public record Face(
             Direction direction,
             Vector3fc first,

@@ -19,7 +19,11 @@ public final class NeoForgeDataComponents {
 
     private NeoForgeDataComponents() {}
 
-    /** Attaches data-component registration to the mod event bus. */
+    /**
+     * Attaches data-component registration to the mod event bus.
+     *
+     * @param eventBus the loader event bus used for registration
+     */
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

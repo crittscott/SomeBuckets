@@ -37,6 +37,8 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as Forge reports
      * it.
+      * @param stack the item stack
+      * @return the stack left in the crafting grid
      */
     static ItemStack craftingRemainder(ItemStack stack) {
         return stack.getCraftingRemainder();
@@ -46,6 +48,9 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click in air as the server does: Forge's {@link
      * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
      * held item's own {@code use}.
+      * @param hand the hand
+      * @param player the player
+      * @return the item interaction result
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         PlayerInteractEvent.RightClickItem event =
@@ -58,6 +63,10 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click on an entity as the server does: Forge's {@link
      * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn}.
+      * @param entity the entity involved in the interaction
+      * @param hand the player's hand involved in the interaction
+      * @param player the player performing or affected by the operation
+     * @return the entity interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -66,6 +75,16 @@ final class GameTestSupport extends SharedGameTestSupport {
         boolean cancelled = PlayerInteractEvent.EntityInteract.BUS.post(event);
         return cancelled ? event.getCancellationResult() : player.interactOn(entity, hand);
     }
+    /**
+    * Fluid tank.
+    *
+    * @param helper the GameTest helper
+    * @param relative the position relative to the test
+    * @param exposedFace the exposed face
+    * @param capacity the capacity
+    * @param contents the contents
+    * @return the fluid tank block entity
+    */
 
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -79,6 +98,13 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * A sided tank whose executed fills and drains move at most {@code executeLimitMb}, while its
      * simulations promise the full amount.
+      * @param capacity the capacity
+      * @param contents the contents
+      * @param exposedFace the exposed face
+      * @param helper the GameTest helper
+      * @param relative the position relative to the test
+      * @return the fluid tank block entity
+     * @param executeLimitMb maximum fluid moved by an executed transfer, in millibuckets
      */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -143,6 +169,11 @@ final class GameTestSupport extends SharedGameTestSupport {
             this.capability = LazyOptional.of(() -> tank);
         }
 
+        /**
+         * Returns the fluid currently held by the fixture.
+         *
+         * @return the held fluid
+         */
         StoredFluid contents() {
             return ForgeFluidStacks.stored(tank.getFluid());
         }

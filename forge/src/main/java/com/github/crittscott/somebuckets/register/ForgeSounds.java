@@ -10,6 +10,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /** Registers the mod's custom sound events. */
 public final class ForgeSounds {
+
+    /** Creates the forge sounds. */
+    public ForgeSounds() {}
     /** Deferred register for the mod's sound events. */
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, SomeBuckets.MODID);
@@ -20,7 +23,11 @@ public final class ForgeSounds {
                 () -> BucketDefinitions.TB_EJECT_SOUND);
     }
 
-    /** Attaches sound-event registration to the mod event bus. */
+    /**
+     * Attaches sound-event registration to the mod event bus.
+     *
+     * @param eventBus the loader event bus used for registration
+     */
     public static void register(BusGroup eventBus) {
         SOUNDS.register(eventBus);
     }

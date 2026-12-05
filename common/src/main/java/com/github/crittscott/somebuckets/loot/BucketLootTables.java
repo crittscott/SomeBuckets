@@ -32,14 +32,29 @@ import java.util.Set;
  * loader. The item, chance, and contents of each roll live in its data-pack inject table.
  */
 public final class BucketLootTables {
-    /** One independent structure-loot roll parsed from the shipped manifest. */
+    /**
+     * One independent structure-loot roll parsed from the shipped manifest.
+     *
+     * @param id the reward identifier in the mod namespace
+     * @param targets the loot tables receiving this reward
+     */
     public record Reward(String id, Set<Identifier> targets) {
+        /**
+         * Creates a loot reward with an immutable ordered set of target tables.
+         *
+         * @param id the reward identifier in the mod namespace
+         * @param targets the loot tables receiving this reward
+         */
         public Reward {
             SomeBuckets.id(id);
             targets = Collections.unmodifiableSet(new LinkedHashSet<>(targets));
         }
 
-        /** Returns the data-pack loot table that performs this roll. */
+        /**
+         * Returns the data-pack loot table that performs this roll.
+         *
+         * @return the data-pack loot table that performs this roll
+         */
         public ResourceKey<LootTable> injectTable() {
             return ResourceKey.create(Registries.LOOT_TABLE, SomeBuckets.id("inject/" + id));
         }
@@ -51,13 +66,19 @@ public final class BucketLootTables {
 
     private BucketLootTables() {}
 
-    /** Returns the manifest rewards in declaration order. */
+    /**
+     * Returns the manifest rewards in declaration order.
+     *
+     * @return the manifest rewards in declaration order
+     */
     public static List<Reward> rewards() {
         return REWARDS;
     }
 
     /**
      * Returns the independent bucket rolls applicable to {@code lootTableId}, in manifest order.
+      * @param lootTableId the loot table identifier to match
+      * @return the independent bucket rolls applicable to {@code lootTableId}, in manifest order
      */
     public static List<Reward> rewardsFor(Identifier lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());
