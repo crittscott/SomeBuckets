@@ -152,14 +152,15 @@ block-capability scenarios.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.SimpleContainer</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#containerOf(net.minecraft.world.item.ItemStack)" class="member-name-link">containerOf</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so a
-bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code only ever
-does through a real container context.</div>
+<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so
+a bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code
+only ever does through a real container context.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#craftingRemainder(net.minecraft.world.item.ItemStack)" class="member-name-link">craftingRemainder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports
+it.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extract(net.fabricmc.fabric.api.transfer.v1.storage.Storage,net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant,long,boolean)" class="member-name-link">extract</a><wbr>(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage,
@@ -199,8 +200,8 @@ simulations promise the full amount.</div>
  net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's
-<code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code> with no hit offset.</div>
+<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's <code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>
+with no hit offset.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isEmpty(net.fabricmc.fabric.api.transfer.v1.storage.Storage)" class="member-name-link">isEmpty</a><wbr>(net.fabricmc.fabric.api.transfer.v1.storage.Storage&lt;net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant&gt;&nbsp;storage)</code></div>
@@ -209,8 +210,7 @@ simulations promise the full amount.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#useItem(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">useItem</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>,
-then, when every listener passes, the held item's own <code>use</code>.</div>
+<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>, then, when every listener passes, the held item's own <code>use</code>.</div>
 </div>
 </div>
 </div>
@@ -306,9 +306,9 @@ matching one simulate-then-execute block-store transfer.</div>
 <h3>containerOf</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.SimpleContainer</span>&nbsp;<span class="element-name">containerOf</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so a
-bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code only ever
-does through a real container context.</div>
+<div class="block">A single-slot container holding one bucket stack, standing in for a player inventory slot so
+a bare <code>ItemStack</code> can expose its <code>FluidStorage.ITEM</code> the way production code
+only ever does through a real container context.</div>
 </div>
 </section>
 </li>
@@ -317,7 +317,8 @@ does through a real container context.</div>
 <h3>craftingRemainder</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Fabric reports
+it.</div>
 </div>
 </section>
 </li>
@@ -327,8 +328,7 @@ does through a real container context.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">useItem</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>,
-then, when every listener passes, the held item's own <code>use</code>.</div>
+<div class="block">Dispatches a player's right-click in air as the server does: Fabric's <code>UseItemCallback</code>, then, when every listener passes, the held item's own <code>use</code>.</div>
 </div>
 </section>
 </li>
@@ -339,8 +339,8 @@ then, when every listener passes, the held item's own <code>use</code>.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">interactWithEntity</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.entity.Entity&nbsp;entity,
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
-<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's
-<code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code> with no hit offset.</div>
+<div class="block">Dispatches a player's right-click on an entity as the server does: Fabric's <code>UseEntityCallback</code>, then, when every listener passes, vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>
+with no hit offset.</div>
 </div>
 </section>
 </li>

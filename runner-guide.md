@@ -11,7 +11,7 @@ This guide explains how a change moves through the 26.1.1 workflow: how to start
 | Reviewer agent | A separate subagent that reads the change and writes `review-Change.md`. It edits nothing else and runs nothing. |
 | Runner (`change.ps1`) | Records the change, enforces the order of steps, runs Gradle and the formatter, and keeps logs and receipts. |
 
-Git and GitHub stay with the owner. The runner never commits.
+Git and GitHub stay with the owner. The runner never commits. Run the runner and its PowerShell test suites in PowerShell 7 (`pwsh.exe`). The runner and test entry points require PowerShell 7; fake-wrapper child processes reuse the running PowerShell 7 executable, including 7.7 when that is the host.
 
 `gradlews.ps1` is a separate tool: the owner's plain build, the same script every release checkout has. It runs `clean build`, `runGameTestServer`, `generateDocs` and `collectJars` and prints a PASS/FAIL summary, which the project root's batch build reads. It records nothing and enforces nothing, so it never stands in for the workflow; agents use `change.ps1`.
 
@@ -80,7 +80,7 @@ Run each as `./change.ps1 <Action> [parameters]` from `26.1.1/`. Every action ex
 | `Assess -Report review-Analysis.md -Reason '...'` | Ready current; a passing Analyze on the present files; the report has `Verdict: Accepted` | Binds the assessment and merges the accepted diagnostics into the next change's baseline. | `ready-for-gametests` |
 | `Finish [-Reason '...']` | Ready current; Analyze on the present files; Assess of that Analyze, report unchanged | Stage `gametests` (`runGameTestServer`, both loaders), then `docs` (`generateDocs`), then `jars` (`collectJars`). | `ready-for-manual-testing`, or `corrections-required` |
 
-All Gradle stages run with `-Pquality=nullaway --continue --console=plain`. A stage that fails stops the rest. For each stage the console shows a pass or fail line, up to six previews of the non-warning diagnostics, and the paths to the full log and index. Analyze also prints how many diagnostics are new against the baseline (or that there is none), with up to six of them marked NEW.
+All Gradle stages run with `-Pquality=nullaway --continue --console=plain`. A stage that fails stops the rest. For each stage the console shows a pass or fail line, up to six previews of the non-warning diagnostics, and the paths to the full log and index. Analyze also prints structured new/changed/known/resolved/not-observed counts and the review-queue path. Legacy diagnostic counts remain compatibility output.
 
 ## States
 
@@ -131,18 +131,15 @@ Consequences:
 - **Clean.** `-Clean` exists only on Analyze, requires `-Reason`, and adds Gradle's `clean` to the compile stage. Ordinary corrections never clean.
 - **Replacing a change.** Begin while a change is unfinished needs `-Reason` saying why the owner replaced it. Begin is never a way to erase failed attempts.
 
-## The diagnostic baseline
+## The finding baseline
 
-The baseline is the list of compiler and checker messages already accepted, so a change's assessment can concentrate on what it introduced.
+Assess writes `.validation/finding-baseline.json` only after both current Analyze stages pass and the assessment report is Accepted. Begin freezes that baseline into the change; retries compare against the frozen copy, even after an earlier assessment. Failed stages and comparisons never change acceptance.
 
-- **Recording.** Assess merges the accepted run into `.validation/analysis-baseline.json`. Each message becomes a key: checkout-relative paths, no Java line numbers, and a count of how often it occurs.
-- **Only what ran.** Gradle prints diagnostics only for work it redid: warnings for the files it recompiled, and PMD totals for the modules it rechecked. So each key has a scope: the Java file it names, or for a message naming no file, its text with numbers masked (one scope per PMD report, for example). A scope missing from the accepted run keeps its earlier entries, so an up-to-date build forgets nothing; a scope present takes the run's keys and counts, so a changed PMD total replaces the old one.
-- **Frozen per change.** Begin copies the baseline into the change. Every Analyze of that change, retries included, compares with that copy.
-- **Reporting.** Each Analyze stage writes `<stage>-new.json` listing every message beyond the baseline's count, and the console reports how many there are. A message that only moved lines stays known. A second copy of a known message, or one in moved or renamed code, counts as new.
-- **No baseline.** A change begun before any Assess has no baseline; the console says so, and every entry is assessed.
+Each stage writes `<stage>-finding-new.json` (new/changed observations only) and `<stage>-finding-delta.json` (new, changed, known, resolved and not-observed). The brief previews at most six new/changed findings. Stable identity includes context and source anchors; occurrence counts expose an additional copy. Formatting/comments/line shifts stay known, while changed message/content/configuration requires review. CPD matches include the fragment and file multiset rather than only a group count.
 
-Known limits:
-- **Vanished messages stay.** A warning fixed as the last one in its file, lost when its file was deleted or renamed, or a message naming no file that stops appearing, stays in the baseline: the runner cannot tell "gone" from "not rerun". If it returns, it will not be flagged as new.
+Fresh complete analyzer reports are authoritative for their scopes, including zero findings and no-source sets. Missing/stale/error reports never clear a baseline. Compiler-unit coverage remains unknown: a warning absent from an incremental log stays not-observed, even if another warning names the same file. Known is prior acceptance of an observation, not proof that all source compiled in this run. The first Analyze after upgrading from a text-only baseline requires one structured assessment; older PMD totals cannot be imported as individual approvals. Missing source anchors or analyzer configuration prevent a finding from becoming known.
+
+The legacy `.validation/analysis-baseline.json`, `<stage>-diagnostics.json` and `<stage>-new.json` remain compatibility output. Compiler entries in that text baseline are merged conservatively; structured deltas drive review. No warning category is suppressed. Per-finding machine-validated dispositions remain a later phase.
 
 ## Output files
 
@@ -155,7 +152,10 @@ Known limits:
 | `runs/<id>/<stage>.log` | Complete Gradle output for `compile`, `analysis`, `gametests`, `docs` or `jars`. | |
 | `runs/<id>/<stage>-diagnostics.json` | The deduplicated index of that log: kind (`warning`, `error`, `detail`, `summary`, `test-failure`, `report-error`), line, message, source. | |
 | `runs/<id>/<stage>-new.json` | For `compile` and `analysis`: the entries beyond the baseline. Absent when the change has no baseline. | |
-| `.validation/analysis-baseline.json` | The accepted-diagnostics baseline. | Merged at each Assess |
+| `.validation/finding-baseline.json` | Accepted structured finding identities, content, context and occurrence counts. | Atomically merged at Assess |
+| `runs/<id>/<stage>-finding-new.json` | The structured new/changed findings requiring assessment. | Each executed stage |
+| `runs/<id>/<stage>-finding-delta.json` | Full comparison, including carried unobserved observations. | Each executed stage |
+| `.validation/analysis-baseline.json` | The compatibility text-diagnostic baseline. | Merged at each Assess |
 | `.validation/runner.lock` | Prevents two runner actions at once. | |
 | `review-Change.md` | The focused review of the current change. Each finding has **In plain English** and **Action in plain English** lines; ends with a verdict line. | Overwritten by the next change |
 | `review-Analysis.md` | The diagnostic assessment of the current change, with a plain-English sentence per decision; ends with `Verdict: Accepted`. | Overwritten by the next change |
@@ -179,3 +179,11 @@ To see where things stand at any time, run `./change.ps1 Status`.
 ## Changing the runner
 
 The runner's own fixture suite is `./tests/validation-runner.tests.ps1`. It copies the runner into isolated folders with a fake Gradle and a fake reflow script, and checks gating, sequencing, logs, retries, Format and the baseline. A change to `change.ps1`, `tools/` or `tests/` runs that suite before Format, since Format itself uses the changed runner. The same change updates this guide.
+
+## Structured diagnostic evidence
+
+Each executed stage also writes `<stage>-findings.json` and `<stage>-brief.txt` under its attempt directory. The brief is the first place to inspect a failure: it includes failed tasks, relevant exception evidence, bounded compiler context, at most six new or changed structured findings. Full logs and XML remain available by evidence path. The runner stores the findings/brief paths in each stage receipt. `<stage>-collector.log` records the standard-library Python collector itself.
+
+The analysis stage passes its attempt ID to Gradle's lightweight `analysisReportPlan` task. That task declares required PMD/CPD XML reports and source sets with no sources in `build/reports/analysis-manifest.json`. Missing, stale, malformed or incomplete required reports fail the stage even after a zero Gradle exit. Individual PMD violations and CPD groups are recorded; finding counts alone are not the evidence. Test-report absence and compiler-unit coverage remain explicitly unknown where no contract establishes them.
+
+Structured finding comparisons now drive assessment; known PMD/CPD findings are not reprinted as new. Report errors also appear in the legacy index. Assess, rather than collection, records acceptance. The precise schema, limits, coverage semantics and isolated test commands are in `tools/diagnostics-schema.md`.

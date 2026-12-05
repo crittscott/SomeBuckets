@@ -1,3 +1,4 @@
+#requires -Version 7.0
 # Integration tests use isolated checkouts and a fake wrapper; no actual Gradle task is run.
 [CmdletBinding()]
 param()
@@ -39,16 +40,21 @@ function New-Case {
     }
     Copy-Item -LiteralPath (Join-Path $projectRoot 'change.ps1') -Destination (Join-Path $root 'change.ps1')
     Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/validation.ps1') -Destination (Join-Path $root 'tools/validation.ps1')
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/diagnostics.py') -Destination (Join-Path $root 'tools/diagnostics.py')
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'tools/finding_baseline.py') -Destination (Join-Path $root 'tools/finding_baseline.py')
     Set-Content -LiteralPath (Join-Path $root 'gradle/platform.properties') -Value 'enabled_platforms = commonfixture'
     Set-Content -LiteralPath (Join-Path $root 'common/src/main/java/Example.java') -Value 'class Example {}'
     Set-Content -LiteralPath (Join-Path $root 'review-Change.md') -Value "Verdict: Ready`nFixture source review."
     Set-Content -LiteralPath (Join-Path $root 'review-Analysis.md') -Value "Verdict: Accepted`nFixture diagnostic assessment."
-    @'
+    $wrapper = @'
 @echo off
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0fake.ps1" %*
+"@PWSH@" -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0fake.ps1" %*
 exit /b %errorlevel%
-'@ | Set-Content -LiteralPath (Join-Path $root 'gradlew.bat') -Encoding Ascii
+'@
+    $wrapper.Replace('@PWSH@', (Join-Path $PSHOME 'pwsh.exe')) |
+        Set-Content -LiteralPath (Join-Path $root 'gradlew.bat') -Encoding Ascii
     @'
+Add-Content -LiteralPath (Join-Path $PSScriptRoot '.validation/shell-calls.log') -Value $PSVersionTable.PSVersion.ToString()
 $planPath = Join-Path $PSScriptRoot '.validation/plan.json'
 $plan = if (Test-Path -LiteralPath $planPath) { Get-Content -LiteralPath $planPath -Raw | ConvertFrom-Json } else { $null }
 if ($args -contains 'spotlessApply') {
@@ -64,6 +70,18 @@ if ($null -ne $plan -and $plan.mutate -eq $stage) { Add-Content -LiteralPath (Jo
 if ($null -ne $plan -and $plan.raw -and $stage -eq 'compile') { $plan.raw | ForEach-Object { Write-Output $_ } }
 if ($null -ne $plan -and $plan.warnings -and $stage -eq 'compile') { $plan.warnings | ForEach-Object { Write-Output (Join-Path $PSScriptRoot $_) } }
 if ($null -ne $plan -and $plan.pmd -and $stage -eq 'analysis') { Write-Output ('{0} PMD rule violations were found. See the report at: file:///{1}/build/reports/pmd/common/main.html' -f $plan.pmd, $PSScriptRoot.Replace('\', '/')) }
+if ($stage -eq 'analysis' -and !($null -ne $plan -and $plan.missingManifest)) {
+    $run = ($args | Where-Object { $_ -like '-PmodkitAnalysisRun=*' }) -replace '^-PmodkitAnalysisRun=', ''
+    $reportDir = Join-Path $PSScriptRoot 'build/reports'
+    [void](New-Item -ItemType Directory -Path $reportDir -Force)
+    $reports = @()
+    if ($null -ne $plan -and $plan.missingAnalyzerReport) {
+        $reports += @{ tool = 'pmd'; task = ':common:pmdMain'; module = 'common'; sourceSet = 'main'
+            required = $true; sourceCount = 1; path = 'build/reports/pmd/common/main.xml' }
+    }
+    @{ schema = 1; run = [string]$run; reports = $reports } | ConvertTo-Json -Depth 6 |
+        Set-Content -LiteralPath (Join-Path $reportDir 'analysis-manifest.json') -Encoding UTF8
+}
 if ($stage -eq 'docs') { Set-Content -LiteralPath (Join-Path $PSScriptRoot 'docs/javadoc/index.html') -Value '<html>generated</html>' }
 if ($null -ne $plan -and $plan.junit -and $stage -eq 'gametests') {
     $directory = Join-Path $PSScriptRoot 'commonfixture/build'
@@ -148,6 +166,7 @@ Assert-True (Test-Path -LiteralPath (Join-Path $root '.validation/analysis-basel
 [void](Invoke-Action $root Finish)
 Assert-True (((Calls $root | ForEach-Object { ($_ -split ' ')[0] }) -join ',') -eq 'compile,analysis,gametests,docs,jars') 'Stages execute in order'
 Assert-True (@(Calls $root | Where-Object { $_ -notmatch '-Pquality=nullaway --continue --console=plain' }).Count -eq 0) 'Compiler mode is consistent'
+Assert-True (@(Get-Content -LiteralPath (Join-Path $root '.validation/shell-calls.log') | Where-Object { $_ -ne $PSVersionTable.PSVersion.ToString() }).Count -eq 0) 'Every fake-wrapper child uses the same PowerShell 7 version as the test runner'
 Assert-True (@(Calls $root | Where-Object { $_ -match '\bclean\b' }).Count -eq 0) 'Ordinary validation never cleans'
 Assert-True ((Read-State $root).status -eq 'ready-for-manual-testing') 'Generated docs do not invalidate readiness'
 [void](Invoke-Action $root Finish)
@@ -335,6 +354,77 @@ Prepare-Case $root
 $stages = (Read-State $root).attempts[0].stages
 Assert-True ($stages[0].newCount -eq 0) 'Recompiling after an up-to-date run reports no stale compiler warning as new'
 Assert-True ($stages[1].newCount -eq 0) 'A PMD total missing from an up-to-date run is not new when it returns'
+
+$root = New-Case 'structured native exit'
+Prepare-Case $root
+[void](Invoke-Action $root Analyze)
+Accept-Analysis $root
+'{"junit":true}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Finish @{} $false)
+$stage = (Read-State $root).attempts[-1].stages[-1]
+$data = Get-Content -LiteralPath $stage.findings -Raw | ConvertFrom-Json
+Assert-True ($stage.exitCode -ne 0 -and $data.nativeExitCode -eq 0 -and $data.failed) 'A structured test failure preserves the actual zero native exit'
+
+$root = New-Case 'collector failure'
+'SyntaxError on purpose !' | Set-Content -LiteralPath (Join-Path $root 'tools/diagnostics.py')
+Prepare-Case $root
+[void](Invoke-Action $root Analyze @{} $false)
+$stage = (Read-State $root).attempts[-1].stages[-1]
+$data = Get-Content -LiteralPath $stage.findings -Raw | ConvertFrom-Json
+Assert-True ($data.failed -and $data.findings[0].kind -eq 'report-error') 'Collector failure has an explicit failed fallback artifact'
+Assert-True (Test-Path -LiteralPath $stage.brief) 'Collector failure retains a compact brief'
+
+$root = New-Case 'missing analyzer report'
+Prepare-Case $root
+'{"missingAnalyzerReport":true}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Analyze @{} $false)
+$stage = (Read-State $root).attempts[-1].stages[-1]
+Assert-True ((Read-State $root).status -eq 'corrections-required') 'Missing required report fails an otherwise successful native stage'
+Assert-True (Test-Path -LiteralPath $stage.findings) 'Structured findings are attached to the stage receipt'
+Assert-True ((Get-Content -LiteralPath $stage.brief -Raw) -match 'Required report is missing') 'Failure brief explains missing analyzer output'
+Assert-True (@((Get-Content -LiteralPath $stage.diagnostics -Raw | ConvertFrom-Json) | Where-Object { $_.kind -eq 'report-error' }).Count -eq 1) 'Missing report is also explicit in the legacy index'
+
+$root = New-Case 'missing analyzer manifest'
+Prepare-Case $root
+'{"missingManifest":true}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Analyze @{} $false)
+Assert-True ((Read-State $root).attempts[-1].stages[-1].exitCode -ne 0) 'Missing manifest cannot look like clean analysis'
+
+# Structured acceptance, Begin-time freezing and conservative same-file compiler coverage.
+$root = New-Case 'structured finding baseline'
+$structuredFile = Join-Path $root '.validation/finding-baseline.json'
+'{"warnings":["common/src/main/java/Example.java:1: warning: [First] first warning","common/src/main/java/Example.java:1: warning: [Second] second warning"]}' |
+    Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+Prepare-Case $root
+[void](Invoke-Action $root Analyze)
+Assert-True (!(Test-Path -LiteralPath $structuredFile)) 'Analyze cannot accept a structured baseline'
+Accept-Analysis $root
+$accepted = Get-Content -LiteralPath $structuredFile -Raw | ConvertFrom-Json
+Assert-True ($accepted.schema -eq 1 -and @($accepted.stages.compile).Count -eq 2) 'Assess persists individual structured findings'
+[void](Invoke-Action $root Analyze @{ Reason = 'Fixture retry checks the original frozen empty baseline.' })
+Assert-True ((Read-State $root).attempts[-1].stages[0].findingCounts.new -eq 2) 'Assess does not replace this change''s frozen baseline'
+Accept-Analysis $root
+$expectedBaseline = (Read-State $root).analysis.attempt
+[void](Invoke-Action $root Begin @{ Scope = 'next fixture change'; Ownership = 'same fixture owner'; Reason = 'Intentional fixture scope replacement.' })
+Assert-True ((Read-State $root).findingBaseline.attempt -eq $expectedBaseline) 'Begin freezes the accepted structured baseline'
+[void](Invoke-Action $root Format)
+[void](Invoke-Action $root Ready @{ Reviewer = 'fixture reviewer'; Report = 'review-Change.md' })
+'{"warnings":["common/src/main/java/Example.java:1: warning: [First] first warning"]}' |
+    Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Analyze)
+$compile = (Read-State $root).attempts[-1].stages[0]
+Assert-True ($compile.findingCounts.known -eq 1 -and $compile.findingCounts.notObserved -eq 1) 'Another warning in the same file does not prove a sibling warning was resolved'
+$queue = @(Get-Content -LiteralPath $compile.newFindings -Raw | ConvertFrom-Json | ForEach-Object { $_ })
+Assert-True ($queue.Count -eq 0) 'Known findings do not enter the structured review queue'
+Accept-Analysis $root
+$accepted = Get-Content -LiteralPath $structuredFile -Raw | ConvertFrom-Json
+Assert-True (@($accepted.stages.compile).Count -eq 2) 'Unobserved same-file compiler findings survive acceptance'
+$legacy = Get-Content -LiteralPath (Join-Path $root '.validation/analysis-baseline.json') -Raw | ConvertFrom-Json
+Assert-True (@($legacy.stages.compile | Where-Object { $_.key -match 'second warning' }).Count -eq 1) 'The compatibility compiler baseline also preserves the unobserved sibling'
+$before = (Get-FileHash -LiteralPath $structuredFile).Hash
+'{"missingManifest":true}' | Set-Content -LiteralPath (Join-Path $root '.validation/plan.json')
+[void](Invoke-Action $root Analyze @{ Reason = 'Fixture verifies failed evidence cannot update acceptance.' } $false)
+Assert-True ((Get-FileHash -LiteralPath $structuredFile).Hash -eq $before) 'Failed analysis leaves the accepted structured baseline unchanged'
 
 Write-Output ("PASS {0} assertions; fake Gradle only. Fixtures: {1}" -f $script:assertions, $fixtureRoot)
 exit 0
