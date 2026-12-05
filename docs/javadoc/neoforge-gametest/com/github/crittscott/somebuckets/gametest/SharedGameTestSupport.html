@@ -181,10 +181,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>(package private) static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#SHORT_TIMEOUT" class="member-name-link">SHORT_TIMEOUT</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Timeout, in ticks, for a short scenario.</div>
+</div>
 <div class="col-first even-row-color"><code>(package private) static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#WORLD_TIMEOUT" class="member-name-link">WORLD_TIMEOUT</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Timeout, in ticks, for a scenario that waits on world updates.</div>
+</div>
 </div>
 </section>
 </li>
@@ -199,7 +203,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>protected </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">SharedGameTestSupport</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Lets the loader adapter subclasses construct the shared fixtures.</div>
+</div>
 </div>
 </section>
 </li>
@@ -225,10 +231,14 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertBlock(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.world.level.block.Block)" class="member-name-link">assertBlock</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.world.level.block.Block&nbsp;block)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts the block at <code>relative</code> is <code>block</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertEmpty(net.minecraft.world.item.ItemStack)" class="member-name-link">assertEmpty</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts <code>stack</code> is an empty bucket in mode none.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertEveryScenarioRegistered(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">assertEveryScenarioRegistered</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -246,11 +256,15 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertFluid(net.minecraft.world.item.ItemStack,net.minecraft.world.level.material.Fluid,int)" class="member-name-link">assertFluid</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.level.material.Fluid&nbsp;fluid,
  int&nbsp;amount)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts <code>stack</code> holds exactly <code>amount</code> mB of <code>fluid</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertMilk(net.minecraft.world.item.ItemStack,int)" class="member-name-link">assertMilk</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;amount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts <code>stack</code> holds exactly <code>amount</code> mB of milk.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertNoBucketState(net.minecraft.world.item.ItemStack,java.lang.String)" class="member-name-link">assertNoBucketState</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;context)</code></div>
@@ -260,27 +274,39 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertPowder(net.minecraft.world.item.ItemStack,int)" class="member-name-link">assertPowder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;units)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts <code>stack</code> holds exactly <code>units</code> powder-snow units.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertSameStack(net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack,java.lang.String)" class="member-name-link">assertSameStack</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;expected,
  net.minecraft.world.item.ItemStack&nbsp;actual,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts two stacks match in count, item, and components.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#assertStored(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.item.ItemStack,net.minecraft.world.item.ItemStack...)" class="member-name-link">assertStored</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.item.ItemStack&nbsp;bucket,
  net.minecraft.world.item.ItemStack...&nbsp;expected)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Asserts a storage bucket holds exactly <code>expected</code>, in order.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#big64()" class="member-name-link">big64</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an empty Huge Bucket.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#big8()" class="member-name-link">big8</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an empty Big Bucket.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#check(boolean,java.lang.String)" class="member-name-link">check</a><wbr>(boolean&nbsp;condition,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Throws a GameTest failure with <code>message</code> unless <code>condition</code> holds.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clickBlock(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand,net.minecraft.world.phys.BlockHitResult)" class="member-name-link">clickBlock</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand,
@@ -291,7 +317,9 @@ handled it: the held item's <code>useOn</code>, then, when that passes, <a href=
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.nbt.CompoundTag</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#copyCustomData(net.minecraft.world.item.ItemStack)" class="member-name-link">copyCustomData</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Copies the stack's custom data, or returns <code>null</code> when it has none.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dispenseNow(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)" class="member-name-link">dispenseNow</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative)</code></div>
@@ -305,13 +333,17 @@ the call is in force when it dispenses.</div>
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;facing,
  net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Places a dispenser facing <code>facing</code> at <code>relative</code> with <code>stack</code> in its first slot.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static &lt;T extends net.minecraft.world.entity.Entity&gt;<br><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;T&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#entities(net.minecraft.gametest.framework.GameTestHelper,java.lang.Class,net.minecraft.core.BlockPos,double)" class="member-name-link">entities</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  net.minecraft.core.BlockPos&nbsp;relative,
  double&nbsp;radius)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The living <code>type</code> entities within <code>radius</code> blocks of <code>relative</code>.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="SharedGameTestSupport.CriterionProbe.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport.CriterionProbe</a><wbr>&lt;net.minecraft.advancements.criterion.FilledBucketTrigger.TriggerInstance&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#filledBucketProbe(net.minecraft.server.level.ServerPlayer)" class="member-name-link">filledBucketProbe</a><wbr>(net.minecraft.server.level.ServerPlayer&nbsp;player)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -321,12 +353,16 @@ the call is in force when it dispenses.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluid(net.minecraft.world.item.ItemStack,net.minecraft.world.level.material.Fluid,int)" class="member-name-link">fluid</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.level.material.Fluid&nbsp;fluid,
  int&nbsp;amount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Stores <code>amount</code> of <code>fluid</code> in <code>stack</code> and returns it.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.phys.BlockHitResult</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hit(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction)" class="member-name-link">hit</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;face)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A block hit at the center of the block at <code>relative</code> on <code>face</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.minecraft.world.item.ItemStack&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#inventoryStacks(net.minecraft.world.entity.player.Player,java.util.function.Predicate)" class="member-name-link">inventoryStacks</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;filter)</code></div>
@@ -335,7 +371,9 @@ the call is in force when it dispenses.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#junk()" class="member-name-link">junk</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an empty Junk Bucket.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadStack(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.nbt.CompoundTag)" class="member-name-link">loadStack</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.nbt.CompoundTag&nbsp;saved)</code></div>
@@ -345,10 +383,14 @@ the call is in force when it dispenses.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#milk(net.minecraft.world.item.ItemStack,int)" class="member-name-link">milk</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;amount)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Stores <code>amount</code> of milk in <code>stack</code> and returns it.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mob()" class="member-name-link">mob</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an empty Mob Bucket.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.nbt.CompoundTag</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mobSnapshot(net.minecraft.world.level.Level,net.minecraft.world.entity.EntityType,java.lang.String)" class="member-name-link">mobSnapshot</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type,
@@ -360,7 +402,9 @@ the call is in force when it dispenses.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#powder(net.minecraft.world.item.ItemStack,int)" class="member-name-link">powder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;units)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Stores <code>units</code> of powder snow in <code>stack</code> and returns it.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.nbt.CompoundTag</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#saveStack(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.item.ItemStack)" class="member-name-link">saveStack</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
@@ -370,7 +414,9 @@ the call is in force when it dispenses.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#scenarioId(java.lang.Class,java.lang.String)" class="member-name-link">scenarioId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;scenarios,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;methodName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The id a scenario is reported under.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.server.level.ServerPlayer</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#serverPlayer(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)" class="member-name-link">serverPlayer</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative)</code></div>
@@ -385,7 +431,9 @@ it does for a logged-in player.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#source()" class="member-name-link">source</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an empty Source Bucket.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sourcePolicyRestorer()" class="member-name-link">sourcePolicyRestorer</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -396,12 +444,16 @@ restores exactly that policy.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#spawn(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.entity.EntityType,net.minecraft.core.BlockPos)" class="member-name-link">spawn</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.entity.EntityType&lt;T&gt;&nbsp;type,
  net.minecraft.core.BlockPos&nbsp;relative)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Spawns a fresh <code>type</code> entity at the center of <code>relative</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.entity.item.ItemEntity</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#spawnItem(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.item.ItemStack,net.minecraft.core.BlockPos)" class="member-name-link">spawnItem</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.core.BlockPos&nbsp;relative)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Drops <code>stack</code> as an item entity at the center of <code>relative</code>.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#storedMob(net.minecraft.world.level.Level,net.minecraft.world.entity.EntityType,java.lang.String)" class="member-name-link">storedMob</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type,
@@ -413,7 +465,9 @@ does.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.entity.player.Player</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#survivalPlayer(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)" class="member-name-link">survivalPlayer</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A survival player at <code>relative</code>; see <a href="#serverPlayer(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)"><code>serverPlayer(GameTestHelper, BlockPos)</code></a>.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.server.level.ServerPlayer</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#survivalPlayerLookingAt(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.BlockPos)" class="member-name-link">survivalPlayerLookingAt</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;playerPosition,
@@ -435,15 +489,21 @@ does.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#trash()" class="member-name-link">trash</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates an empty Trash Bucket.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#triggerDispenser(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)" class="member-name-link">triggerDispenser</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Pulses redstone above the dispenser at <code>relative</code>, firing it a few ticks later.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#updateCustomData(net.minecraft.world.item.ItemStack,java.util.function.Consumer)" class="member-name-link">updateCustomData</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;net.minecraft.nbt.CompoundTag&gt;&nbsp;updater)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Edits a copy of the stack's custom data and writes it back, removing the component when it ends up empty.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.InteractionResult</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#useHeldItem(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)" class="member-name-link">useHeldItem</a><wbr>(net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
@@ -473,6 +533,7 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <h3>SHORT_TIMEOUT</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">SHORT_TIMEOUT</span></div>
+<div class="block">Timeout, in ticks, for a short scenario.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -489,6 +550,7 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <h3>WORLD_TIMEOUT</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">WORLD_TIMEOUT</span></div>
+<div class="block">Timeout, in ticks, for a scenario that waits on world updates.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -530,6 +592,7 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <h3>SharedGameTestSupport</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">SharedGameTestSupport</span>()</div>
+<div class="block">Lets the loader adapter subclasses construct the shared fixtures.</div>
 </div>
 </section>
 </li>
@@ -547,6 +610,12 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">snapshot</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
 <div class="block">Saves a complete entity snapshot through vanilla's registry-aware storage API.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>entity</code> - the entity to save</dd>
+<dt>Returns:</dt>
+<dd>the saved entity data</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -557,6 +626,13 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">saveStack</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Encodes a nonempty stack with the test level's registry context.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>stack</code> - the nonempty stack to encode</dd>
+<dt>Returns:</dt>
+<dd>the encoded stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -567,6 +643,13 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">loadStack</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.nbt.CompoundTag&nbsp;saved)</span></div>
 <div class="block">Decodes a saved stack through its persistent component codecs and admission checks.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>saved</code> - the saved stack data</dd>
+<dt>Returns:</dt>
+<dd>the decoded stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -579,6 +662,12 @@ passed: a stack the use hands back in place of the held one replaces it in the h
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;exclusions)</span></div>
 <div class="block">Fails, naming each one, when a shared scenario has no same-named GameTest method in <code>
 loaderTestClasses</code>; an unwrapped scenario would otherwise silently never run.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>testAnnotation</code> - the loader GameTest annotation</dd>
+<dd><code>loaderTestClasses</code> - the loader GameTest classes</dd>
+<dd><code>exclusions</code> - scenario ids exempt from the check</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -588,6 +677,10 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertEveryScenarioRegistered</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Checks the instances actually loaded by the test server.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -597,6 +690,14 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">scenarioId</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;&nbsp;scenarios,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;methodName)</span></div>
+<div class="block">The id a scenario is reported under.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>scenarios</code> - the scenario class</dd>
+<dd><code>methodName</code> - the scenario method name</dd>
+<dt>Returns:</dt>
+<dd>the scenario id</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -606,6 +707,12 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">check</span><wbr><span class="parameters">(boolean&nbsp;condition,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
+<div class="block">Throws a GameTest failure with <code>message</code> unless <code>condition</code> holds.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>condition</code> - the condition that must hold</dd>
+<dd><code>message</code> - the failure message</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -615,6 +722,12 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="SharedGameTestSupport.CriterionProbe.html" title="class in com.github.crittscott.somebuckets.gametest">SharedGameTestSupport.CriterionProbe</a>&lt;net.minecraft.advancements.criterion.FilledBucketTrigger.TriggerInstance&gt;</span>&nbsp;<span class="element-name">filledBucketProbe</span><wbr><span class="parameters">(net.minecraft.server.level.ServerPlayer&nbsp;player)</span></div>
 <div class="block">A probe on <code>player</code> for vanilla's filled-bucket criterion, matching any filled item.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player to observe</dd>
+<dt>Returns:</dt>
+<dd>the probe</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -625,6 +738,10 @@ loaderTestClasses</code>; an unwrapped scenario would otherwise silently never r
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></span>&nbsp;<span class="element-name">sourcePolicyRestorer</span>()</div>
 <div class="block">Captures the Source Bucket policy in force, whatever configured it; running the result
 restores exactly that policy.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>an action that restores the captured policy</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -635,6 +752,15 @@ restores exactly that policy.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">fluid</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.level.material.Fluid&nbsp;fluid,
  int&nbsp;amount)</span></div>
+<div class="block">Stores <code>amount</code> of <code>fluid</code> in <code>stack</code> and returns it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to modify</dd>
+<dd><code>fluid</code> - the fluid to store</dd>
+<dd><code>amount</code> - the amount in mB</dd>
+<dt>Returns:</dt>
+<dd>the same stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -644,6 +770,14 @@ restores exactly that policy.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">milk</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;amount)</span></div>
+<div class="block">Stores <code>amount</code> of milk in <code>stack</code> and returns it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to modify</dd>
+<dd><code>amount</code> - the amount in mB</dd>
+<dt>Returns:</dt>
+<dd>the same stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -653,6 +787,14 @@ restores exactly that policy.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">powder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;units)</span></div>
+<div class="block">Stores <code>units</code> of powder snow in <code>stack</code> and returns it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack to modify</dd>
+<dd><code>units</code> - the number of powder-snow units</dd>
+<dt>Returns:</dt>
+<dd>the same stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -661,6 +803,11 @@ restores exactly that policy.</div>
 <h3>big8</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">big8</span>()</div>
+<div class="block">Creates an empty Big Bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new empty Big Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -669,6 +816,11 @@ restores exactly that policy.</div>
 <h3>big64</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">big64</span>()</div>
+<div class="block">Creates an empty Huge Bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new empty Huge Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -677,6 +829,11 @@ restores exactly that policy.</div>
 <h3>source</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">source</span>()</div>
+<div class="block">Creates an empty Source Bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new empty Source Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -685,6 +842,11 @@ restores exactly that policy.</div>
 <h3>junk</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">junk</span>()</div>
+<div class="block">Creates an empty Junk Bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new empty Junk Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -693,6 +855,11 @@ restores exactly that policy.</div>
 <h3>trash</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">trash</span>()</div>
+<div class="block">Creates an empty Trash Bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new empty Trash Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -701,6 +868,11 @@ restores exactly that policy.</div>
 <h3>mob</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">mob</span>()</div>
+<div class="block">Creates an empty Mob Bucket.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>a new empty Mob Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -714,6 +886,14 @@ restores exactly that policy.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;marker)</span></div>
 <div class="block">The saved data of a freshly created <code>type</code> mob, as a Mob Bucket stores it, tagged
 <code>TestMarker</code> when <code>marker</code> is given.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level to create the mob in</dd>
+<dd><code>type</code> - the entity type to create</dd>
+<dd><code>marker</code> - the <code>TestMarker</code> value, or <code>null</code> for none</dd>
+<dt>Returns:</dt>
+<dd>the mob's saved data</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -725,6 +905,12 @@ restores exactly that policy.</div>
  net.minecraft.world.level.Level&nbsp;level,
  net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type)</span></div>
 <div class="block">Appends one freshly created <code>type</code> mob to the Mob Bucket <code>bucket</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>bucket</code> - the Mob Bucket to append to</dd>
+<dd><code>level</code> - the level to create the mob in</dd>
+<dd><code>type</code> - the entity type to create</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -738,6 +924,14 @@ restores exactly that policy.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;marker)</span></div>
 <div class="block">A Mob Bucket holding one freshly created <code>type</code> mob, tagged as <a href="#mobSnapshot(net.minecraft.world.level.Level,net.minecraft.world.entity.EntityType,java.lang.String)"><code>mobSnapshot(Level, EntityType, String)</code></a>
 does.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level to create the mob in</dd>
+<dd><code>type</code> - the entity type to create</dd>
+<dd><code>marker</code> - the <code>TestMarker</code> value, or <code>null</code> for none</dd>
+<dt>Returns:</dt>
+<dd>the Mob Bucket</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -746,6 +940,11 @@ does.</div>
 <h3>assertEmpty</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertEmpty</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Asserts <code>stack</code> is an empty bucket in mode none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to check</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -756,6 +955,11 @@ does.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertNoBucketState</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;context)</span></div>
 <div class="block">Asserts the stack carries no bucket-state component and reports as an empty bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to check</dd>
+<dd><code>context</code> - a label prefixed to failure messages</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -766,6 +970,13 @@ does.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertFluid</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.world.level.material.Fluid&nbsp;fluid,
  int&nbsp;amount)</span></div>
+<div class="block">Asserts <code>stack</code> holds exactly <code>amount</code> mB of <code>fluid</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to check</dd>
+<dd><code>fluid</code> - the expected fluid</dd>
+<dd><code>amount</code> - the expected amount in mB</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -775,6 +986,12 @@ does.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertMilk</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;amount)</span></div>
+<div class="block">Asserts <code>stack</code> holds exactly <code>amount</code> mB of milk.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to check</dd>
+<dd><code>amount</code> - the expected amount in mB</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -784,6 +1001,12 @@ does.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertPowder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  int&nbsp;units)</span></div>
+<div class="block">Asserts <code>stack</code> holds exactly <code>units</code> powder-snow units.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to check</dd>
+<dd><code>units</code> - the expected number of powder-snow units</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -794,6 +1017,13 @@ does.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertSameStack</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;expected,
  net.minecraft.world.item.ItemStack&nbsp;actual,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</span></div>
+<div class="block">Asserts two stacks match in count, item, and components.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>expected</code> - the expected stack</dd>
+<dd><code>actual</code> - the actual stack</dd>
+<dd><code>message</code> - a prefix for the failure message</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -803,6 +1033,13 @@ does.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.nbt.CompoundTag</span>&nbsp;<span class="element-name">copyCustomData</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Copies the stack's custom data, or returns <code>null</code> when it has none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to read</dd>
+<dt>Returns:</dt>
+<dd>a copy of the custom data, or <code>null</code> when absent</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -812,6 +1049,12 @@ does.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateCustomData</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;net.minecraft.nbt.CompoundTag&gt;&nbsp;updater)</span></div>
+<div class="block">Edits a copy of the stack's custom data and writes it back, removing the component when it ends up empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack to modify</dd>
+<dd><code>updater</code> - the edit applied to the custom data</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -822,6 +1065,13 @@ does.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertStored</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.item.ItemStack&nbsp;bucket,
  net.minecraft.world.item.ItemStack...&nbsp;expected)</span></div>
+<div class="block">Asserts a storage bucket holds exactly <code>expected</code>, in order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>bucket</code> - the storage bucket to check</dd>
+<dd><code>expected</code> - the expected stacks, in order</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -832,6 +1082,15 @@ does.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.phys.BlockHitResult</span>&nbsp;<span class="element-name">hit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;face)</span></div>
+<div class="block">A block hit at the center of the block at <code>relative</code> on <code>face</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dd><code>face</code> - the face hit</dd>
+<dt>Returns:</dt>
+<dd>a hit at the center of the block</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -846,6 +1105,14 @@ does.</div>
 handled it: the held item's <code>useOn</code>, then, when that passes, <a href="GameTestSupport.html#useItem(net.minecraft.world.entity.player.Player,net.minecraft.world.InteractionHand)"><code>GameTestSupport.useItem(Player, InteractionHand)</code></a>. The loader's block-use event and the block's own use do not run,
 which matches vanilla for a sneaking player holding an item and for a block that does nothing
 on use.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the hand holding the bucket</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -857,6 +1124,13 @@ on use.</div>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Runs the held item's own <code>use</code> as the server does once the loader's item-use event has
 passed: a stack the use hands back in place of the held one replaces it in the hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the hand holding the bucket</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -866,6 +1140,14 @@ passed: a stack the use hands back in place of the held one replaces it in the h
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.player.Player</span>&nbsp;<span class="element-name">survivalPlayer</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative)</span></div>
+<div class="block">A survival player at <code>relative</code>; see <a href="#serverPlayer(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)"><code>serverPlayer(GameTestHelper, BlockPos)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the survival player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -877,6 +1159,13 @@ passed: a stack the use hands back in place of the held one replaces it in the h
  net.minecraft.core.BlockPos&nbsp;relative)</span></div>
 <div class="block">A survival player with a minimal packet connection, so code that sends it packets behaves as
 it does for a logged-in player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the survival server player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -887,6 +1176,13 @@ it does for a logged-in player.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.player.Player</span>&nbsp;<span class="element-name">survivalPlayerLookingDown</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;aboveTarget)</span></div>
 <div class="block">A survival player at <code>aboveTarget</code> looking straight down.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>aboveTarget</code> - the player position, above the target, relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -900,6 +1196,14 @@ it does for a logged-in player.</div>
 <div class="block">A synthetic player aimed at a known block, with the resulting ray trace checked up front. The
 test structure is capped by a barrier ceiling at relative height 6, so keep the player's
 block at relative height 3 or lower: a higher eye starts its ray inside or above the barrier.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>playerPosition</code> - the player position relative to the test structure</dd>
+<dd><code>target</code> - the target block position relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the aimed player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -910,6 +1214,13 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.player.Player</span>&nbsp;<span class="element-name">survivalPlayerLookingAtAir</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;playerPosition)</span></div>
 <div class="block">A synthetic player aimed through a cleared vertical column, guaranteeing an air use.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>playerPosition</code> - the player position relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the aimed player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -921,6 +1232,17 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
 <span class="return-type">T</span>&nbsp;<span class="element-name">spawn</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.entity.EntityType&lt;T&gt;&nbsp;type,
  net.minecraft.core.BlockPos&nbsp;relative)</span></div>
+<div class="block">Spawns a fresh <code>type</code> entity at the center of <code>relative</code>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="spawn(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.world.entity.EntityType,net.minecraft.core.BlockPos)-type-param-T"><code>T</code> - the entity type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>type</code> - the entity type to create</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the spawned entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -931,6 +1253,15 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.item.ItemEntity</span>&nbsp;<span class="element-name">spawnItem</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.world.item.ItemStack&nbsp;stack,
  net.minecraft.core.BlockPos&nbsp;relative)</span></div>
+<div class="block">Drops <code>stack</code> as an item entity at the center of <code>relative</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>stack</code> - the stack to drop</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dt>Returns:</dt>
+<dd>the spawned item entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -943,6 +1274,18 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;T&gt;&nbsp;type,
  net.minecraft.core.BlockPos&nbsp;relative,
  double&nbsp;radius)</span></div>
+<div class="block">The living <code>type</code> entities within <code>radius</code> blocks of <code>relative</code>.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="entities(net.minecraft.gametest.framework.GameTestHelper,java.lang.Class,net.minecraft.core.BlockPos,double)-type-param-T"><code>T</code> - the entity type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>type</code> - the entity class to match</dd>
+<dd><code>relative</code> - the search center relative to the test structure</dd>
+<dd><code>radius</code> - the search radius in blocks</dd>
+<dt>Returns:</dt>
+<dd>the matching living entities</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -953,6 +1296,13 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;</span>&nbsp;<span class="element-name">inventoryStacks</span><wbr><span class="parameters">(net.minecraft.world.entity.player.Player&nbsp;player,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;filter)</span></div>
 <div class="block">Every nonempty stack in <code>player</code>'s inventory that <code>filter</code> accepts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player whose inventory is searched</dd>
+<dd><code>filter</code> - the test a stack must pass</dd>
+<dt>Returns:</dt>
+<dd>the matching stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -964,6 +1314,16 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.core.Direction&nbsp;facing,
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
+<div class="block">Places a dispenser facing <code>facing</code> at <code>relative</code> with <code>stack</code> in its first slot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dd><code>facing</code> - the direction the dispenser faces</dd>
+<dd><code>stack</code> - the stack placed in the first slot</dd>
+<dt>Returns:</dt>
+<dd>the dispenser block entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -973,6 +1333,12 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">triggerDispenser</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative)</span></div>
+<div class="block">Pulses redstone above the dispenser at <code>relative</code>, firing it a few ticks later.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -985,6 +1351,11 @@ block at relative height 3 or lower: a higher eye starts its ray inside or above
 <div class="block">Fires the dispenser at <code>relative</code> within this call by running the block tick a redstone
 pulse schedules, so a temporary level-wide setting (world border, permission) applied around
 the call is in force when it dispenses. <a href="#triggerDispenser(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos)"><code>triggerDispenser(GameTestHelper, BlockPos)</code></a> fires it ticks later.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -995,6 +1366,13 @@ the call is in force when it dispenses. <a href="#triggerDispenser(net.minecraft
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assertBlock</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
  net.minecraft.world.level.block.Block&nbsp;block)</span></div>
+<div class="block">Asserts the block at <code>relative</code> is <code>block</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the position relative to the test structure</dd>
+<dd><code>block</code> - the expected block</dd>
+</dl>
 </div>
 </section>
 </li>

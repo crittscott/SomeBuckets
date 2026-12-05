@@ -135,10 +135,14 @@ are restored and malformed state is discarded.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#EMPTY_STACK_SIZE" class="member-name-link">EMPTY_STACK_SIZE</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Stack size of an empty bucket.</div>
+</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#FILLED_STACK_SIZE" class="member-name-link">FILLED_STACK_SIZE</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Stack size of a bucket holding any content.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#ITEM_BAR_WIDTH" class="member-name-link">ITEM_BAR_WIDTH</a></code></div>
 <div class="col-last odd-row-color">
@@ -164,7 +168,9 @@ are restored and malformed state is discarded.</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>protected </code></div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.world.item.Item.Properties)" class="member-name-link">SomeBucketItem</a><wbr>(net.minecraft.world.item.Item.Properties&nbsp;properties)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates the item with the empty-bucket stack size.</div>
+</div>
 </div>
 </section>
 </li>
@@ -224,6 +230,7 @@ state, when the stack is decoded from storage or the network.</div>
 <h3>EMPTY_STACK_SIZE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">EMPTY_STACK_SIZE</span></div>
+<div class="block">Stack size of an empty bucket.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -240,6 +247,7 @@ state, when the stack is decoded from storage or the network.</div>
 <h3>FILLED_STACK_SIZE</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">FILLED_STACK_SIZE</span></div>
+<div class="block">Stack size of a bucket holding any content.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -298,6 +306,11 @@ state, when the stack is decoded from storage or the network.</div>
 <h3>SomeBucketItem</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">SomeBucketItem</span><wbr><span class="parameters">(net.minecraft.world.item.Item.Properties&nbsp;properties)</span></div>
+<div class="block">Creates the item with the empty-bucket stack size.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properties</code> - the base item properties</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -316,6 +329,10 @@ state, when the stack is decoded from storage or the network.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">admit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets
 state, when the stack is decoded from storage or the network.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the decoded stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -325,6 +342,12 @@ state, when the stack is decoded from storage or the network.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.InteractionResult</span>&nbsp;<span class="element-name">success</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level)</span></div>
 <div class="block">The sided success result: a client prediction, or a completed server action.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the level the action happens in</dd>
+<dt>Returns:</dt>
+<dd><code>InteractionResult.SUCCESS</code> on the client, else <code>InteractionResult.SUCCESS_SERVER</code></dd>
+</dl>
 </div>
 </section>
 </li>
@@ -335,6 +358,13 @@ state, when the stack is decoded from storage or the network.</div>
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">barWidth</span><wbr><span class="parameters">(int&nbsp;amount,
  int&nbsp;capacity)</span></div>
 <div class="block">A bar width proportional to <code>amount</code> of <code>capacity</code>, rounded to the nearest pixel.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>amount</code> - the stored amount</dd>
+<dd><code>capacity</code> - the capacity in the same unit</dd>
+<dt>Returns:</dt>
+<dd>the bar width in pixels</dd>
+</dl>
 </div>
 </section>
 </li>

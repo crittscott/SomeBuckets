@@ -32,7 +32,14 @@ public final class ForgeCreativeTabs {
                                             CreativeBucketCatalog.populate(output::accept))
                                     .build());
 
-    /** Attaches creative-tab registration to the mod event bus. */
+    /** Creates an instance. */
+    public ForgeCreativeTabs() {}
+
+    /**
+     * Attaches creative-tab registration to the mod event bus.
+     *
+     * @param bus the mod event bus group
+     */
     public static void register(BusGroup bus) {
         TABS.register(bus);
     }

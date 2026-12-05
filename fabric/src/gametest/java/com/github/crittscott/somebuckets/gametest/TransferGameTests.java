@@ -20,31 +20,54 @@ import net.minecraft.world.level.material.Fluids;
 public final class TransferGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
-    /** See {@link TransferScenarios#vanilla_water_fills_empty_big_bucket}. */
+    /** Creates an instance. */
+    public TransferGameTests() {}
+
+    /**
+     * See {@link TransferScenarios#vanilla_water_fills_empty_big_bucket}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_water_fills_empty_big_bucket(GameTestHelper helper) {
         TransferScenarios.vanilla_water_fills_empty_big_bucket(helper);
     }
 
-    /** See {@link TransferScenarios#vanilla_milk_adds_to_compatible_big_bucket}. */
+    /**
+     * See {@link TransferScenarios#vanilla_milk_adds_to_compatible_big_bucket}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_milk_adds_to_compatible_big_bucket(GameTestHelper helper) {
         TransferScenarios.vanilla_milk_adds_to_compatible_big_bucket(helper);
     }
 
-    /** See {@link TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation}. */
+    /**
+     * See {@link TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper helper) {
         TransferScenarios.vanilla_fluid_refuses_full_big_bucket_without_mutation(helper);
     }
 
-    /** See {@link TransferScenarios#vanilla_bucket_assigns_source_bucket}. */
+    /**
+     * See {@link TransferScenarios#vanilla_bucket_assigns_source_bucket}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void vanilla_bucket_assigns_source_bucket(GameTestHelper helper) {
         TransferScenarios.vanilla_bucket_assigns_source_bucket(helper);
     }
 
-    /** See {@link TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit}. */
+    /**
+     * See {@link TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper helper) {
         TransferScenarios.big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(helper);
@@ -52,79 +75,129 @@ public final class TransferGameTests {
 
     /**
      * See {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer}.
+      *
+      * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper helper) {
         TransferScenarios.empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(helper);
     }
 
-    /** See {@link TransferScenarios#big_bucket_refuses_filled_vanilla_destination}. */
+    /**
+     * See {@link TransferScenarios#big_bucket_refuses_filled_vanilla_destination}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_refuses_filled_vanilla_destination(GameTestHelper helper) {
         TransferScenarios.big_bucket_refuses_filled_vanilla_destination(helper);
     }
 
-    /** See {@link TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes}. */
+    /**
+     * See {@link TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper helper) {
         TransferScenarios.big_bucket_assigns_source_and_final_unit_normalizes(helper);
     }
 
-    /** See {@link TransferScenarios#big_bucket_drains_into_compatible_assigned_source}. */
+    /**
+     * See {@link TransferScenarios#big_bucket_drains_into_compatible_assigned_source}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_drains_into_compatible_assigned_source(GameTestHelper helper) {
         TransferScenarios.big_bucket_drains_into_compatible_assigned_source(helper);
     }
 
-    /** See {@link TransferScenarios#source_bucket_fills_big_bucket_to_capacity}. */
+    /**
+     * See {@link TransferScenarios#source_bucket_fills_big_bucket_to_capacity}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_bucket_fills_big_bucket_to_capacity(GameTestHelper helper) {
         TransferScenarios.source_bucket_fills_big_bucket_to_capacity(helper);
     }
 
-    /** See {@link TransferScenarios#finite_bucket_transfers_to_finite_bucket}. */
+    /**
+     * See {@link TransferScenarios#finite_bucket_transfers_to_finite_bucket}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void finite_bucket_transfers_to_finite_bucket(GameTestHelper helper) {
         TransferScenarios.finite_bucket_transfers_to_finite_bucket(helper);
     }
 
-    /** See {@link TransferScenarios#held_transfer_tries_bucket_to_other_first}. */
+    /**
+     * See {@link TransferScenarios#held_transfer_tries_bucket_to_other_first}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void held_transfer_tries_bucket_to_other_first(GameTestHelper helper) {
         TransferScenarios.held_transfer_tries_bucket_to_other_first(helper);
     }
 
-    /** See {@link TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption}. */
+    /**
+     * See {@link TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper helper) {
         TransferScenarios.source_bucket_fills_vanilla_bucket_without_consumption(helper);
     }
 
-    /** See {@link TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer}. */
+    /**
+     * See {@link TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper helper) {
         TransferScenarios.incompatible_big_and_source_buckets_do_not_transfer(helper);
     }
 
-    /** See {@link TransferScenarios#milk_big_bucket_refuses_incompatible_destination}. */
+    /**
+     * See {@link TransferScenarios#milk_big_bucket_refuses_incompatible_destination}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void milk_big_bucket_refuses_incompatible_destination(GameTestHelper helper) {
         TransferScenarios.milk_big_bucket_refuses_incompatible_destination(helper);
     }
 
-    /** See {@link TransferScenarios#milk_into_stacked_empty_big_buckets_fills_one}. */
+    /**
+     * See {@link TransferScenarios#milk_into_stacked_empty_big_buckets_fills_one}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void milk_into_stacked_empty_big_buckets_fills_one(GameTestHelper helper) {
         TransferScenarios.milk_into_stacked_empty_big_buckets_fills_one(helper);
     }
 
-    /** See {@link TransferScenarios#milk_source_into_stacked_empty_source_buckets_fills_one}. */
+    /**
+     * See {@link TransferScenarios#milk_source_into_stacked_empty_source_buckets_fills_one}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void milk_source_into_stacked_empty_source_buckets_fills_one(GameTestHelper helper) {
         TransferScenarios.milk_source_into_stacked_empty_source_buckets_fills_one(helper);
     }
 
-    /** See {@link TransferScenarios#settlement_overflow_fills_inventory_before_dropping}. */
+    /**
+     * See {@link TransferScenarios#settlement_overflow_fills_inventory_before_dropping}.
+     *
+     * @param helper the game test helper
+     */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void settlement_overflow_fills_inventory_before_dropping(GameTestHelper helper) {
         TransferScenarios.settlement_overflow_fills_inventory_before_dropping(helper);
@@ -135,6 +208,8 @@ public final class TransferGameTests {
      * the off hand, look at a stone block, and right-click; neither bucket changes, because the
      * targeted block, not a held transfer, takes the click. Look at the sky and right-click again;
      * the empty bucket becomes a water bucket and the Big Bucket keeps one unit.
+      *
+      * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void offhand_held_transfer_yields_to_targeted_block(GameTestHelper helper) {

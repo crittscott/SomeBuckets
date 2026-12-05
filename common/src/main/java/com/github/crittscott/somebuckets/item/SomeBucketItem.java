@@ -15,7 +15,9 @@ import net.minecraft.world.level.Level;
  * are restored and malformed state is discarded.
  */
 public abstract class SomeBucketItem extends Item {
+    /** Stack size of an empty bucket. */
     public static final int EMPTY_STACK_SIZE = 16;
+    /** Stack size of a bucket holding any content. */
     public static final int FILLED_STACK_SIZE = 1;
 
     /** Pixel width of a full item-durability-style bar. */
@@ -24,6 +26,11 @@ public abstract class SomeBucketItem extends Item {
     /** Fallback bar color used when content has no fluid-derived tint. */
     public static final int DEFAULT_BUCKET_BAR_COLOR = 0x4A90E2;
 
+    /**
+     * Creates the item with the empty-bucket stack size.
+     *
+     * @param properties the base item properties
+     */
     protected SomeBucketItem(Properties properties) {
         super(properties.stacksTo(EMPTY_STACK_SIZE));
     }
@@ -31,6 +38,8 @@ public abstract class SomeBucketItem extends Item {
     /**
      * Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets
      * state, when the stack is decoded from storage or the network.
+     *
+     * @param stack the decoded stack
      */
     public static void admit(ItemStack stack) {
         if (!(stack.getItem() instanceof SomeBucketItem)) return;
@@ -38,13 +47,23 @@ public abstract class SomeBucketItem extends Item {
         BucketState.discardInvalidStructure(stack);
     }
 
-    /** The sided success result: a client prediction, or a completed server action. */
+    /**
+     * The sided success result: a client prediction, or a completed server action.
+     *
+     * @param level the level the action happens in
+     * @return {@link InteractionResult#SUCCESS} on the client, else {@link
+     *     InteractionResult#SUCCESS_SERVER}
+     */
     public static InteractionResult success(Level level) {
         return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.SUCCESS_SERVER;
     }
 
     /**
      * A bar width proportional to {@code amount} of {@code capacity}, rounded to the nearest pixel.
+     *
+     * @param amount the stored amount
+     * @param capacity the capacity in the same unit
+     * @return the bar width in pixels
      */
     protected static int barWidth(int amount, int capacity) {
         return Math.round(ITEM_BAR_WIDTH * (float) amount / (float) capacity);

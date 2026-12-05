@@ -93,6 +93,12 @@ loadScripts(document, 'script');</script>
 </div>
 <section class="class-description" id="class-description">
 <dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-items">items</span></code> - the stored stacks</dd>
+<dd><code><span id="param-layoutSeed">layoutSeed</span></code> - the render-layout seed</dd>
+<dd><code><span id="param-setAside">setAside</span></code> - the saved entries that cannot currently be stored</dd>
+</dl>
+<dl class="notes">
 <dt>Enclosing class:</dt>
 <dd><code><a href="ModDataComponentTypes.html" title="class in com.github.crittscott.somebuckets.register">ModDataComponentTypes</a></code></dd>
 </dl>
@@ -142,7 +148,7 @@ as empty.</div>
  long&nbsp;layoutSeed,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ModDataComponentTypes.SetAside.html" title="interface in com.github.crittscott.somebuckets.register">ModDataComponentTypes.SetAside</a>&gt;&nbsp;setAside)</code></div>
 <div class="col-last even-row-color">
-<div class="block">Creates an instance of a <code>JunkContents</code> record class.</div>
+<div class="block">Copies the lists so the record stays immutable.</div>
 </div>
 </div>
 </section>
@@ -172,12 +178,12 @@ state.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.minecraft.world.item.ItemStack&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#items()" class="member-name-link">items</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>items</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-items"><code>items</code></a> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#layoutSeed()" class="member-name-link">layoutSeed</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>layoutSeed</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-layoutSeed"><code>layoutSeed</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ModDataComponentTypes.JunkContents.html" title="class in com.github.crittscott.somebuckets.register">ModDataComponentTypes.JunkContents</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restoreUpTo(int)" class="member-name-link">restoreUpTo</a><wbr>(int&nbsp;capacity)</code></div>
@@ -188,7 +194,7 @@ state.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="ModDataComponentTypes.SetAside.html" title="interface in com.github.crittscott.somebuckets.register">ModDataComponentTypes.SetAside</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAside()" class="member-name-link">setAside</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>setAside</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-setAside"><code>setAside</code></a> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -247,13 +253,7 @@ entries are retried on every decode; one that decodes again becomes <a href="Mod
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">JunkContents</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;items,
  long&nbsp;layoutSeed,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ModDataComponentTypes.SetAside.html" title="interface in com.github.crittscott.somebuckets.register">ModDataComponentTypes.SetAside</a>&gt;&nbsp;setAside)</span></div>
-<div class="block">Creates an instance of a <code>JunkContents</code> record class.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>items</code> - the value for the <code>items</code> record component</dd>
-<dd><code>layoutSeed</code> - the value for the <code>layoutSeed</code> record component</dd>
-<dd><code>setAside</code> - the value for the <code>setAside</code> record component</dd>
-</dl>
+<div class="block">Copies the lists so the record stays immutable.</div>
 </div>
 </section>
 </li>
@@ -330,10 +330,10 @@ state.</div>
 <h3>items</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;</span>&nbsp;<span class="element-name">items</span>()</div>
-<div class="block">Returns the value of the <code>items</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-items"><code>items</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>items</code> record component</dd>
+<dd>the value of the <a href="#param-items"><code>items</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -343,10 +343,10 @@ state.</div>
 <h3>layoutSeed</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">layoutSeed</span>()</div>
-<div class="block">Returns the value of the <code>layoutSeed</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-layoutSeed"><code>layoutSeed</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>layoutSeed</code> record component</dd>
+<dd>the value of the <a href="#param-layoutSeed"><code>layoutSeed</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -356,10 +356,10 @@ state.</div>
 <h3>setAside</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="ModDataComponentTypes.SetAside.html" title="interface in com.github.crittscott.somebuckets.register">ModDataComponentTypes.SetAside</a>&gt;</span>&nbsp;<span class="element-name">setAside</span>()</div>
-<div class="block">Returns the value of the <code>setAside</code> record component.</div>
+<div class="block">Returns the value of the <a href="#param-setAside"><code>setAside</code></a> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>setAside</code> record component</dd>
+<dd>the value of the <a href="#param-setAside"><code>setAside</code></a> record component</dd>
 </dl>
 </div>
 </section>

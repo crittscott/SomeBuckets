@@ -304,6 +304,10 @@ the air; the diamonds are destroyed and the bucket holds the 12 dirt.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_absorbs_and_merges_nearby_items</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: holding a Junk Bucket with 20 apples, drop 10 apples at your feet and right-click
 the air; the dropped apples vanish and the bucket holds one entry of 30 apples.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -315,6 +319,10 @@ the air; the dropped apples vanish and the bucket holds one entry of 30 apples.<
 <div class="block">In game: holding a Junk Bucket with 50 apples, drop 20 and then 10 apples at your feet as
 separate stacks and right-click the air once; both stacks vanish and the bucket holds 64 and
 16 apples.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -325,6 +333,10 @@ separate stacks and right-click the air once; both stacks vanish and the bucket 
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_world_collect_is_bounded_by_pickup_radius</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use a Junk Bucket with one item nearby and one beyond its pickup radius; only the
 nearby item is collected.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -335,6 +347,10 @@ nearby item is collected.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_honors_pickup_delay</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: immediately use a Junk Bucket beside a freshly dropped item; it remains until its
 normal pickup delay expires.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -347,6 +363,10 @@ normal pickup delay expires.</div>
 targeted to them; player B's Junk Bucket cannot collect it until that target expires, then
 collection increases B's picked-up statistic. Automation: clears the target directly before
 the second use.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -358,6 +378,10 @@ the second use.</div>
 <div class="block">No in-game form: a vanilla item entity never holds more than one full stack. Guards that a
 Junk Bucket collecting a dropped stack of 32 ender pearls stores it as two 16-pearl entries
 in order.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -368,6 +392,10 @@ in order.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_junk_bucket_still_merges_compatible_partial_entry</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: fill all nine Junk Bucket entries but leave one compatible stack partial; matching
 items still merge into it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -378,6 +406,10 @@ items still merge into it.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_world_ejection_is_fifo</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: store two different stacks, then sneak-use on a block; the oldest stack is ejected
 first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -388,6 +420,10 @@ first.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_sneak_use_in_air_throws_oldest</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: store two different stacks, then sneak-use on air; the oldest stack is thrown from
 the player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -398,6 +434,10 @@ the player.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_feeds_adult_animal</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: store suitable food and use the Junk Bucket on an adult animal; one item is consumed
 and breeding begins.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -408,6 +448,10 @@ and breeding begins.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_feeds_baby_animal</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: store suitable food and use the Junk Bucket on a baby animal; one item is consumed
 and growth advances.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -419,6 +463,10 @@ and growth advances.</div>
 <div class="block">In game: breed your tamed wolf, let it get hurt, then use a Junk Bucket holding beef on it
 while it is still on breeding cooldown; one beef is consumed and the wolf heals, as with beef
 in hand.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -430,6 +478,10 @@ in hand.</div>
 <div class="block">In game: stand a few blocks from a pig while holding a Junk Bucket that stores carrots; the
 pig follows you as it would a held carrot. A Junk Bucket storing only dirt, or an empty one,
 does not tempt it, and a Trash Bucket storing a carrot in the off hand does.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -440,6 +492,10 @@ does not tempt it, and a Trash Bucket storing a carrot in the off hand does.</di
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">storage_bucket_tempting_follows_content_changes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: hold a Junk Bucket storing carrots and dirt near a pig, then throw the carrots out
 with a sneak-use in the air; the pig stops following you.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -450,6 +506,10 @@ with a sneak-use in the air; the pig stops following you.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">storage_bucket_with_stored_wheat_tempts_goat</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Brain-driven mobs are tempted through their tempting sensor, not a goal. In game: hold a Junk
 Bucket storing wheat near a goat; the goat follows you.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -460,6 +520,10 @@ Bucket storing wheat near a goat; the goat follows you.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_storage_bucket_does_not_tempt_goat</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">Control for <a href="#storage_bucket_with_stored_wheat_tempts_goat(net.minecraft.gametest.framework.GameTestHelper)"><code>storage_bucket_with_stored_wheat_tempts_goat(GameTestHelper)</code></a>. In game: hold an empty
 Junk Bucket near a goat; the goat ignores you.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -470,6 +534,10 @@ Junk Bucket near a goat; the goat ignores you.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">trash_bucket_replaces_incompatible_world_stack</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: holding a Trash Bucket with 5 diamonds, drop 12 dirt at your feet and right-click
 the air; the diamonds are destroyed and the bucket holds the 12 dirt.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -480,6 +548,10 @@ the air; the diamonds are destroyed and the bucket holds the 12 dirt.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">trash_bucket_compatible_overflow_replaces_instead_of_partially_merging</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: holding a Trash Bucket with 60 apples, drop 10 apples at your feet and right-click
 the air; the bucket holds just the 10 apples, not 64 with 6 left on the ground.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -491,6 +563,10 @@ the air; the bucket holds just the 10 apples, not 64 with 6 left on the ground.<
 <div class="block">In game: store 60 apples in a Trash Bucket, then offer 10 apples from a slot, from the
 cursor, and as a dropped stack in separate trials; each trial destroys the old entry and
 stores the 10 apples.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -502,6 +578,10 @@ stores the 10 apples.</div>
 <div class="block">No in-game form: a vanilla item entity never holds more than one full stack. Guards that a
 Trash Bucket collecting a dropped stack of 32 ender pearls stores 16 and leaves the other 16
 in the dropped stack.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -512,6 +592,10 @@ in the dropped stack.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">trash_bucket_processes_only_one_world_entity_per_use</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: place two eligible item entities nearby and use a Trash Bucket once; only one entity
 is processed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -525,6 +609,10 @@ cursor and the apples go into the bucket; left-clicking a slot of apples with it
 the two; right-click a Junk Bucket holding coal with three diamonds on the cursor and the
 diamonds go in after the coal; right-click it with an empty cursor and the oldest stored
 stack, the coal, comes out on the cursor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -534,6 +622,10 @@ stack, the coal, comes out on the cursor.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_bucket_inventory_prediction_is_deterministic</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: identical inventory inputs produce identical contents, cursors, and seeds.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -546,6 +638,10 @@ stack, the coal, comes out on the cursor.</div>
 an empty Junk Bucket; nothing is collected. Drop a Big Bucket holding water as well and use
 it again; only the Big Bucket is collected. Automation: also checks the storage rule directly
 for an empty stack, an item carrying a container component, and every other bucket kind.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -557,6 +653,10 @@ for an empty stack, an item carrying a container component, and every other buck
 <div class="block">In game: in your inventory, with a stack of two empty Junk Buckets on the cursor, right-click
 a slot of apples; nothing moves. Put the two buckets in a slot and right-click them with
 apples on the cursor; nothing moves. Two empty Trash Buckets behave the same.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -570,6 +670,10 @@ is consumed once and the result is not duplicated. Automation: offers a pickup-r
 and a result-style slot to both buckets on the cursor, and a cursor stack to a bucket sitting
 in a result-style slot. The refusing slot and the slotted bucket are untouched; the result
 slot is emptied through its take handling.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -580,6 +684,10 @@ slot is emptied through its take handling.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: use a stack of three empty Junk Buckets beside a dropped item; two empties stay in
 hand and one bucket holding the item goes into the inventory.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>

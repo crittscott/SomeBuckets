@@ -37,6 +37,8 @@ final class LootScenarios {
     /**
      * No in-game form: validates the exact target-table sets and intentional overlaps in the shared
      * loot manifest.
+      *
+      * @param helper the game test helper
      */
     static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         GameTestSupport.check(
@@ -68,6 +70,8 @@ final class LootScenarios {
      * applicable manifest reward's inject table to contribute its item, exercising the tables as
      * each loader's loot injection leaves them: the Fabric loot-modification callback, or the Forge
      * and NeoForge global loot modifiers.
+      *
+      * @param helper the game test helper
      */
     static void loot_injection_reaches_target_tables(GameTestHelper helper) {
         assertInjected(helper, "village/village_armorer", JUNK_BUCKET);

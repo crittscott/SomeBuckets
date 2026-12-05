@@ -271,6 +271,12 @@ instance is cached per loaded server level and dropped when that level unloads.<
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.server.level.ServerPlayer</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(net.minecraft.server.level.ServerLevel&nbsp;level)</span></div>
 <div class="block">Returns this mod's cached automation player for the supplied server level.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the server level</dd>
+<dt>Returns:</dt>
+<dd>the cached automation player</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -280,6 +286,10 @@ instance is cached per loaded server level and dropped when that level unloads.<
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onLevelUnload</span><wbr><span class="parameters">(net.minecraftforge.event.level.LevelEvent.Unload&nbsp;event)</span></div>
 <div class="block">Drops the unloading level's cached player, which would otherwise keep that level reachable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the level unload event</dd>
+</dl>
 </div>
 </section>
 </li>

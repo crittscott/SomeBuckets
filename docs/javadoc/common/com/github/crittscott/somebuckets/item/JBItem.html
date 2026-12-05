@@ -441,6 +441,10 @@ clicked face.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacity</span>()</div>
 <div class="block">Returns the maximum number of stored stack entries.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the maximum number of stored stacks</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -906,6 +910,13 @@ allocates new entries while capacity remains. Called only with a storable, non-e
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canIntakeCandidate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;stored,
  net.minecraft.world.item.ItemStack&nbsp;incoming)</span></div>
 <div class="block">Whether this already-storable candidate can contribute anything without changing storage.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the stored stacks</dd>
+<dd><code>incoming</code> - the candidate stack</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when the candidate could contribute</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -915,6 +926,12 @@ allocates new entries while capacity remains. Called only with a storable, non-e
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canIntakeAnything</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;stored)</span></div>
 <div class="block">Whether some possible storable input could still contribute to the current contents.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the stored stacks</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when some storable input could contribute</dd>
+</dl>
 </div>
 </section>
 </li>

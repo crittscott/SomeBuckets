@@ -140,6 +140,14 @@ source whose loader adapter can supply a component feedback consumer.</div>
 <span class="return-type">com.mojang.brigadier.builder.LiteralArgumentBuilder&lt;S&gt;</span>&nbsp;<span class="element-name">commandTree</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;S, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;net.minecraft.network.chat.Component&gt;&gt;&nbsp;feedback)</span></div>
 <div class="block">Builds the whole client <code>/sb</code> tree (<code>eggs</code> and <code>fluids</code>) for any Brigadier
 source whose loader adapter can supply a component feedback consumer.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="commandTree(java.util.function.Function)-type-param-S"><code>S</code> - the Brigadier command source type</span></dd>
+<dt>Parameters:</dt>
+<dd><code>feedback</code> - supplies the component feedback consumer for a source</dd>
+<dt>Returns:</dt>
+<dd>the <code>/sb</code> command root</dd>
+</dl>
 </div>
 </section>
 </li>

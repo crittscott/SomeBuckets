@@ -140,7 +140,9 @@ it.</div>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A sided tank whose executed fills and drains are unlimited.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid,int)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
@@ -194,6 +196,12 @@ held item's own <code>use</code>.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports
 it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the stack being consumed</dd>
+<dt>Returns:</dt>
+<dd>the remainder stack, or empty when there is none</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -205,6 +213,13 @@ it.</div>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click in air as the server does: Forge's <code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then the
 held item's own <code>use</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player using the item</dd>
+<dd><code>hand</code> - the hand holding the item</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -217,6 +232,14 @@ held item's own <code>use</code>.</div>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click on an entity as the server does: Forge's <code>PlayerInteractEvent.EntityInteractSpecific</code>, whose cancellation result answers the click,
 then vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the interacting player</dd>
+<dd><code>entity</code> - the entity to interact with</dd>
+<dd><code>hand</code> - the interacting hand</dd>
+<dt>Returns:</dt>
+<dd>the interaction result</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -229,6 +252,17 @@ then vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</d
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</span></div>
+<div class="block">A sided tank whose executed fills and drains are unlimited.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the structure-relative position of the tank</dd>
+<dd><code>exposedFace</code> - the face that exposes the tank</dd>
+<dd><code>capacity</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the tank's initial contents</dd>
+<dt>Returns:</dt>
+<dd>the installed tank block entity</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -244,6 +278,17 @@ then vanilla's <code>Player.interactOn(Entity, InteractionHand, Vec3)</code>.</d
  int&nbsp;executeLimitMb)</span></div>
 <div class="block">A sided tank whose executed fills and drains move at most <code>executeLimitMb</code>, while its
 simulations promise the full amount.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+<dd><code>relative</code> - the structure-relative position of the tank</dd>
+<dd><code>exposedFace</code> - the face that exposes the tank</dd>
+<dd><code>capacity</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the tank's initial contents</dd>
+<dd><code>executeLimitMb</code> - the most millibuckets an executed operation moves</dd>
+<dt>Returns:</dt>
+<dd>the installed tank block entity</dd>
+</dl>
 </div>
 </section>
 </li>

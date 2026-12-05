@@ -30,6 +30,12 @@ public final class AddTableLootModifier extends LootModifier {
 
     private final ResourceKey<LootTable> table;
 
+    /**
+     * Creates a modifier that adds the given loot table when the conditions pass.
+     *
+     * @param conditions the conditions that must pass
+     * @param table the loot table to add
+     */
     public AddTableLootModifier(LootItemCondition[] conditions, ResourceKey<LootTable> table) {
         super(conditions);
         this.table = table;

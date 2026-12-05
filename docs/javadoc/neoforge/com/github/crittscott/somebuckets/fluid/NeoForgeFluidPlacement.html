@@ -146,6 +146,12 @@ bucket.</div>
 <div class="block">Resolves the same direct-or-neighbor target later passed to <code>FluidUtil</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the level</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the hand holding the bucket</dd>
+<dd><code>stored</code> - the stored fluid</dd>
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor along
     the hit face</dd>
 <dt>Returns:</dt>
@@ -172,6 +178,8 @@ bucket. The helper places the resource without touching its source. The source e
 remains uncommitted until placement stands, including the loader's protection checks.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the level</dd>
+<dd><code>hit</code> - the block hit result</dd>
 <dd><code>stack</code> - the bucket stack driving the placement</dd>
 <dd><code>source</code> - item fluid handler drained for the placed unit</dd>
 <dd><code>context</code> - authorization identity</dd>

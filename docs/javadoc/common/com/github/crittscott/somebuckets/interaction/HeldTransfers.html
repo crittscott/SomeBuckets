@@ -214,6 +214,8 @@ while the main hand holds another item, which would otherwise use itself first.<
 when the first direction accepts no transfer.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the level the transfer happens in</dd>
+<dd><code>player</code> - the player performing the transfer</dd>
 <dd><code>bucketHand</code> - hand holding the Some Buckets container</dd>
 <dd><code>bucket</code> - the Some Buckets container</dd>
 <dd><code>otherHand</code> - hand holding the other container</dd>
@@ -258,6 +260,15 @@ only reports the milking.</div>
  net.minecraft.world.item.ItemStack&nbsp;probe,
  net.minecraft.world.entity.Entity&nbsp;target)</span></div>
 <div class="block">Interacts with <code>target</code> while temporarily presenting <code>probe</code> in <code>hand</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the interacting player</dd>
+<dd><code>hand</code> - the hand that temporarily holds the probe</dd>
+<dd><code>probe</code> - the stack presented in the hand</dd>
+<dd><code>target</code> - the entity interacted with</dd>
+<dt>Returns:</dt>
+<dd>the interaction result and the stack left in the hand</dd>
+</dl>
 </div>
 </section>
 </li>

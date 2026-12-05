@@ -166,6 +166,10 @@ a whole unit for any fill, so no fluid is duplicated.</div>
 <div class="block">No in-game form: needs a modded fluid tank. Guards that a player's Big Bucket used on a tank
 drains exactly one unit, emits one fluid-pickup game event, and awards the item-use statistic
 once.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -176,6 +180,10 @@ once.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_bucket_place_uses_handler_infinity_and_automation_event</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: needs a modded fluid tank. Guards that a Source Bucket filling a tank adds
 one unit without losing its assignment and, for automation, emits one fluid-place game event.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -186,6 +194,10 @@ one unit without losing its assignment and, for automation, emits one fluid-plac
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">block_capability_uses_contacted_side</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: needs a modded tank with sided storage. Guards that a bucket reaches a
 tank's storage only through the face that exposes it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -196,6 +208,10 @@ tank's storage only through the face that exposes it.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_block_transactions_refuse_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: needs a modded fluid tank. Guards that a tank able to give up or accept less
 than one whole unit is refused outright, leaving tank and bucket unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -208,6 +224,10 @@ than one whole unit is refused outright, leaving tank and bucket unchanged.</div
 promised, and verifies the bucket is credited with what the tank actually gave up and debited
 a whole unit for any fill, so no fluid is duplicated. Needs a misbehaving modded tank to see
 in-game.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -218,6 +238,10 @@ in-game.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">protection_denial_keeps_tank_and_bucket_atomic</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: needs a modded fluid tank. Guards that a protection refusal of a tank
 transfer leaves tank and bucket exactly as they were.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -228,6 +252,10 @@ transfer leaves tank and bucket exactly as they were.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_source_bucket_fills_sided_tank_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: needs a modded fluid tank. Guards that a dispenser's Source Bucket fills the
 tank it faces by one unit and keeps its assignment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -238,6 +266,10 @@ tank it faces by one unit and keeps its assignment.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_assigned_source_bucket_drains_matching_sided_tank</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: needs a modded fluid tank. Guards that a dispenser's assigned Source Bucket
 drains one unit of matching fluid from the tank it faces and keeps its assignment.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>

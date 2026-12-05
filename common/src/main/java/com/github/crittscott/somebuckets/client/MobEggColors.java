@@ -43,6 +43,7 @@ import javax.annotation.Nullable;
 /** Reload-scoped Mob Bucket palettes, sampled lazily from rendered spawn eggs on the client. */
 @Environment(EnvType.CLIENT)
 public final class MobEggColors {
+    /** Width and height in pixels of a sampled egg thumbnail. */
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Identifier OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
@@ -64,11 +65,20 @@ public final class MobEggColors {
     /** Only override JSON is prepared in the resource-reload worker. GPU work starts on demand. */
     record Loaded(Map<Identifier, Colors> overrides) {}
 
-    /** Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only. */
+    /**
+     * Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only.
+     *
+     * @param overrides the palette overrides by mob egg id
+     * @param eggs the sampled thumbnail of each egg item
+     */
     public record ReportSamples(Map<Identifier, Colors> overrides, Map<Item, Sample> eggs) {}
 
     /**
      * Straight-alpha, top-to-bottom ARGB thumbnail and either its palette or a failure explanation.
+     *
+     * @param colors the derived palette, or null on failure
+     * @param pixels the ARGB thumbnail pixels
+     * @param error the failure explanation, or null on success
      */
     // Pixel snapshots are read-only shared GPU results; record value equality is never used.
     @SuppressWarnings("ArrayRecordComponent")
@@ -77,6 +87,8 @@ public final class MobEggColors {
     /**
      * The two overlay colors of the captured mob, with gray used while a sample is pending or
      * absent.
+     *
+     * @param index the overlay color index, 0 for primary and 1 for secondary
      */
     public record Tint(int index) implements ItemTintSource {
         public static final MapCodec<Tint> MAP_CODEC =
@@ -202,6 +214,8 @@ public final class MobEggColors {
 
     /**
      * Queues every registered egg, including overridden ones, and completes after their readbacks.
+     *
+     * @return a future of the sampled eggs and the overrides
      */
     public static CompletableFuture<ReportSamples> sampleAll() {
         State state = current;

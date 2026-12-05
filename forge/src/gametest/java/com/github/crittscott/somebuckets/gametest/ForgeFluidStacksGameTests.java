@@ -22,6 +22,8 @@ public final class ForgeFluidStacksGameTests {
     /**
      * No in-game form: round-trips a Forge fluid tag through bucket storage and item-stack
      * persistence without losing it.
+     *
+     * @param helper the game test helper
      */
     public static void fluid_tag_survives_round_trip(GameTestHelper helper) {
         CompoundTag marker = new CompoundTag();

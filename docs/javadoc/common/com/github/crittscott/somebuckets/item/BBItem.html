@@ -357,6 +357,10 @@ capacity.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacityUnits</span>()</div>
 <div class="block">Returns this bucket's capacity in whole bucket-volume units.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the capacity in bucket-volume units</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -369,6 +373,8 @@ capacity.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#getCapacityMb()">getCapacityMb</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd>the capacity in millibuckets</dd>
 </dl>
 </div>
 </section>
@@ -383,6 +389,10 @@ capacity.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptsFluid(net.minecraft.world.level.material.Fluid)">acceptsFluid</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>fluid</code> - the fluid to test</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the container admits <code>fluid</code></dd>
 </dl>
 </div>
 </section>
@@ -398,6 +408,9 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#acceptable(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid)">acceptable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>offered</code> - the fluid and amount being offered</dd>
 <dt>Returns:</dt>
 <dd>accepted millibuckets, from zero to <code>offered.amount()</code></dd>
 </dl>
@@ -417,6 +430,8 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#insert(net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.util.StoredFluid,int)">insert</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
 <dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>offered</code> - the fluid and amount being offered</dd>
 <dd><code>amount</code> - accepted millibuckets, no more than <code>acceptable(stack, offered)</code> returned</dd>
 </dl>
 </div>
@@ -433,6 +448,9 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extractable(net.minecraft.world.item.ItemStack,int)">extractable</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>maxMb</code> - the most millibuckets to drain</dd>
 <dt>Returns:</dt>
 <dd>the fluid and amount the stack would yield, or <a href="../util/StoredFluid.html#EMPTY"><code>StoredFluid.EMPTY</code></a></dd>
 </dl>
@@ -451,6 +469,7 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#extract(net.minecraft.world.item.ItemStack,int)">extract</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
 <dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
 <dd><code>amount</code> - yielded millibuckets, no more than <code>extractable</code> returned</dd>
 </dl>
 </div>
@@ -463,6 +482,12 @@ capacity. The loader milk fluid is taken as milk, in whole buckets.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canTakePowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
 capacity.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> when one more powder-snow block fits</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -472,6 +497,10 @@ capacity.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addPowderUnit</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Adds one powder-snow block to a bucket <a href="#canTakePowderUnit(net.minecraft.world.item.ItemStack)"><code>canTakePowderUnit(ItemStack)</code></a> admitted.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -592,6 +621,10 @@ fluid store, and a vanilla cauldron unless sneaking, is left to block-side handl
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#canMilkInto(net.minecraft.world.item.ItemStack)">canMilkInto</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the bucket can take a bucket volume of milk</dd>
 </dl>
 </div>
 </section>
@@ -606,6 +639,8 @@ fluid store, and a vanilla cauldron unless sneaking, is left to block-side handl
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#drainsOnDrink()">drainsOnDrink</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if drinking drains one bucket volume</dd>
 </dl>
 </div>
 </section>
@@ -619,6 +654,10 @@ fluid store, and a vanilla cauldron unless sneaking, is left to block-side handl
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="FluidBucketItem.html#holdsDrinkableMilk(net.minecraft.world.item.ItemStack)">holdsDrinkableMilk</a></code>&nbsp;in class&nbsp;<code><a href="FluidBucketItem.html" title="class in com.github.crittscott.somebuckets.item">FluidBucketItem</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the bucket stack</dd>
+<dt>Returns:</dt>
+<dd><code>true</code> if the stack holds milk the player can drink now</dd>
 </dl>
 </div>
 </section>

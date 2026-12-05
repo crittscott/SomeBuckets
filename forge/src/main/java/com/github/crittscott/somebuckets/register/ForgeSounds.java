@@ -14,13 +14,20 @@ public final class ForgeSounds {
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, SomeBuckets.MODID);
 
+    /** Creates an instance. */
+    public ForgeSounds() {}
+
     static {
         SOUNDS.register(
                 BucketDefinitions.TB_EJECT_SOUND_ID.getPath(),
                 () -> BucketDefinitions.TB_EJECT_SOUND);
     }
 
-    /** Attaches sound-event registration to the mod event bus. */
+    /**
+     * Attaches sound-event registration to the mod event bus.
+     *
+     * @param eventBus the mod event bus group
+     */
     public static void register(BusGroup eventBus) {
         SOUNDS.register(eventBus);
     }

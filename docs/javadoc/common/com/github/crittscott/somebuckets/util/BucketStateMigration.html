@@ -344,6 +344,8 @@ and required to equal it when read.</div>
 tag on Forge, which now travels as the patch's <code>minecraft:custom_data</code>; NeoForge and
 Fabric already wrote an encoded component patch.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="fluidContent(com.mojang.serialization.Codec)-type-param-A"><code>A</code> - the decoded value type</span></dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -360,6 +362,8 @@ Fabric already wrote an encoded component patch.</div>
 <div class="block">Wraps the current captured-mob codec, data-fixing each entity snapshot to the current
 version.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="capturedMobs(com.mojang.serialization.Codec)-type-param-A"><code>A</code> - the decoded value type</span></dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -376,6 +380,8 @@ version.</div>
 <div class="block">Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to
 the current version.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="junkContents(com.mojang.serialization.Codec)-type-param-A"><code>A</code> - the decoded value type</span></dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -392,6 +398,12 @@ the current version.</div>
 <span class="return-type">com.mojang.serialization.codecs.RecordCodecBuilder&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">schemaField</span>()</div>
 <div class="block">The <a href="#SCHEMA">"schema"</a> field of a current-format record codec: written as the current schema
 and required to equal it when read.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="schemaField()-type-param-A"><code>A</code> - the decoded value type</span></dd>
+<dt>Returns:</dt>
+<dd>the schema-version field codec</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -403,6 +415,12 @@ and required to equal it when read.</div>
 <span class="return-type">com.mojang.serialization.codecs.RecordCodecBuilder&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">dataVersionField</span>()</div>
 <div class="block">The <a href="#DATA_VERSION">"data_version"</a> field of a current-format record codec: written as the running
 Minecraft data version and required to equal it when read.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><span id="dataVersionField()-type-param-A"><code>A</code> - the decoded value type</span></dd>
+<dt>Returns:</dt>
+<dd>the data-version field codec</dd>
+</dl>
 </div>
 </section>
 </li>

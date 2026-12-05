@@ -68,11 +68,18 @@ public final class ForgeItems {
                     BucketDefinitions.TRASH_BUCKET_ID.getPath(),
                     () -> new TBItem(itemProperties(BucketDefinitions.TRASH_BUCKET_ID)));
 
+    /** Creates an instance. */
+    public ForgeItems() {}
+
     private static Item.Properties itemProperties(Identifier id) {
         return new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id));
     }
 
-    /** Attaches item registration to the mod event bus. */
+    /**
+     * Attaches item registration to the mod event bus.
+     *
+     * @param eventBus the mod event bus group
+     */
     public static void register(BusGroup eventBus) {
         ITEMS.register(eventBus);
     }

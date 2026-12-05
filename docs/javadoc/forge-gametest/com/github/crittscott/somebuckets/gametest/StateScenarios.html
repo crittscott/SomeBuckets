@@ -263,6 +263,10 @@ canonical component-free emptiness.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_fluids_report_their_bucket_sounds</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: asks the loader for water and lava bucket sounds and verifies each reports
 the vanilla bucket's own fill and empty sound.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -273,6 +277,10 @@ the vanilla bucket's own fill and empty sound.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">pristine_bucket_reads_do_not_attach_components</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: reads every bucket-state accessor on pristine stacks and verifies no
 component is attached.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -283,6 +291,10 @@ component is attached.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clear_removes_all_content_and_preserves_unrelated_components</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: clears bucket content and verifies all owned components disappear while
 unrelated components survive.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -293,6 +305,10 @@ unrelated components survive.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">zero_content_mutators_leave_canonical_empty_state</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: writes zero-valued fluid, milk, powder, and entity state and requires
 canonical component-free emptiness.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -303,6 +319,10 @@ canonical component-free emptiness.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stored_items_round_trip_with_order_counts_and_tags</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: serializes and reads stored item entries and verifies order, counts, and
 component data round-trip.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -314,6 +334,10 @@ component data round-trip.</div>
 <div class="block">No in-game form: a partial Big Bucket holding one fluid variant accepts that variant, refuses
 the same fluid with different or no variant data, and keeps its variant through item
 persistence.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -324,6 +348,10 @@ persistence.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stored_item_reads_are_detached_and_empty_writes_clean_components</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: mutates returned stored-item copies and writes empties to verify reads are
 detached and empty state is removed.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -334,6 +362,10 @@ detached and empty state is removed.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_buckets_report_no_room</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: a Big Bucket whose stored amount is at the integer limit and a Mob Bucket
 holding eight mobs both report no room, so capacity arithmetic cannot overflow into room.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -344,6 +376,10 @@ holding eight mobs both report no room, so capacity arithmetic cannot overflow i
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">load_time_admission_discards_invalid_state</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: every enclosing-item invariant is enforced again when untrusted stack data
 loads.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -355,6 +391,10 @@ loads.</div>
 <div class="block">In game: install a resource pack that translates the Big, Junk, and Mob Bucket tooltip keys,
 switch to that language, and inspect filled examples; all three lines and the stored mob name
 use the translated text.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -365,6 +405,10 @@ use the translated text.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">entity_snapshots_are_fifo_and_final_removal_is_canonical</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: appends and removes entity snapshots, verifying FIFO order and canonical
 empty state after the final removal.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -374,6 +418,10 @@ empty state after the final removal.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">entity_snapshot_network_sync_preserves_payloads</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: round-trips Mob Bucket state through its network codec.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -383,6 +431,10 @@ empty state after the final removal.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">fluid_content_network_sync_preserves_variant_and_rejects_empty</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: round-trips variant-bearing fluid state and rejects an empty fluid identity.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -392,6 +444,10 @@ empty state after the final removal.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">junk_contents_network_sync_bounds_set_aside_entries</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: round-trips complete Junk state and rejects a tenth set-aside entry.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -403,6 +459,10 @@ empty state after the final removal.</div>
 <div class="block">No in-game form: guards the crafting remainder a modded recipe that consumes a Big Bucket
 holding two units of water, milk or powder snow would receive: the bucket with one unit left,
 while the consumed stack itself is unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -414,6 +474,10 @@ while the consumed stack itself is unchanged.</div>
 <div class="block">No in-game form: guards the crafting remainder a modded recipe that consumes a Big Bucket
 holding its last unit of water, milk or powder snow would receive: a canonical empty Big
 Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -424,6 +488,10 @@ Bucket.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_finite_and_source_buckets_have_no_crafting_remainder</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: guards that a modded recipe consuming an empty Big Bucket or an unassigned
 Source Bucket receives no crafting remainder.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -436,6 +504,10 @@ Source Bucket receives no crafting remainder.</div>
 variant data), a Mob Bucket of pigs, and a Junk Bucket holding items and a filled Big Bucket;
 open it on this version and confirm every content survives. Automated with hand-built 1.21.1
 component data, including vanilla data that the data fixer must upgrade.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -447,6 +519,10 @@ component data, including vanilla data that the data fixer must upgrade.</div>
 <div class="block">In game: put an item from another mod into a Junk Bucket, remove that mod, and reload; the
 rest of the bucket loads, its tooltip reports the entry set aside, and restoring the mod and
 reloading returns the item to the bucket when there is room.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -459,6 +535,10 @@ reloading returns the item to the bucket when there is room.</div>
 Buckets or Mob Buckets in one slot; a seventeenth starts a new stack. Once a bucket holds
 something it no longer stacks: picking up a second Big Bucket of water, holding the same
 amount as the one in your hand, puts it in another slot.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -469,6 +549,10 @@ amount as the one in your hand, puts it in another slot.</div>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finite_content_drain_handles_partial_and_final_milk</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: drains finite milk in partial and final steps and verifies exact arithmetic
 and canonical empty state.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the game test helper</dd>
+</dl>
 </div>
 </section>
 </li>

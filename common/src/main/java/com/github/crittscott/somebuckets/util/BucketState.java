@@ -58,6 +58,12 @@ public final class BucketState {
 
     private BucketState() {}
 
+    /**
+     * Returns the content mode of the stack.
+     *
+     * @param stack the bucket stack
+     * @return the mode implied by the stack's content components
+     */
     public static Mode getMode(ItemStack stack) {
         if (stack.has(ModDataComponentTypes.FLUID_CONTENT)) return Mode.FLUID;
         if (stack.has(ModDataComponentTypes.MILK_AMOUNT)) return Mode.MILK;
@@ -164,7 +170,12 @@ public final class BucketState {
         afterMutation(stack);
     }
 
-    /** Returns the stored powder-snow block count, or zero when the stack is not in powder mode. */
+    /**
+     * Returns the stored powder-snow block count, or zero when the stack is not in powder mode.
+     *
+     * @param stack the bucket stack
+     * @return the stored powder-snow block count
+     */
     public static int getPowderUnits(ItemStack stack) {
         Integer units = stack.get(ModDataComponentTypes.POWDER_UNITS);
         return units != null ? units : 0;
@@ -218,7 +229,12 @@ public final class BucketState {
         return 0;
     }
 
-    /** Returns the number of stored mob snapshots, or zero when the stack is not in entity mode. */
+    /**
+     * Returns the number of stored mob snapshots, or zero when the stack is not in entity mode.
+     *
+     * @param stack the bucket stack
+     * @return the number of stored mob snapshots
+     */
     public static int getEntityCount(ItemStack stack) {
         CapturedMobs mobs = stack.get(ModDataComponentTypes.CAPTURED_MOBS);
         return mobs == null ? 0 : mobs.entities().size();
@@ -467,7 +483,12 @@ public final class BucketState {
         afterMutation(container);
     }
 
-    /** Replaces the render-layout seed without changing stored items. */
+    /**
+     * Replaces the render-layout seed without changing stored items.
+     *
+     * @param container the storage bucket stack
+     * @param layoutSeed the new render-layout seed
+     */
     public static void setJunkLayoutSeed(ItemStack container, long layoutSeed) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
         if (junk == null) return;
@@ -476,7 +497,12 @@ public final class BucketState {
                 new JunkContents(junk.items(), layoutSeed, junk.setAside()));
     }
 
-    /** Returns the stored render-layout seed, or zero for an empty storage bucket. */
+    /**
+     * Returns the stored render-layout seed, or zero for an empty storage bucket.
+     *
+     * @param container the storage bucket stack
+     * @return the stored render-layout seed
+     */
     public static long getJunkLayoutSeed(ItemStack container) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
         return junk == null ? 0L : junk.layoutSeed();
@@ -485,6 +511,10 @@ public final class BucketState {
     /**
      * Advances the render-layout seed from insertion state shared by client and server. Registry-id
      * characters are mixed directly, avoiding identity-dependent object hashes.
+     *
+     * @param container the storage bucket stack
+     * @param incoming the stack being inserted
+     * @param amountMoved the number of items moved into the container
      */
     public static void advanceJunkLayout(ItemStack container, ItemStack incoming, int amountMoved) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
@@ -494,7 +524,15 @@ public final class BucketState {
                 nextJunkLayoutSeed(junk.layoutSeed(), incoming, amountMoved, junk.items().size()));
     }
 
-    /** Pure transition used when several insertions are accumulated before storage is committed. */
+    /**
+     * Pure transition used when several insertions are accumulated before storage is committed.
+     *
+     * @param previousSeed the seed before the insertion
+     * @param incoming the stack being inserted
+     * @param amountMoved the number of items moved into the container
+     * @param resultingEntryCount the number of stored entries after the insertion
+     * @return the next render-layout seed
+     */
     public static long nextJunkLayoutSeed(
             long previousSeed, ItemStack incoming, int amountMoved, int resultingEntryCount) {
         long input =
