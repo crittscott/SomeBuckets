@@ -249,7 +249,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapacity()" class="member-name-link">getCapacity</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the maximum number of stored stack entries.</div>
+<div class="block">Returns capacity.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#holdsStoredMatch(net.minecraft.world.entity.LivingEntity,java.util.function.Predicate)" class="member-name-link">holdsStoredMatch</a><wbr>(net.minecraft.world.entity.LivingEntity&nbsp;holder,
@@ -415,7 +415,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="getCapacity()">
 <h3>getCapacity</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getCapacity</span>()</div>
-<div class="block">Returns the maximum number of stored stack entries.</div>
+<div class="block">Returns capacity.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the capacity</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -829,6 +833,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canIntakeCandidate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;stored,
  net.minecraft.world.item.ItemStack&nbsp;incoming)</span></div>
 <div class="block">Whether this already-storable candidate can contribute anything without changing storage.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the stored</dd>
+<dd><code>incoming</code> - the incoming</dd>
+<dt>Returns:</dt>
+<dd>whether the candidate can be accepted</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -836,6 +847,12 @@ loadScripts(document, 'script');</script>
 <h3>canIntakeAnything</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">canIntakeAnything</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.item.ItemStack&gt;&nbsp;stored)</span></div>
 <div class="block">Whether some possible storable input could still contribute to the current contents.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stored</code> - the stored</dd>
+<dt>Returns:</dt>
+<dd>whether any item can be accepted</dd>
+</dl>
 </section>
 </li>
 </ul>

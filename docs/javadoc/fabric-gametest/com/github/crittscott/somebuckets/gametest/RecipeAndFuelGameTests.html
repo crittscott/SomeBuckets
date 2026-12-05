@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">RecipeAndFuelGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Fabric GameTest wrappers for shared recipe and furnace-fuel scenarios.</div>
+<div class="block">GameTests for recipe and fuel.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -103,7 +103,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">RecipeAndFuelGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a recipe and fuel game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -121,7 +123,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#all_shipped_recipe_ids_load(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">all_shipped_recipe_ids_load</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#all_shipped_recipe_ids_load(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.all_shipped_recipe_ids_load(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: open the recipe book; each of the six buckets has a crafting recipe that makes an
+ empty bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#furnace_burns_one_lava_unit_and_returns_the_big_bucket(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">furnace_burns_one_lava_unit_and_returns_the_big_bucket</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -131,32 +134,39 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#huge_bucket_recipe_accepts_only_empty_big_buckets(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">huge_bucket_recipe_accepts_only_empty_big_buckets</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#huge_bucket_recipe_accepts_only_empty_big_buckets(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.huge_bucket_recipe_accepts_only_empty_big_buckets(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: try the Huge Bucket recipe with a Big Bucket of water in place of an empty one; no
+ result appears.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lava_source_bucket_is_permanent_furnace_fuel(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">lava_source_bucket_is_permanent_furnace_fuel</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#lava_source_bucket_is_permanent_furnace_fuel(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.lava_source_bucket_is_permanent_furnace_fuel(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: put cobblestone in a furnace and a lava Source Bucket in the fuel slot; the furnace
+ lights and the fuel slot keeps the same lava Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: the Mob Bucket recipe crafts from an empty Source Bucket and a pig spawn egg, but
+ not from a water Source Bucket or with a porkchop in place of the egg.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#non_lava_buckets_do_not_fuel_a_furnace(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">non_lava_buckets_do_not_fuel_a_furnace</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#non_lava_buckets_do_not_fuel_a_furnace(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.non_lava_buckets_do_not_fuel_a_furnace(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: put cobblestone in three furnaces, with a Big Bucket holding less than a unit of
+ lava, a full Big Bucket of water, and a full Big Bucket of milk in the fuel slots; none
+ lights and each fuel slot keeps its bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_bucket_recipe_accepts_only_empty_trash_buckets(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_bucket_recipe_accepts_only_empty_trash_buckets</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#source_bucket_recipe_accepts_only_empty_trash_buckets(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.source_bucket_recipe_accepts_only_empty_trash_buckets(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: the Source Bucket recipe crafts from an empty Trash Bucket but not from one holding
+ an apple.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trash_bucket_recipe_accepts_only_empty_junk_buckets(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">trash_bucket_recipe_accepts_only_empty_junk_buckets</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="RecipeScenarios.html#trash_bucket_recipe_accepts_only_empty_junk_buckets(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.trash_bucket_recipe_accepts_only_empty_junk_buckets(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: the Trash Bucket recipe crafts from an empty Junk Bucket but not from one holding an
+ apple.</div>
 </div>
 </div>
 </div>
@@ -179,6 +189,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>RecipeAndFuelGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">RecipeAndFuelGameTests</span>()</div>
+<div class="block">Creates a recipe and fuel game tests.</div>
 </section>
 </li>
 </ul>
@@ -195,7 +206,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">all_shipped_recipe_ids_load</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#all_shipped_recipe_ids_load(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.all_shipped_recipe_ids_load(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: open the recipe book; each of the six buckets has a crafting recipe that makes an
+ empty bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -204,7 +220,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">huge_bucket_recipe_accepts_only_empty_big_buckets</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#huge_bucket_recipe_accepts_only_empty_big_buckets(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.huge_bucket_recipe_accepts_only_empty_big_buckets(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: try the Huge Bucket recipe with a Big Bucket of water in place of an empty one; no
+ result appears. With empty Big Buckets it crafts.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -213,7 +234,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: the Mob Bucket recipe crafts from an empty Source Bucket and a pig spawn egg, but
+ not from a water Source Bucket or with a porkchop in place of the egg.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -222,7 +248,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">trash_bucket_recipe_accepts_only_empty_junk_buckets</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#trash_bucket_recipe_accepts_only_empty_junk_buckets(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.trash_bucket_recipe_accepts_only_empty_junk_buckets(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: the Trash Bucket recipe crafts from an empty Junk Bucket but not from one holding an
+ apple.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,7 +262,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_bucket_recipe_accepts_only_empty_trash_buckets</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#source_bucket_recipe_accepts_only_empty_trash_buckets(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.source_bucket_recipe_accepts_only_empty_trash_buckets(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: the Source Bucket recipe crafts from an empty Trash Bucket but not from one holding
+ an apple.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -241,6 +277,10 @@ loadScripts(document, 'script');</script>
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">furnace_burns_one_lava_unit_and_returns_the_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="RecipeScenarios.html#furnace_burns_one_lava_unit_and_returns_the_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.furnace_burns_one_lava_unit_and_returns_the_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -249,7 +289,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lava_source_bucket_is_permanent_furnace_fuel</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#lava_source_bucket_is_permanent_furnace_fuel(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.lava_source_bucket_is_permanent_furnace_fuel(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: put cobblestone in a furnace and a lava Source Bucket in the fuel slot; the furnace
+ lights and the fuel slot keeps the same lava Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -258,7 +303,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">non_lava_buckets_do_not_fuel_a_furnace</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="RecipeScenarios.html#non_lava_buckets_do_not_fuel_a_furnace(net.minecraft.gametest.framework.GameTestHelper)"><code>RecipeScenarios.non_lava_buckets_do_not_fuel_a_furnace(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: put cobblestone in three furnaces, with a Big Bucket holding less than a unit of
+ lava, a full Big Bucket of water, and a full Big Bucket of milk in the fuel slots; none
+ lights and each fuel slot keeps its bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

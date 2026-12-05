@@ -5,7 +5,11 @@ import net.minecraft.world.item.ItemStack;
 
 /** Fabric shell providing the stack-aware recipe remainder for a Source Bucket. */
 public final class FabricSBItem extends SBItem implements FabricItem {
-    /** Creates a Fabric Source Bucket. */
+    /**
+     * Creates fabric sbitem.
+     *
+     * @param properties the item properties
+     */
     public FabricSBItem(Properties properties) {
         super(properties);
     }

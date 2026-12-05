@@ -111,10 +111,14 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first odd-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="ProtectionScenarios.ScopedDenial.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedDenial</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last odd-row-color">
+<div class="block">Runs an action with scoped protection denials.</div>
+</div>
 <div class="col-first even-row-color"><code>(package private) static interface&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="ProtectionScenarios.ScopedPlaceDenial.html" class="type-name-link" title="interface in com.github.crittscott.somebuckets.gametest">ProtectionScenarios.ScopedPlaceDenial</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Runs an action with scoped placement denials.</div>
+</div>
 </div>
 </section>
 </li>
@@ -132,8 +136,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#adventure_player_without_placement_permission_cannot_collect(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">adventure_player_without_placement_permission_cannot_collect</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">In game: in adventure mode, use an empty Big Bucket without an applicable <code>
- can_place_on</code> component on source water; world and bucket remain unchanged.</div>
+<div class="block">In game: in adventure mode, hold an empty Big Bucket and right-click a water source; the
+ bucket stays empty and the water stays, as with a vanilla bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#automation_cannot_capture_owned_pet(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_cannot_capture_owned_pet</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -303,6 +307,11 @@ loadScripts(document, 'script');</script>
  there with an empty Big Bucket; the water stays and the bucket stays empty, while a dispenser
  holding an empty Big Bucket in the same area still collects water. Automation: cancels the
  loader's break event and verifies it was posted once, at the player's target only.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>denyingBreaks</code> - the denying breaks</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -314,6 +323,11 @@ loadScripts(document, 'script');</script>
  stone block there with a full Big Bucket of water; no water appears and the bucket is
  unchanged. Automation: cancels the loader's place event and verifies one event reporting
  water above the stone.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>denyingPlacements</code> - the denying placements</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -325,6 +339,11 @@ loadScripts(document, 'script');</script>
  Bucket onto short grass there; the grass stays, nothing drops, and the bucket is unchanged.
  Automation: cancels the loader's place event and verifies the replaced grass is restored
  without drops.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>denyingPlacements</code> - the denying placements</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -337,6 +356,11 @@ loadScripts(document, 'script');</script>
  empties; no extra bucket appears. Automation: drives the server's block-use dispatch while
  the loader's place event is cancelled, and verifies the cauldron take is judged as block use,
  not as a placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>denyingPlacements</code> - the denying placements</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -346,6 +370,10 @@ loadScripts(document, 'script');</script>
 <div class="block">No in-game form: fires a dispenser holding an empty Big Bucket at source water while the
  automation player's build permission is withdrawn, and verifies the pickup still completes,
  as a vanilla dispenser ignores player build permission.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -355,6 +383,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: build a dispenser aimed at source water, move the world border so both are outside
  it, and pulse the dispenser; the water and empty Big Bucket remain unchanged. After restoring
  the border, the next pulse collects the water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -365,6 +397,10 @@ loadScripts(document, 'script');</script>
  the world border so both are outside it, and pulse it; cauldron and bucket remain unchanged.
  After restoring the border, the next pulse assigns the bucket to water and empties the
  cauldron.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -375,6 +411,10 @@ loadScripts(document, 'script');</script>
  their targets are outside it, and pulse them; neither mob is released, no water appears, and
  both buckets remain filled. After restoring the border, the next pulses release the pig and
  the cod with its water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -383,6 +423,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_without_build_permission_cannot_place_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: in adventure mode, use a water-filled Big Bucket without an applicable <code>
  can_place_on</code> component on short grass; the grass and bucket remain unchanged.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -392,6 +436,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: in adventure mode, sneak-use a filled Junk Bucket without an applicable <code>
  can_place_on</code> component on stone; no item is ejected beside the stone and the oldest entry
  remains stored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -400,14 +448,22 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">dispenser_acts_as_stable_automation_player</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">No in-game form: fires a dispenser at source water and verifies the pickup completes, the
  level's automation player is stable and named, and it earns no statistic.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="adventure_player_without_placement_permission_cannot_collect(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>adventure_player_without_placement_permission_cannot_collect</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adventure_player_without_placement_permission_cannot_collect</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: in adventure mode, use an empty Big Bucket without an applicable <code>
- can_place_on</code> component on source water; world and bucket remain unchanged.</div>
+<div class="block">In game: in adventure mode, hold an empty Big Bucket and right-click a water source; the
+ bucket stays empty and the water stays, as with a vanilla bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -416,6 +472,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_outside_world_border_cannot_capture_mob</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: move the world border so a nearby player and pig are outside it and use an empty Mob
  Bucket on the pig; capture fails there but succeeds after restoring the border.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -425,6 +485,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: move the world border so a nearby player and adult cow are outside it; neither an
  empty Big nor Source Bucket milks the cow there, while the Big Bucket does after restoring
  the border.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -434,6 +498,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: aim a dispenser containing an empty Source Bucket at an adult cow, move the world
  border so they are outside it, and pulse it; the bucket stays empty there but assigns milk
  after the border is restored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -443,6 +511,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: move the world border so a player and dropped item are outside it and use Junk and
  Trash Buckets nearby; neither collects there, while each collects after the border is
  restored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -452,6 +524,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: move the world border so a player and adult pig are outside it and use a Junk Bucket
  containing carrots on the pig; it is not fed there but enters love mode after the border is
  restored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -461,6 +537,10 @@ loadScripts(document, 'script');</script>
 <div class="block">In game: have player A tame a wolf, then have player B right-click it with an empty Mob
  Bucket; nothing happens. The owner's control runs the bucket's own entity interaction rather
  than a whole click, because a tamed wolf answers its owner's right-click itself.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -469,6 +549,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_cannot_capture_owned_pet</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: aim a dispenser with an empty Mob Bucket at a tamed wolf and pulse it; the wolf is
  not captured. With an untamed pig beside the wolf, the next pulse captures the pig.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -477,6 +561,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_does_not_feed_untamed_cat</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: aim a dispenser containing a Junk Bucket of cod at an untamed cat and pulse it; the
  cat is not fed or tamed and the cod remains stored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -487,6 +575,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Runs <code>action</code> with <code>actor</code>'s build permission withdrawn, restoring it before
  returning. The automation player is shared by every test in the level, so the withdrawal must
  never outlive one synchronous call.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>actor</code> - the actor</dd>
+<dd><code>action</code> - the action</dd>
+<dt>Returns:</dt>
+<dd>the action result while build permission is denied</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -497,6 +592,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Runs <code>action</code> with the level's world border moved far from every test structure,
  restoring it before returning. The border is shared by every test in the level, so the change
  must never outlive one synchronous call.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>R</code> - the action result type</dd>
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>action</code> - the action</dd>
+<dt>Returns:</dt>
+<dd>the action result outside the world border</dd>
+</dl>
 </section>
 </li>
 </ul>

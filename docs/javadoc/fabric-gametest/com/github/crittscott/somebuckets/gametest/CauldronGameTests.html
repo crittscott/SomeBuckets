@@ -90,7 +90,9 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">CauldronGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Fabric GameTest wrappers for <a href="CauldronScenarios.html" title="class in com.github.crittscott.somebuckets.gametest"><code>CauldronScenarios</code></a>.</div>
+<div class="block">Fabric cauldron coverage. Water and lava cauldrons reach a Big or Source Bucket through Fabric's
+ fluid Transfer API on the bucket's own use; powder snow cauldrons through the vanilla cauldron
+ interaction maps.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -103,7 +105,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">CauldronGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a cauldron game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -136,7 +140,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#full_water_cauldron_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">full_water_cauldron_fills_empty_big_bucket</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="CauldronScenarios.html#full_water_cauldron_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.full_water_cauldron_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a full water cauldron with an empty Big Bucket; the bucket holds one
+ unit of water and the cauldron is empty.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lava_cauldron_round_trip_normalizes_final_unit(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">lava_cauldron_round_trip_normalizes_final_unit</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -151,12 +156,14 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#partial_big_bucket_takes_from_full_water_cauldron_first(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">partial_big_bucket_takes_from_full_water_cauldron_first</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="CauldronScenarios.html#partial_big_bucket_takes_from_full_water_cauldron_first(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.partial_big_bucket_takes_from_full_water_cauldron_first(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a full water cauldron with a Big Bucket holding one unit of water; the
+ bucket takes the cauldron's water (two units) instead of pouring into it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#partial_water_cauldron_is_not_collected(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">partial_water_cauldron_is_not_collected</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="CauldronScenarios.html#partial_water_cauldron_is_not_collected(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.partial_water_cauldron_is_not_collected(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a two-thirds full water cauldron with an empty Big Bucket; nothing
+ happens.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#player_big_bucket_cauldron_round_trip_has_vanilla_accounting(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_big_bucket_cauldron_round_trip_has_vanilla_accounting</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -204,6 +211,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>CauldronGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CauldronGameTests</span>()</div>
+<div class="block">Creates a cauldron game tests.</div>
 </section>
 </li>
 </ul>
@@ -221,6 +229,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">both_big_bucket_tiers_are_registered</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#both_big_bucket_tiers_are_registered(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.both_big_bucket_tiers_are_registered(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -229,7 +241,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">full_water_cauldron_fills_empty_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="CauldronScenarios.html#full_water_cauldron_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.full_water_cauldron_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a full water cauldron with an empty Big Bucket; the bucket holds one
+ unit of water and the cauldron is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -238,7 +255,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_big_bucket_takes_from_full_water_cauldron_first</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="CauldronScenarios.html#partial_big_bucket_takes_from_full_water_cauldron_first(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.partial_big_bucket_takes_from_full_water_cauldron_first(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a full water cauldron with a Big Bucket holding one unit of water; the
+ bucket takes the cauldron's water (two units) instead of pouring into it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -247,7 +269,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">partial_water_cauldron_is_not_collected</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="CauldronScenarios.html#partial_water_cauldron_is_not_collected(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.partial_water_cauldron_is_not_collected(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a two-thirds full water cauldron with an empty Big Bucket; nothing
+ happens.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -257,6 +284,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_use_on_partial_water_cauldron_places_nothing</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#big_bucket_use_on_partial_water_cauldron_places_nothing(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.big_bucket_use_on_partial_water_cauldron_places_nothing(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -266,6 +297,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sneaking_big_bucket_use_on_partial_water_cauldron_places_above</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#sneaking_big_bucket_use_on_partial_water_cauldron_places_above(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.sneaking_big_bucket_use_on_partial_water_cauldron_places_above(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -275,6 +310,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">powder_big_bucket_on_water_cauldron_places_nothing</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#powder_big_bucket_on_water_cauldron_places_nothing(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.powder_big_bucket_on_water_cauldron_places_nothing(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -284,6 +323,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_fills_empty_water_cauldron_and_consumes_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -293,6 +336,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lava_cauldron_round_trip_normalizes_final_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#lava_cauldron_round_trip_normalizes_final_unit(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.lava_cauldron_round_trip_normalizes_final_unit(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -302,6 +349,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">powder_cauldron_round_trip_normalizes_final_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#powder_cauldron_round_trip_normalizes_final_unit(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.powder_cauldron_round_trip_normalizes_final_unit(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -311,6 +362,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_does_not_fill_empty_cauldron</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#milk_does_not_fill_empty_cauldron(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.milk_does_not_fill_empty_cauldron(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -320,6 +375,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_big_bucket_cauldron_round_trip_has_vanilla_accounting</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#player_big_bucket_cauldron_round_trip_has_vanilla_accounting(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.player_big_bucket_cauldron_round_trip_has_vanilla_accounting(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -329,6 +388,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_source_cauldron_round_trip_assigns_and_remains_infinite</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="CauldronScenarios.html#player_source_cauldron_round_trip_assigns_and_remains_infinite(net.minecraft.gametest.framework.GameTestHelper)"><code>CauldronScenarios.player_source_cauldron_round_trip_assigns_and_remains_infinite(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

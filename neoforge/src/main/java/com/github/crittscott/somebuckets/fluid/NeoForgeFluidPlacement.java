@@ -38,6 +38,13 @@ public final class NeoForgeFluidPlacement {
      *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
      *     cannot be targeted
+      *
+      * @param hand the hand
+      * @param hit the block hit result
+      * @param level the world
+      * @param player the player
+      * @param stack the item stack
+      * @param stored the stored
      */
     public static BlockPos resolveTarget(
             Level level,
@@ -70,6 +77,9 @@ public final class NeoForgeFluidPlacement {
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a completed server placement;
      *     {@code false} leaves the world unchanged
+      *
+      * @param hit the block hit result
+      * @param level the world
      */
     public static boolean place(
             Level level,

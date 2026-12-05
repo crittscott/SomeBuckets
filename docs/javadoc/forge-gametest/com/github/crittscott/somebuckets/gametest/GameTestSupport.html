@@ -140,8 +140,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#craftingRemainder(net.minecraft.world.item.ItemStack)" class="member-name-link">craftingRemainder</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;stack)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports
- it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as the loader
+ reports it.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
@@ -149,7 +149,9 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Creates a sided test tank with unrestricted transfers.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>(package private) static <a href="GameTestSupport.SidedFluidBlockEntity.html" title="class in com.github.crittscott.somebuckets.gametest">GameTestSupport.SidedFluidBlockEntity</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fluidTank(net.minecraft.gametest.framework.GameTestHelper,net.minecraft.core.BlockPos,net.minecraft.core.Direction,int,com.github.crittscott.somebuckets.util.StoredFluid,int)" class="member-name-link">fluidTank</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper,
  net.minecraft.core.BlockPos&nbsp;relative,
@@ -200,8 +202,14 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="craftingRemainder(net.minecraft.world.item.ItemStack)">
 <h3>craftingRemainder</h3>
 <div class="member-signature"><span class="modifiers">static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">craftingRemainder</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
-<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as Forge reports
- it.</div>
+<div class="block">The stack a recipe that consumes <code>stack</code> leaves in the crafting grid, as the loader
+ reports it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>the result of crafting remainder</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -211,6 +219,13 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click in air as the server does: Forge's <code>PlayerInteractEvent.RightClickItem</code>, whose cancellation result answers the click, then the
  held item's own <code>use</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
+<dt>Returns:</dt>
+<dd>the result of use item</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -221,6 +236,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Dispatches a player's right-click on an entity as the server does: Forge's <code>PlayerInteractEvent.EntityInteract</code>, whose cancellation result answers the click, then
  vanilla's <code>Player.interactOn(net.minecraft.world.entity.Entity, net.minecraft.world.InteractionHand)</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>entity</code> - the entity</dd>
+<dd><code>hand</code> - the hand</dd>
+<dt>Returns:</dt>
+<dd>the entity interaction result</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -231,6 +254,17 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;exposedFace,
  int&nbsp;capacity,
  com.github.crittscott.somebuckets.util.StoredFluid&nbsp;contents)</span></div>
+<div class="block">Creates a sided test tank with unrestricted transfers.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>relative</code> - the position relative to the test</dd>
+<dd><code>exposedFace</code> - the exposed side</dd>
+<dd><code>capacity</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the initial stored fluid</dd>
+<dt>Returns:</dt>
+<dd>the test tank block entity</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -244,6 +278,17 @@ loadScripts(document, 'script');</script>
  int&nbsp;executeLimitMb)</span></div>
 <div class="block">A sided tank whose executed fills and drains move at most <code>executeLimitMb</code>, while its
  simulations promise the full amount.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+<dd><code>relative</code> - the position relative to the test</dd>
+<dd><code>exposedFace</code> - the exposed side</dd>
+<dd><code>capacity</code> - the tank capacity in millibuckets</dd>
+<dd><code>contents</code> - the initial stored fluid</dd>
+<dd><code>executeLimitMb</code> - the limit for executed transfers in millibuckets</dd>
+<dt>Returns:</dt>
+<dd>the test tank block entity</dd>
+</dl>
 </section>
 </li>
 </ul>

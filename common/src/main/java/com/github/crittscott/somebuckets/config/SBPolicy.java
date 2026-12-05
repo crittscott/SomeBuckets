@@ -86,7 +86,11 @@ public final class SBPolicy {
         return List.copyOf(ids);
     }
 
-    /** Replaces this process's policy with a server-resolved network snapshot. */
+    /** Replaces this process's policy with a server-resolved network snapshot.
+     *
+     * @param fluidIds the fluid ids
+     * @param milkAllowed the milk allowed
+     */
     public static synchronized void replaceFromServer(
             List<ResourceLocation> fluidIds, boolean milkAllowed) {
         List<String> configuredIds = new ArrayList<>(fluidIds.size() + (milkAllowed ? 1 : 0));

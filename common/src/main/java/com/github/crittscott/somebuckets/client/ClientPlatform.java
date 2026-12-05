@@ -46,6 +46,11 @@ public final class ClientPlatform {
     /** Resolves a stored fluid's rendering facts through the loader's client fluid API. */
     @FunctionalInterface
     public interface FluidFactsSource {
+        /** Obtains render facts for stored fluid.
+         *
+         * @param fluid the fluid
+          * @return the fluid rendering facts
+         */
         FluidFacts facts(StoredFluid fluid);
     }
 
@@ -81,12 +86,18 @@ public final class ClientPlatform {
         SomeBuckets.LOGGER.info("Some Buckets ({} client): client platform installed", loaderName);
     }
 
-    /** The loader config directory. */
+    /** The loader config directory.
+     *
+     * @return the configuration directory
+     */
     public static Path configDir() {
         return configDir;
     }
 
-    /** Short loader name for report headers. */
+    /** Short loader name for report headers.
+     *
+     * @return the loader name
+     */
     public static String loaderName() {
         return loaderName;
     }
@@ -106,6 +117,10 @@ public final class ClientPlatform {
     /**
      * The still texture's average opaque color, or {@code fallbackRgb} when it has none, multiplied
      * by the stack-aware tint.
+      *
+      * @param fallbackRgb the fallback rgb
+      * @param fluid the fluid
+      * @return the fluid bar color or the fallback color
      */
     public static int barColor(StoredFluid fluid, int fallbackRgb) {
         if (fluid.isEmpty()) return fallbackRgb;
@@ -122,6 +137,9 @@ public final class ClientPlatform {
      */
     public static class ColorReloadListener
             extends SimplePreparableReloadListener<MobEggColors.Loaded> {
+
+        /** Creates a color reload listener. */
+        public ColorReloadListener() {}
         @Override
         protected MobEggColors.Loaded prepare(
                 ResourceManager resourceManager, ProfilerFiller profiler) {

@@ -148,6 +148,10 @@ loadScripts(document, 'script');</script>
  META-INF/accesstransformer.cfg</code> makes public. Item registration dispatches mod by mod after
  construction and before the first resource load, so these unsynchronized maps are not written
  concurrently with other mods and the codecs are known when item definitions load.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -155,6 +159,10 @@ loadScripts(document, 'script');</script>
 <h3>onClientSetup</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onClientSetup</span><wbr><span class="parameters">(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent&nbsp;event)</span></div>
 <div class="block">Installs the client platform seam and the client <code>/sb</code> tree.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -162,6 +170,10 @@ loadScripts(document, 'script');</script>
 <h3>onRegisterClientReloadListeners</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">onRegisterClientReloadListeners</span><wbr><span class="parameters">(net.minecraftforge.client.event.RegisterClientReloadListenersEvent&nbsp;event)</span></div>
 <div class="block">Reloads fluid and spawn-egg colors whenever client resources reload.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>event</code> - the event</dd>
+</dl>
 </section>
 </li>
 </ul>

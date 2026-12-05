@@ -48,6 +48,8 @@ final class StateScenarios {
     /**
      * No in-game form: asks the loader for water and lava bucket sounds and verifies each reports
      * the vanilla bucket's own fill and empty sound.
+     *
+     * @param helper the GameTest helper
      */
     static void vanilla_fluids_report_their_bucket_sounds(GameTestHelper helper) {
         StoredFluid water = new StoredFluid(Fluids.WATER, 1000);
@@ -71,6 +73,8 @@ final class StateScenarios {
     /**
      * No in-game form: reads every bucket-state accessor on pristine stacks and verifies no
      * component is attached.
+     *
+     * @param helper the GameTest helper
      */
     static void pristine_bucket_reads_do_not_attach_components(GameTestHelper helper) {
         ItemStack stack = GameTestSupport.big8();
@@ -98,6 +102,8 @@ final class StateScenarios {
     /**
      * No in-game form: clears bucket content and verifies all owned components disappear while
      * unrelated components survive.
+     *
+     * @param helper the GameTest helper
      */
     static void clear_removes_all_content_and_preserves_unrelated_components(
             GameTestHelper helper) {
@@ -115,8 +121,10 @@ final class StateScenarios {
     }
 
     /**
-     * No in-game form: writes zero-valued fluid, milk, powder, and entity state and requires
-     * canonical component-free emptiness.
+     * No in-game form: guards that setting zero milk, zero powder snow, or no fluid leaves a bucket
+     * with no bucket-state component, so it stacks with new empty buckets.
+     *
+     * @param helper the GameTest helper
      */
     static void zero_content_mutators_leave_canonical_empty_state(GameTestHelper helper) {
         ItemStack milk = GameTestSupport.milk(GameTestSupport.big8(), 0);
@@ -131,8 +139,10 @@ final class StateScenarios {
     }
 
     /**
-     * No in-game form: serializes and reads stored item entries and verifies order, counts, and
-     * component data round-trip.
+     * No in-game form: guards that a Junk Bucket's stored stacks keep their order, counts and
+     * custom data, and that empty entries are dropped.
+     *
+     * @param helper the GameTest helper
      */
     static void stored_items_round_trip_with_order_counts_and_tags(GameTestHelper helper) {
         ItemStack first = new ItemStack(Items.DIAMOND, 3);
@@ -150,6 +160,8 @@ final class StateScenarios {
      * No in-game form: a partial Big Bucket holding one fluid variant accepts that variant, refuses
      * the same fluid with different or no variant data, and keeps its variant through item
      * persistence.
+     *
+     * @param helper the GameTest helper
      */
     static void partial_bucket_refuses_different_fluid_variant(GameTestHelper helper) {
         StoredFluid variantA = new StoredFluid(Fluids.WATER, 1_000, variantPatch("a"));
@@ -180,6 +192,8 @@ final class StateScenarios {
     /**
      * No in-game form: mutates returned stored-item copies and writes empties to verify reads are
      * detached and empty state is removed.
+     *
+     * @param helper the GameTest helper
      */
     static void stored_item_reads_are_detached_and_empty_writes_clean_components(
             GameTestHelper helper) {
@@ -214,6 +228,8 @@ final class StateScenarios {
     /**
      * No in-game form: a Big Bucket whose stored amount is at the integer limit and a Mob Bucket
      * holding eight mobs both report no room, so capacity arithmetic cannot overflow into room.
+     *
+     * @param helper the GameTest helper
      */
     static void full_buckets_report_no_room(GameTestHelper helper) {
         ItemStack overflowProbe = GameTestSupport.big8();
@@ -237,6 +253,8 @@ final class StateScenarios {
     /**
      * No in-game form: every enclosing-item invariant is enforced again when untrusted stack data
      * loads.
+     *
+     * @param helper the GameTest helper
      */
     static void load_time_admission_discards_invalid_state(GameTestHelper helper) {
         ItemStack multipleKinds = GameTestSupport.big8();
@@ -342,9 +360,10 @@ final class StateScenarios {
     }
 
     /**
-     * In game: install a resource pack that translates the Big, Junk, and Mob Bucket tooltip keys,
-     * switch to that language, and inspect filled examples; all three lines and the stored mob name
-     * use the translated text.
+     * In game: hover over a Big Bucket of water, a Junk Bucket and a Mob Bucket holding a pig with
+     * the game language changed; each tooltip, including the pig's name, appears in that language.
+     *
+     * @param helper the GameTest helper
      */
     static void bucket_tooltips_preserve_translatable_components(GameTestHelper helper) {
         ItemStack big = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -372,8 +391,10 @@ final class StateScenarios {
     }
 
     /**
-     * No in-game form: appends and removes entity snapshots, verifying FIFO order and canonical
-     * empty state after the final removal.
+     * No in-game form: guards that a Mob Bucket releases its stored mobs oldest first and that
+     * removing the last one leaves an empty bucket with unrelated custom data kept.
+     *
+     * @param helper the GameTest helper
      */
     static void entity_snapshots_are_fifo_and_final_removal_is_canonical(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.mob();
@@ -412,7 +433,10 @@ final class StateScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: round-trips Mob Bucket state through its network codec. */
+    /**
+     * No in-game form: round-trips Mob Bucket state through its network codec.
+     * @param helper the GameTest helper
+     */
     // The 1.21.8 codec fixture preserves its registry-aware buffer context.
     @SuppressWarnings("deprecation")
     static void entity_snapshot_network_sync_preserves_payloads(GameTestHelper helper) {
@@ -440,6 +464,8 @@ final class StateScenarios {
 
     /**
      * No in-game form: round-trips variant-bearing fluid state and rejects an empty fluid identity.
+     *
+     * @param helper the GameTest helper
      */
     // The 1.21.8 codec fixture preserves its registry-aware buffer context.
     @SuppressWarnings("deprecation")
@@ -472,7 +498,10 @@ final class StateScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: round-trips complete Junk state and rejects a tenth set-aside entry. */
+    /**
+     * No in-game form: round-trips complete Junk state and rejects a tenth set-aside entry.
+     * @param helper the GameTest helper
+     */
     // The 1.21.8 codec fixture preserves its registry-aware buffer context.
     @SuppressWarnings("deprecation")
     static void junk_contents_network_sync_bounds_set_aside_entries(GameTestHelper helper) {
@@ -526,9 +555,10 @@ final class StateScenarios {
     }
 
     /**
-     * No in-game form: guards the crafting remainder a modded recipe that consumes a Big Bucket
-     * holding two units of water, milk or powder snow would receive: the bucket with one unit left,
-     * while the consumed stack itself is unchanged.
+     * No in-game form: guards the crafting remainder a modded recipe that consumes a filled Big
+     * Bucket would receive: the same bucket with one unit of water, milk, or powder snow less.
+     *
+     * @param helper the GameTest helper
      */
     static void finite_crafting_remainders_consume_one_unit(GameTestHelper helper) {
         ItemStack fluid = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -545,9 +575,10 @@ final class StateScenarios {
     }
 
     /**
-     * No in-game form: guards the crafting remainder a modded recipe that consumes a Big Bucket
-     * holding its last unit of water, milk or powder snow would receive: a canonical empty Big
-     * Bucket.
+     * No in-game form: guards that the crafting remainder of a Big Bucket holding its last unit of
+     * water, milk, or powder snow is an empty Big Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void final_finite_crafting_remainder_is_empty(GameTestHelper helper) {
         ItemStack fluid = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000);
@@ -565,8 +596,10 @@ final class StateScenarios {
     }
 
     /**
-     * No in-game form: guards that a modded recipe consuming an empty Big Bucket or an unassigned
-     * Source Bucket receives no crafting remainder.
+     * No in-game form: guards that an empty Big Bucket or Source Bucket consumed by a modded recipe
+     * leaves nothing behind.
+     *
+     * @param helper the GameTest helper
      */
     static void empty_finite_and_source_buckets_have_no_crafting_remainder(GameTestHelper helper) {
         GameTestSupport.check(
@@ -583,6 +616,8 @@ final class StateScenarios {
      * variant data), a Mob Bucket of pigs, and a Junk Bucket holding items and a filled Big Bucket;
      * open it on this version and confirm every content survives. Automated with hand-built 1.21.1
      * component data, including vanilla data that the data fixer must upgrade.
+     *
+     * @param helper the GameTest helper
      */
     static void released_bucket_state_loads_in_current_form(GameTestHelper helper) {
         CompoundTag probe = new CompoundTag();
@@ -704,6 +739,8 @@ final class StateScenarios {
      * In game: put an item from another mod into a Junk Bucket, remove that mod, and reload; the
      * rest of the bucket loads, its tooltip reports the entry set aside, and restoring the mod and
      * reloading returns the item to the bucket when there is room.
+     *
+     * @param helper the GameTest helper
      */
     static void unreadable_storage_entries_are_set_aside_and_restored(GameTestHelper helper) {
         ListTag items = new ListTag();
@@ -779,6 +816,8 @@ final class StateScenarios {
      * Buckets or Mob Buckets in one slot; a seventeenth starts a new stack. Once a bucket holds
      * something it no longer stacks: picking up a second Big Bucket of water, holding the same
      * amount as the one in your hand, puts it in another slot.
+     *
+     * @param helper the GameTest helper
      */
     static void variable_stack_size_tracks_fill_state(GameTestHelper helper) {
         for (ItemStack bucket :
@@ -867,6 +906,8 @@ final class StateScenarios {
     /**
      * No in-game form: drains finite milk in partial and final steps and verifies exact arithmetic
      * and canonical empty state.
+     *
+     * @param helper the GameTest helper
      */
     static void finite_content_drain_handles_partial_and_final_milk(GameTestHelper helper) {
         ItemStack stack = GameTestSupport.milk(GameTestSupport.big8(), 3000);

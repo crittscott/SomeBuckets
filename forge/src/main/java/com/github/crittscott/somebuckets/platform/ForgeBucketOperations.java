@@ -55,6 +55,9 @@ import javax.annotation.Nullable;
 
 /** Forge fluid primitives behind the shared bucket interaction flow. */
 public final class ForgeBucketOperations implements BucketOperations {
+
+    /** Creates a forge bucket operations. */
+    public ForgeBucketOperations() {}
     @Override
     public ServerPlayer automationPlayer(ServerLevel level) {
         return ForgeAutomationPlayer.get(level);

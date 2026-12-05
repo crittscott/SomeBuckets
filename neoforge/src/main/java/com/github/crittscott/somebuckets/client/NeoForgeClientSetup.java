@@ -33,7 +33,10 @@ public final class NeoForgeClientSetup {
 
     private NeoForgeClientSetup() {}
 
-    /** Installs the client platform seam and the client {@code /sb} tree. */
+    /** Installs the client platform seam and the client {@code /sb} tree.
+     *
+     * @param event the event
+     */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         ClientPlatform.install(
@@ -45,26 +48,38 @@ public final class NeoForgeClientSetup {
                                         source -> line -> source.sendSuccess(() -> line, false))));
     }
 
-    /** Registers the Big, Huge, and Source Bucket item model. */
+    /** Registers the Big, Huge, and Source Bucket item model.
+     *
+     * @param event the event
+     */
     @SubscribeEvent
     public static void onRegisterItemModels(RegisterItemModelsEvent event) {
         event.register(ClientModelTypes.FLUID_BUCKET, FluidBucketModel.Unbaked.MAP_CODEC);
         event.register(ClientModelTypes.MOB_BUCKET, MobBucketModel.Unbaked.MAP_CODEC);
     }
 
-    /** Registers the Junk Bucket contents renderer. */
+    /** Registers the Junk Bucket contents renderer.
+     *
+     * @param event the event
+     */
     @SubscribeEvent
     public static void onRegisterSpecialModelRenderers(RegisterSpecialModelRendererEvent event) {
         event.register(ClientModelTypes.JUNK_CONTENTS, JunkContentsRenderer.Unbaked.MAP_CODEC);
     }
 
-    /** Registers the Mob Bucket spawn-egg tint. */
+    /** Registers the Mob Bucket spawn-egg tint.
+     *
+     * @param event the event
+     */
     @SubscribeEvent
     public static void onRegisterItemTintSources(RegisterColorHandlersEvent.ItemTintSources event) {
         event.register(ClientModelTypes.MOB_EGG, MobEggColors.Tint.MAP_CODEC);
     }
 
-    /** Reloads fluid and spawn-egg colors whenever client resources reload. */
+    /** Reloads fluid and spawn-egg colors whenever client resources reload.
+     *
+     * @param event the event
+     */
     @SubscribeEvent
     public static void onAddClientReloadListeners(AddClientReloadListenersEvent event) {
         event.addListener(COLOR_CACHE_RELOADER, new ClientPlatform.ColorReloadListener());

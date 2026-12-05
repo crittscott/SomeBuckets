@@ -55,9 +55,12 @@ public final class FabricSpawnEggIngredient implements CustomIngredient {
         CustomIngredientSerializer.register(SERIALIZER);
     }
 
-    /** Serializer for the stateless spawn-egg ingredient. */
+    /** Serializer class. */
     public static final class Serializer
             implements CustomIngredientSerializer<FabricSpawnEggIngredient> {
+
+        /** Creates a serializer. */
+        public Serializer() {}
         private static final MapCodec<FabricSpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
         private static final StreamCodec<RegistryFriendlyByteBuf, FabricSpawnEggIngredient>
                 PACKET_CODEC = StreamCodec.unit(INSTANCE);

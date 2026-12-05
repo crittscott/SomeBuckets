@@ -27,11 +27,11 @@ import net.minecraft.server.packs.PackType;
 import java.util.Collection;
 import java.util.List;
 
-/**
- * Fabric client bootstrap for item-definition types, the {@link ClientPlatform} seam, color-cache
- * reloads, the Source Bucket policy receiver, and diagnostic commands.
- */
+/** Fabric client bootstrap for predicates, item tints, fluid colors, and dynamic item rendering. */
 public final class SomeBucketsFabricClient implements ClientModInitializer {
+
+    /** Creates a some buckets fabric client. */
+    public SomeBucketsFabricClient() {}
     private static final ResourceLocation COLOR_CACHE_RELOADER = SomeBuckets.id("color_caches");
 
     /**

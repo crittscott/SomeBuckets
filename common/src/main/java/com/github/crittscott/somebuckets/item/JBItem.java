@@ -79,7 +79,11 @@ public class JBItem extends SomeBucketItem {
         this.entityLimit = entityLimit;
     }
 
-    /** Returns the maximum number of stored stack entries. */
+    /**
+     * Returns capacity.
+     *
+     * @return the capacity
+     */
     public int getCapacity() {
         return capacity;
     }
@@ -744,7 +748,12 @@ public class JBItem extends SomeBucketItem {
         return canStore(incoming) ? intake(stored, incoming) : 0;
     }
 
-    /** Whether this already-storable candidate can contribute anything without changing storage. */
+    /** Whether this already-storable candidate can contribute anything without changing storage.
+     *
+     * @param incoming the incoming
+     * @param stored the stored
+      * @return whether the candidate can be accepted
+     */
     protected boolean canIntakeCandidate(List<ItemStack> stored, ItemStack incoming) {
         if (stored.size() < capacity) return true;
         for (ItemStack entry : stored) {
@@ -756,7 +765,11 @@ public class JBItem extends SomeBucketItem {
         return false;
     }
 
-    /** Whether some possible storable input could still contribute to the current contents. */
+    /** Whether some possible storable input could still contribute to the current contents.
+     *
+     * @param stored the stored
+      * @return whether any item can be accepted
+     */
     protected boolean canIntakeAnything(List<ItemStack> stored) {
         if (stored.size() < capacity) return true;
         for (ItemStack entry : stored) {

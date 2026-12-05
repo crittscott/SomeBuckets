@@ -132,7 +132,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot">BucketLootTables.Reward</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rewardsFor(net.minecraft.resources.ResourceLocation)" class="member-name-link">rewardsFor</a><wbr>(net.minecraft.resources.ResourceLocation&nbsp;lootTableId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns the independent bucket rolls applicable to <code>lootTableId</code>, in manifest order.</div>
+<div class="block">Returns every independent bucket roll that applies to a loot table.</div>
 </div>
 </div>
 </div>
@@ -156,13 +156,24 @@ loadScripts(document, 'script');</script>
 <h3>rewards</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot">BucketLootTables.Reward</a>&gt;</span>&nbsp;<span class="element-name">rewards</span>()</div>
 <div class="block">Returns the manifest rewards in declaration order.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the configured loot rewards</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="rewardsFor(net.minecraft.resources.ResourceLocation)">
 <h3>rewardsFor</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot">BucketLootTables.Reward</a>&gt;</span>&nbsp;<span class="element-name">rewardsFor</span><wbr><span class="parameters">(net.minecraft.resources.ResourceLocation&nbsp;lootTableId)</span></div>
-<div class="block">Returns the independent bucket rolls applicable to <code>lootTableId</code>, in manifest order.</div>
+<div class="block">Returns every independent bucket roll that applies to a loot table.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>lootTableId</code> - the loot table being populated</dd>
+<dt>Returns:</dt>
+<dd>the applicable rewards in <a href="BucketLootTables.Reward.html" title="class in com.github.crittscott.somebuckets.loot"><code>BucketLootTables.Reward</code></a> declaration order, or an empty list when the
+     table is not a bucket-roll target</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -53,6 +53,12 @@ public final class Protections {
      * check to removing the fluid or block at {@code pos}.
      *
      * @return {@code true} when the actor may remove the block at {@code pos}
+      *
+      * @param context the protection context
+      * @param face the targeted face
+      * @param level the world
+      * @param pos the block position
+      * @param stack the item stack
      */
     public static boolean mayRemove(
             Level level, ProtectionContext context, BlockPos pos, Direction face, ItemStack stack) {

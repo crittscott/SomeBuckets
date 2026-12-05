@@ -28,19 +28,33 @@ public final class LootGameTests {
 
     private LootGameTests() {}
 
-    /** See {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps}. */
+    /**
+    * No in-game form: guards the structure-loot manifest: which chests can hold which bucket, with
+    * village chests offering only the Junk Bucket and the bonus chest offering none.
+    *
+    * @param helper the GameTest helper
+     */
     public static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         LootScenarios.loot_manifest_has_intended_targets_and_overlaps(helper);
     }
 
-    /** See {@link LootScenarios#loot_injection_reaches_target_tables}. */
+    /**
+    * In game: open many stronghold library chests in new worlds; Big, Trash, and Mob Buckets turn
+    * up among the loot. Rolls the server-resolved tables repeatedly, as the loader's loot
+    * injection leaves them, and requires every reward the manifest names for each chest to appear.
+    *
+    * @param helper the GameTest helper
+     */
     public static void loot_injection_reaches_target_tables(GameTestHelper helper) {
         LootScenarios.loot_injection_reaches_target_tables(helper);
     }
 
     /**
-     * No in-game form: decodes NeoForge global-loot-modifier resources and compares their targets
-     * and inject tables with the shared manifest.
+     * No in-game form: guards that the checked-in NeoForge global loot modifiers and their entry
+     * list match the shared reward manifest, so regenerated data cannot drift from it. In game the
+     * rewards show only statistically in structure chests.
+     *
+     * @param helper the GameTest helper
      */
     public static void neoforge_loot_modifier_resources_match_shared_manifest(
             GameTestHelper helper) {

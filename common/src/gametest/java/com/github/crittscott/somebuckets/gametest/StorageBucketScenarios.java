@@ -51,8 +51,10 @@ final class StorageBucketScenarios {
     private static final long GOAT_SENSOR_WAIT_TICKS = 45L;
 
     /**
-     * In game: holding a Junk Bucket with 20 apples, drop 10 apples at your feet and right-click
-     * the air; the dropped apples vanish and the bucket holds one entry of 30 apples.
+     * In game: hold a Junk Bucket holding 20 apples, stand on 10 dropped apples, and right-click;
+     * the dropped apples disappear and the bucket holds one stack of 30.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_absorbs_and_merges_nearby_items(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -69,9 +71,11 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: holding a Junk Bucket with 50 apples, drop 20 and then 10 apples at your feet as
-     * separate stacks and right-click the air once; both stacks vanish and the bucket holds 64 and
-     * 16 apples.
+     * In game: hold a Junk Bucket holding 50 apples next to two dropped piles of 20 and 10 apples,
+     * and right-click once; both piles are taken, filling one stack to 64 and starting another of
+     * 16.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -93,8 +97,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: use a Junk Bucket with one item nearby and one beyond its pickup radius; only the
-     * nearby item is collected.
+     * In game: drop a diamond one block away and an emerald three blocks away, then right-click
+     * with an empty Junk Bucket; only the diamond is collected.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_world_collect_is_bounded_by_pickup_radius(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -117,6 +123,8 @@ final class StorageBucketScenarios {
     /**
      * In game: immediately use a Junk Bucket beside a freshly dropped item; it remains until its
      * normal pickup delay expires.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_honors_pickup_delay(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -139,6 +147,8 @@ final class StorageBucketScenarios {
      * targeted to them; player B's Junk Bucket cannot collect it until that target expires, then
      * collection increases B's picked-up statistic. Automation: clears the target directly before
      * the second use.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_respects_item_target_and_records_pickup(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -174,9 +184,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * No in-game form: a vanilla item entity never holds more than one full stack. Guards that a
-     * Junk Bucket collecting a dropped stack of 32 ender pearls stores it as two 16-pearl entries
-     * in order.
+     * In game: right-click 32 dropped ender pearls with an empty Junk Bucket; it stores them as two
+     * stacks of 16.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_splits_large_input_across_entries(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -194,8 +205,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: fill all nine Junk Bucket entries but leave one compatible stack partial; matching
-     * items still merge into it.
+     * In game: fill every entry of a Junk Bucket, the first with 20 apples, then right-click 10
+     * dropped apples; they still join the apple stack, making 30.
+     *
+     * @param helper the GameTest helper
      */
     static void full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -228,8 +241,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: store two different stacks, then sneak-use on a block; the oldest stack is ejected
-     * first.
+     * In game: store two diamonds and then three apples in a Junk Bucket, sneak, and right-click
+     * the top of a block; the diamonds drop on top of it and the apples stay.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_world_ejection_is_fifo(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -261,6 +276,8 @@ final class StorageBucketScenarios {
     /**
      * In game: store two different stacks, then sneak-use on air; the oldest stack is thrown from
      * the player.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_sneak_use_in_air_throws_oldest(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -285,8 +302,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: store suitable food and use the Junk Bucket on an adult animal; one item is consumed
-     * and breeding begins.
+     * In game: right-click a pig with a Junk Bucket holding three carrots; the pig shows hearts and
+     * the bucket keeps two carrots.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_feeds_adult_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -305,8 +324,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: store suitable food and use the Junk Bucket on a baby animal; one item is consumed
-     * and growth advances.
+     * In game: right-click a piglet with a Junk Bucket holding two carrots; the piglet grows a
+     * little (green particles) and the bucket keeps one carrot.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_feeds_baby_animal(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -329,6 +350,8 @@ final class StorageBucketScenarios {
      * In game: breed your tamed wolf, let it get hurt, then use a Junk Bucket holding beef on it
      * while it is still on breeding cooldown; one beef is consumed and the wolf heals, as with beef
      * in hand.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_heals_tamed_wolf_on_breeding_cooldown(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -356,6 +379,8 @@ final class StorageBucketScenarios {
      * In game: stand a few blocks from a pig while holding a Junk Bucket that stores carrots; the
      * pig follows you as it would a held carrot. A Junk Bucket storing only dirt, or an empty one,
      * does not tempt it, and a Trash Bucket storing a carrot in the off hand does.
+     *
+     * @param helper the GameTest helper
      */
     static void storage_bucket_with_stored_food_tempts_animal(GameTestHelper helper) {
         Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(2, 2, 2));
@@ -385,6 +410,8 @@ final class StorageBucketScenarios {
     /**
      * In game: hold a Junk Bucket storing carrots and dirt near a pig, then throw the carrots out
      * with a sneak-use in the air; the pig stops following you.
+     *
+     * @param helper the GameTest helper
      */
     static void storage_bucket_tempting_follows_content_changes(GameTestHelper helper) {
         Pig pig = GameTestSupport.spawn(helper, EntityType.PIG, new BlockPos(2, 2, 2));
@@ -416,6 +443,8 @@ final class StorageBucketScenarios {
     /**
      * Brain-driven mobs are tempted through their tempting sensor, not a goal. In game: hold a Junk
      * Bucket storing wheat near a goat; the goat follows you.
+     *
+     * @param helper the GameTest helper
      */
     static void storage_bucket_with_stored_wheat_tempts_goat(GameTestHelper helper) {
         checkGoatTempting(helper, junkWith(new ItemStack(Items.WHEAT, 3)), true);
@@ -424,6 +453,8 @@ final class StorageBucketScenarios {
     /**
      * Control for {@link #storage_bucket_with_stored_wheat_tempts_goat}. In game: hold an empty
      * Junk Bucket near a goat; the goat ignores you.
+     *
+     * @param helper the GameTest helper
      */
     static void empty_storage_bucket_does_not_tempt_goat(GameTestHelper helper) {
         checkGoatTempting(helper, GameTestSupport.junk(), false);
@@ -470,8 +501,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: holding a Trash Bucket with 5 diamonds, drop 12 dirt at your feet and right-click
-     * the air; the diamonds are destroyed and the bucket holds the 12 dirt.
+     * In game: hold a Trash Bucket holding five diamonds next to 12 dropped dirt and right-click;
+     * the dirt is taken and the diamonds are gone.
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_replaces_incompatible_world_stack(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
@@ -488,8 +521,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: holding a Trash Bucket with 60 apples, drop 10 apples at your feet and right-click
-     * the air; the bucket holds just the 10 apples, not 64 with 6 left on the ground.
+     * In game: hold a Trash Bucket holding 60 apples next to 10 dropped apples and right-click; the
+     * bucket now holds just the 10 new apples rather than topping its stack up to 64.
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
             GameTestHelper helper) {
@@ -505,9 +540,11 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: store 60 apples in a Trash Bucket, then offer 10 apples from a slot, from the
-     * cursor, and as a dropped stack in separate trials; each trial destroys the old entry and
-     * stores the 10 apples.
+     * In game: with a Trash Bucket holding 60 apples, take in 10 more apples three ways (carry the
+     * bucket and right-click a slot of apples, right-click the bucket's slot with apples on the
+     * cursor, or right-click dropped apples); each time it ends up holding just the 10 new apples.
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
             GameTestHelper helper) {
@@ -545,9 +582,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * No in-game form: a vanilla item entity never holds more than one full stack. Guards that a
-     * Trash Bucket collecting a dropped stack of 32 ender pearls stores 16 and leaves the other 16
-     * in the dropped stack.
+     * In game: right-click 32 dropped ender pearls with an empty Trash Bucket; it takes 16 and the
+     * other 16 stay on the ground.
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
@@ -566,8 +604,10 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: place two eligible item entities nearby and use a Trash Bucket once; only one entity
-     * is processed.
+     * In game: drop a diamond and an emerald together and right-click once with an empty Trash
+     * Bucket; only one of them is taken.
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_processes_only_one_world_entity_per_use(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.trash();
@@ -595,6 +635,8 @@ final class StorageBucketScenarios {
      * the two; right-click a Junk Bucket holding coal with three diamonds on the cursor and the
      * diamonds go in after the coal; right-click it with an empty cursor and the oldest stored
      * stack, the coal, comes out on the cursor.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_inventory_right_click_inserts_and_extracts(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
@@ -653,6 +695,8 @@ final class StorageBucketScenarios {
 
     /**
      * No in-game form: identical inventory inputs produce identical contents, cursors, and seeds.
+     *
+     * @param helper the GameTest helper
      */
     static void junk_bucket_inventory_prediction_is_deterministic(GameTestHelper helper) {
         List<ItemStack> predicted = runInventoryPredictionSequence(helper, "predicted");
@@ -670,10 +714,11 @@ final class StorageBucketScenarios {
     }
 
     /**
-     * In game: drop a Junk Bucket, a Trash Bucket, a bundle, and a shulker box beside you and use
-     * an empty Junk Bucket; nothing is collected. Drop a Big Bucket holding water as well and use
-     * it again; only the Big Bucket is collected. Automation: also checks the storage rule directly
-     * for an empty stack, an item carrying a container component, and every other bucket kind.
+     * No in-game form: guards the storage eligibility rule across item kinds no single gesture
+     * reaches together (bundles, container components, Junk and Trash Buckets, every other bucket),
+     * and that a dropped filled Big Bucket is collected with its contents.
+     *
+     * @param helper the GameTest helper
      */
     static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
             GameTestHelper helper) {
@@ -861,6 +906,8 @@ final class StorageBucketScenarios {
      * In game: in your inventory, with a stack of two empty Junk Buckets on the cursor, right-click
      * a slot of apples; nothing moves. Put the two buckets in a slot and right-click them with
      * apples on the cursor; nothing moves. Two empty Trash Buckets behave the same.
+     *
+     * @param helper the GameTest helper
      */
     static void stacked_storage_buckets_refuse_inventory_gestures(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
@@ -902,6 +949,8 @@ final class StorageBucketScenarios {
      * and a result-style slot to both buckets on the cursor, and a cursor stack to a bucket sitting
      * in a result-style slot. The refusing slot and the slotted bucket are untouched; the result
      * slot is emptied through its take handling.
+     *
+     * @param helper the GameTest helper
      */
     static void storage_buckets_honor_slot_take_rules(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, PLAYER_POS);
@@ -977,6 +1026,8 @@ final class StorageBucketScenarios {
     /**
      * In game: use a stack of three empty Junk Buckets beside a dropped item; two empties stay in
      * hand and one bucket holding the item goes into the inventory.
+     *
+     * @param helper the GameTest helper
      */
     static void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
             GameTestHelper helper) {

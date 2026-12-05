@@ -39,10 +39,14 @@ final class PresentationScenarios {
     private PresentationScenarios() {}
 
     /**
-     * In game: in English, hover over empty, water, lava, milk, and powder snow Big and Huge
-     * Buckets and empty, water, lava, and milk Source Buckets; each is named for its tier and
-     * contents, such as "Big Bucket", "Huge Lava Bucket", or "Source Milk Bucket", and one holding
-     * a modded fluid reads "Big {@literal <fluid>} Bucket".
+     * In game: hover over a Big or Huge Bucket holding water, lava, milk, or powder snow and over
+     * assigned Source Buckets; each name names its contents, such as "Big Water Bucket".
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the big
+      * @param huge the huge
+      * @param source the source
      */
     static void dynamic_bucket_names_match_registered_identity_and_language(
             GameTestHelper helper, Item big, Item huge, Item source) {
@@ -68,6 +72,11 @@ final class PresentationScenarios {
      * then hold them in either hand and reload resources with F3+T; contents remain inside the
      * rims. Automation: checks that every bucket has an item definition and that the component
      * conditions selecting its models match the components each serialized bucket state carries.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the big
+      * @param mob the mob
      */
     static void item_definitions_match_bucket_state(GameTestHelper helper, Item big, Item mob) {
         for (String item :
@@ -120,10 +129,18 @@ final class PresentationScenarios {
     }
 
     /**
-     * In game: open the Some Buckets creative tab; it shows, in order, the empty Big and Huge
-     * Buckets, then full Big and Huge water, lava, milk, and powder snow buckets (Big before Huge
-     * for each), the empty, water, lava, and milk Source Buckets, and the Junk, Mob, and Trash
-     * Buckets. Every filled Big or Huge Bucket is full.
+     * In game: open the Some Buckets creative tab; it lists empty Big and Huge Buckets, then full
+     * water, lava, milk, and powder snow variants, then empty and assigned Source Buckets, then the
+     * Junk, Mob, and Trash Buckets.
+     *
+     * @param helper the GameTest helper
+      *
+      * @param big the big
+      * @param huge the huge
+      * @param junk the junk
+      * @param mob the mob
+      * @param source the source
+      * @param trash the trash
      */
     static void creative_catalog_has_shared_order_and_full_variants(
             GameTestHelper helper,

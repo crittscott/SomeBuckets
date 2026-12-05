@@ -33,7 +33,13 @@ public final class NeoForgeOnlyBBGameTests {
 
     private NeoForgeOnlyBBGameTests() {}
 
-    /** See {@link BBScenarios#powder_snow_place_event_cancellation_is_atomic}. */
+    /**
+     * In game: with a mod that cancels NeoForge's block-place event at a spot, hold a Big Bucket
+     * with one unit of powder snow and place it there; no powder snow appears and the bucket keeps
+     * its unit. The test drives the bucket's {@code useOn} at the clicked block directly.
+     *
+     * @param helper the GameTest helper
+     */
     public static void powder_snow_place_event_cancellation_is_atomic(GameTestHelper helper) {
         BBScenarios.powder_snow_place_event_cancellation_is_atomic(
                 helper,
@@ -58,6 +64,8 @@ public final class NeoForgeOnlyBBGameTests {
      * In game: with a protection mod that logs block placements, right-click the top of a stone
      * block with a Big Bucket holding two powder snow; one placement is recorded and the bucket
      * keeps one unit.
+     *
+     * @param helper the GameTest helper
      */
     public static void powder_snow_place_event_fires_once_on_success(GameTestHelper helper) {
         helper.setBlock(TARGET.below(), Blocks.STONE);
@@ -93,6 +101,8 @@ public final class NeoForgeOnlyBBGameTests {
     /**
      * No in-game form: a dispenser placing powder snow from a Big Bucket does not post a player
      * place event, so protection mods do not see a placement by a player who is not there.
+     *
+     * @param helper the GameTest helper
      */
     public static void powder_snow_automation_posts_no_player_place_event(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -127,6 +137,8 @@ public final class NeoForgeOnlyBBGameTests {
      * turning one bucket of fluid into a stack of filled buckets: filling NeoForge's item fluid
      * handler on a stack of 16 empty Big or Source Buckets accepts nothing, while a single empty
      * Big Bucket still fills.
+     *
+     * @param helper the GameTest helper
      */
     public static void item_fluid_handler_refuses_a_stack_of_empties(GameTestHelper helper) {
         for (ItemStack stack :

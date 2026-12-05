@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">SBGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Fabric Source Bucket GameTests, including shared scenarios and server-policy persistence.</div>
+<div class="block">GameTests for sb.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -103,7 +103,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">SBGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a s b game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -121,62 +123,73 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#adult_cow_assigns_milk_but_baby_does_not(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">adult_cow_assigns_milk_but_baby_does_not</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#adult_cow_assigns_milk_but_baby_does_not(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.adult_cow_assigns_milk_but_baby_does_not(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
+ Bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assigned_source_normal_right_click_places_without_consumption(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">assigned_source_normal_right_click_places_without_consumption</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#assigned_source_normal_right_click_places_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_normal_right_click_places_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click the side of a stone block with a water Source Bucket; water appears
+ beside the stone and the bucket stays a water Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assigned_source_refuses_reassignment(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">assigned_source_refuses_reassignment</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#assigned_source_refuses_reassignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_refuses_reassignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the take rule alone, that a water Source Bucket never takes lava.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">assigned_source_sneak_right_click_ignores_different_world_fluid</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak and right-click a lava source with a water Source Bucket; the lava stays and
+ the bucket stays a water Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assigned_source_sneak_right_click_takes_matching_world_source(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">assigned_source_sneak_right_click_takes_matching_world_source</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#assigned_source_sneak_right_click_takes_matching_world_source(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_sneak_right_click_takes_matching_world_source(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak and right-click a water source with a water Source Bucket; the source
+ disappears and the bucket stays a water Source Bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assigned_source_takes_matching_waterlogged_source(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">assigned_source_takes_matching_waterlogged_source</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#assigned_source_takes_matching_waterlogged_source(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_takes_matching_waterlogged_source(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
+ loses its water and the bucket stays a water Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#empty_allow_list_disables_all_source_contents(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">empty_allow_list_disables_all_source_contents</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#empty_allow_list_disables_all_source_contents(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.empty_allow_list_disables_all_source_contents(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
+ fluid and no milk.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#empty_source_acquires_full_water_cauldron(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">empty_source_acquires_full_water_cauldron</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#empty_source_acquires_full_water_cauldron(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.empty_source_acquires_full_water_cauldron(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the Source Bucket's cauldron take rule that player clicks and
+ dispensers share: a full water cauldron empties and assigns water.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#empty_source_acquires_world_fluid(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">empty_source_acquires_world_fluid</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#empty_source_acquires_world_fluid(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.empty_source_acquires_world_fluid(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
+ bucket becomes a lava Source Bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#normal_use_in_air_on_source_milk_preserves_assignment(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">normal_use_in_air_on_source_milk_preserves_assignment</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#normal_use_in_air_on_source_milk_preserves_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.normal_use_in_air_on_source_milk_preserves_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: look at the sky and right-click with a milk Source Bucket without sneaking; you
+ start drinking and it stays a milk Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#normal_use_in_air_preserves_source_assignment(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">normal_use_in_air_preserves_source_assignment</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#normal_use_in_air_preserves_source_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.normal_use_in_air_preserves_source_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
+ Bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_source_world_pickup_awards_one_use_and_filled_bucket_criterion</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a lava source with an empty Source Bucket; it counts as filling a bucket
+ for advancements, and the Source Bucket's "used" statistic rises by exactly one.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#server_config_file_loads_entries_and_recreates_defaults(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">server_config_file_loads_entries_and_recreates_defaults</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -188,38 +201,42 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sneak_use_in_air_clears_source_assignment(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">sneak_use_in_air_clears_source_assignment</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#sneak_use_in_air_clears_source_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.sneak_use_in_air_clears_source_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak, look at the sky, and right-click with a lava Source Bucket; it becomes an
+ empty Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sneak_use_in_air_clears_source_milk_assignment(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">sneak_use_in_air_clears_source_milk_assignment</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#sneak_use_in_air_clears_source_milk_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.sneak_use_in_air_clears_source_milk_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak, look at the sky, and right-click with a milk Source Bucket; it becomes an
+ empty Source Bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_allow_list_blocks_input_and_output_without_affecting_big_buckets(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_allow_list_blocks_input_and_output_without_affecting_big_buckets</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">In game: set the allowlist in <code>config/somebuckets-server.json</code> to water only and run
- <code>/reload</code>.</div>
+<div class="block">In game: set the server config's Source Bucket allowed contents to water only and reload.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_does_not_support_powder_snow(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_does_not_support_powder_snow</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#source_does_not_support_powder_snow(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_does_not_support_powder_snow(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_fills_empty_cauldron_without_consumption(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_fills_empty_cauldron_without_consumption</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#source_fills_empty_cauldron_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_fills_empty_cauldron_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
+ dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_milk_is_not_consumed_by_drinking(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_milk_is_not_consumed_by_drinking</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#source_milk_is_not_consumed_by_drinking(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_milk_is_not_consumed_by_drinking(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
+ still a milk Source Bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_places_repeatedly_without_consumption(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_places_repeatedly_without_consumption</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#source_places_repeatedly_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_places_repeatedly_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click the floor in two places with a water Source Bucket; water appears in
+ both and the bucket stays a water Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_serves_cauldron_from_block_use(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_serves_cauldron_from_block_use</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -229,7 +246,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#waterlogged_block_assigns_source_and_survives(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">waterlogged_block_assigns_source_and_survives</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="SBScenarios.html#waterlogged_block_assigns_source_and_survives(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.waterlogged_block_assigns_source_and_survives(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
+ its water, and the bucket becomes a water Source Bucket.</div>
 </div>
 </div>
 </div>
@@ -252,6 +270,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>SBGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SBGameTests</span>()</div>
+<div class="block">Creates a s b game tests.</div>
 </section>
 </li>
 </ul>
@@ -268,7 +287,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_source_acquires_world_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#empty_source_acquires_world_fluid(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.empty_source_acquires_world_fluid(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
+ bucket becomes a lava Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -277,7 +301,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_source_world_pickup_awards_one_use_and_filled_bucket_criterion</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a lava source with an empty Source Bucket; it counts as filling a bucket
+ for advancements, and the Source Bucket's "used" statistic rises by exactly one.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -286,7 +315,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">waterlogged_block_assigns_source_and_survives</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#waterlogged_block_assigns_source_and_survives(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.waterlogged_block_assigns_source_and_survives(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
+ its water, and the bucket becomes a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -295,7 +329,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assigned_source_refuses_reassignment</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#assigned_source_refuses_reassignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_refuses_reassignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the take rule alone, that a water Source Bucket never takes lava. A
+ player's sneak-use on lava is covered by <a href="#assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)"><code>assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -304,7 +343,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assigned_source_sneak_right_click_takes_matching_world_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#assigned_source_sneak_right_click_takes_matching_world_source(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_sneak_right_click_takes_matching_world_source(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak and right-click a water source with a water Source Bucket; the source
+ disappears and the bucket stays a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -313,7 +357,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assigned_source_sneak_right_click_ignores_different_world_fluid</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_sneak_right_click_ignores_different_world_fluid(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak and right-click a lava source with a water Source Bucket; the lava stays and
+ the bucket stays a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -322,7 +371,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assigned_source_normal_right_click_places_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#assigned_source_normal_right_click_places_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_normal_right_click_places_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click the side of a stone block with a water Source Bucket; water appears
+ beside the stone and the bucket stays a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -331,7 +385,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">assigned_source_takes_matching_waterlogged_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#assigned_source_takes_matching_waterlogged_source(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.assigned_source_takes_matching_waterlogged_source(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
+ loses its water and the bucket stays a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -340,7 +399,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_places_repeatedly_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#source_places_repeatedly_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_places_repeatedly_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click the floor in two places with a water Source Bucket; water appears in
+ both and the bucket stays a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -350,6 +414,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_serves_cauldron_from_block_use</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="SBScenarios.html#source_serves_cauldron_from_block_use(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_serves_cauldron_from_block_use(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -358,7 +426,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_source_acquires_full_water_cauldron</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#empty_source_acquires_full_water_cauldron(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.empty_source_acquires_full_water_cauldron(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the Source Bucket's cauldron take rule that player clicks and
+ dispensers share: a full water cauldron empties and assigns water. Each loader's <code>
+ CauldronGameTests</code> clicks a cauldron as a player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -367,7 +441,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_fills_empty_cauldron_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#source_fills_empty_cauldron_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_fills_empty_cauldron_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
+ dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.
+ Each loader's <code>CauldronGameTests</code> clicks a cauldron as a player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -376,7 +456,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">adult_cow_assigns_milk_but_baby_does_not</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#adult_cow_assigns_milk_but_baby_does_not(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.adult_cow_assigns_milk_but_baby_does_not(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
+ Bucket. Right-click a calf; nothing happens.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -385,7 +470,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_milk_is_not_consumed_by_drinking</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#source_milk_is_not_consumed_by_drinking(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_milk_is_not_consumed_by_drinking(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
+ still a milk Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -394,7 +484,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">normal_use_in_air_preserves_source_assignment</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#normal_use_in_air_preserves_source_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.normal_use_in_air_preserves_source_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
+ Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -403,7 +498,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sneak_use_in_air_clears_source_assignment</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#sneak_use_in_air_clears_source_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.sneak_use_in_air_clears_source_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak, look at the sky, and right-click with a lava Source Bucket; it becomes an
+ empty Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -412,7 +512,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sneak_use_in_air_clears_source_milk_assignment</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#sneak_use_in_air_clears_source_milk_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.sneak_use_in_air_clears_source_milk_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak, look at the sky, and right-click with a milk Source Bucket; it becomes an
+ empty Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -421,7 +526,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">normal_use_in_air_on_source_milk_preserves_assignment</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#normal_use_in_air_on_source_milk_preserves_assignment(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.normal_use_in_air_on_source_milk_preserves_assignment(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: look at the sky and right-click with a milk Source Bucket without sneaking; you
+ start drinking and it stays a milk Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -430,7 +540,11 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_does_not_support_powder_snow</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#source_does_not_support_powder_snow(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.source_does_not_support_powder_snow(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -439,13 +553,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_allow_list_blocks_input_and_output_without_affecting_big_buckets</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">In game: set the allowlist in <code>config/somebuckets-server.json</code> to water only and run
- <code>/reload</code>. An empty Source Bucket no longer takes lava from a pool or a lava cauldron;
- a lava Source Bucket no longer places lava, fills a cauldron, supplies a pipe, or burns as
- furnace fuel; a milk Big Bucket and a milk Source Bucket in the two hands no longer pour into
- each other; Big Buckets still take lava. Then set the list to lava, an unknown id, and milk
- and reload; lava and milk become allowed and water does not. Automation: applies each
- resolved list directly and checks every path in one scenario.</div>
+<div class="block">In game: set the server config's Source Bucket allowed contents to water only and reload. An
+ empty Source Bucket no longer takes lava from a source block or a lava cauldron; a lava
+ Source Bucket neither places lava, fills an empty cauldron, nor gives lava to a pipe; a Big
+ Bucket of milk cannot pour into a milk Source Bucket; a Big Bucket still holds lava. Setting
+ the list to lava and milk, plus an unknown fluid id, and reloading allows lava and milk but
+ not water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -454,7 +571,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_allow_list_disables_all_source_contents</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="SBScenarios.html#empty_allow_list_disables_all_source_contents(net.minecraft.gametest.framework.GameTestHelper)"><code>SBScenarios.empty_allow_list_disables_all_source_contents(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
+ fluid and no milk.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -467,6 +589,10 @@ loadScripts(document, 'script');</script>
  config/somebuckets-server.json</code>, restart, and verify only lava is allowed; then stop the
  server, delete the file, restart, and verify it is recreated with the shipped defaults.
  Automation: restores the original file and resolved policy after exercising both loads.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

@@ -329,6 +329,8 @@ loadScripts(document, 'script');</script>
  tag on Forge, which now travels as the patch's <code>minecraft:custom_data</code>; NeoForge and
  Fabric already wrote an encoded component patch.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>A</code> - the record type</dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -343,6 +345,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Wraps the current captured-mob codec, data-fixing each entity snapshot to the current
  version.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>A</code> - the record type</dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -357,6 +361,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Wraps the current junk-contents codec, data-fixing each stored and set-aside item stack to
  the current version.</div>
 <dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>A</code> - the record type</dd>
 <dt>Parameters:</dt>
 <dd><code>current</code> - codec for the current format</dd>
 <dt>Returns:</dt>
@@ -371,6 +377,12 @@ loadScripts(document, 'script');</script>
 <span class="return-type">com.mojang.serialization.codecs.RecordCodecBuilder&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">schemaField</span>()</div>
 <div class="block">The <a href="#SCHEMA">"schema"</a> field of a current-format record codec: written as the current schema
  and required to equal it when read.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>A</code> - the record type</dd>
+<dt>Returns:</dt>
+<dd>the codec field for the schema version</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -380,6 +392,12 @@ loadScripts(document, 'script');</script>
 <span class="return-type">com.mojang.serialization.codecs.RecordCodecBuilder&lt;A,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">dataVersionField</span>()</div>
 <div class="block">The <a href="#DATA_VERSION">"data_version"</a> field of a current-format record codec: written as the running
  Minecraft data version and required to equal it when read.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>A</code> - the record type</dd>
+<dt>Returns:</dt>
+<dd>the codec field for the data version</dd>
+</dl>
 </section>
 </li>
 </ul>

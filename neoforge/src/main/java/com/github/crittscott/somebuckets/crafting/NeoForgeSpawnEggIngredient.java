@@ -44,7 +44,10 @@ public final class NeoForgeSpawnEggIngredient implements ICustomIngredient {
 
     private NeoForgeSpawnEggIngredient() {}
 
-    /** Subscribes the ingredient-type registration to the mod event bus. */
+    /** Subscribes the ingredient-type registration to the mod event bus.
+     *
+     * @param modEventBus the mod event bus
+     */
     public static void register(IEventBus modEventBus) {
         TYPES.register(modEventBus);
     }

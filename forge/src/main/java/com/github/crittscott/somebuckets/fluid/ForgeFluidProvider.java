@@ -28,7 +28,10 @@ public final class ForgeFluidProvider implements ICapabilityProvider {
 
     private final LazyOptional<IFluidHandlerItem> opt;
 
-    /** Creates a lazily initialized fluid-capability provider. */
+    /** Creates a lazily initialized fluid-capability provider.
+     *
+     * @param handlerFactory the handler factory
+     */
     public ForgeFluidProvider(NonNullSupplier<IFluidHandlerItem> handlerFactory) {
         this.opt = LazyOptional.of(handlerFactory);
     }

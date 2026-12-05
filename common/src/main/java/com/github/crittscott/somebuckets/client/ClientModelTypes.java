@@ -14,9 +14,13 @@ import net.minecraft.resources.ResourceLocation;
  */
 @Environment(EnvType.CLIENT)
 public final class ClientModelTypes {
+    /** Model type for fluid buckets. */
     public static final ResourceLocation FLUID_BUCKET = SomeBuckets.id("fluid_bucket");
+    /** Model type for junk bucket contents. */
     public static final ResourceLocation JUNK_CONTENTS = SomeBuckets.id("junk_contents");
+    /** Model type for mob buckets. */
     public static final ResourceLocation MOB_BUCKET = SomeBuckets.id("mob_bucket");
+    /** Model type for mob eggs. */
     public static final ResourceLocation MOB_EGG = SomeBuckets.id("mob_egg");
 
     private ClientModelTypes() {}

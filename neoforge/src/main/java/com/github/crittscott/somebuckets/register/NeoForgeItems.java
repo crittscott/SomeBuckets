@@ -73,7 +73,10 @@ public final class NeoForgeItems {
 
     private NeoForgeItems() {}
 
-    /** Attaches item registration to the mod event bus. */
+    /** Attaches item registration to the mod event bus.
+     *
+     * @param eventBus the event bus
+     */
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

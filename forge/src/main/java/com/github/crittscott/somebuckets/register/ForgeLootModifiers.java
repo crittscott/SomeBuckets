@@ -22,7 +22,10 @@ public final class ForgeLootModifiers {
 
     private ForgeLootModifiers() {}
 
-    /** Attaches global-loot-modifier codec registration to the mod event bus. */
+    /** Attaches global-loot-modifier codec registration to the mod event bus.
+     *
+     * @param eventBus the event bus
+     */
     public static void register(BusGroup eventBus) {
         TYPES.register(eventBus);
     }

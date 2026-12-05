@@ -455,6 +455,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Tries to take one fluid unit for a real player using <code>hand</code>.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the acting hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -469,6 +475,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Read-only eligibility preview for taking one bucket-volume from the hit. A sided block store
  owns the result when present; otherwise the preview checks world fluid, current mode, variant
  compatibility, and remaining capacity. Protection is not evaluated.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>whether finite fluid can be taken at the hit</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -485,6 +499,11 @@ loadScripts(document, 'script');</script>
  On a world pickup the server credits the finite bucket and emits sound and the fluid game
  event; player world pickup also awards the item-use statistic and filled-bucket criterion.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>context</code> - the protection context</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -501,6 +520,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Tries to place one fluid unit for a real player, allowing vanilla face-offset target
  selection.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the acting hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -522,6 +547,12 @@ loadScripts(document, 'script');</script>
  event belong to the selected primitive; a successful world placement additionally awards a
  player the item-use statistic and the placed-block criterion.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>context</code> - the protection context</dd>
+<dd><code>allowFaceOffset</code> - whether placement may use the adjacent face</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -537,6 +568,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Tries to collect one powder-snow block for a real player.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the acting hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server pickup</dd>
 </dl>
@@ -553,6 +590,11 @@ loadScripts(document, 'script');</script>
  and protection before the server stores one unit and removes the block through the vanilla
  <code>BucketPickup</code> contract.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>context</code> - the protection context</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server pickup</dd>
 </dl>
@@ -566,6 +608,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Read-only eligibility preview for collecting the target. Checks that the target is powder
  snow and that the bucket can take one more unit (<a href="../item/BBItem.html#canTakePowderUnit(net.minecraft.world.item.ItemStack)"><code>BBItem.canTakePowderUnit(net.minecraft.world.item.ItemStack)</code></a>).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dt>Returns:</dt>
+<dd>whether powder snow collection can be attempted at the hit</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -578,6 +628,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Tries native powder-snow placement for a real player, allowing face-offset target selection.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the acting hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a committed server placement</dd>
 </dl>
@@ -597,6 +653,10 @@ loadScripts(document, 'script');</script>
  on server success debits one unit.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>context</code> - the protection context</dd>
 <dd><code>allowFaceOffset</code> - whether an unusable clicked position may resolve to the neighbor</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a committed server placement</dd>
@@ -614,6 +674,16 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a placement context with an explicit level, actor, hand, and stack. Vanilla exposes
  this constructor to subclasses, so the mod does not need to widen it globally merely to build
  the synthetic contexts used by bucket and dispenser transactions.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>hand</code> - the hand</dd>
+<dd><code>stack</code> - the item stack</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dt>Returns:</dt>
+<dd>the context for the placement attempt</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -626,6 +696,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.InteractionHand&nbsp;hand)</span></div>
 <div class="block">Tries to assign an empty Source Bucket or sink matching fluid for a real player.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the acting hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or completed server intake</dd>
 </dl>
@@ -645,6 +721,11 @@ loadScripts(document, 'script');</script>
  protected before mutation. An empty bucket records the acquired identity; an assigned bucket
  accepts only matching input and retains its identity.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>context</code> - the protection context</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or completed server intake</dd>
 </dl>
@@ -658,6 +739,10 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.item.ItemStack&nbsp;stack)</span></div>
 <div class="block">Classifies the exact target for an assigned Source Bucket's take-or-place decision.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the item stack</dd>
 <dt>Returns:</dt>
 <dd>whether the target holds the matching fluid, a blocking fluid, or no fluid</dd>
 </dl>
@@ -674,6 +759,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Tries infinite output from an assigned Source Bucket for a real player, allowing vanilla
  face-offset target selection.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>player</code> - the acting player</dd>
+<dd><code>hand</code> - the acting hand</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -693,6 +784,12 @@ loadScripts(document, 'script');</script>
  fall-through. A vanilla cauldron is served by <a href="../interaction/Cauldrons.html#place(net.minecraft.world.level.Level,net.minecraft.core.BlockPos,net.minecraft.core.Direction,net.minecraft.world.item.ItemStack,com.github.crittscott.somebuckets.interaction.Cauldrons.CauldronFluid,com.github.crittscott.somebuckets.protection.ProtectionContext)"><code>Cauldrons.place(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.core.Direction, net.minecraft.world.item.ItemStack, com.github.crittscott.somebuckets.interaction.Cauldrons.CauldronFluid, com.github.crittscott.somebuckets.protection.ProtectionContext)</code></a>. Otherwise the loader's
  arbitrary-fluid world placement runs. The bucket is never debited.</div>
 <dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>hit</code> - the block hit result</dd>
+<dd><code>stack</code> - the bucket stack</dd>
+<dd><code>context</code> - the protection context</dd>
+<dd><code>allowFaceOffset</code> - whether placement may use the adjacent face</dd>
 <dt>Returns:</dt>
 <dd><code>true</code> for an accepted client prediction or a completed server transaction</dd>
 </dl>
@@ -730,6 +827,14 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.Direction&nbsp;face)</span></div>
 <div class="block">Whether the block at <code>pos</code> exposes a loader fluid store on <code>face</code>, whether or not
  it can take part in the current operation.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>face</code> - the targeted face</dd>
+<dt>Returns:</dt>
+<dd>whether a fluid store is available on the specified face</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -788,6 +893,16 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.level.block.state.BlockState&nbsp;state,
  net.minecraft.world.level.material.Fluid&nbsp;fluid)</span></div>
 <div class="block">Whether <code>state</code> at <code>pos</code> can receive <code>fluid</code> under vanilla bucket rules.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>player</code> - the player</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>state</code> - the state</dd>
+<dd><code>fluid</code> - the fluid</dd>
+<dt>Returns:</dt>
+<dd>whether the bucket can hold the fluid being placed</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -862,6 +977,12 @@ loadScripts(document, 'script');</script>
  net.minecraft.core.BlockPos&nbsp;pos,
  net.minecraft.sounds.SoundEvent&nbsp;sound)</span></div>
 <div class="block">Broadcasts one server-authoritative bucket sound, including the acting player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>level</code> - the world</dd>
+<dd><code>pos</code> - the block position</dd>
+<dd><code>sound</code> - the sound</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -871,6 +992,11 @@ loadScripts(document, 'script');</script>
  net.minecraft.world.entity.player.Player&nbsp;player,
  net.minecraft.sounds.SoundEvent&nbsp;sound)</span></div>
 <div class="block">Sends an acting server player a sound excluded from a loader utility's broadcast.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>player</code> - the player</dd>
+<dd><code>sound</code> - the sound</dd>
+</dl>
 </section>
 </li>
 <li>

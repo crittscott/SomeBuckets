@@ -91,8 +91,7 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">TransferGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Held-item transfer coverage. The loader-neutral cases live in <a href="TransferScenarios.html" title="class in com.github.crittscott.somebuckets.gametest"><code>TransferScenarios</code></a>; this
- class adds the Fabric-specific path: the item-use callback that yields a held transfer to a
- targeted block.</div>
+ class adds the <code>UseItemCallback</code> case that yields a held transfer to a targeted block.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -105,7 +104,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">TransferGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a transfer game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -123,27 +124,36 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#big_bucket_assigns_source_and_final_unit_normalizes(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">big_bucket_assigns_source_and_final_unit_normalizes</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#big_bucket_assigns_source_and_final_unit_normalizes(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_assigns_source_and_final_unit_normalizes(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with one unit of milk in the main hand and an empty Source Bucket
+ in the off hand, look at the sky, and right-click; the Source Bucket becomes a milk Source
+ Bucket and the Big Bucket is empty.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#big_bucket_drains_into_compatible_assigned_source(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">big_bucket_drains_into_compatible_assigned_source</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#big_bucket_drains_into_compatible_assigned_source(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_drains_into_compatible_assigned_source(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with three units of lava in the main hand and a lava Source Bucket
+ in the off hand, look at the sky, and right-click; the Big Bucket drops to two units and the
+ Source Bucket stays a lava Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with two units of water in the main hand and an empty bucket in
+ the off hand, look at the sky, and right-click; the empty bucket becomes a water bucket and
+ the Big Bucket has one unit left.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#big_bucket_refuses_filled_vanilla_destination(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">big_bucket_refuses_filled_vanilla_destination</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#big_bucket_refuses_filled_vanilla_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_refuses_filled_vanilla_destination(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with two units of water in the main hand and a lava bucket in the
+ off hand, look at the sky, and right-click; nothing changes.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
+ the off hand, look at the sky, and right-click; the empty bucket becomes a water bucket and
+ the Big Bucket has one unit left.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#finite_bucket_transfers_to_finite_bucket(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">finite_bucket_transfers_to_finite_bucket</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -158,12 +168,15 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#incompatible_big_and_source_buckets_do_not_transfer(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">incompatible_big_and_source_buckets_do_not_transfer</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#incompatible_big_and_source_buckets_do_not_transfer(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.incompatible_big_and_source_buckets_do_not_transfer(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket of water in the main hand and a lava Source Bucket in the off
+ hand, look at the sky, and right-click; neither bucket changes.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">milk_big_bucket_refuses_incompatible_destination</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a full Big Bucket of milk in the main hand and a water bucket in the off hand,
+ look at the sky, and right-click; no milk moves, the water bucket stays, and you start
+ drinking from the Big Bucket instead.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#milk_into_stacked_empty_big_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">milk_into_stacked_empty_big_buckets_fills_one</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -179,8 +192,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#offhand_held_transfer_yields_to_targeted_block(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">offhand_held_transfer_yields_to_targeted_block</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
- the off hand, look at a stone block, and right-click; neither bucket changes, because the
- targeted block, not a held transfer, takes the click.</div>
+ the off hand, look at a stone block within reach, and right-click; nothing transfers.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#settlement_overflow_fills_inventory_before_dropping(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">settlement_overflow_fills_inventory_before_dropping</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -190,32 +202,43 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_bucket_fills_big_bucket_to_capacity(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_bucket_fills_big_bucket_to_capacity</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#source_bucket_fills_big_bucket_to_capacity(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.source_bucket_fills_big_bucket_to_capacity(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a water Source Bucket in the main hand and a Big Bucket with three units of
+ water in the off hand, look at the sky, and right-click; the Big Bucket fills to eight units
+ and the Source Bucket stays a water Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#source_bucket_fills_vanilla_bucket_without_consumption(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">source_bucket_fills_vanilla_bucket_without_consumption</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#source_bucket_fills_vanilla_bucket_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.source_bucket_fills_vanilla_bucket_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a milk Source Bucket in the main hand and an empty bucket in the off hand, look
+ at the sky, and right-click; the empty bucket becomes a milk bucket and the Source Bucket
+ keeps its milk.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#vanilla_bucket_assigns_source_bucket(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">vanilla_bucket_assigns_source_bucket</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#vanilla_bucket_assigns_source_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_bucket_assigns_source_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a lava bucket in the main hand and an empty Source Bucket in the off hand, look
+ at the sky, and right-click; the lava bucket empties and the Source Bucket becomes a lava
+ Source Bucket.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#vanilla_fluid_refuses_full_big_bucket_without_mutation(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">vanilla_fluid_refuses_full_big_bucket_without_mutation</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#vanilla_fluid_refuses_full_big_bucket_without_mutation(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_fluid_refuses_full_big_bucket_without_mutation(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a water bucket in the main hand and a full Big Bucket of water in the off hand,
+ look at the sky, and right-click; nothing changes.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#vanilla_milk_adds_to_compatible_big_bucket(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">vanilla_milk_adds_to_compatible_big_bucket</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#vanilla_milk_adds_to_compatible_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_milk_adds_to_compatible_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a milk bucket in the main hand and a Big Bucket with one unit of milk in the
+ off hand, look at the sky, and right-click; the milk bucket empties and the Big Bucket holds
+ two units of milk.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#vanilla_water_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">vanilla_water_fills_empty_big_bucket</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="TransferScenarios.html#vanilla_water_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_water_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a water bucket in the main hand and an empty Big Bucket in the off hand, look
+ at the sky, and right-click; the water bucket empties and the Big Bucket holds one unit of
+ water.</div>
 </div>
 </div>
 </div>
@@ -238,6 +261,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>TransferGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">TransferGameTests</span>()</div>
+<div class="block">Creates a transfer game tests.</div>
 </section>
 </li>
 </ul>
@@ -254,7 +278,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_water_fills_empty_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#vanilla_water_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_water_fills_empty_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a water bucket in the main hand and an empty Big Bucket in the off hand, look
+ at the sky, and right-click; the water bucket empties and the Big Bucket holds one unit of
+ water.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -263,7 +293,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_milk_adds_to_compatible_big_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#vanilla_milk_adds_to_compatible_big_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_milk_adds_to_compatible_big_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a milk bucket in the main hand and a Big Bucket with one unit of milk in the
+ off hand, look at the sky, and right-click; the milk bucket empties and the Big Bucket holds
+ two units of milk.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -272,7 +308,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_fluid_refuses_full_big_bucket_without_mutation</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#vanilla_fluid_refuses_full_big_bucket_without_mutation(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_fluid_refuses_full_big_bucket_without_mutation(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a water bucket in the main hand and a full Big Bucket of water in the off hand,
+ look at the sky, and right-click; nothing changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -281,7 +322,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">vanilla_bucket_assigns_source_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#vanilla_bucket_assigns_source_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.vanilla_bucket_assigns_source_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a lava bucket in the main hand and an empty Source Bucket in the off hand, look
+ at the sky, and right-click; the lava bucket empties and the Source Bucket becomes a lava
+ Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -290,7 +337,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with two units of water in the main hand and an empty bucket in
+ the off hand, look at the sky, and right-click; the empty bucket becomes a water bucket and
+ the Big Bucket has one unit left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -299,7 +352,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
+ the off hand, look at the sky, and right-click; the empty bucket becomes a water bucket and
+ the Big Bucket has one unit left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -308,7 +367,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_refuses_filled_vanilla_destination</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#big_bucket_refuses_filled_vanilla_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_refuses_filled_vanilla_destination(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with two units of water in the main hand and a lava bucket in the
+ off hand, look at the sky, and right-click; nothing changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -317,7 +381,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_assigns_source_and_final_unit_normalizes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#big_bucket_assigns_source_and_final_unit_normalizes(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_assigns_source_and_final_unit_normalizes(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with one unit of milk in the main hand and an empty Source Bucket
+ in the off hand, look at the sky, and right-click; the Source Bucket becomes a milk Source
+ Bucket and the Big Bucket is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -326,7 +396,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">big_bucket_drains_into_compatible_assigned_source</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#big_bucket_drains_into_compatible_assigned_source(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.big_bucket_drains_into_compatible_assigned_source(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket with three units of lava in the main hand and a lava Source Bucket
+ in the off hand, look at the sky, and right-click; the Big Bucket drops to two units and the
+ Source Bucket stays a lava Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -335,7 +411,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_bucket_fills_big_bucket_to_capacity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#source_bucket_fills_big_bucket_to_capacity(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.source_bucket_fills_big_bucket_to_capacity(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a water Source Bucket in the main hand and a Big Bucket with three units of
+ water in the off hand, look at the sky, and right-click; the Big Bucket fills to eight units
+ and the Source Bucket stays a water Source Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -345,6 +427,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">finite_bucket_transfers_to_finite_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#finite_bucket_transfers_to_finite_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.finite_bucket_transfers_to_finite_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -354,6 +440,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">held_transfer_tries_bucket_to_other_first</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#held_transfer_tries_bucket_to_other_first(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.held_transfer_tries_bucket_to_other_first(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -362,7 +452,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">source_bucket_fills_vanilla_bucket_without_consumption</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#source_bucket_fills_vanilla_bucket_without_consumption(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.source_bucket_fills_vanilla_bucket_without_consumption(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a milk Source Bucket in the main hand and an empty bucket in the off hand, look
+ at the sky, and right-click; the empty bucket becomes a milk bucket and the Source Bucket
+ keeps its milk.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -371,7 +467,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">incompatible_big_and_source_buckets_do_not_transfer</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#incompatible_big_and_source_buckets_do_not_transfer(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.incompatible_big_and_source_buckets_do_not_transfer(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a Big Bucket of water in the main hand and a lava Source Bucket in the off
+ hand, look at the sky, and right-click; neither bucket changes.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -380,7 +481,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_big_bucket_refuses_incompatible_destination</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="TransferScenarios.html#milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_big_bucket_refuses_incompatible_destination(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: hold a full Big Bucket of milk in the main hand and a water bucket in the off hand,
+ look at the sky, and right-click; no milk moves, the water bucket stays, and you start
+ drinking from the Big Bucket instead.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -390,6 +497,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_into_stacked_empty_big_buckets_fills_one</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#milk_into_stacked_empty_big_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_into_stacked_empty_big_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -399,6 +510,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">milk_source_into_stacked_empty_source_buckets_fills_one</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#milk_source_into_stacked_empty_source_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.milk_source_into_stacked_empty_source_buckets_fills_one(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -408,6 +523,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">settlement_overflow_fills_inventory_before_dropping</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="TransferScenarios.html#settlement_overflow_fills_inventory_before_dropping(net.minecraft.gametest.framework.GameTestHelper)"><code>TransferScenarios.settlement_overflow_fills_inventory_before_dropping(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -417,9 +536,13 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">offhand_held_transfer_yields_to_targeted_block</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
- the off hand, look at a stone block, and right-click; neither bucket changes, because the
- targeted block, not a held transfer, takes the click. Look at the sky and right-click again;
- the empty bucket becomes a water bucket and the Big Bucket keeps one unit.</div>
+ the off hand, look at a stone block within reach, and right-click; nothing transfers. Look at
+ the sky instead and right-click; the empty bucket becomes a water bucket and the Big Bucket
+ has one unit left.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

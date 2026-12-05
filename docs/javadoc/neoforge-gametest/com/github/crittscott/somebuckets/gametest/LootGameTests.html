@@ -108,18 +108,20 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loot_injection_reaches_target_tables(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">loot_injection_reaches_target_tables</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">See <a href="LootScenarios.html#loot_injection_reaches_target_tables(net.minecraft.gametest.framework.GameTestHelper)"><code>LootScenarios.loot_injection_reaches_target_tables(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: open many stronghold library chests in new worlds; Big, Trash, and Mob Buckets turn
+ up among the loot.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loot_manifest_has_intended_targets_and_overlaps(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">loot_manifest_has_intended_targets_and_overlaps</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">See <a href="LootScenarios.html#loot_manifest_has_intended_targets_and_overlaps(net.minecraft.gametest.framework.GameTestHelper)"><code>LootScenarios.loot_manifest_has_intended_targets_and_overlaps(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the structure-loot manifest: which chests can hold which bucket, with
+ village chests offering only the Junk Bucket and the bonus chest offering none.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#neoforge_loot_modifier_resources_match_shared_manifest(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">neoforge_loot_modifier_resources_match_shared_manifest</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">No in-game form: decodes NeoForge global-loot-modifier resources and compares their targets
- and inject tables with the shared manifest.</div>
+<div class="block">No in-game form: guards that the checked-in NeoForge global loot modifiers and their entry
+ list match the shared reward manifest, so regenerated data cannot drift from it.</div>
 </div>
 </div>
 </div>
@@ -142,22 +144,38 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="loot_manifest_has_intended_targets_and_overlaps(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>loot_manifest_has_intended_targets_and_overlaps</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loot_manifest_has_intended_targets_and_overlaps</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="LootScenarios.html#loot_manifest_has_intended_targets_and_overlaps(net.minecraft.gametest.framework.GameTestHelper)"><code>LootScenarios.loot_manifest_has_intended_targets_and_overlaps(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: guards the structure-loot manifest: which chests can hold which bucket, with
+ village chests offering only the Junk Bucket and the bonus chest offering none.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="loot_injection_reaches_target_tables(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>loot_injection_reaches_target_tables</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loot_injection_reaches_target_tables</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="LootScenarios.html#loot_injection_reaches_target_tables(net.minecraft.gametest.framework.GameTestHelper)"><code>LootScenarios.loot_injection_reaches_target_tables(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: open many stronghold library chests in new worlds; Big, Trash, and Mob Buckets turn
+ up among the loot. Rolls the server-resolved tables repeatedly, as the loader's loot
+ injection leaves them, and requires every reward the manifest names for each chest to appear.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
 <section class="detail" id="neoforge_loot_modifier_resources_match_shared_manifest(net.minecraft.gametest.framework.GameTestHelper)">
 <h3>neoforge_loot_modifier_resources_match_shared_manifest</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">neoforge_loot_modifier_resources_match_shared_manifest</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">No in-game form: decodes NeoForge global-loot-modifier resources and compares their targets
- and inject tables with the shared manifest.</div>
+<div class="block">No in-game form: guards that the checked-in NeoForge global loot modifiers and their entry
+ list match the shared reward manifest, so regenerated data cannot drift from it. In game the
+ rewards show only statistically in structure chests.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

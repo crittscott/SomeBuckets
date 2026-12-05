@@ -90,7 +90,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">MBGameTests</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Fabric GameTest wrappers for <a href="MBScenarios.html" title="class in com.github.crittscott.somebuckets.gametest"><code>MBScenarios</code></a>.</div>
+<div class="block">GameTests for mb.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -103,7 +103,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">MBGameTests</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a m b game tests.</div>
+</div>
 </div>
 </section>
 </li>
@@ -126,27 +128,34 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aquatic_capture_uses_native_water_pickup_observability(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">aquatic_capture_uses_native_water_pickup_observability</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#aquatic_capture_uses_native_water_pickup_observability(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_capture_uses_native_water_pickup_observability(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a cod swimming in a one-block water source with an empty Mob Bucket; the
+ cod and its water source are both taken, as a vanilla bucket takes them, and a nearby sculk
+ sensor hears one fluid pickup.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aquatic_collision_failure_precedes_water_placement(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">aquatic_collision_failure_precedes_water_placement</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#aquatic_collision_failure_precedes_water_placement(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_collision_failure_precedes_water_placement(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with another solid block
+ in front of the clicked face; no water is placed and the cod stays in the bucket.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aquatic_release_creates_water(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">aquatic_release_creates_water</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#aquatic_release_creates_water(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_release_creates_water(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with air in front; a
+ water source appears there with the cod in it, and the bucket is empty.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aquatic_release_into_existing_water_emits_no_fluid_event(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">aquatic_release_into_existing_water_emits_no_fluid_event</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#aquatic_release_into_existing_water_emits_no_fluid_event(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_release_into_existing_water_emits_no_fluid_event(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with water already in
+ front of the clicked face; the cod is released into that water, and a sculk sensor hears an
+ entity placement but no fluid placement.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#aquatic_release_waterlogs_native_liquid_container(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">aquatic_release_waterlogs_native_liquid_container</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#aquatic_release_waterlogs_native_liquid_container(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_release_waterlogs_native_liquid_container(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with a bottom slab in
+ front of the clicked face; the slab becomes waterlogged and the cod swims in it.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#automation_aquatic_release_water_has_no_source_entity(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">automation_aquatic_release_water_has_no_source_entity</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -156,22 +165,25 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blacklisted_boss_is_not_capturable(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">blacklisted_boss_is_not_capturable</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#blacklisted_boss_is_not_capturable(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.blacklisted_boss_is_not_capturable(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a Wither with an empty Mob Bucket; nothing happens and the Wither stays,
+ because it is in the <code>somebuckets:mb_blacklist</code> entity tag.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bucket_accepts_eight_same_type_and_rejects_ninth(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">bucket_accepts_eight_same_type_and_rejects_ninth</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#bucket_accepts_eight_same_type_and_rejects_ninth(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.bucket_accepts_eight_same_type_and_rejects_ninth(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click eight pigs in turn with one Mob Bucket; each is captured.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bucket_rejects_different_entity_type(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">bucket_rejects_different_entity_type</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#bucket_rejects_different_entity_type(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.bucket_rejects_different_entity_type(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capture a pig with a Mob Bucket, then right-click a cow with it; the cow stays and
+ the bucket still holds only the pig.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#eligible_mob_capture_stores_snapshot_and_discards_entity(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">eligible_mob_capture_stores_snapshot_and_discards_entity</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#eligible_mob_capture_stores_snapshot_and_discards_entity(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.eligible_mob_capture_stores_snapshot_and_discards_entity(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a named, injured pig with an empty Mob Bucket; the pig disappears and
+ the bucket holds one pig.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#entity_load_error_preserves_snapshot_and_destination(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">entity_load_error_preserves_snapshot_and_destination</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -181,7 +193,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#failed_collision_preserves_snapshot_and_fifo_order(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">failed_collision_preserves_snapshot_and_fifo_order</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#failed_collision_preserves_snapshot_and_fifo_order(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.failed_collision_preserves_snapshot_and_fifo_order(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capture two pigs, then sneak-use the Mob Bucket against a block with another solid
+ block in front of the clicked face; nothing is released, and a later release still gives the
+ first pig captured.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#happy_ghast_survives_bucket_persistence_and_release(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">happy_ghast_survives_bucket_persistence_and_release</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -191,7 +205,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lightly_loaded_mob_is_captured(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">lightly_loaded_mob_is_captured</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#lightly_loaded_mob_is_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.lightly_loaded_mob_is_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">Control for <a href="#oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>: a pig holding an ordinary item is
+ captured.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">mob_bucket_palette_accepts_neutrals_and_rejects_empty_images</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -211,7 +226,8 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">oversized_mob_is_not_captured</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">A mob whose saved data is too large for clients to receive in an item is not captured; the
+ fixture weighs a pig down with one heavy held item in place of a loaded inventory.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#owned_pet_capture_precedes_sitting(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">owned_pet_capture_precedes_sitting</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -221,17 +237,20 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#passenger_and_vehicle_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">passenger_and_vehicle_are_not_capturable</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#passenger_and_vehicle_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.passenger_and_vehicle_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: with a pig riding a cow (summoned with /summon and a Passengers tag), right-click
+ either one with an empty Mob Bucket; neither is captured.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#player_capture_fires_filled_bucket_criterion_but_automation_does_not(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_capture_fires_filled_bucket_criterion_but_automation_does_not</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#player_capture_fires_filled_bucket_criterion_but_automation_does_not(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capturing a pig with a Mob Bucket counts as filling a bucket for advancements that
+ track it, and a failed capture (a cow offered to a Mob Bucket holding a pig) does not.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#player_release_stat_is_awarded_only_after_success(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">player_release_stat_is_awarded_only_after_success</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#player_release_stat_is_awarded_only_after_success(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.player_release_stat_is_awarded_only_after_success(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: with statistics open, sneak-use a Mob Bucket holding a pig on the side of a block;
+ its "Times Used" rises by one.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#players_and_non_mob_entities_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">players_and_non_mob_entities_are_not_capturable</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -246,12 +265,14 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#release_replaces_uuid_that_is_already_in_use(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">release_replaces_uuid_that_is_already_in_use</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#release_replaces_uuid_that_is_already_in_use(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.release_replaces_uuid_that_is_already_in_use(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: a player cannot copy a stored mob while its original is still in the world.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#release_restores_state_and_uuid_and_normalizes(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">release_restores_state_and_uuid_and_normalizes</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">See <a href="MBScenarios.html#release_restores_state_and_uuid_and_normalizes(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.release_restores_state_and_uuid_and_normalizes(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capture a pig named "Remember Me" that has lost some health, then sneak-use the Mob
+ Bucket on the side of a block; the same pig, with its name and health, appears in front of
+ that face, and the bucket is empty again.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#release_with_unresolved_entity_type_keeps_entry(net.minecraft.gametest.framework.GameTestHelper)" class="member-name-link">release_with_unresolved_entity_type_keeps_entry</a><wbr>(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</code></div>
@@ -304,6 +325,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;()">
 <h3>MBGameTests</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MBGameTests</span>()</div>
+<div class="block">Creates a m b game tests.</div>
 </section>
 </li>
 </ul>
@@ -320,7 +342,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">eligible_mob_capture_stores_snapshot_and_discards_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#eligible_mob_capture_stores_snapshot_and_discards_entity(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.eligible_mob_capture_stores_snapshot_and_discards_entity(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a named, injured pig with an empty Mob Bucket; the pig disappears and
+ the bucket holds one pig.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -329,7 +356,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_capture_uses_native_water_pickup_observability</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#aquatic_capture_uses_native_water_pickup_observability(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_capture_uses_native_water_pickup_observability(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a cod swimming in a one-block water source with an empty Mob Bucket; the
+ cod and its water source are both taken, as a vanilla bucket takes them, and a nearby sculk
+ sensor hears one fluid pickup.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -338,7 +371,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_capture_fires_filled_bucket_criterion_but_automation_does_not</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#player_capture_fires_filled_bucket_criterion_but_automation_does_not(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.player_capture_fires_filled_bucket_criterion_but_automation_does_not(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capturing a pig with a Mob Bucket counts as filling a bucket for advancements that
+ track it, and a failed capture (a cow offered to a Mob Bucket holding a pig) does not. The
+ automation half has no in-game form: it guards that a dispenser capture credits no player.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -347,7 +386,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">blacklisted_boss_is_not_capturable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#blacklisted_boss_is_not_capturable(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.blacklisted_boss_is_not_capturable(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click a Wither with an empty Mob Bucket; nothing happens and the Wither stays,
+ because it is in the <code>somebuckets:mb_blacklist</code> entity tag.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -356,7 +400,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">passenger_and_vehicle_are_not_capturable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#passenger_and_vehicle_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.passenger_and_vehicle_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: with a pig riding a cow (summoned with /summon and a Passengers tag), right-click
+ either one with an empty Mob Bucket; neither is captured.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -366,6 +415,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mob_bucket_refuses_leashed_mob</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#mob_bucket_refuses_leashed_mob(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.mob_bucket_refuses_leashed_mob(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -374,7 +427,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">bucket_accepts_eight_same_type_and_rejects_ninth</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#bucket_accepts_eight_same_type_and_rejects_ninth(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.bucket_accepts_eight_same_type_and_rejects_ninth(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: right-click eight pigs in turn with one Mob Bucket; each is captured. A ninth pig is
+ not, and stays in the world.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -383,7 +441,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">bucket_rejects_different_entity_type</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#bucket_rejects_different_entity_type(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.bucket_rejects_different_entity_type(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capture a pig with a Mob Bucket, then right-click a cow with it; the cow stays and
+ the bucket still holds only the pig.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -392,7 +455,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release_restores_state_and_uuid_and_normalizes</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#release_restores_state_and_uuid_and_normalizes(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.release_restores_state_and_uuid_and_normalizes(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capture a pig named "Remember Me" that has lost some health, then sneak-use the Mob
+ Bucket on the side of a block; the same pig, with its name and health, appears in front of
+ that face, and the bucket is empty again.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -401,7 +470,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">player_release_stat_is_awarded_only_after_success</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#player_release_stat_is_awarded_only_after_success(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.player_release_stat_is_awarded_only_after_success(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: with statistics open, sneak-use a Mob Bucket holding a pig on the side of a block;
+ its "Times Used" rises by one. A release blocked by a solid block in front, or refused by a
+ claim, releases nothing and does not count.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -410,7 +485,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release_replaces_uuid_that_is_already_in_use</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#release_replaces_uuid_that_is_already_in_use(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.release_replaces_uuid_that_is_already_in_use(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">No in-game form: a player cannot copy a stored mob while its original is still in the world.
+ Guards that releasing a snapshot whose UUID is already in use gives the released mob a new
+ UUID and leaves the existing mob alone.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -419,7 +500,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">failed_collision_preserves_snapshot_and_fifo_order</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#failed_collision_preserves_snapshot_and_fifo_order(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.failed_collision_preserves_snapshot_and_fifo_order(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: capture two pigs, then sneak-use the Mob Bucket against a block with another solid
+ block in front of the clicked face; nothing is released, and a later release still gives the
+ first pig captured.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -428,7 +515,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_release_creates_water</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#aquatic_release_creates_water(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_release_creates_water(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with air in front; a
+ water source appears there with the cod in it, and the bucket is empty.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -438,6 +530,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">automation_aquatic_release_water_has_no_source_entity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#automation_aquatic_release_water_has_no_source_entity(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.automation_aquatic_release_water_has_no_source_entity(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -446,7 +542,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_collision_failure_precedes_water_placement</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#aquatic_collision_failure_precedes_water_placement(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_collision_failure_precedes_water_placement(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with another solid block
+ in front of the clicked face; no water is placed and the cod stays in the bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -455,7 +556,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_release_waterlogs_native_liquid_container</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#aquatic_release_waterlogs_native_liquid_container(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_release_waterlogs_native_liquid_container(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with a bottom slab in
+ front of the clicked face; the slab becomes waterlogged and the cod swims in it.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -464,7 +570,13 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_release_into_existing_water_emits_no_fluid_event</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#aquatic_release_into_existing_water_emits_no_fluid_event(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_release_into_existing_water_emits_no_fluid_event(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">In game: sneak-use a Mob Bucket holding a cod on the side of a block with water already in
+ front of the clicked face; the cod is released into that water, and a sculk sensor hears an
+ entity placement but no fluid placement.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -474,6 +586,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">stacked_empty_capture_moves_one_filled_bucket_to_inventory</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#stacked_empty_capture_moves_one_filled_bucket_to_inventory(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.stacked_empty_capture_moves_one_filled_bucket_to_inventory(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -483,6 +599,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">aquatic_capture_fails_when_water_pickup_is_refused</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#aquatic_capture_fails_when_water_pickup_is_refused(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.aquatic_capture_fails_when_water_pickup_is_refused(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -492,6 +612,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release_with_unresolved_entity_type_keeps_entry</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#release_with_unresolved_entity_type_keeps_entry(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.release_with_unresolved_entity_type_keeps_entry(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -501,6 +625,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release_of_blacklisted_stored_type_is_refused</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#release_of_blacklisted_stored_type_is_refused(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.release_of_blacklisted_stored_type_is_refused(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -510,6 +638,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">players_and_non_mob_entities_are_not_capturable</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#players_and_non_mob_entities_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.players_and_non_mob_entities_are_not_capturable(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -520,6 +652,10 @@ loadScripts(document, 'script');</script>
           skyAccess=true)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">happy_ghast_survives_bucket_persistence_and_release</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#happy_ghast_survives_bucket_persistence_and_release(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.happy_ghast_survives_bucket_persistence_and_release(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -530,6 +666,10 @@ loadScripts(document, 'script');</script>
           skyAccess=true)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.ridden_happy_ghast_capture_preserves_ghast_rider_and_bucket(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -539,6 +679,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">entity_load_error_preserves_snapshot_and_destination</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#entity_load_error_preserves_snapshot_and_destination(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.entity_load_error_preserves_snapshot_and_destination(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -548,6 +692,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mob_bucket_palette_preserves_visible_colors_and_opacity</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#mob_bucket_palette_preserves_visible_colors_and_opacity(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.mob_bucket_palette_preserves_visible_colors_and_opacity(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -557,6 +705,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mob_bucket_palette_accepts_neutrals_and_rejects_empty_images</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.mob_bucket_palette_accepts_neutrals_and_rejects_empty_images(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -566,6 +718,10 @@ loadScripts(document, 'script');</script>
           maxTicks=40)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">released_zombie_does_not_despawn</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#released_zombie_does_not_despawn(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.released_zombie_does_not_despawn(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -574,7 +730,14 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">oversized_mob_is_not_captured</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">A mob whose saved data is too large for clients to receive in an item is not captured; the
+ fixture weighs a pig down with one heavy held item in place of a loaded inventory. In game:
+ load a chested donkey with stacks of long written books and try to bucket it: the action bar
+ says it carries too much and the donkey stays.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -583,7 +746,12 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@GameTest(structure="somebuckets:empty_9x6x9",
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lightly_loaded_mob_is_captured</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
-<div class="block">See <a href="MBScenarios.html#lightly_loaded_mob_is_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.lightly_loaded_mob_is_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<div class="block">Control for <a href="#oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)"><code>oversized_mob_is_not_captured(net.minecraft.gametest.framework.GameTestHelper)</code></a>: a pig holding an ordinary item is
+ captured. In game: a chested donkey carrying a few stacks of dirt goes into a Mob Bucket.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -593,6 +761,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">villager_capture_precedes_trading</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#villager_capture_precedes_trading(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.villager_capture_precedes_trading(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -602,6 +774,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">owned_pet_capture_precedes_sitting</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#owned_pet_capture_precedes_sitting(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.owned_pet_capture_precedes_sitting(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -611,6 +787,10 @@ loadScripts(document, 'script');</script>
           maxTicks=20)
 </span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">spectator_mob_bucket_does_not_capture</span><wbr><span class="parameters">(net.minecraft.gametest.framework.GameTestHelper&nbsp;helper)</span></div>
 <div class="block">See <a href="MBScenarios.html#spectator_mob_bucket_does_not_capture(net.minecraft.gametest.framework.GameTestHelper)"><code>MBScenarios.spectator_mob_bucket_does_not_capture(net.minecraft.gametest.framework.GameTestHelper)</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>helper</code> - the GameTest helper</dd>
+</dl>
 </section>
 </li>
 </ul>

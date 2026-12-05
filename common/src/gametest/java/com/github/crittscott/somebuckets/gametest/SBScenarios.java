@@ -37,8 +37,10 @@ final class SBScenarios {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     /**
-     * In game: right-click a lava source with an empty Source Bucket; the source disappears and the
-     * bucket is assigned to lava.
+     * In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
+     * bucket becomes a lava Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void empty_source_acquires_world_fluid(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.LAVA);
@@ -55,6 +57,8 @@ final class SBScenarios {
     /**
      * In game: right-click a lava source with an empty Source Bucket; it counts as filling a bucket
      * for advancements, and the Source Bucket's "used" statistic rises by exactly one.
+     *
+     * @param helper the GameTest helper
      */
     static void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
             GameTestHelper helper) {
@@ -81,8 +85,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: right-click a waterlogged fence with an empty Source Bucket; the fence survives dry
-     * and the bucket is assigned to water.
+     * In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
+     * its water, and the bucket becomes a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void waterlogged_block_assigns_source_and_survives(GameTestHelper helper) {
         helper.setBlock(
@@ -111,8 +117,10 @@ final class SBScenarios {
 
     /**
      * No in-game form: guards the take rule alone, that a water Source Bucket never takes lava. A
-     * player's normal right-click on lava places water instead; the sneak-use is covered by {@link
+     * player's sneak-use on lava is covered by {@link
      * #assigned_source_sneak_right_click_ignores_different_world_fluid}.
+     *
+     * @param helper the GameTest helper
      */
     static void assigned_source_refuses_reassignment(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -135,8 +143,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: sneak and right-click source water with a water-assigned Source Bucket; the water is
-     * removed and the assignment remains.
+     * In game: sneak and right-click a water source with a water Source Bucket; the source
+     * disappears and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void assigned_source_sneak_right_click_takes_matching_world_source(
             GameTestHelper helper) {
@@ -159,8 +169,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: sneak and right-click lava with a water-assigned Source Bucket; neither the lava nor
-     * the assignment changes.
+     * In game: sneak and right-click a lava source with a water Source Bucket; the lava stays and
+     * the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void assigned_source_sneak_right_click_ignores_different_world_fluid(
             GameTestHelper helper) {
@@ -183,8 +195,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: right-click the side of a stone block with a water-assigned Source Bucket; water
-     * appears beside the stone and the assignment is unchanged.
+     * In game: right-click the side of a stone block with a water Source Bucket; water appears
+     * beside the stone and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void assigned_source_normal_right_click_places_without_consumption(
             GameTestHelper helper) {
@@ -213,8 +227,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: sneak and right-click a waterlogged fence with a water-assigned Source Bucket; only
-     * its water is removed and the assignment remains.
+     * In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
+     * loses its water and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void assigned_source_takes_matching_waterlogged_source(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.WATER, 1000);
@@ -247,8 +263,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: right-click the floor in two places with a water-assigned Source Bucket; water
-     * appears in both and the assignment is unchanged.
+     * In game: right-click the floor in two places with a water Source Bucket; water appears in
+     * both and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void source_places_repeatedly_without_consumption(GameTestHelper helper) {
         BlockPos first = new BlockPos(3, 2, 4);
@@ -286,6 +304,8 @@ final class SBScenarios {
      * In game: right-click a full water cauldron with an empty Source Bucket; it is assigned to
      * water and the cauldron empties. Automation also checks the air-use dispatch alone leaves the
      * cauldron to the block click.
+     *
+     * @param helper the GameTest helper
      */
     static void source_serves_cauldron_from_block_use(GameTestHelper helper) {
         helper.setBlock(
@@ -317,6 +337,8 @@ final class SBScenarios {
     /**
      * In game: right-click a full water cauldron with an empty Source Bucket; it is assigned to
      * water and the cauldron empties.
+     *
+     * @param helper the GameTest helper
      */
     static void empty_source_acquires_full_water_cauldron(GameTestHelper helper) {
         helper.setBlock(
@@ -340,8 +362,11 @@ final class SBScenarios {
     }
 
     /**
-     * In game: right-click an empty cauldron with a lava-assigned Source Bucket; it becomes a full
-     * lava cauldron and the assignment is unchanged.
+     * No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
+     * dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.
+     * Each loader's {@code CauldronGameTests} clicks a cauldron as a player.
+     *
+     * @param helper the GameTest helper
      */
     static void source_fills_empty_cauldron_without_consumption(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.CAULDRON);
@@ -364,8 +389,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: right-click an adult cow and a calf with an empty Source Bucket; only the adult
-     * assigns infinite milk.
+     * In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
+     * Bucket. Right-click a calf; nothing happens.
+     *
+     * @param helper the GameTest helper
      */
     static void adult_cow_assigns_milk_but_baby_does_not(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(2, 2, 2));
@@ -389,8 +416,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: drink from a milk-assigned Source Bucket while affected by a potion; effects clear
-     * and milk remains assigned.
+     * In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
+     * still a milk Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void source_milk_is_not_consumed_by_drinking(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.milk(GameTestSupport.source(), 1000);
@@ -407,8 +436,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: look at the sky and right-click with a lava-assigned Source Bucket; its assignment
-     * remains unchanged.
+     * In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
+     * Bucket.
+     *
+     * @param helper the GameTest helper
      */
     static void normal_use_in_air_preserves_source_assignment(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.source(), Fluids.LAVA, 1000);
@@ -428,6 +459,8 @@ final class SBScenarios {
     /**
      * In game: sneak, look at the sky, and right-click with a lava-assigned Source Bucket; it
      * becomes unassigned.
+     *
+     * @param helper the GameTest helper
      */
     static void sneak_use_in_air_clears_source_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(4, 3, 4));
@@ -447,6 +480,8 @@ final class SBScenarios {
     /**
      * In game: sneak, look at the sky, and right-click with a milk-assigned Source Bucket; it
      * becomes unassigned instead of drinking.
+     *
+     * @param helper the GameTest helper
      */
     static void sneak_use_in_air_clears_source_milk_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(4, 3, 4));
@@ -465,6 +500,8 @@ final class SBScenarios {
     /**
      * In game: look at the sky and right-click with a milk-assigned Source Bucket without sneaking;
      * you start drinking and milk remains assigned.
+     *
+     * @param helper the GameTest helper
      */
     static void normal_use_in_air_on_source_milk_preserves_assignment(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayerLookingAtAir(helper, new BlockPos(4, 3, 4));
@@ -478,8 +515,9 @@ final class SBScenarios {
     }
 
     /**
-     * In game: right-click powder snow with an empty Source Bucket; neither block nor bucket
-     * changes.
+     * In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.
+     *
+     * @param helper the GameTest helper
      */
     static void source_does_not_support_powder_snow(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.POWDER_SNOW);
@@ -498,9 +536,10 @@ final class SBScenarios {
     }
 
     /**
-     * In game: set the Source Bucket allowlist empty and reload, then right-click water, lava, and
-     * an adult cow with empty Source Buckets; every assignment is refused and the world is
-     * unchanged.
+     * No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
+     * fluid and no milk.
+     *
+     * @param helper the GameTest helper
      */
     static void empty_allow_list_disables_all_source_contents(GameTestHelper helper) {
         Runnable restorePolicy = GameTestSupport.sourcePolicyRestorer();

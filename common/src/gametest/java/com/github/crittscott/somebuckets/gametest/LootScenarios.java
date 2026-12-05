@@ -34,8 +34,10 @@ final class LootScenarios {
     private static final Reward HUGE_POWDER_SNOW_BUCKET = reward("huge_powder_snow_bucket");
 
     /**
-     * No in-game form: validates the exact target-table sets and intentional overlaps in the shared
-     * loot manifest.
+     * No in-game form: guards the structure-loot manifest: which chests can hold which bucket, with
+     * village chests offering only the Junk Bucket and the bonus chest offering none.
+     *
+     * @param helper the GameTest helper
      */
     static void loot_manifest_has_intended_targets_and_overlaps(GameTestHelper helper) {
         GameTestSupport.check(
@@ -64,10 +66,11 @@ final class LootScenarios {
     }
 
     /**
-     * No in-game form: rolls the server-resolved loot tables repeatedly and requires every
-     * applicable manifest reward's inject table to contribute its item, exercising the tables as
-     * each loader's loot injection leaves them: the Fabric loot-modification callback, or the Forge
-     * and NeoForge global loot modifiers.
+     * In game: open many stronghold library chests in new worlds; Big, Trash, and Mob Buckets turn
+     * up among the loot. Rolls the server-resolved tables repeatedly, as the loader's loot
+     * injection leaves them, and requires every reward the manifest names for each chest to appear.
+     *
+     * @param helper the GameTest helper
      */
     static void loot_injection_reaches_target_tables(GameTestHelper helper) {
         assertInjected(helper, "village/village_armorer", JUNK_BUCKET);
