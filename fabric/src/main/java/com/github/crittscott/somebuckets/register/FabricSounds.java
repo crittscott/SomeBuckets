@@ -14,9 +14,7 @@ public final class FabricSounds {
 
     private FabricSounds() {}
 
-    /**
-     * Registers the sounds.
-     */
+    /** Registers the sounds. */
     public static void register() {
         Registry.register(
                 BuiltInRegistries.SOUND_EVENT,

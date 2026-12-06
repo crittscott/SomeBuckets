@@ -14,7 +14,8 @@ public final class StorageBucketGameTests {
     private StorageBucketGameTests() {}
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_absorbs_and_merges_nearby_items(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_absorbs_and_merges_nearby_items(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -24,7 +25,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -45,7 +47,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_splits_large_input_across_entries(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_splits_large_input_across_entries(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -55,7 +58,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -96,7 +100,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#trash_bucket_replaces_incompatible_world_stack(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#trash_bucket_replaces_incompatible_world_stack(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -106,7 +111,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -118,7 +124,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -130,7 +137,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -141,7 +149,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#trash_bucket_processes_only_one_world_entity_per_use(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#trash_bucket_processes_only_one_world_entity_per_use(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -151,7 +160,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -161,7 +171,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#storage_bucket_tempting_follows_content_changes(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#storage_bucket_tempting_follows_content_changes(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -171,7 +182,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#storage_bucket_with_stored_wheat_tempts_goat(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#storage_bucket_with_stored_wheat_tempts_goat(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -201,7 +213,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#stack_of_empty_junk_buckets_refuses_inventory_insertion(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#stack_of_empty_junk_buckets_refuses_inventory_insertion(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -212,7 +225,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_leaves_items_dropped_for_another_player(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_leaves_items_dropped_for_another_player(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -222,7 +236,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_refuses_items_carrying_an_inventory(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_refuses_items_carrying_an_inventory(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -242,7 +257,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -253,7 +269,8 @@ public final class StorageBucketGameTests {
     }
 
     /**
-     * Runs {@link StorageBucketScenarios#junk_bucket_intake_awards_picked_up_statistic(GameTestHelper)}.
+     * Runs {@link
+     * StorageBucketScenarios#junk_bucket_intake_awards_picked_up_statistic(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

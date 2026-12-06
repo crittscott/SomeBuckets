@@ -55,20 +55,26 @@ import javax.annotation.Nullable;
 public abstract class FluidBucketItem extends SomeBucketItem {
     /** Volume of one bucket of fluid, in millibuckets. */
     public static final int BUCKET_VOLUME_MB = 1_000;
+
     /** Duration of drinking milk, in ticks. */
     public static final int DRINK_DURATION_TICKS = 32;
+
     /** Burn time of a bucket of lava, in ticks. */
     public static final int LAVA_BUCKET_BURN_TIME_TICKS = 20_000;
 
     /** Item-model property identifying the stored content. */
     public static final ResourceLocation CONTENT_PROPERTY =
             new ResourceLocation(SomeBuckets.MODID, "bb_content");
+
     /** Item-model property value for an empty bucket. */
     public static final float CONTENT_EMPTY = 0.0F;
+
     /** Item-model property value for fluid content. */
     public static final float CONTENT_FLUID = 0.1F;
+
     /** Item-model property value for milk content. */
     public static final float CONTENT_MILK = 0.2F;
+
     /** Item-model property value for powder-snow content. */
     public static final float CONTENT_POWDER_SNOW = 0.3F;
 
@@ -110,7 +116,6 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      *
      * @param stack the bucket stack to fill
      * @param offered the offered fluid and amount
-     *
      * @return accepted millibuckets, from zero to {@code offered.amount()}
      */
     public abstract int acceptable(ItemStack stack, StoredFluid offered);
@@ -120,7 +125,6 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      *
      * @param stack the bucket stack to fill
      * @param offered the offered fluid and amount
-     *
      * @param amount accepted millibuckets, no more than {@code acceptable(stack, offered)} returned
      */
     public abstract void insert(ItemStack stack, StoredFluid offered, int amount);
@@ -130,7 +134,6 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      *
      * @param stack the bucket stack to drain
      * @param maxMb the maximum amount to drain in millibuckets
-     *
      * @return the fluid and amount the stack would yield, or {@link StoredFluid#EMPTY}
      */
     public abstract StoredFluid extractable(ItemStack stack, int maxMb);
@@ -139,7 +142,6 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      * Commits a drain that {@link #extractable} allowed.
      *
      * @param stack the bucket stack to drain
-     *
      * @param amount yielded millibuckets, no more than {@code extractable} returned
      */
     public abstract void extract(ItemStack stack, int amount);

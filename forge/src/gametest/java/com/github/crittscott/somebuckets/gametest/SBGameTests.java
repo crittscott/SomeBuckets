@@ -45,7 +45,8 @@ public final class SBGameTests {
     }
 
     /**
-     * Runs {@link SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper)}.
+     * Runs {@link
+     * SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -66,7 +67,8 @@ public final class SBGameTests {
     }
 
     /**
-     * Runs {@link SBScenarios#assigned_source_sneak_right_click_takes_matching_world_source(GameTestHelper)}.
+     * Runs {@link
+     * SBScenarios#assigned_source_sneak_right_click_takes_matching_world_source(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -77,7 +79,8 @@ public final class SBGameTests {
     }
 
     /**
-     * Runs {@link SBScenarios#assigned_source_sneak_right_click_ignores_different_world_fluid(GameTestHelper)}.
+     * Runs {@link
+     * SBScenarios#assigned_source_sneak_right_click_ignores_different_world_fluid(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -88,7 +91,8 @@ public final class SBGameTests {
     }
 
     /**
-     * Runs {@link SBScenarios#assigned_source_normal_right_click_places_without_consumption(GameTestHelper)}.
+     * Runs {@link
+     * SBScenarios#assigned_source_normal_right_click_places_without_consumption(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -205,8 +209,8 @@ public final class SBGameTests {
      * opposite a milk Source Bucket pours nothing into it; a Big Bucket still takes lava. After the
      * list is changed to lava and milk and reloaded, lava and milk are allowed and water is not.
      * The lava Source Bucket is also no furnace fuel, while a Big Bucket of lava is.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_allow_list_blocks_input_output_and_fuel_without_affecting_big_buckets(

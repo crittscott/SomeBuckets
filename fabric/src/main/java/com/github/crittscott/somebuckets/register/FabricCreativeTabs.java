@@ -14,9 +14,7 @@ import net.minecraft.world.item.ItemStack;
 public final class FabricCreativeTabs {
     private FabricCreativeTabs() {}
 
-    /**
-     * Registers the creative tab.
-     */
+    /** Registers the creative tab. */
     public static void register() {
         ResourceLocation id = new ResourceLocation(SomeBuckets.MODID, SomeBuckets.MODID);
         CreativeModeTab tab =

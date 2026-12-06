@@ -32,9 +32,7 @@ import net.minecraftforge.fluids.capability.templates.FluidTank;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-/**
- * Loader-specific fixtures and dispatch helpers for GameTests.
- */
+/** Loader-specific fixtures and dispatch helpers for GameTests. */
 final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Whether this loader's Big, Huge and Source Bucket item models list a model override for
@@ -42,9 +40,7 @@ final class GameTestSupport extends SharedGameTestSupport {
      */
     static final boolean EXPLICIT_FLUID_MODEL_OVERRIDES = false;
 
-    /**
-     * Identifier of the empty GameTest structure.
-     */
+    /** Identifier of the empty GameTest structure. */
     static final String TEMPLATE = "empty_9x6x9";
 
     private static boolean protectionListenersInstalled;
@@ -54,6 +50,7 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click on an entity as the server does: Forge's event, then
      * vanilla.
+     *
      * @param player the player performing the interaction
      * @param entity the target entity
      * @param hand the hand used for the interaction
@@ -77,6 +74,7 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     /**
      * Dispatches a player's right-click in air as the server does: Forge's event, then the item.
+     *
      * @param player the player using the item
      * @param hand the hand holding the item
      * @return the loader callback or item-use result
@@ -238,9 +236,7 @@ final class GameTestSupport extends SharedGameTestSupport {
         return blockEntity;
     }
 
-    /**
-     * Test block entity exposing fluid storage on one face.
-     */
+    /** Test block entity exposing fluid storage on one face. */
     static final class SidedFluidBlockEntity extends BlockEntity {
         private final Direction exposedFace;
         private final FluidTank tank;

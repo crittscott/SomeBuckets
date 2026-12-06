@@ -58,6 +58,7 @@ public final class Protections {
     /**
      * Applies {@link #mayModify} and the loader's block-break event to removing the fluid or block
      * at {@code pos}.
+     *
      * @param context the authorization context for the action
      * @param face the face used for the interaction
      * @param level the level in which the interaction takes place
@@ -79,6 +80,7 @@ public final class Protections {
     /**
      * Applies {@link #mayModify} to using the bucket on the block at {@code pos}, or releasing a
      * mob or item into it, plus the loader's block-interaction event for automation.
+     *
      * @param context the authorization context for the action
      * @param face the face used for the interaction
      * @param level the level in which the interaction takes place
@@ -106,6 +108,7 @@ public final class Protections {
     /**
      * Authorizes capturing, milking, or feeding {@code target}: the world border for every actor,
      * plus the loader's entity-interaction event for automation.
+     *
      * @param context the authorization context for the action
      * @param level the level in which the interaction takes place
      * @param stack the bucket stack used in the interaction
@@ -128,6 +131,7 @@ public final class Protections {
      * Authorizes taking {@code item} into storage: the world border plus the loader's item-pickup
      * event. Pickup listeners may change the item entity, so the caller reads it again after a
      * {@code true} result.
+     *
      * @param context the authorization context for the action
      * @param item the item entity to collect
      * @param level the level in which the interaction takes place
@@ -195,6 +199,7 @@ public final class Protections {
      * Whether {@code player} is the automation player dispensers act as. The loader interaction
      * events it posts are protection checks, not uses, so the mod's own interaction listeners
      * ignore them.
+     *
      * @param player the player performing the interaction
      * @return whether the player is the level's automation actor
      */

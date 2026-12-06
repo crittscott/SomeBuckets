@@ -132,6 +132,7 @@ public class BBItem extends FluidBucketItem {
     /**
      * Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
      * capacity.
+     *
      * @param stack the bucket stack involved in the operation
      * @return whether the bucket can accept another powder-snow block
      */
@@ -158,6 +159,7 @@ public class BBItem extends FluidBucketItem {
     /**
      * Reports whether a finite Big or Huge Bucket can take one more bucket-volume of a fluid.
      * Read-only; checks neither protection nor the world.
+     *
      * @param incoming the offered fluid and amount
      * @param stack the bucket stack involved in the operation
      * @return whether the bucket can accept one fluid bucket-volume

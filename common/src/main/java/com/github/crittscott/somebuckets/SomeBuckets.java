@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 public final class SomeBuckets {
     /** Namespace used for the mod registry identifiers. */
     public static final String MODID = "somebuckets";
+
     /** Logger for Some Buckets. */
     public static final Logger LOGGER = LogUtils.getLogger();
 

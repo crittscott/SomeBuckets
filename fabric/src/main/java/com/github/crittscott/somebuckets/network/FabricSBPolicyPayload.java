@@ -51,6 +51,7 @@ public record FabricSBPolicyPayload(List<ResourceLocation> fluidIds, boolean mil
     /**
      * Broadcasts one current-policy snapshot, encoded once, to every connected player. Every
      * connected player has the mod, since registry sync rejects a client without its items.
+     *
      * @param server the server whose connected players receive the policy
      */
     public static void broadcast(MinecraftServer server) {

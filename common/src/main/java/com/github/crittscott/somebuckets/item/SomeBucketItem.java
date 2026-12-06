@@ -16,6 +16,7 @@ import net.minecraft.world.item.ItemStack;
 public abstract class SomeBucketItem extends Item {
     /** Stack-size limit for an empty bucket. */
     public static final int EMPTY_STACK_SIZE = 16;
+
     /** Stack-size limit for a bucket with contents. */
     public static final int FILLED_STACK_SIZE = 1;
 

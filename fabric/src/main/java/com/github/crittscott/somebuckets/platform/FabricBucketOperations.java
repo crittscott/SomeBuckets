@@ -82,6 +82,7 @@ public final class FabricBucketOperations implements BucketOperations {
     /**
      * Names the optional protection integrations this class consults, in a fixed order, for the
      * entry point's startup log.
+     *
      * @return the names of active integrations
      */
     public static List<String> activeIntegrations() {

@@ -45,6 +45,7 @@ public record ProtectionContext(Player actor, @Nullable InteractionHand hand) {
     /**
      * Returns the hand the actor uses: the player's hand, or the main hand for automation, which is
      * where {@link Protections} places the automation player's copy of the bucket.
+     *
      * @return the hand used for the interaction
      */
     public InteractionHand interactionHand() {

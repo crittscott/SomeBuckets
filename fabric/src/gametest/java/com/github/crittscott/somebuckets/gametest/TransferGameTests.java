@@ -19,7 +19,8 @@ public final class TransferGameTests {
     private static final double SURVIVAL_BLOCK_REACH = 4.5D;
 
     /**
-     * Runs {@link TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -29,7 +30,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#big_bucket_drains_into_compatible_assigned_source(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#big_bucket_drains_into_compatible_assigned_source(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -39,7 +41,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -59,7 +62,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -73,8 +77,8 @@ public final class TransferGameTests {
      * the main hand and a Big Bucket of water in the off hand, looking down at a block within
      * reach. Guards that a targeted block leaves the use to the main-hand item: the callback passes
      * and neither bucket changes.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void foreign_main_hand_use_at_block_leaves_offhand_big_bucket_alone(
@@ -112,8 +116,8 @@ public final class TransferGameTests {
      * Guards that the mod's callback is registered and consumes the use with the transfer: the
      * empty bucket becomes a water bucket and the Big Bucket keeps one unit. That Fabric API fires
      * the callback before the main-hand item's own use is Fabric API's contract, not checked here.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void foreign_main_hand_use_gives_offhand_big_bucket_priority(GameTestHelper helper) {
@@ -143,7 +147,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -153,7 +158,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#settlement_overflow_fills_inventory_before_dropping(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#settlement_overflow_fills_inventory_before_dropping(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -173,7 +179,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -193,7 +200,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

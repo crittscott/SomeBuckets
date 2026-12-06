@@ -20,21 +20,16 @@ import java.util.Set;
  * through {@link #replaceFromServer}.
  */
 public final class SBPolicy {
-    /**
-     * Content identifier representing milk in the Source Bucket allowlist.
-     */
+    /** Content identifier representing milk in the Source Bucket allowlist. */
     public static final ResourceLocation MILK_ID = new ResourceLocation(SomeBuckets.MODID, "milk");
-    /**
-     * Source Bucket configuration section name.
-     */
+
+    /** Source Bucket configuration section name. */
     public static final String CONFIG_SECTION = "sourceBucket";
-    /**
-     * Configuration key for the allowed content identifiers.
-     */
+
+    /** Configuration key for the allowed content identifiers. */
     public static final String ALLOWED_CONTENTS_KEY = "allowedContents";
-    /**
-     * Default Source Bucket allowed content identifiers.
-     */
+
+    /** Default Source Bucket allowed content identifiers. */
     public static final List<String> DEFAULT_ALLOWED_CONTENT_IDS =
             List.of("minecraft:water", "minecraft:lava", MILK_ID.toString());
 
@@ -46,6 +41,7 @@ public final class SBPolicy {
     /**
      * Whether {@code fluid}, or a fluid {@link Fluid#isSame isSame} with it (such as its flowing
      * form), is on the current allowlist.
+     *
      * @param fluid the fluid to inspect or store
      * @return whether the fluid is allowed
      */
@@ -68,6 +64,7 @@ public final class SBPolicy {
     /**
      * Whether {@code id} is a well-formed content id. Loader configs admit only such entries, since
      * policy resolution parses each one as a resource location.
+     *
      * @param id the content identifier to validate
      * @return whether the content identifier is well formed
      */

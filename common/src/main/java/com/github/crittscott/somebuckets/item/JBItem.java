@@ -119,6 +119,7 @@ public class JBItem extends SomeBucketItem {
      * that opts out of container nesting via {@link Item#canFitInsideContainerItems()} (as shulker
      * boxes do), and a stack carrying vanilla inventory data (bundle contents, or a block entity's
      * items or loot table).
+     *
      * @param stack the item stack to inspect
      * @return whether the stack satisfies vanilla container rules
      */
@@ -137,6 +138,7 @@ public class JBItem extends SomeBucketItem {
      * Whether {@code stack} may be held as one stored entry under vanilla rules: {@link
      * #canStoreByVanillaRules} and within its own stack limit. Load-time admission relies on this
      * alone, since the loader item-inventory lookup is not consulted while a stack loads.
+     *
      * @param stack the item stack to inspect
      * @return whether the stack is a valid stored entry
      */
@@ -182,6 +184,7 @@ public class JBItem extends SomeBucketItem {
      * Plays this bucket's intake feedback at the acting player's position. Called unconditionally
      * on both sides so the acting player hears their own client-predicted result, matching the
      * pattern fluid pickup and placement use; the server broadcasts to everyone else.
+     *
      * @param level the level in which the action takes place
      * @param player the player performing the action
      */
@@ -199,6 +202,7 @@ public class JBItem extends SomeBucketItem {
 
     /**
      * Plays this bucket's ejection feedback at {@code pos}, with the same dual-side call pattern.
+     *
      * @param level the level in which the action takes place
      * @param player the player performing the action
      * @param pos the position for the feedback sound
@@ -262,6 +266,7 @@ public class JBItem extends SomeBucketItem {
      * Throws the oldest stored stack the way vanilla's drop-item key throws a held item, so a
      * sneaking player can eject without a block to target. A cancelled toss leaves the stack
      * stored.
+     *
      * @param bucket the storage bucket stack
      * @param level the level in which the action takes place
      * @param player the player performing the action
@@ -371,6 +376,7 @@ public class JBItem extends SomeBucketItem {
     /**
      * Finds the eligible item entities in {@code box} that one use or dispenser pulse processes, at
      * most this bucket's entity limit, in iteration order.
+     *
      * @param box the area to search
      * @param level the level in which the action takes place
      * @return the eligible item entities, limited by this bucket's entity limit
@@ -474,6 +480,7 @@ public class JBItem extends SomeBucketItem {
     /**
      * Reports whether the bucket holds food the animal eats. Whether the animal takes it now is
      * left to the animal's own interaction.
+     *
      * @param animal the animal to inspect or feed
      * @param bucket the storage bucket stack
      * @return whether the bucket contains food accepted by the animal
@@ -485,6 +492,7 @@ public class JBItem extends SomeBucketItem {
     /**
      * Whether {@code holder} carries a Junk or Trash Bucket in either hand with a stored stack that
      * {@code wanted} accepts. Tempting mobs use this to react to stored food as to held food.
+     *
      * @param holder the entity whose hands are checked
      * @param wanted the predicate used to match stored items
      * @return whether either hand holds a bucket containing a matching stack
@@ -556,6 +564,7 @@ public class JBItem extends SomeBucketItem {
     /**
      * Reports whether automation may feed the animal. An untamed {@link TamableAnimal} is refused,
      * since its food can tame it, and automation must not become an animal's owner.
+     *
      * @param animal the animal to inspect or feed
      * @return whether automation may feed the animal
      */

@@ -78,16 +78,22 @@ public final class BucketState {
 
     /** NBT key for the content mode. */
     public static final String MODE = "Mode";
+
     /** NBT key for the stored content amount. */
     public static final String AMOUNT = "Amount";
+
     /** NBT key for the fluid stack. */
     public static final String FLUID_STACK = "FluidStack";
+
     /** NBT key for the powder-snow block count. */
     public static final String POWDER_UNITS = "Powder";
+
     /** NBT key for the stored entity type. */
     public static final String ENTITY_TYPE = "EntityType";
+
     /** NBT key for stored entity snapshots. */
     public static final String ENTITIES = "Entities";
+
     /** NBT key for stored junk items. */
     public static final String JUNK_ITEMS = "JunkItems";
 
@@ -117,6 +123,7 @@ public final class BucketState {
     /**
      * Returns the stored payload mode; missing or unrecognized state is treated as {@link
      * Mode#NONE}.
+     *
      * @param stack the bucket stack whose state is read or changed
      * @return the stored mode, or NONE when missing or unrecognized
      */
@@ -128,6 +135,7 @@ public final class BucketState {
     /**
      * Returns whether the stack has no mode-based payload, no stored junk items, and no set-aside
      * junk entries.
+     *
      * @param stack the bucket stack whose state is read or changed
      * @return whether the bucket has no stored contents or set-aside entries
      */
@@ -146,6 +154,7 @@ public final class BucketState {
     /**
      * Returns the finite fluid amount for fluid mode, otherwise the root {@link #AMOUNT} value.
      * Amounts use millibuckets.
+     *
      * @param stack the bucket stack whose state is read or changed
      * @return the stored amount in millibuckets
      */
@@ -158,6 +167,7 @@ public final class BucketState {
     /**
      * Reads a detached loader-neutral fluid value. Missing, empty, malformed, or unregistered fluid
      * state returns {@link StoredFluid#EMPTY}.
+     *
      * @param stack the bucket stack whose state is read or changed
      * @return the stored fluid, or EMPTY for invalid or missing state
      */
@@ -182,6 +192,7 @@ public final class BucketState {
     /**
      * Selects fluid mode and replaces the serialized fluid payload, or clears empty content. The
      * caller has checked that the stack can hold the fluid.
+     *
      * @param fluid the fluid and amount to store
      * @param stack the bucket stack whose state is read or changed
      */
@@ -203,6 +214,7 @@ public final class BucketState {
     /**
      * Selects milk mode and writes its positive amount in millibuckets, or clears zero content. The
      * caller has checked that the stack can hold the amount.
+     *
      * @param mb the milk amount in millibuckets
      * @param stack the bucket stack whose state is read or changed
      */
@@ -227,6 +239,7 @@ public final class BucketState {
     /**
      * Selects powder-snow mode and writes its positive block count, or clears zero content. The
      * caller has checked that the stack can hold the count.
+     *
      * @param stack the bucket stack whose state is read or changed
      * @param units the powder-snow block count to store
      */
@@ -287,6 +300,7 @@ public final class BucketState {
     /**
      * Selects entity mode and appends one bucket-format entity snapshot. The supplied compound is
      * stored directly rather than copied. The caller has checked that the Mob Bucket has room.
+     *
      * @param bucketTag the entity snapshot to store
      * @param entityTypeId the serialized entity type identifier
      * @param stack the bucket stack whose state is read or changed
@@ -318,6 +332,7 @@ public final class BucketState {
     /**
      * Removes the first entity snapshot, if any. Removing the final snapshot also clears entity
      * mode and its header.
+     *
      * @param stack the bucket stack whose state is read or changed
      */
     public static void removeFirstEntitySnapshot(ItemStack stack) {
@@ -350,6 +365,7 @@ public final class BucketState {
     /**
      * Returns stored junk contents as a detached, mutable list of detached stacks, for code that
      * changes them. Set-aside entries are not included.
+     *
      * @param container the storage bucket stack
      * @return a detached mutable list of detached stored stacks
      */
@@ -370,6 +386,7 @@ public final class BucketState {
      * is valid because every writer here replaces that list rather than editing it, and a copied or
      * received stack has its own list. Code that edits the list in place would leave this view
      * stale until the list is replaced.
+     *
      * @param container the storage bucket stack
      * @return the read-only view of stored stacks
      */
@@ -422,6 +439,7 @@ public final class BucketState {
      * entries. If no entries remain, the stored-item list and layout seed are removed. Unrelated
      * and mode-based NBT is preserved. The caller has checked that the entries are storable and fit
      * the bucket. A new list always replaces the old one, which {@link #storedItemsView} relies on.
+     *
      * @param container the storage bucket stack
      * @param items the item stacks to store
      */
@@ -467,6 +485,7 @@ public final class BucketState {
     /**
      * Clears fluid, milk, powder-snow, and entity state while preserving stored junk items, their
      * layout seed, set-aside entries, and unrelated NBT.
+     *
      * @param stack the bucket stack whose state is read or changed
      */
     public static void clearBucket(ItemStack stack) {
@@ -485,6 +504,7 @@ public final class BucketState {
      * aside rather than lost. Malformed mode-based state is logged with its full payload and
      * removed. Unresolved fluid and entity ids are left in place, so removing another mod does not
      * destroy them. Mutates {@code tag} in place.
+     *
      * @param item the item whose loaded state is being admitted
      * @param tag the loaded tag to validate and update
      */

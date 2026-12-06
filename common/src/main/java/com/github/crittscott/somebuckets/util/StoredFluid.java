@@ -11,9 +11,7 @@ import javax.annotation.Nullable;
  * Variant NBT is defensively copied on construction and access.
  */
 public record StoredFluid(Fluid fluid, int amount, @Nullable CompoundTag variantTag) {
-    /**
-     * The empty stored-fluid value.
-     */
+    /** The empty stored-fluid value. */
     public static final StoredFluid EMPTY = new StoredFluid(Fluids.EMPTY, 0, null);
 
     /**
@@ -60,6 +58,7 @@ public record StoredFluid(Fluid fluid, int amount, @Nullable CompoundTag variant
     /**
      * Compares fluid identity and variant NBT while ignoring amount. Fluid aliases recognized by
      * {@link Fluid#isSame} compare as the same fluid.
+     *
      * @param other the stored fluid to compare
      * @return whether fluid identity and variant data match
      */

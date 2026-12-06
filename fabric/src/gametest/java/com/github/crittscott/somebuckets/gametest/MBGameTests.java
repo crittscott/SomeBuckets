@@ -6,7 +6,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 /** Fabric GameTests for Mob Bucket behavior. */
 public final class MBGameTests {
     /**
-     * Runs {@link MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity(GameTestHelper)}.
+     * Runs {@link
+     * MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -16,7 +17,8 @@ public final class MBGameTests {
     }
 
     /**
-     * Runs {@link MBScenarios#aquatic_capture_uses_native_water_pickup_observability(GameTestHelper)}.
+     * Runs {@link
+     * MBScenarios#aquatic_capture_uses_native_water_pickup_observability(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -26,7 +28,8 @@ public final class MBGameTests {
     }
 
     /**
-     * Runs {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper)}.
+     * Runs {@link
+     * MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -177,7 +180,8 @@ public final class MBGameTests {
     }
 
     /**
-     * Runs {@link MBScenarios#aquatic_release_into_existing_water_emits_no_fluid_event(GameTestHelper)}.
+     * Runs {@link
+     * MBScenarios#aquatic_release_into_existing_water_emits_no_fluid_event(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -247,7 +251,8 @@ public final class MBGameTests {
     }
 
     /**
-     * Runs {@link MBScenarios#tropical_fish_bucket_variant_survives_intake_and_release(GameTestHelper)}.
+     * Runs {@link
+     * MBScenarios#tropical_fish_bucket_variant_survives_intake_and_release(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -287,7 +292,8 @@ public final class MBGameTests {
     }
 
     /**
-     * Runs {@link MBScenarios#mob_bucket_gives_into_one_of_stacked_empty_mob_buckets(GameTestHelper)}.
+     * Runs {@link
+     * MBScenarios#mob_bucket_gives_into_one_of_stacked_empty_mob_buckets(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

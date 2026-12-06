@@ -24,7 +24,8 @@ public final class ProtectionGameTests {
     private ProtectionGameTests() {}
 
     /**
-     * Runs {@link ProtectionScenarios#player_fluid_pickup_posts_break_for_each_hand(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#player_fluid_pickup_posts_break_for_each_hand(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -34,7 +35,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#handled_block_interaction_denies_dispenser_cauldron_fill(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#handled_block_interaction_denies_dispenser_cauldron_fill(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -45,7 +47,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#unhandled_block_interaction_lets_dispenser_fill_cauldron(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#unhandled_block_interaction_lets_dispenser_fill_cauldron(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -56,7 +59,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -97,7 +101,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#refused_place_checks_fallthrough_destination(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#refused_place_checks_fallthrough_destination(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -107,7 +112,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#refused_pickup_denies_player_junk_absorption(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#refused_pickup_denies_player_junk_absorption(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -117,7 +123,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#refused_pickup_denies_player_trash_absorption(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#refused_pickup_denies_player_trash_absorption(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -132,8 +139,8 @@ public final class ProtectionGameTests {
      * claim that allows using blocks but forbids building, right-click a full water cauldron with a
      * stack of empty Source Buckets: one bucket is assigned and the cauldron empties; no extra
      * bucket appears.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
@@ -146,8 +153,8 @@ public final class ProtectionGameTests {
      * forbids using blocks leaves the cauldron and the stack unchanged. In game: in a claim that
      * forbids using blocks, right-click a full water cauldron with empty Source Buckets: nothing
      * happens.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void refused_block_use_leaves_cauldron_and_source_stack(GameTestHelper helper) {

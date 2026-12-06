@@ -32,7 +32,8 @@ public final class TransferGameTests {
     private TransferGameTests() {}
 
     /**
-     * Runs {@link TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -42,7 +43,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#big_bucket_drains_into_compatible_assigned_source(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#big_bucket_drains_into_compatible_assigned_source(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -52,7 +54,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -134,7 +137,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -145,7 +149,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -191,7 +196,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#settlement_overflow_fills_inventory_before_dropping(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#settlement_overflow_fills_inventory_before_dropping(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -211,7 +217,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -232,7 +239,8 @@ public final class TransferGameTests {
     }
 
     /**
-     * Runs {@link TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper)}.
+     * Runs {@link
+     * TransferScenarios#vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

@@ -57,8 +57,8 @@ public final class LootGameTests {
      * somebuckets:add_table modifier per reward, rolling its inject table under exactly its
      * manifest targets, and the global entry list) match the shared reward manifest, so regenerated
      * data cannot drift from it. In game the rewards show only statistically in structure chests.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void forge_loot_modifier_resources_match_shared_manifest(GameTestHelper helper) {

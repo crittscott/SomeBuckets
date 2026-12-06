@@ -43,8 +43,8 @@ final class BBScenarios {
     /**
      * In game: hold an empty Big Bucket and right-click a cow, then a calf; the cow fills the
      * bucket with one unit of milk and the calf does nothing.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void adult_cow_adds_milk_but_baby_does_not(GameTestHelper helper) {
         ItemStack adultBucket = GameTestSupport.big8();
@@ -74,8 +74,8 @@ final class BBScenarios {
      * placing water, so a player never sees the refusal alone. Guards the take rule that use relies
      * on: a Big Bucket holding one fluid never takes another, and the refused take changes neither
      * the bucket nor the source.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void bucket_refuses_different_source_without_mutation(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 1000);
@@ -99,8 +99,8 @@ final class BBScenarios {
      * In game: hold a Big Bucket with two units of milk, add Poison to yourself, and right-click
      * the air; you start drinking, and when you finish the Poison is gone and the bucket holds one
      * unit. The drink is completed directly rather than by waiting out the use duration.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void drinking_milk_removes_effect_and_consumes_one_unit(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.milk(GameTestSupport.big8(), 2000);
@@ -123,8 +123,8 @@ final class BBScenarios {
     /**
      * In game: hold an empty Big Bucket and right-click a water source; the source disappears and
      * the bucket holds one unit of water.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void empty_bucket_collects_source(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.WATER);
@@ -141,8 +141,8 @@ final class BBScenarios {
     /**
      * In game: hold an empty Big Bucket and right-click flowing water that is not a source; nothing
      * happens.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void flowing_fluid_is_not_collected(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
@@ -163,8 +163,8 @@ final class BBScenarios {
      * No in-game form: a player's use of a full Big Bucket at a source skips taking and places
      * instead, so a player never sees the refusal alone. Guards the take rule that use relies on: a
      * full bucket takes nothing, and the refused take changes neither the bucket nor the source.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void full_bucket_refuses_another_source(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 8000);
@@ -187,8 +187,8 @@ final class BBScenarios {
     /**
      * In game: hold a Big Bucket with one unit of water and right-click a water source; it collects
      * the source (two units) instead of placing.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void partial_bucket_collects_matching_source(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.WATER);
@@ -207,8 +207,8 @@ final class BBScenarios {
     /**
      * In game: hold a Big Bucket with one unit of water and right-click the top of a stone block; a
      * water source appears on the stone and the bucket is empty, with no leftover content.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void placement_consumes_one_unit_and_final_unit_normalizes(GameTestHelper helper) {
         helper.setBlock(TARGET.below(), Blocks.STONE);
@@ -227,8 +227,8 @@ final class BBScenarios {
     /**
      * In game: hold a Big Bucket with two units of water and right-click the side of a stone block;
      * the water appears in front of that side, the stone stays, and the bucket keeps one unit.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void placement_falls_through_solid_clicked_block(GameTestHelper helper) {
         BlockPos neighbor = TARGET.east();
@@ -254,8 +254,8 @@ final class BBScenarios {
     /**
      * In game: hold a Big Bucket with two units of water and right-click an oak fence; the fence
      * becomes waterlogged and the bucket keeps one unit.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void placement_waterlogs_liquid_container(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.OAK_FENCE);
@@ -278,8 +278,8 @@ final class BBScenarios {
      * In game: hold a Big Bucket full of powder snow (eight blocks) and right-click a powder-snow
      * block; the bucket cannot take another, so a powder-snow block is placed on top instead and
      * the bucket holds seven.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void powder_snow_capacity_is_enforced(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.POWDER_SNOW);
@@ -305,8 +305,8 @@ final class BBScenarios {
      * In game: hold an empty Big Bucket, right-click a powder-snow block, then right-click the top
      * of the block it stood on; the first click collects the powder snow, the second puts it back
      * and leaves the bucket empty.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void powder_snow_collects_and_places_one_block(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.POWDER_SNOW);
@@ -336,8 +336,8 @@ final class BBScenarios {
     /**
      * In game: hold a Big Bucket with two units of powder snow and right-click a powder-snow block
      * without sneaking; the bucket collects it and holds three units.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void powder_snow_use_at_powder_snow_collects_it(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.POWDER_SNOW);
@@ -366,8 +366,8 @@ final class BBScenarios {
      * Architectury and Common Protection API, which the test environment lacks. The refused place
      * event is posted at the position beside the clicked face, where the native placement would
      * have gone.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void powder_snow_protection_denial_precedes_native_placement(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.powder(GameTestSupport.big8(), 1);
@@ -472,8 +472,8 @@ final class BBScenarios {
      * In game: hold an empty Big Bucket and right-click a water source; besides collecting it, the
      * Big Bucket's "times used" statistic rises by one and vanilla's filled-bucket advancement
      * trigger fires, as it does for a vanilla bucket.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(
             GameTestHelper helper) {
@@ -505,8 +505,8 @@ final class BBScenarios {
     /**
      * In game: hold a Big Bucket of lava, sneak, look at the sky, and right-click; the bucket
      * empties.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void shift_use_in_air_discards_contents(GameTestHelper helper) {
         Player player = GameTestSupport.survivalPlayer(helper, new BlockPos(4, 3, 4));
@@ -527,8 +527,8 @@ final class BBScenarios {
      * In game: hold a Big Bucket with two units of powder snow, sneak, and right-click the top of a
      * powder-snow block; a new powder-snow block appears on top instead of the bucket collecting
      * the one you aimed at, and the bucket keeps one unit.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void sneaking_with_powder_snow_at_powder_snow_places_outward(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.POWDER_SNOW);
@@ -554,8 +554,8 @@ final class BBScenarios {
     /**
      * In game: hold a stack of three empty Big Buckets and use them on a water source; one bucket
      * fills and goes to your inventory, and two empties stay in your hand.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void stack_of_empty_big_buckets_fills_one(GameTestHelper helper) {
         ItemStack empties = GameTestSupport.big8();
@@ -583,8 +583,8 @@ final class BBScenarios {
     /**
      * In game: hold an empty Big Bucket and right-click the top of a waterlogged oak fence; the
      * bucket takes one unit of water and the fence stays, no longer waterlogged.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void waterlogged_block_gives_up_only_its_water(GameTestHelper helper) {
         helper.setBlock(

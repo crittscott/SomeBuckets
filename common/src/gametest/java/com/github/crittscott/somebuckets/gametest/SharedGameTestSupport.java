@@ -61,21 +61,16 @@ import javax.annotation.Nullable;
 
 /** Supplies vanilla and loader-neutral setup and assertions to both GameTest suites. */
 abstract class SharedGameTestSupport {
-    /**
-     * Default timeout for short scenarios, in ticks.
-     */
+    /** Default timeout for short scenarios, in ticks. */
     static final int SHORT_TIMEOUT = 20;
-    /**
-     * Timeout for world-interaction scenarios, in ticks.
-     */
+
+    /** Timeout for world-interaction scenarios, in ticks. */
     static final int WORLD_TIMEOUT = 40;
 
     /** Room for a brain sensor to scan at least once before a scenario checks the mob's memory. */
     static final int SENSOR_TIMEOUT = 80;
 
-    /**
-     * Creates shared GameTest support.
-     */
+    /** Creates shared GameTest support. */
     protected SharedGameTestSupport() {}
 
     /**
@@ -317,8 +312,8 @@ abstract class SharedGameTestSupport {
 
     /**
      * An automation context acting as the level's automation player standing at {@code absolute}.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      * @param absolute the absolute dispenser position
      * @return an automation context positioned at the dispenser
      */
@@ -347,6 +342,7 @@ abstract class SharedGameTestSupport {
      * skipped (sneaking with an item in hand, or a block that does nothing on use): the held item's
      * {@code useOn}, then, when that passes, {@link GameTestSupport#useItem}. The loader's
      * block-use event and {@code Block.use} do not run.
+     *
      * @param player the player using the item
      * @param hand the hand holding the item
      * @param hit the targeted block hit
@@ -361,6 +357,7 @@ abstract class SharedGameTestSupport {
     /**
      * Runs {@code action} with a filled-bucket criterion listening on {@code player}, and reports
      * whether the action completed it.
+     *
      * @param player the player whose advancement is observed
      * @param action the action to execute
      * @return whether the filled-bucket criterion fired
@@ -389,6 +386,7 @@ abstract class SharedGameTestSupport {
     /**
      * A freshly created {@code type} mob's saved data, tagged {@code TestMarker} when {@code
      * marker} is given.
+     *
      * @param level the level used to create the entity
      * @param type the entity type
      * @param marker the optional custom-name marker
@@ -419,6 +417,7 @@ abstract class SharedGameTestSupport {
     /**
      * A Mob Bucket holding one freshly created {@code type} mob, tagged as {@link #mobSnapshot}
      * does.
+     *
      * @param level the level used to create the entity
      * @param type the entity type to store
      * @param marker the optional custom-name marker
@@ -555,13 +554,10 @@ abstract class SharedGameTestSupport {
      * updates, are queued and never delivered.
      */
     static final class RecordingServerPlayer extends ServerPlayer {
-        /**
-         * Action-bar messages received by this player.
-         */
+        /** Action-bar messages received by this player. */
         final List<Component> actionBarMessages = new ArrayList<>();
-        /**
-         * Chat messages received by this player.
-         */
+
+        /** Chat messages received by this player. */
         final List<Component> chatMessages = new ArrayList<>();
 
         private RecordingServerPlayer(ServerLevel level) {
@@ -693,29 +689,17 @@ abstract class SharedGameTestSupport {
      * answering it with success rather than refusal.
      */
     enum ProtectionEvent {
-        /**
-         * A block-break check.
-         */
+        /** A block-break check. */
         BREAK,
-        /**
-         * A block-placement check.
-         */
+        /** A block-placement check. */
         PLACE,
-        /**
-         * A block-interaction check.
-         */
+        /** A block-interaction check. */
         BLOCK_INTERACT,
-        /**
-         * A handled block-interaction check.
-         */
+        /** A handled block-interaction check. */
         BLOCK_INTERACT_HANDLED,
-        /**
-         * An entity-interaction check.
-         */
+        /** An entity-interaction check. */
         ENTITY_INTERACT,
-        /**
-         * An item-pickup check.
-         */
+        /** An item-pickup check. */
         PICKUP
     }
 
@@ -745,6 +729,7 @@ abstract class SharedGameTestSupport {
      * Refuses the loader protection events {@code refusal} selects until the returned scope closes.
      * Each loader's test listeners, registered once on its event buses, consult every open scope,
      * since tests in a batch run concurrently and a scope may stay open across ticks.
+     *
      * @param refusal the predicate deciding which events to refuse
      * @return a scope that removes the refusal when closed
      */

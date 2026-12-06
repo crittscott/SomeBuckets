@@ -75,9 +75,7 @@ import javax.annotation.Nullable;
  * the empty-versus-occupied item-model state.
  */
 public class MBItem extends SomeBucketItem {
-    /**
-     * Maximum number of entity snapshots held by a Mob Bucket.
-     */
+    /** Maximum number of entity snapshots held by a Mob Bucket. */
     public static final int MAX_MOBS = 8;
 
     /**
@@ -87,18 +85,14 @@ public class MBItem extends SomeBucketItem {
      */
     public static final int MAX_SNAPSHOT_BYTES = 8 * 1024;
 
-    /**
-     * Item-model property identifying whether a Mob Bucket is filled.
-     */
+    /** Item-model property identifying whether a Mob Bucket is filled. */
     public static final ResourceLocation FILLED_PROPERTY =
             new ResourceLocation(SomeBuckets.MODID, "filled");
-    /**
-     * Item-model value for an empty Mob Bucket.
-     */
+
+    /** Item-model value for an empty Mob Bucket. */
     public static final float MODEL_EMPTY = 0.0F;
-    /**
-     * Item-model value for a filled Mob Bucket.
-     */
+
+    /** Item-model value for a filled Mob Bucket. */
     public static final float MODEL_FILLED = 1.0F;
 
     private static final TagKey<EntityType<?>> UNCAPTURABLE =
@@ -130,6 +124,7 @@ public class MBItem extends SomeBucketItem {
      * already holds. Excludes players and other non-{@link Mob} living entities, types that cannot
      * be serialized, uncapturable types, and entities involved in a ride or a leash, since the
      * other half of the pair is not part of the snapshot.
+     *
      * @param entity the entity to inspect
      * @return whether the entity can be captured
      */
@@ -142,6 +137,7 @@ public class MBItem extends SomeBucketItem {
 
     /**
      * Whether an entity type may be stored at all: serializable and not in the uncapturable tag.
+     *
      * @param entityType the entity type to inspect
      * @return whether the entity type may be stored
      */
@@ -280,6 +276,7 @@ public class MBItem extends SomeBucketItem {
     /**
      * Whether the entity is {@link Bucketable} or is a living mob classified as {@link
      * MobType#WATER}.
+     *
      * @param entity the entity to inspect
      * @return whether the entity requires water
      */

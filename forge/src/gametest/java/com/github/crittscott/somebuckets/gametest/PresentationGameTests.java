@@ -14,7 +14,8 @@ public final class PresentationGameTests {
     private PresentationGameTests() {}
 
     /**
-     * Runs {@link PresentationScenarios#creative_catalog_has_shared_order_and_full_variants(GameTestHelper)}.
+     * Runs {@link
+     * PresentationScenarios#creative_catalog_has_shared_order_and_full_variants(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -24,7 +25,8 @@ public final class PresentationGameTests {
     }
 
     /**
-     * Runs {@link PresentationScenarios#dynamic_bucket_names_match_registered_identity_and_language(GameTestHelper)}.
+     * Runs {@link
+     * PresentationScenarios#dynamic_bucket_names_match_registered_identity_and_language(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -35,7 +37,8 @@ public final class PresentationGameTests {
     }
 
     /**
-     * Runs {@link PresentationScenarios#every_sound_event_has_a_translated_subtitle(GameTestHelper)}.
+     * Runs {@link
+     * PresentationScenarios#every_sound_event_has_a_translated_subtitle(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

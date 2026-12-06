@@ -67,6 +67,7 @@ public interface BucketOperations {
         /**
          * The fluids the store may yield, in the order it offers them. Only identity and variant
          * are meaningful; amounts are not. Empty when the store holds no fluid.
+         *
          * @return the available fluid identities and variants in offer order
          */
         List<StoredFluid> offered();
@@ -113,6 +114,7 @@ public interface BucketOperations {
     /**
      * Installs the loader implementation used by common item code, replacing any previous instance.
      * Called once during single-threaded mod bootstrap.
+     *
      * @param operations the loader implementation to install
      */
     static void install(BucketOperations operations) {
@@ -187,6 +189,7 @@ public interface BucketOperations {
      * Tests whether the stack exposes a loader-native item-inventory handler (backpacks, pouches,
      * crates). Junk and Trash Bucket intake consults this so a modded portable container is refused
      * even when it leaves {@link net.minecraft.world.item.Item#canFitInsideContainerItems()} set.
+     *
      * @param stack the item stack involved in the operation
      * @return whether the item exposes a native inventory handler
      */
@@ -337,6 +340,7 @@ public interface BucketOperations {
 
     /**
      * The bucket fill sound the loader declares for {@code fluid}, or empty when it declares none.
+     *
      * @param fluid the stored fluid and its variant
      * @return the declared fill sound, if any
      */
@@ -345,6 +349,7 @@ public interface BucketOperations {
     /**
      * The pickup sound {@code pickup} declares for {@code state}, through the loader's state-aware
      * lookup where one exists.
+     *
      * @param pickup the block pickup handler
      * @param state the block state being picked up
      * @return the pickup sound, if any
@@ -353,6 +358,7 @@ public interface BucketOperations {
 
     /**
      * The bucket empty sound the loader declares for {@code fluid}, or empty when it declares none.
+     *
      * @param fluid the stored fluid and its variant
      * @return the declared empty sound, if any
      */

@@ -29,6 +29,7 @@ public class ForgeItems {
                             new ForgeBBItem(
                                     new Item.Properties(),
                                     BucketDefinitions.HUGE_BUCKET_CAPACITY_UNITS));
+
     /** Big Bucket item. */
     public static final RegistryObject<Item> BIG_BUCKET_8 =
             ITEMS.register(
@@ -37,6 +38,7 @@ public class ForgeItems {
                             new ForgeBBItem(
                                     new Item.Properties(),
                                     BucketDefinitions.BIG_BUCKET_CAPACITY_UNITS));
+
     /** Junk Bucket item. */
     public static final RegistryObject<Item> JUNK_BUCKET =
             ITEMS.register(
@@ -45,16 +47,19 @@ public class ForgeItems {
                             new ForgeJBItem(
                                     new Item.Properties(),
                                     BucketDefinitions.JUNK_BUCKET_CAPACITY_STACKS));
+
     /** Mob Bucket item. */
     public static final RegistryObject<Item> MOB_BUCKET =
             ITEMS.register(
                     BucketDefinitions.MOB_BUCKET_ID.getPath(),
                     () -> new ForgeMBItem(new Item.Properties()));
+
     /** Source Bucket item. */
     public static final RegistryObject<Item> SOURCE_BUCKET =
             ITEMS.register(
                     BucketDefinitions.SOURCE_BUCKET_ID.getPath(),
                     () -> new ForgeSBItem(new Item.Properties()));
+
     /** Trash Bucket item. */
     public static final RegistryObject<Item> TRASH_BUCKET =
             ITEMS.register(

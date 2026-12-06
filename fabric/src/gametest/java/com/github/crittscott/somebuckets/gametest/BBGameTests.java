@@ -16,7 +16,8 @@ public final class BBGameTests {
     }
 
     /**
-     * Runs {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper)}.
+     * Runs {@link
+     * BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -77,7 +78,8 @@ public final class BBGameTests {
     }
 
     /**
-     * Runs {@link BBScenarios#placement_consumes_one_unit_and_final_unit_normalizes(GameTestHelper)}.
+     * Runs {@link
+     * BBScenarios#placement_consumes_one_unit_and_final_unit_normalizes(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -117,7 +119,8 @@ public final class BBGameTests {
     }
 
     /**
-     * Runs {@link BBScenarios#powder_snow_player_placement_emits_native_observability(GameTestHelper)}.
+     * Runs {@link
+     * BBScenarios#powder_snow_player_placement_emits_native_observability(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -187,7 +190,8 @@ public final class BBGameTests {
     }
 
     /**
-     * Runs {@link BBScenarios#sneaking_with_powder_snow_at_powder_snow_places_outward(GameTestHelper)}.
+     * Runs {@link
+     * BBScenarios#sneaking_with_powder_snow_at_powder_snow_places_outward(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

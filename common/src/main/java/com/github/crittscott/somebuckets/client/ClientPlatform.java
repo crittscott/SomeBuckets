@@ -172,6 +172,7 @@ public final class ClientPlatform {
      * content mask with the stored fluid's stack-aware color, Mob Buckets tint their two overlays
      * from the stored mob, and the Trash Bucket tints its mask black; every other layer is
      * untinted.
+     *
      * @param registrar registers an item color for an item
      */
     public static void registerItemColors(BiConsumer<ItemColor, Item> registrar) {
@@ -193,6 +194,7 @@ public final class ClientPlatform {
     /**
      * Registers the content predicate of the fluid buckets and the filled predicate of the Mob
      * Bucket, which select their item model overrides.
+     *
      * @param registrar registers an item model property
      */
     public static void registerItemProperties(ItemPropertyRegistrar registrar) {

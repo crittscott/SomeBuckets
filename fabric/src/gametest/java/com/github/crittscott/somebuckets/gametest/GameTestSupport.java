@@ -33,13 +33,9 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Objects;
 
-/**
- * Loader-specific fixtures and dispatch helpers for GameTests.
- */
+/** Loader-specific fixtures and dispatch helpers for GameTests. */
 final class GameTestSupport extends SharedGameTestSupport {
-    /**
-     * Number of Fabric droplets in one millibucket.
-     */
+    /** Number of Fabric droplets in one millibucket. */
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 
     /**
@@ -48,9 +44,7 @@ final class GameTestSupport extends SharedGameTestSupport {
      */
     static final boolean EXPLICIT_FLUID_MODEL_OVERRIDES = true;
 
-    /**
-     * Identifier of the empty GameTest structure.
-     */
+    /** Identifier of the empty GameTest structure. */
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
 
     private static boolean protectionListenersInstalled;
@@ -60,6 +54,7 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click on an entity as the server does: Fabric's callback, then
      * vanilla.
+     *
      * @param player the player performing the interaction
      * @param entity the target entity
      * @param hand the hand used for the interaction
@@ -87,6 +82,7 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click in air as the server does: Fabric's callback, then the
      * item.
+     *
      * @param player the player using the item
      * @param hand the hand holding the item
      * @return the loader callback or item-use result
@@ -214,6 +210,7 @@ final class GameTestSupport extends SharedGameTestSupport {
      * A single-slot container holding one bucket stack, standing in for a player inventory slot so
      * a bare {@link ItemStack} can expose its {@code FluidStorage.ITEM} the way production code
      * only ever does through a real container context.
+     *
      * @param stack the bucket stack to place in the container
      * @return the single-slot container
      */
@@ -290,9 +287,7 @@ final class GameTestSupport extends SharedGameTestSupport {
         return true;
     }
 
-    /**
-     * Test block entity exposing fluid storage on one face.
-     */
+    /** Test block entity exposing fluid storage on one face. */
     static final class SidedFluidBlockEntity extends BlockEntity {
         private static volatile boolean registered = false;
 

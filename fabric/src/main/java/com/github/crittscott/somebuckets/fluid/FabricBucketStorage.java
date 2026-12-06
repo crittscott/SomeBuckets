@@ -52,6 +52,7 @@ public final class FabricBucketStorage implements SingleSlotStorage<FluidVariant
 
     /**
      * A transaction participant over the exact stack used by a block interaction, edited in place.
+     *
      * @param stack the bucket stack to expose
      * @return the fluid storage for the stack
      */

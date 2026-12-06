@@ -42,8 +42,8 @@ final class PresentationScenarios {
      * Buckets, and over one holding a modded fluid; each is named for its content, such as "Big
      * Water Bucket", "Huge Milk Bucket" or "Source Lava Bucket", and a modded fluid's name fills
      * "Big %s Bucket".
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void dynamic_bucket_names_match_registered_identity_and_language(GameTestHelper helper) {
         Item big = GameTestSupport.big8().getItem();
@@ -68,8 +68,8 @@ final class PresentationScenarios {
      * No in-game form: guards that the content predicate each bucket reports matches the overrides
      * the shipped item models list, so a Big, Huge or Source Bucket and a Mob Bucket render the
      * model for their content.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void model_predicates_match_java_protocol(GameTestHelper helper) {
         Item big = GameTestSupport.big8().getItem();
@@ -135,8 +135,8 @@ final class PresentationScenarios {
      * In game: open the Some Buckets creative tab; it lists the empty Big and Huge Buckets, full
      * water, lava, milk and powder-snow Big and Huge Buckets, the empty, water, lava and milk
      * Source Buckets, then the Junk, Mob and Trash Buckets.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void creative_catalog_has_shared_order_and_full_variants(GameTestHelper helper) {
         Item big = GameTestSupport.big8().getItem();
@@ -192,8 +192,8 @@ final class PresentationScenarios {
      * Every mod sound event declares a subtitle whose key the language file translates. In game:
      * turn on subtitles, put an item in a Trash Bucket, pick up a different item with it, and see
      * "Trash Bucket ejects item".
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void every_sound_event_has_a_translated_subtitle(GameTestHelper helper) {
         JsonObject sounds = readJson("sounds.json");

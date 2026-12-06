@@ -6,7 +6,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 /** Fabric GameTests for protection behavior. */
 public final class ProtectionGameTests {
     /**
-     * Runs {@link ProtectionScenarios#player_fluid_pickup_posts_break_for_each_hand(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#player_fluid_pickup_posts_break_for_each_hand(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -16,7 +17,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#handled_block_interaction_denies_dispenser_cauldron_fill(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#handled_block_interaction_denies_dispenser_cauldron_fill(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -26,7 +28,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#unhandled_block_interaction_lets_dispenser_fill_cauldron(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#unhandled_block_interaction_lets_dispenser_fill_cauldron(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -36,7 +39,8 @@ public final class ProtectionGameTests {
     }
 
     /**
-     * Runs {@link ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect(GameTestHelper)}.
+     * Runs {@link
+     * ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

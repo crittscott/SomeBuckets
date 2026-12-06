@@ -83,6 +83,7 @@ public final class ForgeFluidContainerModel implements IUnbakedGeometry<ForgeFlu
     public static final class Loader implements IGeometryLoader<ForgeFluidContainerModel> {
         /** Shared geometry loader instance. */
         public static final Loader INSTANCE = new Loader();
+
         /** Geometry loader registration name. */
         public static final String NAME = "nbt_fluid_container";
 

@@ -46,8 +46,8 @@ public final class LootGameTests {
      * manifest assigns them to appear, exercising the inject-table pools Fabric's loot-modification
      * callback adds; a Huge Bucket reward must come full of powder snow (64 blocks). In game: open
      * many stronghold library chests; Big, Trash and Mob Buckets turn up among the usual loot.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.WORLD_TIMEOUT)
     public void fabric_loot_registration_adds_manifest_rewards_to_target_tables(

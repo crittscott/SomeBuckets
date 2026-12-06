@@ -16,7 +16,8 @@ public final class RecipeAndFuelGameTests {
     }
 
     /**
-     * Runs {@link RecipeScenarios#huge_bucket_recipe_accepts_only_empty_big_buckets(GameTestHelper)}.
+     * Runs {@link
+     * RecipeScenarios#huge_bucket_recipe_accepts_only_empty_big_buckets(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -46,7 +47,8 @@ public final class RecipeAndFuelGameTests {
     }
 
     /**
-     * Runs {@link RecipeScenarios#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(GameTestHelper)}.
+     * Runs {@link
+     * RecipeScenarios#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -67,7 +69,8 @@ public final class RecipeAndFuelGameTests {
     }
 
     /**
-     * Runs {@link RecipeScenarios#source_bucket_recipe_accepts_only_empty_trash_bucket(GameTestHelper)}.
+     * Runs {@link
+     * RecipeScenarios#source_bucket_recipe_accepts_only_empty_trash_bucket(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -77,7 +80,8 @@ public final class RecipeAndFuelGameTests {
     }
 
     /**
-     * Runs {@link RecipeScenarios#trash_bucket_recipe_accepts_only_empty_junk_bucket(GameTestHelper)}.
+     * Runs {@link
+     * RecipeScenarios#trash_bucket_recipe_accepts_only_empty_junk_bucket(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

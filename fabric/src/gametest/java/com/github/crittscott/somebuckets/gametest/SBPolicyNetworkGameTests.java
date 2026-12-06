@@ -19,8 +19,8 @@ public final class SBPolicyNetworkGameTests {
      * only and run /reload; a connected client stops predicting water and milk Source Bucket use,
      * and after leaving the server it returns to the default allowlist. The test encodes and
      * decodes the payload and applies it directly, without a network connection.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void policy_payload_round_trips_and_applies_to_the_client(GameTestHelper helper) {
@@ -54,8 +54,8 @@ public final class SBPolicyNetworkGameTests {
     /**
      * No in-game form: guards that the client decoder rejects a policy payload claiming more fluids
      * than its bound, as a broken or hostile server might send.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public void oversized_policy_payload_is_rejected(GameTestHelper helper) {

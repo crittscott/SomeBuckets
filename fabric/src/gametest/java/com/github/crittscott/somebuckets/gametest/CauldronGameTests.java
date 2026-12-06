@@ -26,7 +26,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -46,7 +47,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -56,7 +58,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#lava_cauldron_round_trip_normalizes_final_unit(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#lava_cauldron_round_trip_normalizes_final_unit(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -66,7 +69,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#powder_cauldron_round_trip_normalizes_final_unit(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#powder_cauldron_round_trip_normalizes_final_unit(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -86,7 +90,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#big_bucket_use_on_partial_water_cauldron_places_nothing(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#big_bucket_use_on_partial_water_cauldron_places_nothing(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -96,7 +101,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_pours_beside_it(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -107,7 +113,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#powder_big_bucket_use_on_water_cauldron_places_nothing(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#powder_big_bucket_use_on_water_cauldron_places_nothing(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -117,7 +124,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */
@@ -128,7 +136,8 @@ public final class CauldronGameTests {
     }
 
     /**
-     * Runs {@link CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite(GameTestHelper)}.
+     * Runs {@link
+     * CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite(GameTestHelper)}.
      *
      * @param helper the GameTest context for the scenario
      */

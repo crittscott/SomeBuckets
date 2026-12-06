@@ -40,8 +40,8 @@ final class ProtectionScenarios {
     /**
      * In game: in adventure mode, sneak and right-click the side of a block with a Junk Bucket
      * holding carrots; no carrots appear beside the clicked face and the bucket keeps them.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void adventure_player_cannot_eject_stored_items(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();
@@ -71,8 +71,8 @@ final class ProtectionScenarios {
     /**
      * In game: in adventure mode, look down at a water source holding an empty Big Bucket and
      * right-click; the water stays and the bucket stays empty.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void adventure_player_without_placement_permission_cannot_collect(
             GameTestHelper helper) {
@@ -99,8 +99,8 @@ final class ProtectionScenarios {
      * dispatch would not pass that click on to the item. In game: with a mod that acts on
      * right-clicks at a cauldron, a dispenser holding a Source Bucket aimed at it does nothing
      * extra.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void handled_block_interaction_denies_dispenser_cauldron_fill(GameTestHelper helper) {
         dispenseSourceIntoEmptyCauldron(helper, true);
@@ -110,8 +110,8 @@ final class ProtectionScenarios {
      * A player's world-fluid pickup posts the block-break event as that player, from either hand.
      * In game: in someone else's claim, look down at water and right-click with an empty Big Bucket
      * in the main hand, then in the off hand; the water stays and both buckets stay empty.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void player_fluid_pickup_posts_break_for_each_hand(GameTestHelper helper) {
         BlockPos mainTarget = TARGET;
@@ -156,8 +156,8 @@ final class ProtectionScenarios {
      * In game: standing outside a claim, right-click the side of a block with a Big Bucket of water
      * where the space beside that side is claimed; no water appears and the bucket keeps both
      * units.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void refused_place_checks_fallthrough_destination(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -197,8 +197,8 @@ final class ProtectionScenarios {
      * checks, which the test environment lacks. In game: a dispenser holding a Mob Bucket with a
      * cod, facing dry air inside a claim that denies fake players, places no water and keeps the
      * cod.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void refused_place_denies_aquatic_release_water(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -235,8 +235,8 @@ final class ProtectionScenarios {
      * Forge only: Fabric API has no item-pickup event. In game: a dispenser with an empty Junk
      * Bucket facing two dropped diamonds, inside a claim that denies fake-player pickup, leaves
      * them on the ground.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void refused_pickup_denies_dispenser_absorption(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -270,8 +270,8 @@ final class ProtectionScenarios {
     /**
      * Forge only: Fabric API has no item-pickup event. In game: in a claim that denies item pickup,
      * right-click with a Junk Bucket next to two dropped diamonds; they stay on the ground.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void refused_pickup_denies_player_junk_absorption(GameTestHelper helper) {
         assertPlayerAbsorptionRefused(
@@ -281,8 +281,8 @@ final class ProtectionScenarios {
     /**
      * Forge only: Fabric API has no item-pickup event. In game: in a claim that denies item pickup,
      * right-click with a Trash Bucket next to five dropped dirt; they stay on the ground.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void refused_pickup_denies_player_trash_absorption(GameTestHelper helper) {
         assertPlayerAbsorptionRefused(
@@ -294,8 +294,8 @@ final class ProtectionScenarios {
      * taking the click, the dispenser's water Source Bucket fills the empty cauldron and stays
      * assigned. In game: a dispenser holding a water Source Bucket facing an empty cauldron fills
      * it.
-      *
-      * @param helper the GameTest context for the scenario
+     *
+     * @param helper the GameTest context for the scenario
      */
     static void unhandled_block_interaction_lets_dispenser_fill_cauldron(GameTestHelper helper) {
         dispenseSourceIntoEmptyCauldron(helper, false);
