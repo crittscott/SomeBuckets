@@ -48,7 +48,8 @@ public final class CauldronGameTests {
         CauldronScenarios.partial_water_cauldron_is_not_collected(helper);
     }
 
-    /** See {@link CauldronScenarios#big_bucket_use_on_partial_water_cauldron_places_nothing}.
+    /**
+     * See {@link CauldronScenarios#big_bucket_use_on_partial_water_cauldron_places_nothing}.
      *
      * @param helper the GameTest helper
      */
@@ -67,7 +68,8 @@ public final class CauldronGameTests {
         CauldronScenarios.sneaking_big_bucket_use_on_partial_water_cauldron_places_above(helper);
     }
 
-    /** See {@link CauldronScenarios#powder_big_bucket_on_water_cauldron_places_nothing}.
+    /**
+     * See {@link CauldronScenarios#powder_big_bucket_on_water_cauldron_places_nothing}.
      *
      * @param helper the GameTest helper
      */
@@ -85,7 +87,8 @@ public final class CauldronGameTests {
         CauldronScenarios.big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(helper);
     }
 
-    /** See {@link CauldronScenarios#lava_cauldron_round_trip_normalizes_final_unit}.
+    /**
+     * See {@link CauldronScenarios#lava_cauldron_round_trip_normalizes_final_unit}.
      *
      * @param helper the GameTest helper
      */
@@ -93,7 +96,8 @@ public final class CauldronGameTests {
         CauldronScenarios.lava_cauldron_round_trip_normalizes_final_unit(helper);
     }
 
-    /** See {@link CauldronScenarios#powder_cauldron_round_trip_normalizes_final_unit}.
+    /**
+     * See {@link CauldronScenarios#powder_cauldron_round_trip_normalizes_final_unit}.
      *
      * @param helper the GameTest helper
      */
@@ -101,7 +105,8 @@ public final class CauldronGameTests {
         CauldronScenarios.powder_cauldron_round_trip_normalizes_final_unit(helper);
     }
 
-    /** See {@link CauldronScenarios#milk_does_not_fill_empty_cauldron}.
+    /**
+     * See {@link CauldronScenarios#milk_does_not_fill_empty_cauldron}.
      *
      * @param helper the GameTest helper
      */

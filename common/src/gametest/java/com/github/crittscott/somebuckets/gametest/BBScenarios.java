@@ -43,12 +43,13 @@ final class BBScenarios {
     private BBScenarios() {}
 
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
-    /** Runs an action with a scoped placement cancellation. */
 
+    /** Runs an action with a scoped placement cancellation. */
     @FunctionalInterface
     interface ScopedPlaceCancellation {
         /**
          * Runs an action with placement at the target canceled.
+         *
          * @param absoluteTarget the target position
          * @param onEvent the callback when the event fires
          * @param action the action to run
@@ -62,8 +63,7 @@ final class BBScenarios {
      * canceled, places nothing and leaves the Big Bucket unchanged.
      *
      * @param helper the GameTest helper
-      *
-      * @param cancelPlacement the cancel placement
+     * @param cancelPlacement the cancel placement
      */
     static void powder_snow_place_event_cancellation_is_atomic(
             GameTestHelper helper, ScopedPlaceCancellation cancelPlacement) {
@@ -872,7 +872,8 @@ final class BBScenarios {
         helper.succeed();
     }
 
-    /** In game: right-click powder snow with an empty Big Bucket; it collects the block.
+    /**
+     * In game: right-click powder snow with an empty Big Bucket; it collects the block.
      *
      * @param helper the GameTest helper
      */

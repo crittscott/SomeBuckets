@@ -55,6 +55,7 @@ public final class NeoForgeBucketOperations implements BucketOperations {
 
     /** Creates a neo forge bucket operations. */
     public NeoForgeBucketOperations() {}
+
     @Override
     public ServerPlayer automationPlayer(ServerLevel level) {
         return FakePlayerFactory.get(level, DISPENSER_PROFILE);

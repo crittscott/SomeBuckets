@@ -22,10 +22,10 @@ public final class StorageBucketGameTests {
     private StorageBucketGameTests() {}
 
     /**
-    * In game: hold a Junk Bucket holding 20 apples, stand on 10 dropped apples, and right-click;
-    * the dropped apples disappear and the bucket holds one stack of 30.
-    *
-    * @param helper the GameTest helper
+     * In game: hold a Junk Bucket holding 20 apples, stand on 10 dropped apples, and right-click;
+     * the dropped apples disappear and the bucket holds one stack of 30.
+     *
+     * @param helper the GameTest helper
      */
     public static void junk_bucket_absorbs_and_merges_nearby_items(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_absorbs_and_merges_nearby_items(helper);
@@ -54,7 +54,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_world_collect_is_bounded_by_pickup_radius(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_honors_pickup_delay}.
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_honors_pickup_delay}.
      *
      * @param helper the GameTest helper
      */
@@ -62,7 +63,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_honors_pickup_delay(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_respects_item_target_and_records_pickup}.
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_respects_item_target_and_records_pickup}.
      *
      * @param helper the GameTest helper
      */
@@ -71,10 +73,10 @@ public final class StorageBucketGameTests {
     }
 
     /**
-    * In game: right-click 32 dropped ender pearls with an empty Junk Bucket; it stores them as two
-    * stacks of 16.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click 32 dropped ender pearls with an empty Junk Bucket; it stores them as two
+     * stacks of 16.
+     *
+     * @param helper the GameTest helper
      */
     public static void junk_bucket_splits_large_input_across_entries(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_splits_large_input_across_entries(helper);
@@ -92,16 +94,17 @@ public final class StorageBucketGameTests {
     }
 
     /**
-    * In game: store two diamonds and then three apples in a Junk Bucket, sneak, and right-click
-    * the top of a block; the diamonds drop on top of it and the apples stay.
-    *
-    * @param helper the GameTest helper
+     * In game: store two diamonds and then three apples in a Junk Bucket, sneak, and right-click
+     * the top of a block; the diamonds drop on top of it and the apples stay.
+     *
+     * @param helper the GameTest helper
      */
     public static void junk_bucket_world_ejection_is_fifo(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_world_ejection_is_fifo(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_sneak_use_in_air_throws_oldest}.
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_sneak_use_in_air_throws_oldest}.
      *
      * @param helper the GameTest helper
      */
@@ -110,26 +113,27 @@ public final class StorageBucketGameTests {
     }
 
     /**
-    * In game: right-click a pig with a Junk Bucket holding three carrots; the pig shows hearts and
-    * the bucket keeps two carrots.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click a pig with a Junk Bucket holding three carrots; the pig shows hearts and
+     * the bucket keeps two carrots.
+     *
+     * @param helper the GameTest helper
      */
     public static void junk_bucket_feeds_adult_animal(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_feeds_adult_animal(helper);
     }
 
     /**
-    * In game: right-click a piglet with a Junk Bucket holding two carrots; the piglet grows a
-    * little (green particles) and the bucket keeps one carrot.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click a piglet with a Junk Bucket holding two carrots; the piglet grows a
+     * little (green particles) and the bucket keeps one carrot.
+     *
+     * @param helper the GameTest helper
      */
     public static void junk_bucket_feeds_baby_animal(GameTestHelper helper) {
         StorageBucketScenarios.junk_bucket_feeds_baby_animal(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_heals_tamed_wolf_on_breeding_cooldown}.
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_heals_tamed_wolf_on_breeding_cooldown}.
      *
      * @param helper the GameTest helper
      */
@@ -138,10 +142,10 @@ public final class StorageBucketGameTests {
     }
 
     /**
-    * In game: hold a Trash Bucket holding five diamonds next to 12 dropped dirt and right-click;
-    * the dirt is taken and the diamonds are gone.
-    *
-    * @param helper the GameTest helper
+     * In game: hold a Trash Bucket holding five diamonds next to 12 dropped dirt and right-click;
+     * the dirt is taken and the diamonds are gone.
+     *
+     * @param helper the GameTest helper
      */
     public static void trash_bucket_replaces_incompatible_world_stack(GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_replaces_incompatible_world_stack(helper);
@@ -163,7 +167,6 @@ public final class StorageBucketGameTests {
      * bucket and right-click a slot of apples, right-click the bucket's slot with apples on the
      * cursor, or right-click dropped apples); each time it ends up holding just the 10 new apples.
      *
-     *
      * @param helper the GameTest helper
      */
     public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
@@ -184,10 +187,10 @@ public final class StorageBucketGameTests {
     }
 
     /**
-    * In game: drop a diamond and an emerald together and right-click once with an empty Trash
-    * Bucket; only one of them is taken.
-    *
-    * @param helper the GameTest helper
+     * In game: drop a diamond and an emerald together and right-click once with an empty Trash
+     * Bucket; only one of them is taken.
+     *
+     * @param helper the GameTest helper
      */
     public static void trash_bucket_processes_only_one_world_entity_per_use(GameTestHelper helper) {
         StorageBucketScenarios.trash_bucket_processes_only_one_world_entity_per_use(helper);
@@ -203,7 +206,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.junk_bucket_inventory_right_click_inserts_and_extracts(helper);
     }
 
-    /** See {@link StorageBucketScenarios#junk_bucket_inventory_prediction_is_deterministic}.
+    /**
+     * See {@link StorageBucketScenarios#junk_bucket_inventory_prediction_is_deterministic}.
      *
      * @param helper the GameTest helper
      */
@@ -216,7 +220,6 @@ public final class StorageBucketGameTests {
      * reaches together (bundles, container components, Junk and Trash Buckets, every other bucket),
      * and that a dropped filled Big Bucket is collected with its contents.
      *
-     *
      * @param helper the GameTest helper
      */
     public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
@@ -225,7 +228,8 @@ public final class StorageBucketGameTests {
                 helper);
     }
 
-    /** See {@link StorageBucketScenarios#stacked_storage_buckets_refuse_inventory_gestures}.
+    /**
+     * See {@link StorageBucketScenarios#stacked_storage_buckets_refuse_inventory_gestures}.
      *
      * @param helper the GameTest helper
      */
@@ -233,7 +237,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.stacked_storage_buckets_refuse_inventory_gestures(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_buckets_honor_slot_take_rules}.
+    /**
+     * See {@link StorageBucketScenarios#storage_buckets_honor_slot_take_rules}.
      *
      * @param helper the GameTest helper
      */
@@ -253,7 +258,8 @@ public final class StorageBucketGameTests {
                 helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal}.
+    /**
+     * See {@link StorageBucketScenarios#storage_bucket_with_stored_food_tempts_animal}.
      *
      * @param helper the GameTest helper
      */
@@ -261,7 +267,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.storage_bucket_with_stored_food_tempts_animal(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_bucket_tempting_follows_content_changes}.
+    /**
+     * See {@link StorageBucketScenarios#storage_bucket_tempting_follows_content_changes}.
      *
      * @param helper the GameTest helper
      */
@@ -269,7 +276,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.storage_bucket_tempting_follows_content_changes(helper);
     }
 
-    /** See {@link StorageBucketScenarios#storage_bucket_with_stored_wheat_tempts_goat}.
+    /**
+     * See {@link StorageBucketScenarios#storage_bucket_with_stored_wheat_tempts_goat}.
      *
      * @param helper the GameTest helper
      */
@@ -277,7 +285,8 @@ public final class StorageBucketGameTests {
         StorageBucketScenarios.storage_bucket_with_stored_wheat_tempts_goat(helper);
     }
 
-    /** See {@link StorageBucketScenarios#empty_storage_bucket_does_not_tempt_goat}.
+    /**
+     * See {@link StorageBucketScenarios#empty_storage_bucket_does_not_tempt_goat}.
      *
      * @param helper the GameTest helper
      */

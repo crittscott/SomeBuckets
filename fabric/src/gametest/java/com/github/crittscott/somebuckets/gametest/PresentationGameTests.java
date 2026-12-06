@@ -10,11 +10,10 @@ public final class PresentationGameTests {
 
     /** Creates a presentation game tests. */
     public PresentationGameTests() {}
+
     /**
      * In game: hover over a Big or Huge Bucket holding water, lava, milk, or powder snow and over
      * assigned Source Buckets; each name names its contents, such as "Big Water Bucket".
-     *
-     *
      *
      * @param helper the GameTest helper
      */
@@ -27,7 +26,8 @@ public final class PresentationGameTests {
                 FabricItems.SOURCE_BUCKET);
     }
 
-    /** See {@link PresentationScenarios#item_definitions_match_bucket_state}.
+    /**
+     * See {@link PresentationScenarios#item_definitions_match_bucket_state}.
      *
      * @param helper the GameTest helper
      */
@@ -41,8 +41,6 @@ public final class PresentationGameTests {
      * In game: open the Some Buckets creative tab; it lists empty Big and Huge Buckets, then full
      * water, lava, milk, and powder snow variants, then empty and assigned Source Buckets, then the
      * Junk, Mob, and Trash Buckets.
-     *
-     *
      *
      * @param helper the GameTest helper
      */

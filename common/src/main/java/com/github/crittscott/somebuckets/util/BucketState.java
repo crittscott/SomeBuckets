@@ -57,12 +57,13 @@ public final class BucketState {
     private static final long ENTRY_COUNT_MULTIPLIER = 0xD1B54A32D192ED03L;
 
     private BucketState() {}
-    /** Returns the bucket mode stored on the stack.
+
+    /**
+     * Returns the bucket mode stored on the stack.
      *
      * @param stack the item stack
-      * @return the stored bucket mode
+     * @return the stored bucket mode
      */
-
     public static Mode getMode(ItemStack stack) {
         if (stack.has(ModDataComponentTypes.FLUID_CONTENT)) return Mode.FLUID;
         if (stack.has(ModDataComponentTypes.MILK_AMOUNT)) return Mode.MILK;
@@ -482,7 +483,8 @@ public final class BucketState {
         afterMutation(container);
     }
 
-    /** Replaces the render-layout seed without changing stored items.
+    /**
+     * Replaces the render-layout seed without changing stored items.
      *
      * @param container the container
      * @param layoutSeed the layout seed
@@ -495,10 +497,11 @@ public final class BucketState {
                 new JunkContents(junk.items(), layoutSeed, junk.setAside()));
     }
 
-    /** Returns the stored render-layout seed, or zero for an empty storage bucket.
+    /**
+     * Returns the stored render-layout seed, or zero for an empty storage bucket.
      *
      * @param container the container
-      * @return the stored junk layout seed
+     * @return the stored junk layout seed
      */
     public static long getJunkLayoutSeed(ItemStack container) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
@@ -508,10 +511,10 @@ public final class BucketState {
     /**
      * Advances the render-layout seed from insertion state shared by client and server. Registry-id
      * characters are mixed directly, avoiding identity-dependent object hashes.
-      *
-      * @param amountMoved the amount moved
-      * @param container the container
-      * @param incoming the incoming
+     *
+     * @param amountMoved the amount moved
+     * @param container the container
+     * @param incoming the incoming
      */
     public static void advanceJunkLayout(ItemStack container, ItemStack incoming, int amountMoved) {
         JunkContents junk = container.get(ModDataComponentTypes.JUNK_CONTENTS);
@@ -521,13 +524,14 @@ public final class BucketState {
                 nextJunkLayoutSeed(junk.layoutSeed(), incoming, amountMoved, junk.items().size()));
     }
 
-    /** Pure transition used when several insertions are accumulated before storage is committed.
+    /**
+     * Pure transition used when several insertions are accumulated before storage is committed.
      *
      * @param amountMoved the amount moved
      * @param incoming the incoming
      * @param previousSeed the previous seed
      * @param resultingEntryCount the resulting entry count
-      * @return the next junk layout seed
+     * @return the next junk layout seed
      */
     public static long nextJunkLayoutSeed(
             long previousSeed, ItemStack incoming, int amountMoved, int resultingEntryCount) {

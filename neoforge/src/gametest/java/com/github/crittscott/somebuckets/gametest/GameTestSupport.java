@@ -37,8 +37,8 @@ final class GameTestSupport extends SharedGameTestSupport {
      * position; the provider returns {@code null} unless a {@link SidedFluidBlockEntity} is
      * installed there and the queried side matches its exposed face. Wired from {@link
      * SomeBucketsGameTestMod}.
-      *
-      * @param event the event
+     *
+     * @param event the event
      */
     static void registerTestCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlock(
@@ -54,9 +54,9 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as NeoForge
      * reports it.
-      *
-      * @param stack the item stack
-      * @return the item left after crafting
+     *
+     * @param stack the item stack
+     * @return the item left after crafting
      */
     static ItemStack craftingRemainder(ItemStack stack) {
         return stack.getCraftingRemainder();
@@ -66,10 +66,10 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click in air as the server does: NeoForge's {@link
      * PlayerInteractEvent.RightClickItem}, whose cancellation result answers the click, then the
      * held item's own {@code use}.
-      *
-      * @param hand the hand
-      * @param player the player
-      * @return the item interaction result
+     *
+     * @param hand the hand
+     * @param player the player
+     * @return the item interaction result
      */
     static InteractionResult useItem(Player player, InteractionHand hand) {
         PlayerInteractEvent.RightClickItem event =
@@ -82,11 +82,11 @@ final class GameTestSupport extends SharedGameTestSupport {
      * Dispatches a player's right-click on an entity as the server does: NeoForge's {@link
      * PlayerInteractEvent.EntityInteract}, whose cancellation result answers the click, then
      * vanilla's {@link Player#interactOn}.
-      *
-      * @param entity the entity
-      * @param hand the hand
-      * @param player the player
-      * @return the entity interaction result
+     *
+     * @param entity the entity
+     * @param hand the hand
+     * @param player the player
+     * @return the entity interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -98,6 +98,7 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     /**
      * Creates a sided test tank with unrestricted transfers.
+     *
      * @param helper the GameTest helper
      * @param relative the position relative to the test
      * @param exposedFace the exposed side
@@ -158,8 +159,10 @@ final class GameTestSupport extends SharedGameTestSupport {
     static final class SidedFluidBlockEntity extends BlockEntity {
         /** Exposed face. */
         final Direction exposedFace;
+
         /** Handler. */
         final IFluidHandler handler;
+
         private final FluidTank tank;
 
         private SidedFluidBlockEntity(
@@ -194,11 +197,12 @@ final class GameTestSupport extends SharedGameTestSupport {
             this.tank.setFluid(NeoForgeFluidStacks.of(contents));
             this.handler = tank;
         }
+
         /**
          * Returns the fluid stored in the test tank.
+         *
          * @return the stored fluid
          */
-
         StoredFluid contents() {
             return NeoForgeFluidStacks.stored(tank.getFluid());
         }

@@ -29,6 +29,7 @@ public final class ProtectionGameTests {
 
     /** Creates a protection game tests. */
     public ProtectionGameTests() {}
+
     private static final ThreadLocal<List<BlockPos>> DENIED_BREAKS = new ThreadLocal<>();
     private static final ThreadLocal<ClaimProbe> COMMON_PROTECTION_PROBE = new ThreadLocal<>();
 
@@ -58,7 +59,8 @@ public final class ProtectionGameTests {
                 });
     }
 
-    /** See {@link ProtectionScenarios#automation_outside_world_border_cannot_take_fluid}.
+    /**
+     * See {@link ProtectionScenarios#automation_outside_world_border_cannot_take_fluid}.
      *
      * @param helper the GameTest helper
      */
@@ -67,7 +69,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.automation_outside_world_border_cannot_take_fluid(helper);
     }
 
-    /** See {@link ProtectionScenarios#automation_outside_world_border_cannot_use_cauldron}.
+    /**
+     * See {@link ProtectionScenarios#automation_outside_world_border_cannot_use_cauldron}.
      *
      * @param helper the GameTest helper
      */
@@ -76,7 +79,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.automation_outside_world_border_cannot_use_cauldron(helper);
     }
 
-    /** See {@link ProtectionScenarios#automation_outside_world_border_cannot_release}.
+    /**
+     * See {@link ProtectionScenarios#automation_outside_world_border_cannot_release}.
      *
      * @param helper the GameTest helper
      */
@@ -85,7 +89,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.automation_outside_world_border_cannot_release(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_without_build_permission_cannot_place_fluid}.
+    /**
+     * See {@link ProtectionScenarios#player_without_build_permission_cannot_place_fluid}.
      *
      * @param helper the GameTest helper
      */
@@ -94,7 +99,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_without_build_permission_cannot_place_fluid(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_without_build_permission_cannot_eject}.
+    /**
+     * See {@link ProtectionScenarios#player_without_build_permission_cannot_eject}.
      *
      * @param helper the GameTest helper
      */
@@ -103,7 +109,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_without_build_permission_cannot_eject(helper);
     }
 
-    /** See {@link ProtectionScenarios#dispenser_acts_as_stable_automation_player}.
+    /**
+     * See {@link ProtectionScenarios#dispenser_acts_as_stable_automation_player}.
      *
      * @param helper the GameTest helper
      */
@@ -124,7 +131,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.adventure_player_without_placement_permission_cannot_collect(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_outside_world_border_cannot_capture_mob}.
+    /**
+     * See {@link ProtectionScenarios#player_outside_world_border_cannot_capture_mob}.
      *
      * @param helper the GameTest helper
      */
@@ -133,7 +141,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_outside_world_border_cannot_capture_mob(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_outside_world_border_cannot_milk}.
+    /**
+     * See {@link ProtectionScenarios#player_outside_world_border_cannot_milk}.
      *
      * @param helper the GameTest helper
      */
@@ -142,7 +151,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_outside_world_border_cannot_milk(helper);
     }
 
-    /** See {@link ProtectionScenarios#automation_outside_world_border_cannot_milk}.
+    /**
+     * See {@link ProtectionScenarios#automation_outside_world_border_cannot_milk}.
      *
      * @param helper the GameTest helper
      */
@@ -151,7 +161,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.automation_outside_world_border_cannot_milk(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_outside_world_border_cannot_vacuum_items}.
+    /**
+     * See {@link ProtectionScenarios#player_outside_world_border_cannot_vacuum_items}.
      *
      * @param helper the GameTest helper
      */
@@ -160,7 +171,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_outside_world_border_cannot_vacuum_items(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_outside_world_border_cannot_feed_animal}.
+    /**
+     * See {@link ProtectionScenarios#player_outside_world_border_cannot_feed_animal}.
      *
      * @param helper the GameTest helper
      */
@@ -169,7 +181,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_outside_world_border_cannot_feed_animal(helper);
     }
 
-    /** See {@link ProtectionScenarios#automation_ignores_build_permission}.
+    /**
+     * See {@link ProtectionScenarios#automation_ignores_build_permission}.
      *
      * @param helper the GameTest helper
      */
@@ -178,7 +191,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.automation_ignores_build_permission(helper);
     }
 
-    /** See {@link ProtectionScenarios#player_cannot_capture_another_players_pet}.
+    /**
+     * See {@link ProtectionScenarios#player_cannot_capture_another_players_pet}.
      *
      * @param helper the GameTest helper
      */
@@ -187,7 +201,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.player_cannot_capture_another_players_pet(helper);
     }
 
-    /** See {@link ProtectionScenarios#automation_cannot_capture_owned_pet}.
+    /**
+     * See {@link ProtectionScenarios#automation_cannot_capture_owned_pet}.
      *
      * @param helper the GameTest helper
      */
@@ -196,7 +211,8 @@ public final class ProtectionGameTests {
         ProtectionScenarios.automation_cannot_capture_owned_pet(helper);
     }
 
-    /** See {@link ProtectionScenarios#automation_does_not_feed_untamed_cat}.
+    /**
+     * See {@link ProtectionScenarios#automation_does_not_feed_untamed_cat}.
      *
      * @param helper the GameTest helper
      */

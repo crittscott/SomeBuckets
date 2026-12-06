@@ -29,6 +29,7 @@ public final class SomeBucketsFabric implements ModInitializer {
 
     /** Creates a some buckets fabric. */
     public SomeBucketsFabric() {}
+
     /** Installs platform services and registers all common-side Fabric content and callbacks. */
     @Override
     public void onInitialize() {

@@ -34,7 +34,8 @@ public final class BlockCapabilityGameTests {
                 helper);
     }
 
-    /** See {@link BlockCapabilityScenarios#block_capability_uses_contacted_side}.
+    /**
+     * See {@link BlockCapabilityScenarios#block_capability_uses_contacted_side}.
      *
      * @param helper the GameTest helper
      */
@@ -42,7 +43,8 @@ public final class BlockCapabilityGameTests {
         BlockCapabilityScenarios.block_capability_uses_contacted_side(helper);
     }
 
-    /** See {@link BlockCapabilityScenarios#partial_block_transactions_refuse_without_mutation}.
+    /**
+     * See {@link BlockCapabilityScenarios#partial_block_transactions_refuse_without_mutation}.
      *
      * @param helper the GameTest helper
      */

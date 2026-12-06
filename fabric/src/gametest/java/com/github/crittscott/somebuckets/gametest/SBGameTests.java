@@ -31,13 +31,14 @@ public final class SBGameTests {
 
     /** Creates a s b game tests. */
     public SBGameTests() {}
+
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     /**
-    * In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
-    * bucket becomes a lava Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
+     * bucket becomes a lava Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_source_acquires_world_fluid(GameTestHelper helper) {
@@ -57,10 +58,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
-    * its water, and the bucket becomes a water Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
+     * its water, and the bucket becomes a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void waterlogged_block_assigns_source_and_survives(GameTestHelper helper) {
@@ -68,11 +69,11 @@ public final class SBGameTests {
     }
 
     /**
-    * No in-game form: guards the take rule alone, that a water Source Bucket never takes lava. A
-    * player's sneak-use on lava is covered by {@link
-    * #assigned_source_sneak_right_click_ignores_different_world_fluid}.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards the take rule alone, that a water Source Bucket never takes lava. A
+     * player's sneak-use on lava is covered by {@link
+     * #assigned_source_sneak_right_click_ignores_different_world_fluid}.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_refuses_reassignment(GameTestHelper helper) {
@@ -116,10 +117,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
-    * loses its water and the bucket stays a water Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
+     * loses its water and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void assigned_source_takes_matching_waterlogged_source(GameTestHelper helper) {
@@ -127,17 +128,18 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: right-click the floor in two places with a water Source Bucket; water appears in
-    * both and the bucket stays a water Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click the floor in two places with a water Source Bucket; water appears in
+     * both and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_places_repeatedly_without_consumption(GameTestHelper helper) {
         SBScenarios.source_places_repeatedly_without_consumption(helper);
     }
 
-    /** See {@link SBScenarios#source_serves_cauldron_from_block_use}.
+    /**
+     * See {@link SBScenarios#source_serves_cauldron_from_block_use}.
      *
      * @param helper the GameTest helper
      */
@@ -147,11 +149,11 @@ public final class SBGameTests {
     }
 
     /**
-    * No in-game form: guards the Source Bucket's cauldron take rule that player clicks and
-    * dispensers share: a full water cauldron empties and assigns water. Each loader's {@code
-    * CauldronGameTests} clicks a cauldron as a player.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards the Source Bucket's cauldron take rule that player clicks and
+     * dispensers share: a full water cauldron empties and assigns water. Each loader's {@code
+     * CauldronGameTests} clicks a cauldron as a player.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_source_acquires_full_water_cauldron(GameTestHelper helper) {
@@ -159,11 +161,11 @@ public final class SBGameTests {
     }
 
     /**
-    * No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
-    * dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.
-    * Each loader's {@code CauldronGameTests} clicks a cauldron as a player.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
+     * dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.
+     * Each loader's {@code CauldronGameTests} clicks a cauldron as a player.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_fills_empty_cauldron_without_consumption(GameTestHelper helper) {
@@ -171,10 +173,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
-    * Bucket. Right-click a calf; nothing happens.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
+     * Bucket. Right-click a calf; nothing happens.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void adult_cow_assigns_milk_but_baby_does_not(GameTestHelper helper) {
@@ -182,10 +184,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
-    * still a milk Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
+     * still a milk Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_milk_is_not_consumed_by_drinking(GameTestHelper helper) {
@@ -193,10 +195,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
-    * Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
+     * Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void normal_use_in_air_preserves_source_assignment(GameTestHelper helper) {
@@ -204,10 +206,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: sneak, look at the sky, and right-click with a lava Source Bucket; it becomes an
-    * empty Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: sneak, look at the sky, and right-click with a lava Source Bucket; it becomes an
+     * empty Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void sneak_use_in_air_clears_source_assignment(GameTestHelper helper) {
@@ -215,10 +217,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: sneak, look at the sky, and right-click with a milk Source Bucket; it becomes an
-    * empty Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: sneak, look at the sky, and right-click with a milk Source Bucket; it becomes an
+     * empty Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void sneak_use_in_air_clears_source_milk_assignment(GameTestHelper helper) {
@@ -226,10 +228,10 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: look at the sky and right-click with a milk Source Bucket without sneaking; you
-    * start drinking and it stays a milk Source Bucket.
-    *
-    * @param helper the GameTest helper
+     * In game: look at the sky and right-click with a milk Source Bucket without sneaking; you
+     * start drinking and it stays a milk Source Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void normal_use_in_air_on_source_milk_preserves_assignment(GameTestHelper helper) {
@@ -237,9 +239,9 @@ public final class SBGameTests {
     }
 
     /**
-    * In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.
-    *
-    * @param helper the GameTest helper
+     * In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_does_not_support_powder_snow(GameTestHelper helper) {
@@ -364,10 +366,10 @@ public final class SBGameTests {
     }
 
     /**
-    * No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
-    * fluid and no milk.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
+     * fluid and no milk.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_allow_list_disables_all_source_contents(GameTestHelper helper) {

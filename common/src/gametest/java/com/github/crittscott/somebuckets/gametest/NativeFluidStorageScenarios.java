@@ -15,7 +15,8 @@ import java.util.Objects;
 final class NativeFluidStorageScenarios {
     private NativeFluidStorageScenarios() {}
 
-    /** No in-game form: simulated native fluid fill leaves the Big Bucket unchanged.
+    /**
+     * No in-game form: simulated native fluid fill leaves the Big Bucket unchanged.
      *
      * @param helper the GameTest helper
      * @param probes the probes
@@ -37,8 +38,7 @@ final class NativeFluidStorageScenarios {
      * state.
      *
      * @param helper the GameTest helper
-      *
-      * @param probes the probes
+     * @param probes the probes
      */
     static void big_bucket_capability_partial_drain_and_simulation_preserve_state(
             GameTestHelper helper, ProbeFactory probes) {
@@ -78,8 +78,7 @@ final class NativeFluidStorageScenarios {
      * emptiness.
      *
      * @param helper the GameTest helper
-      *
-      * @param probes the probes
+     * @param probes the probes
      */
     static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
             GameTestHelper helper, ProbeFactory probes) {
@@ -107,7 +106,8 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: native item storage refuses a different fluid without mutation.
+    /**
+     * No in-game form: native item storage refuses a different fluid without mutation.
      *
      * @param helper the GameTest helper
      * @param probes the probes
@@ -126,7 +126,8 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: powder-snow mode appears empty through the native fluid API.
+    /**
+     * No in-game form: powder-snow mode appears empty through the native fluid API.
      *
      * @param helper the GameTest helper
      * @param probes the probes
@@ -144,8 +145,7 @@ final class NativeFluidStorageScenarios {
      * stays drinkable milk in the bucket. Without a loader milk fluid, milk appears empty.
      *
      * @param helper the GameTest helper
-      *
-      * @param probes the probes
+     * @param probes the probes
      */
     static void milk_is_exchanged_as_the_loader_milk_fluid(
             GameTestHelper helper, ProbeFactory probes) {
@@ -188,7 +188,8 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: an assigned Source Bucket is an infinite native fluid source and sink.
+    /**
+     * No in-game form: an assigned Source Bucket is an infinite native fluid source and sink.
      *
      * @param helper the GameTest helper
      * @param probes the probes
@@ -209,49 +210,51 @@ final class NativeFluidStorageScenarios {
         GameTestSupport.assertFluid(probe.stack(), Fluids.WATER, 1_000);
         helper.succeed();
     }
-    /** Opens a fluid probe for a stack. */
 
+    /** Opens a fluid probe for a stack. */
     @FunctionalInterface
     interface ProbeFactory {
-        /** Opens a fluid probe for the given stack.
+        /**
+         * Opens a fluid probe for the given stack.
          *
          * @return the fluid probe
-          *
-          * @param stack the item stack
+         * @param stack the item stack
          */
         FluidProbe open(ItemStack stack);
     }
-    /** Provides access to a test fluid storage. */
 
+    /** Provides access to a test fluid storage. */
     interface FluidProbe {
-        /** Returns the stack backing the fluid probe.
+        /**
+         * Returns the stack backing the fluid probe.
          *
          * @return the stack backing the probe
          */
         ItemStack stack();
-        /** Fills the test storage with offered fluid.
+
+        /**
+         * Fills the test storage with offered fluid.
          *
          * @return the amount inserted into the storage
-          *
-          * @param execute the execute
-          * @param offered the offered
+         * @param execute the execute
+         * @param offered the offered
          */
-
         int fill(StoredFluid offered, boolean execute);
-        /** Drains the requested amount from the test storage.
+
+        /**
+         * Drains the requested amount from the test storage.
          *
          * @return the fluid extracted from the storage
-          *
-          * @param amountMb the amount mb
-          * @param execute the execute
+         * @param amountMb the amount mb
+         * @param execute the execute
          */
-
         StoredFluid drain(int amountMb, boolean execute);
-        /** Checks whether the recorded contents are empty.
+
+        /**
+         * Checks whether the recorded contents are empty.
          *
          * @return whether the storage or event record is empty
          */
-
         boolean isEmpty();
     }
 }

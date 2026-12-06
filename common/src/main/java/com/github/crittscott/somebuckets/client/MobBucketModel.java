@@ -32,7 +32,8 @@ public final class MobBucketModel implements ItemModel {
         this.delegate = delegate;
     }
 
-    /** The bucket vessel and its two tinted overlays use the normal block-model renderer.
+    /**
+     * The bucket vessel and its two tinted overlays use the normal block-model renderer.
      *
      * @param model the model
      */

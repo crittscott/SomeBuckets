@@ -12,11 +12,12 @@ import java.util.function.Consumer;
 /** Registers this loader's test functions for the test-instance data pack. */
 final class GameTestFunctions {
     private GameTestFunctions() {}
-    /** Registers the GameTest functions on the event bus.
+
+    /**
+     * Registers the GameTest functions on the event bus.
      *
      * @param bus the bus
      */
-
     static void register(BusGroup bus) {
         DeferredRegister<Consumer<GameTestHelper>> tests =
                 DeferredRegister.create(Registries.TEST_FUNCTION, SomeBuckets.MODID);

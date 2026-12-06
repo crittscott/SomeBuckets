@@ -44,6 +44,7 @@ import javax.annotation.Nullable;
 public final class MobEggColors {
     /** The side length of a sampled egg image. */
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
+
     private static final int MISSING_COLOR = 0xFF808080;
     private static final ResourceLocation OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
     private static final Codec<Integer> RGB_CODEC =
@@ -64,7 +65,8 @@ public final class MobEggColors {
     /** Only override JSON is prepared in the resource-reload worker. GPU work starts on demand. */
     record Loaded(Map<ResourceLocation, Colors> overrides) {}
 
-    /** Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only.
+    /**
+     * Client-thread snapshot for a diagnostic sweep; its pixel arrays are read-only.
      *
      * @param eggs the eggs
      * @param overrides the overrides
@@ -73,9 +75,10 @@ public final class MobEggColors {
 
     /**
      * Straight-alpha, top-to-bottom ARGB thumbnail and either its palette or a failure explanation.
-      * @param colors the sampled colors
-      * @param error the sampling error
-      * @param pixels the sampled pixels
+     *
+     * @param colors the sampled colors
+     * @param error the sampling error
+     * @param pixels the sampled pixels
      */
     // Pixel snapshots are read-only shared GPU results; record value equality is never used.
     @SuppressWarnings("ArrayRecordComponent")
@@ -84,8 +87,8 @@ public final class MobEggColors {
     /**
      * The two overlay colors of the captured mob, with gray used while a sample is pending or
      * absent.
-      *
-      * @param index the index
+     *
+     * @param index the index
      */
     public record Tint(int index) implements ItemTintSource {
         public static final MapCodec<Tint> MAP_CODEC =
@@ -211,7 +214,8 @@ public final class MobEggColors {
 
     /**
      * Queues every registered egg, including overridden ones, and completes after their readbacks.
-      * @return a future containing the palette sampling report
+     *
+     * @return a future containing the palette sampling report
      */
     public static CompletableFuture<ReportSamples> sampleAll() {
         State state = current;

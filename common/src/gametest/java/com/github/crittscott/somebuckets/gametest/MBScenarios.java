@@ -114,12 +114,13 @@ final class MBScenarios {
                 "Invisible pixels supplied a palette");
         helper.succeed();
     }
-    /** Runs an action with a scoped entity spawn veto. */
 
+    /** Runs an action with a scoped entity spawn veto. */
     @FunctionalInterface
     interface SpawnVeto {
         /**
          * Runs an action while vetoing the specified entity spawn.
+         *
          * @param storedUuid the stored entity identifier
          * @param action the action to run
          */
@@ -152,8 +153,7 @@ final class MBScenarios {
      * water stays, the cod stays in the Mob Bucket, and no use is counted.
      *
      * @param helper the GameTest helper
-      *
-      * @param vetoSpawn the veto spawn
+     * @param vetoSpawn the veto spawn
      */
     static void rejected_aquatic_spawn_preserves_committed_water_and_snapshot(
             GameTestHelper helper, SpawnVeto vetoSpawn) {
@@ -193,8 +193,7 @@ final class MBScenarios {
      * verifies one event reporting water, then an unchanged world and bucket.
      *
      * @param helper the GameTest helper
-      *
-      * @param denyingPlacements the denying placements
+     * @param denyingPlacements the denying placements
      */
     static void cancelled_place_check_keeps_aquatic_mob_in_bucket(
             GameTestHelper helper, ProtectionScenarios.ScopedPlaceDenial denyingPlacements) {

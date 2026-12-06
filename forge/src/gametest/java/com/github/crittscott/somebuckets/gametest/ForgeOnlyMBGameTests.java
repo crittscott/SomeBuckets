@@ -36,7 +36,8 @@ public final class ForgeOnlyMBGameTests {
                 });
     }
 
-    /** See {@link MBScenarios#cancelled_place_check_keeps_aquatic_mob_in_bucket}.
+    /**
+     * See {@link MBScenarios#cancelled_place_check_keeps_aquatic_mob_in_bucket}.
      *
      * @param helper the GameTest helper
      */

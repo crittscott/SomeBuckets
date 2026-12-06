@@ -7,10 +7,10 @@ public final class AutomationGameTests {
     private AutomationGameTests() {}
 
     /**
-    * In game: power a dispenser holding an empty Big Bucket that faces a water source; the source
-    * disappears and the Big Bucket, still in the dispenser, holds one unit of water.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding an empty Big Bucket that faces a water source; the source
+     * disappears and the Big Bucket, still in the dispenser, holds one unit of water.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_big_bucket_collects_world_source(GameTestHelper helper) {
         AutomationScenarios.dispenser_big_bucket_collects_world_source(helper);
@@ -27,7 +27,8 @@ public final class AutomationGameTests {
         AutomationScenarios.dispenser_big_bucket_places_world_fluid_and_consumes_unit(helper);
     }
 
-    /** See {@link AutomationScenarios#dispensers_do_not_fall_through_solid_front_block}.
+    /**
+     * See {@link AutomationScenarios#dispensers_do_not_fall_through_solid_front_block}.
      *
      * @param helper the GameTest helper
      */
@@ -36,22 +37,22 @@ public final class AutomationGameTests {
     }
 
     /**
-    * In game: power a dispenser holding an empty Big Bucket that faces a powder snow block; the
-    * block goes into the bucket. Power it again; the powder snow is placed back and the bucket is
-    * empty.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding an empty Big Bucket that faces a powder snow block; the
+     * block goes into the bucket. Power it again; the powder snow is placed back and the bucket is
+     * empty.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_big_bucket_round_trips_powder_snow(GameTestHelper helper) {
         AutomationScenarios.dispenser_big_bucket_round_trips_powder_snow(helper);
     }
 
     /**
-    * In game: power a dispenser holding an empty Big Bucket that faces a full water cauldron; the
-    * cauldron empties into the bucket. Power it again; the cauldron is full again and the bucket
-    * empty.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding an empty Big Bucket that faces a full water cauldron; the
+     * cauldron empties into the bucket. Power it again; the cauldron is full again and the bucket
+     * empty.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_big_bucket_round_trips_full_cauldron(GameTestHelper helper) {
         AutomationScenarios.dispenser_big_bucket_round_trips_full_cauldron(helper);
@@ -113,7 +114,8 @@ public final class AutomationGameTests {
         AutomationScenarios.dispenser_assigned_source_takes_matching_world_source(helper);
     }
 
-    /** See {@link AutomationScenarios#dispenser_source_places_into_different_world_fluid}.
+    /**
+     * See {@link AutomationScenarios#dispenser_source_places_into_different_world_fluid}.
      *
      * @param helper the GameTest helper
      */
@@ -122,20 +124,20 @@ public final class AutomationGameTests {
     }
 
     /**
-    * In game: power a dispenser holding an empty Source Bucket that faces an adult cow; the bucket
-    * becomes a milk Source Bucket and the cow is unharmed.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding an empty Source Bucket that faces an adult cow; the bucket
+     * becomes a milk Source Bucket and the cow is unharmed.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_empty_source_milks_adult_cow(GameTestHelper helper) {
         AutomationScenarios.dispenser_empty_source_milks_adult_cow(helper);
     }
 
     /**
-    * In game: power a dispenser holding an empty Mob Bucket that faces a pig; the pig disappears
-    * and the Mob Bucket in the dispenser holds one pig.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding an empty Mob Bucket that faces a pig; the pig disappears
+     * and the Mob Bucket in the dispenser holds one pig.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_empty_mob_bucket_captures_one_entity(GameTestHelper helper) {
         AutomationScenarios.dispenser_empty_mob_bucket_captures_one_entity(helper);
@@ -168,7 +170,6 @@ public final class AutomationGameTests {
      * In game: power a dispenser holding a Mob Bucket with eight pigs that faces a pig; nothing
      * happens: the pig stays and none is released.
      *
-     *
      * @param helper the GameTest helper
      */
     public static void dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(
@@ -178,10 +179,10 @@ public final class AutomationGameTests {
     }
 
     /**
-    * In game: power a dispenser holding a Mob Bucket with one pig that faces empty space; the pig
-    * is released in front and the bucket is empty.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding a Mob Bucket with one pig that faces empty space; the pig
+     * is released in front and the bucket is empty.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_nonempty_mob_bucket_releases_entity(GameTestHelper helper) {
         AutomationScenarios.dispenser_nonempty_mob_bucket_releases_entity(helper);
@@ -221,10 +222,10 @@ public final class AutomationGameTests {
     }
 
     /**
-    * In game: power a dispenser holding a Junk Bucket with 20 apples that faces 10 dropped apples;
-    * the dropped apples disappear and the bucket holds one stack of 30.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding a Junk Bucket with 20 apples that faces 10 dropped apples;
+     * the dropped apples disappear and the bucket holds one stack of 30.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_junk_bucket_absorbs_and_merges_front_items(GameTestHelper helper) {
         AutomationScenarios.dispenser_junk_bucket_absorbs_and_merges_front_items(helper);
@@ -241,7 +242,8 @@ public final class AutomationGameTests {
         AutomationScenarios.dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked(helper);
     }
 
-    /** See {@link AutomationScenarios#dispenser_junk_bucket_ejects_oldest_stack}.
+    /**
+     * See {@link AutomationScenarios#dispenser_junk_bucket_ejects_oldest_stack}.
      *
      * @param helper the GameTest helper
      */
@@ -250,40 +252,40 @@ public final class AutomationGameTests {
     }
 
     /**
-    * In game: power a dispenser holding a Trash Bucket with diamonds that faces two dropped stacks
-    * of other items; exactly one of them is taken in and the bucket still holds one stack.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding a Trash Bucket with diamonds that faces two dropped stacks
+     * of other items; exactly one of them is taken in and the bucket still holds one stack.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_trash_bucket_replaces_one_front_item(GameTestHelper helper) {
         AutomationScenarios.dispenser_trash_bucket_replaces_one_front_item(helper);
     }
 
     /**
-    * In game: power a dispenser holding a Junk Bucket with three carrots that faces an adult pig;
-    * the pig enters love mode and the bucket keeps two carrots.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding a Junk Bucket with three carrots that faces an adult pig;
+     * the pig enters love mode and the bucket keeps two carrots.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_junk_bucket_feeds_one_adult_animal(GameTestHelper helper) {
         AutomationScenarios.dispenser_junk_bucket_feeds_one_adult_animal(helper);
     }
 
     /**
-    * In game: power a dispenser holding a Junk Bucket with carrots that faces an adult pig
-    * standing on a dropped diamond; the pig is fed and the diamond stays on the ground.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding a Junk Bucket with carrots that faces an adult pig
+     * standing on a dropped diamond; the pig is fed and the diamond stays on the ground.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_feeding_precedes_item_collection(GameTestHelper helper) {
         AutomationScenarios.dispenser_feeding_precedes_item_collection(helper);
     }
 
     /**
-    * In game: power a dispenser holding a Junk Bucket with carrots that faces a baby pig; the
-    * piglet grows a little and one carrot is used.
-    *
-    * @param helper the GameTest helper
+     * In game: power a dispenser holding a Junk Bucket with carrots that faces a baby pig; the
+     * piglet grows a little and one carrot is used.
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_junk_bucket_grows_one_baby_animal(GameTestHelper helper) {
         AutomationScenarios.dispenser_junk_bucket_grows_one_baby_animal(helper);
@@ -292,7 +294,6 @@ public final class AutomationGameTests {
     /**
      * In game: power a dispenser holding a Junk Bucket with carrots that faces a pig that was just
      * bred; the pig is not fed, and the dispenser does not throw the carrots out instead.
-     *
      *
      * @param helper the GameTest helper
      */

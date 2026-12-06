@@ -25,10 +25,12 @@ public final class StateGameTests {
 
     /** Creates a state game tests. */
     public StateGameTests() {}
+
     /** Mod id of the GameTest suite whose {@code fabric-gametest} entrypoints Fabric API runs. */
     private static final String TEST_MOD_ID = "somebuckets_gametest";
 
-    /** See {@link StateScenarios#vanilla_fluids_report_their_bucket_sounds}.
+    /**
+     * See {@link StateScenarios#vanilla_fluids_report_their_bucket_sounds}.
      *
      * @param helper the GameTest helper
      */
@@ -37,7 +39,8 @@ public final class StateGameTests {
         StateScenarios.vanilla_fluids_report_their_bucket_sounds(helper);
     }
 
-    /** See {@link StateScenarios#pristine_bucket_reads_do_not_attach_components}.
+    /**
+     * See {@link StateScenarios#pristine_bucket_reads_do_not_attach_components}.
      *
      * @param helper the GameTest helper
      */
@@ -46,7 +49,8 @@ public final class StateGameTests {
         StateScenarios.pristine_bucket_reads_do_not_attach_components(helper);
     }
 
-    /** See {@link StateScenarios#clear_removes_all_content_and_preserves_unrelated_components}.
+    /**
+     * See {@link StateScenarios#clear_removes_all_content_and_preserves_unrelated_components}.
      *
      * @param helper the GameTest helper
      */
@@ -57,10 +61,10 @@ public final class StateGameTests {
     }
 
     /**
-    * No in-game form: guards that setting zero milk, zero powder snow, or no fluid leaves a bucket
-    * with no bucket-state component, so it stacks with new empty buckets.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards that setting zero milk, zero powder snow, or no fluid leaves a bucket
+     * with no bucket-state component, so it stacks with new empty buckets.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void zero_content_mutators_leave_canonical_empty_state(GameTestHelper helper) {
@@ -68,17 +72,18 @@ public final class StateGameTests {
     }
 
     /**
-    * No in-game form: guards that a Junk Bucket's stored stacks keep their order, counts and
-    * custom data, and that empty entries are dropped.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards that a Junk Bucket's stored stacks keep their order, counts and
+     * custom data, and that empty entries are dropped.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void stored_items_round_trip_with_order_counts_and_tags(GameTestHelper helper) {
         StateScenarios.stored_items_round_trip_with_order_counts_and_tags(helper);
     }
 
-    /** See {@link StateScenarios#partial_bucket_refuses_different_fluid_variant}.
+    /**
+     * See {@link StateScenarios#partial_bucket_refuses_different_fluid_variant}.
      *
      * @param helper the GameTest helper
      */
@@ -98,7 +103,8 @@ public final class StateGameTests {
         StateScenarios.stored_item_reads_are_detached_and_empty_writes_clean_components(helper);
     }
 
-    /** See {@link StateScenarios#full_buckets_report_no_room}.
+    /**
+     * See {@link StateScenarios#full_buckets_report_no_room}.
      *
      * @param helper the GameTest helper
      */
@@ -107,7 +113,8 @@ public final class StateGameTests {
         StateScenarios.full_buckets_report_no_room(helper);
     }
 
-    /** See {@link StateScenarios#load_time_admission_discards_invalid_state}.
+    /**
+     * See {@link StateScenarios#load_time_admission_discards_invalid_state}.
      *
      * @param helper the GameTest helper
      */
@@ -117,10 +124,10 @@ public final class StateGameTests {
     }
 
     /**
-    * In game: hover over a Big Bucket of water, a Junk Bucket and a Mob Bucket holding a pig with
-    * the game language changed; each tooltip, including the pig's name, appears in that language.
-    *
-    * @param helper the GameTest helper
+     * In game: hover over a Big Bucket of water, a Junk Bucket and a Mob Bucket holding a pig with
+     * the game language changed; each tooltip, including the pig's name, appears in that language.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void bucket_tooltips_preserve_translatable_components(GameTestHelper helper) {
@@ -128,10 +135,10 @@ public final class StateGameTests {
     }
 
     /**
-    * No in-game form: guards that a Mob Bucket releases its stored mobs oldest first and that
-    * removing the last one leaves an empty bucket with unrelated custom data kept.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards that a Mob Bucket releases its stored mobs oldest first and that
+     * removing the last one leaves an empty bucket with unrelated custom data kept.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void entity_snapshots_are_fifo_and_final_removal_is_canonical(GameTestHelper helper) {
@@ -159,7 +166,8 @@ public final class StateGameTests {
         StateScenarios.fluid_content_network_sync_preserves_variant_and_rejects_empty(helper);
     }
 
-    /** See {@link StateScenarios#junk_contents_network_sync_bounds_set_aside_entries}.
+    /**
+     * See {@link StateScenarios#junk_contents_network_sync_bounds_set_aside_entries}.
      *
      * @param helper the GameTest helper
      */
@@ -169,10 +177,10 @@ public final class StateGameTests {
     }
 
     /**
-    * No in-game form: guards the crafting remainder a modded recipe that consumes a filled Big
-    * Bucket would receive: the same bucket with one unit of water, milk, or powder snow less.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards the crafting remainder a modded recipe that consumes a filled Big
+     * Bucket would receive: the same bucket with one unit of water, milk, or powder snow less.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void finite_crafting_remainders_consume_one_unit(GameTestHelper helper) {
@@ -180,10 +188,10 @@ public final class StateGameTests {
     }
 
     /**
-    * No in-game form: guards that the crafting remainder of a Big Bucket holding its last unit of
-    * water, milk, or powder snow is an empty Big Bucket.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards that the crafting remainder of a Big Bucket holding its last unit of
+     * water, milk, or powder snow is an empty Big Bucket.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void final_finite_crafting_remainder_is_empty(GameTestHelper helper) {
@@ -191,17 +199,18 @@ public final class StateGameTests {
     }
 
     /**
-    * No in-game form: guards that an empty Big Bucket or Source Bucket consumed by a modded recipe
-    * leaves nothing behind.
-    *
-    * @param helper the GameTest helper
+     * No in-game form: guards that an empty Big Bucket or Source Bucket consumed by a modded recipe
+     * leaves nothing behind.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_finite_and_source_buckets_have_no_crafting_remainder(GameTestHelper helper) {
         StateScenarios.empty_finite_and_source_buckets_have_no_crafting_remainder(helper);
     }
 
-    /** See {@link StateScenarios#released_bucket_state_loads_in_current_form}.
+    /**
+     * See {@link StateScenarios#released_bucket_state_loads_in_current_form}.
      *
      * @param helper the GameTest helper
      */
@@ -210,7 +219,8 @@ public final class StateGameTests {
         StateScenarios.released_bucket_state_loads_in_current_form(helper);
     }
 
-    /** See {@link StateScenarios#unreadable_storage_entries_are_set_aside_and_restored}.
+    /**
+     * See {@link StateScenarios#unreadable_storage_entries_are_set_aside_and_restored}.
      *
      * @param helper the GameTest helper
      */
@@ -259,11 +269,11 @@ public final class StateGameTests {
     }
 
     /**
-    * Draining part of a Big Bucket's milk leaves the rest, and draining the remainder leaves a
-    * canonical empty bucket that keeps unrelated data. No in-game form: it calls the finite-drain
-    * state operation that drinking, pouring, and dispensing share.
-    *
-    * @param helper the GameTest helper
+     * Draining part of a Big Bucket's milk leaves the rest, and draining the remainder leaves a
+     * canonical empty bucket that keeps unrelated data. No in-game form: it calls the finite-drain
+     * state operation that drinking, pouring, and dispensing share.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void finite_content_drain_handles_partial_and_final_milk(GameTestHelper helper) {
@@ -459,11 +469,11 @@ public final class StateGameTests {
     }
 
     /**
-    * In game: sixteen empty buckets of each kind fit in one slot, while a bucket holding anything
-    * stacks alone; picking up a second Big Bucket of water puts it in its own slot even when both
-    * hold the same amount.
-    *
-    * @param helper the GameTest helper
+     * In game: sixteen empty buckets of each kind fit in one slot, while a bucket holding anything
+     * stacks alone; picking up a second Big Bucket of water puts it in its own slot even when both
+     * hold the same amount.
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void variable_stack_size_tracks_fill_state(GameTestHelper helper) {

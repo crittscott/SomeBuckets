@@ -118,7 +118,8 @@ public final class ModDataComponentTypes {
                                                     .getOrThrow(IllegalArgumentException::new),
                                     content -> content);
 
-    /** The stored entity type plus the FIFO list of bucket-format entity snapshots.
+    /**
+     * The stored entity type plus the FIFO list of bucket-format entity snapshots.
      *
      * @param entities the entity data
      * @param entityType the entity type
@@ -187,10 +188,10 @@ public final class ModDataComponentTypes {
      * plus saved entries that cannot currently be stored. Set-aside entries take no part in
      * capacity, FIFO order, rendering, intake, or ejection; they only keep the bucket from counting
      * as empty.
-      *
-      * @param items the items
-      * @param layoutSeed the layout seed
-      * @param setAside the set aside
+     *
+     * @param items the items
+     * @param layoutSeed the layout seed
+     * @param setAside the set aside
      */
     public record JunkContents(List<ItemStack> items, long layoutSeed, List<SetAside> setAside) {
         /** Validates the junk contents component. */

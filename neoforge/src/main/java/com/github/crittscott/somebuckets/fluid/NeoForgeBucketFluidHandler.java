@@ -18,7 +18,8 @@ public final class NeoForgeBucketFluidHandler implements IFluidHandlerItem {
     private final ItemStack container;
     private final FluidBucketItem item;
 
-    /** Creates a stack-bound handler for a finite or Source Bucket item.
+    /**
+     * Creates a stack-bound handler for a finite or Source Bucket item.
      *
      * @param container the container
      */

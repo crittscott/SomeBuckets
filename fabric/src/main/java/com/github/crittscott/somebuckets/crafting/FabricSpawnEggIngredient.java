@@ -61,6 +61,7 @@ public final class FabricSpawnEggIngredient implements CustomIngredient {
 
         /** Creates a serializer. */
         public Serializer() {}
+
         private static final MapCodec<FabricSpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
         private static final StreamCodec<RegistryFriendlyByteBuf, FabricSpawnEggIngredient>
                 PACKET_CODEC = StreamCodec.unit(INSTANCE);

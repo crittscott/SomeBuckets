@@ -19,10 +19,11 @@ public final class FabricFluidVariants {
 
     private FabricFluidVariants() {}
 
-    /** The droplet amount of {@code mb} millibuckets.
+    /**
+     * The droplet amount of {@code mb} millibuckets.
      *
      * @param mb the mb
-      * @return the volume in droplets
+     * @return the volume in droplets
      */
     public static long droplets(int mb) {
         return (long) mb * DROPLETS_PER_MB;
@@ -40,11 +41,12 @@ public final class FabricFluidVariants {
                 : FluidVariant.of(stored.fluid(), stored.components());
     }
 
-    /** Converts a nonblank Fabric variant and millibucket amount to the common value.
+    /**
+     * Converts a nonblank Fabric variant and millibucket amount to the common value.
      *
      * @param amountMb the amount mb
      * @param variant the variant
-      * @return the stored fluid represented by the variant and amount
+     * @return the stored fluid represented by the variant and amount
      */
     public static StoredFluid stored(FluidVariant variant, int amountMb) {
         return variant.isBlank() || amountMb <= 0
@@ -52,10 +54,11 @@ public final class FabricFluidVariants {
                 : new StoredFluid(variant.getFluid(), amountMb, variant.getComponents());
     }
 
-    /** Whole millibuckets in a droplet amount, capped to the int range the item rules work in.
+    /**
+     * Whole millibuckets in a droplet amount, capped to the int range the item rules work in.
      *
      * @param droplets the droplets
-      * @return the whole number of millibuckets
+     * @return the whole number of millibuckets
      */
     public static int wholeMb(long droplets) {
         return (int) Math.min(Integer.MAX_VALUE, droplets / DROPLETS_PER_MB);

@@ -15,7 +15,8 @@ public final class TwoColorPalette {
 
     private TwoColorPalette() {}
 
-    /** Opaque sampled colors, with the more populous cluster first.
+    /**
+     * Opaque sampled colors, with the more populous cluster first.
      *
      * @param primary the primary
      * @param secondary the secondary
@@ -36,9 +37,9 @@ public final class TwoColorPalette {
     /**
      * Returns no palette for an entirely transparent image. Black, white, and gray are valid
      * colors.
-      *
-      * @param pixels the pixels
-      * @return the extracted two-color palette, if available
+     *
+     * @param pixels the pixels
+     * @return the extracted two-color palette, if available
      */
     public static Optional<Colors> extract(int[] pixels) {
         Map<Integer, Long> histogram = new TreeMap<>();

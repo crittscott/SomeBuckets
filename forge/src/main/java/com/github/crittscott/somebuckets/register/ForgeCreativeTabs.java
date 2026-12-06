@@ -17,6 +17,7 @@ public final class ForgeCreativeTabs {
 
     /** Creates a forge creative tabs. */
     public ForgeCreativeTabs() {}
+
     /** Deferred register for the mod's creative tabs. */
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SomeBuckets.MODID);
@@ -35,7 +36,8 @@ public final class ForgeCreativeTabs {
                                             CreativeBucketCatalog.populate(output::accept))
                                     .build());
 
-    /** Attaches creative-tab registration to the mod event bus.
+    /**
+     * Attaches creative-tab registration to the mod event bus.
      *
      * @param bus the bus
      */

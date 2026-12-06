@@ -50,12 +50,13 @@ final class ProtectionScenarios {
      * sets.
      */
     private static final int DISTANT_BORDER_OFFSET = 1024;
-    /** Runs an action with scoped protection denials. */
 
+    /** Runs an action with scoped protection denials. */
     @FunctionalInterface
     interface ScopedDenial {
         /**
          * Runs an action while denying access to the specified positions.
+         *
          * @param denied the denied positions
          * @param action the action to run
          */
@@ -69,8 +70,7 @@ final class ProtectionScenarios {
      * loader's break event and verifies it was posted once, at the player's target only.
      *
      * @param helper the GameTest helper
-      *
-      * @param denyingBreaks the denying breaks
+     * @param denyingBreaks the denying breaks
      */
     static void cancelled_break_check_denies_player_but_not_automation(
             GameTestHelper helper, ScopedDenial denyingBreaks) {
@@ -107,18 +107,20 @@ final class ProtectionScenarios {
         helper.succeed();
     }
 
-    /** A refused loader place event: its absolute position and the block it reported as placed.
+    /**
+     * A refused loader place event: its absolute position and the block it reported as placed.
      *
      * @param placed the placed
      * @param pos the block position
      */
     record DeniedPlacement(BlockPos pos, BlockState placed) {}
-    /** Runs an action with scoped placement denials. */
 
+    /** Runs an action with scoped placement denials. */
     @FunctionalInterface
     interface ScopedPlaceDenial {
         /**
          * Runs an action with the specified placements denied.
+         *
          * @param denied the denied placements
          * @param action the action to run
          */
@@ -132,8 +134,7 @@ final class ProtectionScenarios {
      * water above the stone.
      *
      * @param helper the GameTest helper
-      *
-      * @param denyingPlacements the denying placements
+     * @param denyingPlacements the denying placements
      */
     static void cancelled_place_check_denies_player_fluid_place(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -183,8 +184,7 @@ final class ProtectionScenarios {
      * without drops.
      *
      * @param helper the GameTest helper
-      *
-      * @param denyingPlacements the denying placements
+     * @param denyingPlacements the denying placements
      */
     static void cancelled_place_check_restores_replaced_plant_without_drops(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -239,8 +239,7 @@ final class ProtectionScenarios {
      * not as a placement.
      *
      * @param helper the GameTest helper
-      *
-      * @param denyingPlacements the denying placements
+     * @param denyingPlacements the denying placements
      */
     static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -817,10 +816,10 @@ final class ProtectionScenarios {
      * Runs {@code action} with {@code actor}'s build permission withdrawn, restoring it before
      * returning. The automation player is shared by every test in the level, so the withdrawal must
      * never outlive one synchronous call.
-      *
-      * @param action the action
-      * @param actor the actor
-      * @return the action result while build permission is denied
+     *
+     * @param action the action
+     * @param actor the actor
+     * @return the action result while build permission is denied
      */
     static boolean withoutBuildPermission(Player actor, BooleanSupplier action) {
         boolean mayBuild = actor.getAbilities().mayBuild;
@@ -838,10 +837,9 @@ final class ProtectionScenarios {
      * must never outlive one synchronous call.
      *
      * @param helper the GameTest helper
-      *
-      * @param <R> the action result type
-      * @param action the action
-      * @return the action result outside the world border
+     * @param <R> the action result type
+     * @param action the action
+     * @return the action result outside the world border
      */
     static <R> R outsideWorldBorder(GameTestHelper helper, Supplier<R> action) {
         WorldBorder border = helper.getLevel().getWorldBorder();

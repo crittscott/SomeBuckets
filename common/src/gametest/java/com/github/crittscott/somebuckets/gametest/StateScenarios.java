@@ -435,6 +435,7 @@ final class StateScenarios {
 
     /**
      * No in-game form: round-trips Mob Bucket state through its network codec.
+     *
      * @param helper the GameTest helper
      */
     // The 1.21.8 codec fixture preserves its registry-aware buffer context.
@@ -500,6 +501,7 @@ final class StateScenarios {
 
     /**
      * No in-game form: round-trips complete Junk state and rejects a tenth set-aside entry.
+     *
      * @param helper the GameTest helper
      */
     // The 1.21.8 codec fixture preserves its registry-aware buffer context.

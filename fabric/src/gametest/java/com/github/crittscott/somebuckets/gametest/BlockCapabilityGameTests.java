@@ -11,6 +11,7 @@ public final class BlockCapabilityGameTests {
 
     /** Creates a block capability game tests. */
     public BlockCapabilityGameTests() {}
+
     /**
      * In game: with a modded tank that exposes Fabric fluid storage on its top and holds two units
      * of water, and a sculk sensor nearby, right-click the tank's top with an empty Big Bucket; the
@@ -38,7 +39,8 @@ public final class BlockCapabilityGameTests {
                 helper);
     }
 
-    /** See {@link BlockCapabilityScenarios#block_capability_uses_contacted_side}.
+    /**
+     * See {@link BlockCapabilityScenarios#block_capability_uses_contacted_side}.
      *
      * @param helper the GameTest helper
      */
@@ -47,7 +49,8 @@ public final class BlockCapabilityGameTests {
         BlockCapabilityScenarios.block_capability_uses_contacted_side(helper);
     }
 
-    /** See {@link BlockCapabilityScenarios#partial_block_transactions_refuse_without_mutation}.
+    /**
+     * See {@link BlockCapabilityScenarios#partial_block_transactions_refuse_without_mutation}.
      *
      * @param helper the GameTest helper
      */
