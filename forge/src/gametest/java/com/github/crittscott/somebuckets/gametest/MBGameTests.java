@@ -28,8 +28,8 @@ public final class MBGameTests {
 
     /**
      * See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void player_capture_fires_filled_bucket_criterion_but_automation_does_not(
             GameTestHelper helper) {

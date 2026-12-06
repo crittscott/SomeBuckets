@@ -28,7 +28,8 @@ public final class StateGameTests {
     /** Creates an instance. */
     public StateGameTests() {}
 
-    /** See {@link StateScenarios#vanilla_fluids_report_their_bucket_sounds}.
+    /**
+     * See {@link StateScenarios#vanilla_fluids_report_their_bucket_sounds}.
      *
      * @param helper the game test helper
      */

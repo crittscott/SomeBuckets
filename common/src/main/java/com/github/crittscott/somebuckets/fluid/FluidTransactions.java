@@ -213,7 +213,8 @@ public final class FluidTransactions {
      * @param hit the block hit result
      * @param stack the bucket stack
      * @param context the protection context
-     * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along the hit face
+     * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
+     *     the hit face
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryPlaceFinite(
@@ -546,7 +547,8 @@ public final class FluidTransactions {
      * @param hit the block hit result
      * @param stack the bucket stack
      * @param context the protection context
-     * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along the hit face
+     * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor along
+     *     the hit face
      * @return {@code true} for an accepted client prediction or a completed server transaction
      */
     public static boolean tryPlaceSource(

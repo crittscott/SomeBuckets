@@ -33,7 +33,8 @@ public final class SBGameTests {
     /** Creates an instance. */
     public SBGameTests() {}
 
-    /** See {@link SBScenarios#empty_source_acquires_world_fluid}.
+    /**
+     * See {@link SBScenarios#empty_source_acquires_world_fluid}.
      *
      * @param helper the game test helper
      */

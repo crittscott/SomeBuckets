@@ -55,8 +55,8 @@ public final class CauldronGameTests {
 
     /**
      * See {@link CauldronScenarios#sneaking_big_bucket_use_on_partial_water_cauldron_places_above}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void sneaking_big_bucket_use_on_partial_water_cauldron_places_above(
             GameTestHelper helper) {
@@ -74,8 +74,8 @@ public final class CauldronGameTests {
 
     /**
      * See {@link CauldronScenarios#big_bucket_fills_empty_water_cauldron_and_consumes_one_unit}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(
             GameTestHelper helper) {
@@ -111,8 +111,8 @@ public final class CauldronGameTests {
 
     /**
      * See {@link CauldronScenarios#player_big_bucket_cauldron_round_trip_has_vanilla_accounting}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
             GameTestHelper helper) {
@@ -121,8 +121,8 @@ public final class CauldronGameTests {
 
     /**
      * See {@link CauldronScenarios#player_source_cauldron_round_trip_assigns_and_remains_infinite}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void player_source_cauldron_round_trip_assigns_and_remains_infinite(
             GameTestHelper helper) {

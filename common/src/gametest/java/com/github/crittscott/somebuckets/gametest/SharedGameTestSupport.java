@@ -86,6 +86,7 @@ import javax.annotation.Nullable;
 abstract class SharedGameTestSupport {
     /** Timeout, in ticks, for a short scenario. */
     static final int SHORT_TIMEOUT = 20;
+
     /** Timeout, in ticks, for a scenario that waits on world updates. */
     static final int WORLD_TIMEOUT = 40;
 
@@ -521,7 +522,8 @@ abstract class SharedGameTestSupport {
     }
 
     /**
-     * Edits a copy of the stack's custom data and writes it back, removing the component when it ends up empty.
+     * Edits a copy of the stack's custom data and writes it back, removing the component when it
+     * ends up empty.
      *
      * @param stack the stack to modify
      * @param updater the edit applied to the custom data
@@ -803,7 +805,8 @@ abstract class SharedGameTestSupport {
     }
 
     /**
-     * Places a dispenser facing {@code facing} at {@code relative} with {@code stack} in its first slot.
+     * Places a dispenser facing {@code facing} at {@code relative} with {@code stack} in its first
+     * slot.
      *
      * @param helper the game test helper
      * @param relative the position relative to the test structure

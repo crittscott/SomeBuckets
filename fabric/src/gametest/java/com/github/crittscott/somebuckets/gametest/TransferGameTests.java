@@ -75,8 +75,8 @@ public final class TransferGameTests {
 
     /**
      * See {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper helper) {
@@ -208,8 +208,8 @@ public final class TransferGameTests {
      * the off hand, look at a stone block, and right-click; neither bucket changes, because the
      * targeted block, not a held transfer, takes the click. Look at the sky and right-click again;
      * the empty bucket becomes a water bucket and the Big Bucket keeps one unit.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void offhand_held_transfer_yields_to_targeted_block(GameTestHelper helper) {

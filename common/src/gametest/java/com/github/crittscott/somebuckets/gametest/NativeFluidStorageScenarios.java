@@ -211,9 +211,7 @@ final class NativeFluidStorageScenarios {
         helper.succeed();
     }
 
-    /**
-     * Opens a {@link FluidProbe} on a bucket stack.
-     */
+    /** Opens a {@link FluidProbe} on a bucket stack. */
     @FunctionalInterface
     interface ProbeFactory {
         /**
@@ -225,9 +223,7 @@ final class NativeFluidStorageScenarios {
         FluidProbe open(ItemStack stack);
     }
 
-    /**
-     * A handle on a bucket stack's fluid storage, as the loader exposes it.
-     */
+    /** A handle on a bucket stack's fluid storage, as the loader exposes it. */
     interface FluidProbe {
         /**
          * Returns the probed stack.

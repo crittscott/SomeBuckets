@@ -42,13 +42,15 @@ import java.util.Objects;
 final class GameTestSupport extends SharedGameTestSupport {
     /** Structure template used by every Fabric GameTest. */
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
+
     /** Fluid droplets in one millibucket. */
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 
     private GameTestSupport() {}
 
     /**
-     * A sided tank with no limit on executed transfers; see the overload taking {@code executeLimitMb}.
+     * A sided tank with no limit on executed transfers; see the overload taking {@code
+     * executeLimitMb}.
      *
      * @param helper the game test helper
      * @param relative the tank position relative to the test structure
@@ -181,7 +183,8 @@ final class GameTestSupport extends SharedGameTestSupport {
     }
 
     /**
-     * Inserts into {@code storage} in its own transaction, committing only when {@code execute} is true.
+     * Inserts into {@code storage} in its own transaction, committing only when {@code execute} is
+     * true.
      *
      * @param storage the storage to transfer through
      * @param variant the fluid variant to move
@@ -202,7 +205,8 @@ final class GameTestSupport extends SharedGameTestSupport {
     }
 
     /**
-     * Extracts from {@code storage} in its own transaction, committing only when {@code execute} is true.
+     * Extracts from {@code storage} in its own transaction, committing only when {@code execute} is
+     * true.
      *
      * @param storage the storage to transfer through
      * @param variant the fluid variant to move

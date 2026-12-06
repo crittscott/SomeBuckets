@@ -51,9 +51,7 @@ final class ProtectionScenarios {
      */
     private static final int DISTANT_BORDER_OFFSET = 1024;
 
-    /**
-     * Runs an action while recording block-break denials.
-     */
+    /** Runs an action while recording block-break denials. */
     @FunctionalInterface
     interface ScopedDenial {
         /**
@@ -117,9 +115,7 @@ final class ProtectionScenarios {
      */
     record DeniedPlacement(BlockPos pos, BlockState placed) {}
 
-    /**
-     * Runs an action while recording block-place denials.
-     */
+    /** Runs an action while recording block-place denials. */
     @FunctionalInterface
     interface ScopedPlaceDenial {
         /**

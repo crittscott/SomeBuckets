@@ -6,7 +6,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 public final class AutomationGameTests {
     private AutomationGameTests() {}
 
-    /** See {@link AutomationScenarios#dispenser_big_bucket_collects_world_source}.
+    /**
+     * See {@link AutomationScenarios#dispenser_big_bucket_collects_world_source}.
      *
      * @param helper the game test helper
      */
