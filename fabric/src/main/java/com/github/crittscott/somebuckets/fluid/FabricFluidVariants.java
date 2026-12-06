@@ -13,9 +13,7 @@ import net.minecraft.core.component.DataComponentPatch;
  * {@link DataComponentPatch}, so the variant conversion is lossless.
  */
 public final class FabricFluidVariants {
-    /**
-     * Droplets in one millibucket.
-     */
+    /** Droplets in one millibucket. */
     public static final long DROPLETS_PER_MB =
             FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 

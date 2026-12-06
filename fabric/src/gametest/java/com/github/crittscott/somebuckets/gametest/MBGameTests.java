@@ -8,7 +8,8 @@ public final class MBGameTests {
     /** Creates an instance. */
     public MBGameTests() {}
 
-    /** See {@link MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity}.
+    /**
+     * See {@link MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity}.
      *
      * @param helper the game test helper
      */

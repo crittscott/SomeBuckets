@@ -219,13 +219,10 @@ final class GameTestSupport extends SharedGameTestSupport {
 
     /** Structure-block fixture exposing a native transactional tank through one face. */
     static final class SidedFluidBlockEntity extends BlockEntity {
-        /**
-         * The face that exposes the tank handler.
-         */
+        /** The face that exposes the tank handler. */
         final Direction exposedFace;
-        /**
-         * The native transactional tank.
-         */
+
+        /** The native transactional tank. */
         final Tank handler;
 
         private SidedFluidBlockEntity(

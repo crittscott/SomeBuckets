@@ -8,7 +8,8 @@ public final class RecipeAndFuelGameTests {
     /** Creates an instance. */
     public RecipeAndFuelGameTests() {}
 
-    /** See {@link RecipeScenarios#all_shipped_recipe_ids_load}.
+    /**
+     * See {@link RecipeScenarios#all_shipped_recipe_ids_load}.
      *
      * @param helper the game test helper
      */

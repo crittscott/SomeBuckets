@@ -58,10 +58,13 @@ public abstract class FluidBucketItem extends SomeBucketItem {
 
     /** Name suffix for a bucket holding lava. */
     public static final String NAME_SUFFIX_LAVA = ".lava";
+
     /** Name suffix for a bucket holding any other fluid. */
     public static final String NAME_SUFFIX_FLUID = ".fluid";
+
     /** Name suffix for a bucket holding milk. */
     public static final String NAME_SUFFIX_MILK = ".milk";
+
     /** Name suffix for a bucket holding powder snow. */
     public static final String NAME_SUFFIX_POWDER_SNOW = ".powder_snow";
 

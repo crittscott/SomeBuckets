@@ -86,6 +86,7 @@ import javax.annotation.Nullable;
 abstract class SharedGameTestSupport {
     /** Ticks a short GameTest may run before timing out. */
     static final int SHORT_TIMEOUT = 20;
+
     /** Ticks a GameTest that touches the wider world may run before timing out. */
     static final int WORLD_TIMEOUT = 40;
 

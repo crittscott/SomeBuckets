@@ -77,8 +77,8 @@ public final class TransferGameTests {
 
     /**
      * See {@link TransferScenarios#empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(
             GameTestHelper helper) {
@@ -189,8 +189,8 @@ public final class TransferGameTests {
     /**
      * No in-game form: registers an earlier interaction listener and verifies its veto prevents the
      * foreign-main-hand held transfer.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void earlier_listener_can_veto_foreign_main_hand_transfer(GameTestHelper helper) {
         Player player = airClickPlayer(helper);
@@ -243,8 +243,8 @@ public final class TransferGameTests {
     /**
      * No in-game form: lets interaction dispatch reach lowest priority and verifies the
      * foreign-main-hand held transfer still completes.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void lowest_priority_foreign_main_hand_transfer_still_succeeds(
             GameTestHelper helper) {
@@ -274,8 +274,8 @@ public final class TransferGameTests {
      * In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
      * the off hand, look at a stone block, and right-click; neither bucket changes, because the
      * targeted block, not a held transfer, takes the click.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void offhand_held_transfer_yields_to_targeted_block(GameTestHelper helper) {
         helper.setBlock(TARGET, Blocks.STONE);
