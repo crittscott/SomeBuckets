@@ -87,18 +87,19 @@ public final class ClientSetup {
                             + "dynamic item renderers registered");
         });
     }
+
     /**
      * On item colors.
      *
      * @param event the event
      */
-
     @SubscribeEvent
     public static void onItemColors(RegisterColorHandlersEvent.Item event) {
         ItemTints.register((color, item) -> event.register(color, item), ClientSetup::fluidTint);
     }
 
-    /** Retains the baked vessel for the BEWLR and marks the inventory model as custom-rendered.
+    /**
+     * Retains the baked vessel for the BEWLR and marks the inventory model as custom-rendered.
      *
      * @param event the event
      */
@@ -110,22 +111,22 @@ public final class ClientSetup {
         JBRenderer.setVesselModel(vessel);
         event.getModels().put(JUNK_BUCKET, new JBModel(vessel));
     }
+
     /**
      * On register client extensions.
      *
      * @param event the event
      */
-
     @SubscribeEvent
     public static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
         event.registerItem(JBRenderer.createItemExtensions(), ModItems.JUNK_BUCKET.get());
     }
+
     /**
      * On register client reload listeners.
      *
      * @param event the event
      */
-
     @SubscribeEvent
     public static void onRegisterClientReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener(
@@ -134,12 +135,12 @@ public final class ClientSetup {
                             ClientFluidColors.clearCache();
                         });
     }
+
     /**
      * On register geometry loaders.
      *
      * @param event the event
      */
-
     @SubscribeEvent
     public static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register(

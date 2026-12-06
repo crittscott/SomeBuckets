@@ -25,8 +25,8 @@ import net.minecraft.world.level.material.Fluids;
 
 import java.util.ArrayList;
 import java.util.List;
-/** GameTest scenarios for storage bucket. */
 
+/** GameTest scenarios for storage bucket. */
 final class StorageBucketScenarios {
     private StorageBucketScenarios() {}
 

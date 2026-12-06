@@ -13,8 +13,8 @@ import net.minecraft.world.item.ItemStack;
 /** Registers and populates the Fabric creative tab. */
 public final class FabricCreativeTabs {
     private FabricCreativeTabs() {}
-    /** Register. */
 
+    /** Register. */
     public static void register() {
         ResourceLocation id =
                 ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, SomeBuckets.MODID);

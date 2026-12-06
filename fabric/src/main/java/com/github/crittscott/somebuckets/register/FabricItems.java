@@ -17,22 +17,27 @@ public final class FabricItems {
     /** Big bucket 64. */
     public static final FabricBBItem BIG_BUCKET_64 =
             new FabricBBItem(new Item.Properties(), BucketDefinitions.HUGE_BUCKET_CAPACITY_UNITS);
+
     /** Big bucket 8. */
     public static final FabricBBItem BIG_BUCKET_8 =
             new FabricBBItem(new Item.Properties(), BucketDefinitions.BIG_BUCKET_CAPACITY_UNITS);
+
     /** Junk bucket. */
     public static final JBItem JUNK_BUCKET =
             new JBItem(new Item.Properties(), BucketDefinitions.JUNK_BUCKET_CAPACITY_STACKS);
+
     /** Mob bucket. */
     public static final MBItem MOB_BUCKET = new MBItem(new Item.Properties());
+
     /** Source bucket. */
     public static final FabricSBItem SOURCE_BUCKET = new FabricSBItem(new Item.Properties());
+
     /** Trash bucket. */
     public static final TBItem TRASH_BUCKET = new TBItem(new Item.Properties());
 
     private FabricItems() {}
-    /** Register. */
 
+    /** Register. */
     public static void register() {
         register(BucketDefinitions.HUGE_BUCKET_ID, BIG_BUCKET_64);
         register(BucketDefinitions.BIG_BUCKET_ID, BIG_BUCKET_8);

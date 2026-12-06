@@ -40,13 +40,12 @@ public final class ForgeFluidPlacement {
      *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
      *     cannot be targeted
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
-      * @param stored the stored
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
+     * @param stored the stored
      */
     public static BlockPos resolveTarget(
             Level level,

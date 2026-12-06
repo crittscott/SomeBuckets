@@ -17,8 +17,8 @@ public final class ModCreativeTabs {
     /** Tabs. */
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SomeBuckets.MODID);
-    /** Bb tab. */
 
+    /** Bb tab. */
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BB_TAB =
             TABS.register(
                     SomeBuckets.MODID,
@@ -33,12 +33,12 @@ public final class ModCreativeTabs {
                                     .build());
 
     private ModCreativeTabs() {}
+
     /**
      * Register.
      *
      * @param bus the bus
      */
-
     public static void register(IEventBus bus) {
         TABS.register(bus);
     }

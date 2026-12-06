@@ -28,9 +28,9 @@ public final class BucketSounds {
     /**
      * The bucket fill sound for {@code fluid}, from the fluid type's stack-aware lookup, then the
      * lava fallback.
-      *
-      * @param fluid the fluid
-      * @return the result of resolve fill sound
+     *
+     * @param fluid the fluid
+     * @return the result of resolve fill sound
      */
     public static SoundEvent resolveFillSound(FluidStack fluid) {
         return resolveBucketSound(
@@ -42,9 +42,9 @@ public final class BucketSounds {
     /**
      * The bucket empty sound for {@code fluid}, from the fluid type's stack-aware lookup, then the
      * lava fallback.
-      *
-      * @param fluid the fluid
-      * @return the result of resolve empty sound
+     *
+     * @param fluid the fluid
+     * @return the result of resolve empty sound
      */
     public static SoundEvent resolveEmptySound(FluidStack fluid) {
         return resolveBucketSound(
@@ -53,7 +53,8 @@ public final class BucketSounds {
                 false);
     }
 
-    /** Broadcasts one server-authoritative bucket sound, including the acting player.
+    /**
+     * Broadcasts one server-authoritative bucket sound, including the acting player.
      *
      * @param context the protection context
      * @param level the world
@@ -65,7 +66,8 @@ public final class BucketSounds {
         playBucketSound(level, context.player(), pos, sound);
     }
 
-    /** Broadcasts one server-authoritative bucket sound for a nullable player identity.
+    /**
+     * Broadcasts one server-authoritative bucket sound for a nullable player identity.
      *
      * @param level the world
      * @param player the player
@@ -79,7 +81,8 @@ public final class BucketSounds {
         notifyActor(player, sound);
     }
 
-    /** Sends the actor the sound excluded from a normal server broadcast.
+    /**
+     * Sends the actor the sound excluded from a normal server broadcast.
      *
      * @param player the player
      * @param sound the sound
@@ -93,18 +96,19 @@ public final class BucketSounds {
     /**
      * Selects a bucket sound using the common registered-sound, lava-fallback, and direction
      * precedence contract.
-      *
-      * @param filling the filling
-      * @param lava the lava
-      * @param registeredSound the registered sound
-      * @return the resolved bucket sound
+     *
+     * @param filling the filling
+     * @param lava the lava
+     * @param registeredSound the registered sound
+     * @return the resolved bucket sound
      */
     public static SoundEvent resolveBucketSound(
             @Nullable SoundEvent registeredSound, boolean lava, boolean filling) {
         return FluidPlacement.resolveBucketSound(registeredSound, lava, filling);
     }
 
-    /** The sound a dispenser plays when it milks a cow with a Some Buckets bucket.
+    /**
+     * The sound a dispenser plays when it milks a cow with a Some Buckets bucket.
      *
      * @return the result of automated milking sound
      */

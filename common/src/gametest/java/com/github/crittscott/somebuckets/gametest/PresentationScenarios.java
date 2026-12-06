@@ -43,10 +43,9 @@ final class PresentationScenarios {
      * assigned Source Buckets; each name names its contents, such as "Big Water Bucket".
      *
      * @param helper the GameTest helper
-      *
-      * @param big the big
-      * @param huge the huge
-      * @param source the source
+     * @param big the big
+     * @param huge the huge
+     * @param source the source
      */
     static void dynamic_bucket_names_match_registered_identity_and_language(
             GameTestHelper helper, Item big, Item huge, Item source) {
@@ -98,10 +97,9 @@ final class PresentationScenarios {
      * the overrides in the shipped model files.
      *
      * @param helper the GameTest helper
-      *
-      * @param big the big
-      * @param explicitFluidOverrides the explicit fluid overrides
-      * @param mob the mob
+     * @param big the big
+     * @param explicitFluidOverrides the explicit fluid overrides
+     * @param mob the mob
      */
     static void model_predicates_match_java_protocol(
             GameTestHelper helper, Item big, Item mob, boolean explicitFluidOverrides) {
@@ -167,13 +165,12 @@ final class PresentationScenarios {
      * Junk, Mob, and Trash Buckets.
      *
      * @param helper the GameTest helper
-      *
-      * @param big the big
-      * @param huge the huge
-      * @param junk the junk
-      * @param mob the mob
-      * @param source the source
-      * @param trash the trash
+     * @param big the big
+     * @param huge the huge
+     * @param junk the junk
+     * @param mob the mob
+     * @param source the source
+     * @param trash the trash
      */
     static void creative_catalog_has_shared_order_and_full_variants(
             GameTestHelper helper,

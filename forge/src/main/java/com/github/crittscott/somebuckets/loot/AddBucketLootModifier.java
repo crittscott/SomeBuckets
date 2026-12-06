@@ -41,7 +41,8 @@ public final class AddBucketLootModifier extends LootModifier {
     private final Item item;
     private final int powderUnits;
 
-    /** Creates a modifier for the native data provider and resource codec.
+    /**
+     * Creates a modifier for the native data provider and resource codec.
      *
      * @param conditions the conditions
      * @param item the item

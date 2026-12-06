@@ -13,8 +13,8 @@ public final class FabricSounds {
             SoundEvent.createVariableRangeEvent(BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID);
 
     private FabricSounds() {}
-    /** Register. */
 
+    /** Register. */
     public static void register() {
         Registry.register(
                 BuiltInRegistries.SOUND_EVENT,

@@ -18,12 +18,12 @@ public final class ModDataComponents {
     }
 
     private ModDataComponents() {}
+
     /**
      * Register.
      *
      * @param eventBus the event bus
      */
-
     public static void register(IEventBus eventBus) {
         COMPONENTS.register(eventBus);
     }

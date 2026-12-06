@@ -25,8 +25,8 @@ import net.minecraft.world.level.material.Fluids;
 
 import java.util.ArrayList;
 import java.util.List;
-/** GameTest scenarios for protection. */
 
+/** GameTest scenarios for protection. */
 final class ProtectionScenarios {
     private ProtectionScenarios() {}
 

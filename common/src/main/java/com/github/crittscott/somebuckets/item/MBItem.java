@@ -66,12 +66,14 @@ public class MBItem extends Item implements VariableStackItem {
      * carrying a filled Mob Bucket from nesting buckets without bound.
      */
     public static final int MAX_SNAPSHOT_BYTES = 8 * 1024;
-    /** Filled property. */
 
+    /** Filled property. */
     public static final ResourceLocation FILLED_PROPERTY =
             ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "filled");
+
     /** Model empty. */
     public static final float MODEL_EMPTY = 0.0F;
+
     /** Model filled. */
     public static final float MODEL_FILLED = 1.0F;
 
@@ -79,12 +81,12 @@ public class MBItem extends Item implements VariableStackItem {
             TagKey.create(
                     Registries.ENTITY_TYPE,
                     ResourceLocation.fromNamespaceAndPath(SomeBuckets.MODID, "mb_blacklist"));
+
     /**
      * Creates mbitem.
      *
      * @param properties the item properties
      */
-
     public MBItem(Properties properties) {
         super(properties.stacksTo(EMPTY_STACK_SIZE).rarity(Rarity.RARE));
     }

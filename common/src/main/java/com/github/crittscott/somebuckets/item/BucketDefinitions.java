@@ -14,13 +14,16 @@ public final class BucketDefinitions {
 
     /** Type id of the ingredient matching an empty bucket of a given item. */
     public static final ResourceLocation EMPTY_BUCKET_INGREDIENT_ID = id("empty_bucket");
-    /** Huge bucket id. */
 
+    /** Huge bucket id. */
     public static final ResourceLocation HUGE_BUCKET_ID = id("big_bucket_64");
+
     /** Junk bucket id. */
     public static final ResourceLocation JUNK_BUCKET_ID = id("junk_bucket");
+
     /** Mob bucket id. */
     public static final ResourceLocation MOB_BUCKET_ID = id("mob_bucket");
+
     /** Source bucket id. */
     public static final ResourceLocation SOURCE_BUCKET_ID = id("source_bucket");
 
@@ -29,17 +32,19 @@ public final class BucketDefinitions {
 
     /** Sound event the Trash Bucket plays when it ejects an item. */
     public static final ResourceLocation TRASH_BUCKET_EJECT_SOUND_ID = id("tb_eject");
-    /** Trash bucket id. */
 
+    /** Trash bucket id. */
     public static final ResourceLocation TRASH_BUCKET_ID = id("trash_bucket");
 
     /** JSON key naming the item in the empty-bucket ingredient. */
     public static final String INGREDIENT_ITEM_KEY = "item";
-    /** Big bucket capacity units. */
 
+    /** Big bucket capacity units. */
     public static final int BIG_BUCKET_CAPACITY_UNITS = 8;
+
     /** Huge bucket capacity units. */
     public static final int HUGE_BUCKET_CAPACITY_UNITS = 64;
+
     /** Junk bucket capacity stacks. */
     public static final int JUNK_BUCKET_CAPACITY_STACKS = 9;
 

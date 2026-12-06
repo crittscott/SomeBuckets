@@ -33,12 +33,11 @@ public final class BBFluidLogic {
      * Tries to take one fluid unit for a real player using {@code hand}.
      *
      * @return {@code true} for an accepted client prediction or a completed server transaction
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static boolean tryTake(
             Level level, BlockHitResult hit, ItemStack stack, Player player, InteractionHand hand) {
@@ -49,11 +48,11 @@ public final class BBFluidLogic {
      * Read-only eligibility preview for taking one bucket-volume from the hit. A sided block store
      * owns the result when present; otherwise the preview checks world fluid, current mode, variant
      * compatibility, and remaining capacity. Protection is not evaluated.
-      *
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
-      * @return whether fluid collection can be attempted at the target
+     *
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
+     * @return whether fluid collection can be attempted at the target
      */
     public static boolean canAttemptTakeAt(Level level, BlockHitResult hit, ItemStack stack) {
         BlockFluidOutcome preview = BucketOperations.get().previewBlockTake(level, hit, stack);
@@ -72,11 +71,10 @@ public final class BBFluidLogic {
      * event; player world pickup also awards the item-use statistic and filled-bucket criterion.
      *
      * @return {@code true} for an accepted client prediction or a completed server transaction
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryTakeWithContext(
             Level level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
@@ -118,12 +116,11 @@ public final class BBFluidLogic {
      * selection.
      *
      * @return {@code true} for an accepted client prediction or a completed server transaction
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static boolean tryPlace(
             Level level, BlockHitResult hit, ItemStack stack, Player player, InteractionHand hand) {
@@ -140,12 +137,11 @@ public final class BBFluidLogic {
      * item-use statistic to a player.
      *
      * @return {@code true} for an accepted client prediction or a completed server transaction
-      *
-      * @param allowFaceOffset the allow face offset
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param allowFaceOffset the allow face offset
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryPlace(
             Level level,
@@ -174,12 +170,11 @@ public final class BBFluidLogic {
      * Tries to collect one powder-snow block for a real player.
      *
      * @return {@code true} for an accepted client prediction or a completed server pickup
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static boolean tryTakePowder(
             Level level, BlockHitResult hit, ItemStack stack, Player player, InteractionHand hand) {
@@ -189,11 +184,11 @@ public final class BBFluidLogic {
     /**
      * Read-only eligibility preview for collecting the targeted powder-snow block. Checks mode and
      * remaining capacity only.
-      *
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
-      * @return whether powder snow collection can be attempted at the target
+     *
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
+     * @return whether powder snow collection can be attempted at the target
      */
     public static boolean canAttemptTakePowderAt(Level level, BlockHitResult hit, ItemStack stack) {
         return level.getBlockState(hit.getBlockPos()).is(Blocks.POWDER_SNOW)
@@ -206,11 +201,10 @@ public final class BBFluidLogic {
      * vanilla {@code BucketPickup} contract.
      *
      * @return {@code true} for an accepted client prediction or a completed server pickup
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryTakePowderWithContext(
             Level level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
@@ -234,12 +228,11 @@ public final class BBFluidLogic {
      * Tries native powder-snow placement for a real player, allowing face-offset target selection.
      *
      * @return {@code true} for an accepted client prediction or a committed server placement
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static boolean tryPlacePowder(
             Level level, BlockHitResult hit, ItemStack stack, Player player, InteractionHand hand) {
@@ -254,12 +247,11 @@ public final class BBFluidLogic {
      * debits one unit with the loader's own place-event and rollback behavior.
      *
      * @return {@code true} for an accepted client prediction or a committed server placement
-      *
-      * @param allowFaceOffset the allow face offset
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param allowFaceOffset the allow face offset
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryPlacePowder(
             Level level,

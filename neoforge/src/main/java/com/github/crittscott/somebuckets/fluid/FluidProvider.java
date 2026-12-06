@@ -18,7 +18,8 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 public final class FluidProvider {
     private FluidProvider() {}
 
-    /** Subscribes the capability registration to the mod event bus.
+    /**
+     * Subscribes the capability registration to the mod event bus.
      *
      * @param modEventBus the mod event bus
      */

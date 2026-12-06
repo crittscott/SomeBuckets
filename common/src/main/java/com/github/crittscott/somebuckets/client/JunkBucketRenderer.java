@@ -146,13 +146,12 @@ public final class JunkBucketRenderer {
      * the back face.
      *
      * @param vessel the baked vessel model, without the custom-renderer flag
-      *
-      * @param bucket the bucket
-      * @param buffers the rendering buffers
-      * @param context the protection context
-      * @param light the packed light
-      * @param overlay the packed overlay
-      * @param pose the pose stack
+     * @param bucket the bucket
+     * @param buffers the rendering buffers
+     * @param context the protection context
+     * @param light the packed light
+     * @param overlay the packed overlay
+     * @param pose the pose stack
      */
     public static void render(
             BakedModel vessel,

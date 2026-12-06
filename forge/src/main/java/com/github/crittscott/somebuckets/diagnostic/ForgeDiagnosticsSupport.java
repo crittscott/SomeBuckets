@@ -14,6 +14,7 @@ public final class ForgeDiagnosticsSupport implements DiagnosticsSupport {
 
     /** Creates a forge diagnostics support. */
     public ForgeDiagnosticsSupport() {}
+
     @Override
     public Path configDir() {
         return FMLPaths.CONFIGDIR.get();

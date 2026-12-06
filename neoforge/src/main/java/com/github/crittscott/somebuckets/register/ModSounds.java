@@ -14,8 +14,8 @@ public final class ModSounds {
     /** Sounds. */
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(Registries.SOUND_EVENT, SomeBuckets.MODID);
-    /** Tb eject. */
 
+    /** Tb eject. */
     public static final DeferredHolder<SoundEvent, SoundEvent> TB_EJECT =
             SOUNDS.register(
                     BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID.getPath(),
@@ -24,12 +24,12 @@ public final class ModSounds {
                                     BucketDefinitions.TRASH_BUCKET_EJECT_SOUND_ID));
 
     private ModSounds() {}
+
     /**
      * Register.
      *
      * @param eventBus the event bus
      */
-
     public static void register(IEventBus eventBus) {
         SOUNDS.register(eventBus);
     }

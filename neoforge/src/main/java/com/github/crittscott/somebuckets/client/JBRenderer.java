@@ -29,7 +29,8 @@ public final class JBRenderer extends BlockEntityWithoutLevelRenderer {
                 Minecraft.getInstance().getEntityModels());
     }
 
-    /** NeoForge expects one BEWLR instance for the mod rather than one per rendered stack.
+    /**
+     * NeoForge expects one BEWLR instance for the mod rather than one per rendered stack.
      *
      * @return the result of get instance
      */
@@ -38,7 +39,8 @@ public final class JBRenderer extends BlockEntityWithoutLevelRenderer {
         return instance;
     }
 
-    /** Client item extensions that route Junk Bucket rendering through the shared BEWLR.
+    /**
+     * Client item extensions that route Junk Bucket rendering through the shared BEWLR.
      *
      * @return the result of create item extensions
      */

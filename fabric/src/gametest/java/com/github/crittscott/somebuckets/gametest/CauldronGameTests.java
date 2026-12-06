@@ -32,6 +32,7 @@ public final class CauldronGameTests {
 
     /** Creates a cauldron game tests. */
     public CauldronGameTests() {}
+
     private static final BlockPos CAULDRON = new BlockPos(4, 2, 4);
 
     /**

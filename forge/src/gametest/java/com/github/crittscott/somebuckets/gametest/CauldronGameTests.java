@@ -23,8 +23,8 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.gametest.GameTestHolder;
 
 import java.util.Objects;
-/** GameTests for cauldron. */
 
+/** GameTests for cauldron. */
 @GameTestHolder(SomeBuckets.MODID)
 public final class CauldronGameTests {
     private static final BlockPos CAULDRON = new BlockPos(4, 2, 4);

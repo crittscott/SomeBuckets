@@ -23,8 +23,8 @@ import net.minecraftforge.gametest.GameTestHolder;
 
 import java.util.UUID;
 import java.util.function.Consumer;
-/** GameTests for forge only mb. */
 
+/** GameTests for forge only mb. */
 @GameTestHolder(SomeBuckets.MODID)
 public final class ForgeOnlyMBGameTests {
     private static final BlockPos PLAYER_POS = new BlockPos(3, 2, 4);

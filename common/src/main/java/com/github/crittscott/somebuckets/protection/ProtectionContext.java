@@ -25,7 +25,8 @@ public record ProtectionContext(
         @Nullable Player player,
         @Nullable InteractionHand hand,
         @Nullable BlockPos automationSource) {
-    /** Creates a context for a real player using the specified hand.
+    /**
+     * Creates a context for a real player using the specified hand.
      *
      * @param hand the hand
      * @param player the player
@@ -38,7 +39,8 @@ public record ProtectionContext(
                 null);
     }
 
-    /** Creates an automation context attributed to the dispenser at {@code source}.
+    /**
+     * Creates an automation context attributed to the dispenser at {@code source}.
      *
      * @param source the source
      * @return the result of dispenser
@@ -47,7 +49,8 @@ public record ProtectionContext(
         return new ProtectionContext(null, null, source.immutable());
     }
 
-    /** Creates an explicitly unattributed automation context.
+    /**
+     * Creates an explicitly unattributed automation context.
      *
      * @return the result of unowned automation
      */
@@ -58,14 +61,15 @@ public record ProtectionContext(
     /**
      * The hand the actor uses: the player's hand, or the main hand for automation, where an
      * automation player is given the bucket.
-      *
-      * @return the result of interaction hand
+     *
+     * @return the result of interaction hand
      */
     public InteractionHand interactionHand() {
         return hand == null ? InteractionHand.MAIN_HAND : hand;
     }
 
-    /** Returns whether this context represents automation rather than a real player.
+    /**
+     * Returns whether this context represents automation rather than a real player.
      *
      * @return whether automation
      */

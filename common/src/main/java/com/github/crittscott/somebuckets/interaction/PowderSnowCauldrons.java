@@ -38,8 +38,7 @@ public final class PowderSnowCauldrons {
      * or a lava cauldron.
      *
      * @return that state, or {@code null} for any other fluid
-      *
-      * @param fluid the fluid
+     * @param fluid the fluid
      */
     @Nullable
     public static BlockState fullFluidState(Fluid fluid) {

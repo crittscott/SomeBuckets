@@ -42,20 +42,20 @@ public final class DiagnosticReport {
     /**
      * One report entry. {@code detail} lines print indented under the id; {@code notes} print as
      * {@code - reason} bullets. Blank strings in either list are dropped.
-      *
-      * @param detail the details
-      * @param id the identifier
-      * @param notes the notes
-      * @param status the status
+     *
+     * @param detail the details
+     * @param id the identifier
+     * @param notes the notes
+     * @param status the status
      */
     public record Row(String id, Status status, List<String> detail, List<String> notes) {}
+
     /**
      * Checks whether problem.
      *
      * @param status the status
      * @return whether problem
      */
-
     public static boolean isProblem(Status status) {
         return status != Status.OK;
     }
@@ -65,12 +65,11 @@ public final class DiagnosticReport {
      * {@code == PROBLEMS ==} section of every non-OK row, then {@code == ALL ==}.
      *
      * @return the written file path
-      *
-      * @param fileName the file name
-      * @param rows the rows
-      * @param summary the summary
-      * @param title the title
-      * @throws java.io.IOException if an I/O error occurs
+     * @param fileName the file name
+     * @param rows the rows
+     * @param summary the summary
+     * @param title the title
+     * @throws java.io.IOException if an I/O error occurs
      */
     public static Path write(String fileName, String title, List<String> summary, List<Row> rows)
             throws IOException {
@@ -111,13 +110,13 @@ public final class DiagnosticReport {
     /**
      * The lines to send back to the command source: a one-line count summary, an inline list of the
      * first {@code cap} problem ids, and the report path.
-      *
-      * @param cap the cap
-      * @param file the file
-      * @param label the label
-      * @param rows the rows
-      * @param tail the tail
-      * @return the result of feedback
+     *
+     * @param cap the cap
+     * @param file the file
+     * @param label the label
+     * @param rows the rows
+     * @param tail the tail
+     * @return the result of feedback
      */
     public static List<Component> feedback(
             String label, List<Row> rows, String tail, Path file, int cap) {
@@ -148,45 +147,45 @@ public final class DiagnosticReport {
         lines.add(Component.literal("Full report: " + relativize(file)));
         return lines;
     }
+
     /**
      * Counts.
      *
      * @param rows the rows
      * @return the number of rows in each status
      */
-
     public static Map<Status, Integer> counts(List<Row> rows) {
         Map<Status, Integer> counts = new EnumMap<>(Status.class);
         for (Status status : Status.values()) counts.put(status, 0);
         for (Row row : rows) counts.merge(row.status(), 1, Integer::sum);
         return counts;
     }
+
     /**
      * Hex.
      *
      * @param rgb the rgb
      * @return the RGB color as hexadecimal text
      */
-
     public static String hex(int rgb) {
         return String.format("#%06X", rgb & 0xFFFFFF);
     }
+
     /**
      * Argb.
      *
      * @param color the color
      * @return the ARGB color as hexadecimal text
      */
-
     public static String argb(int color) {
         return String.format("#%08X", color);
     }
 
     /**
      * Whether every channel is at or below 12/255 - the visible outcome of a color-crushing tint.
-      *
-      * @param rgb the rgb
-      * @return whether the color is near black
+     *
+     * @param rgb the rgb
+     * @return whether the color is near black
      */
     public static boolean nearBlack(int rgb) {
         return FastColor.ARGB32.red(rgb) <= NEAR_BLACK_CHANNEL_MAX
@@ -194,7 +193,8 @@ public final class DiagnosticReport {
                 && FastColor.ARGB32.blue(rgb) <= NEAR_BLACK_CHANNEL_MAX;
     }
 
-    /** Whether the three channels are equal, i.e. the color carries no hue.
+    /**
+     * Whether the three channels are equal, i.e. the color carries no hue.
      *
      * @param rgb the rgb
      * @return whether the color has no hue

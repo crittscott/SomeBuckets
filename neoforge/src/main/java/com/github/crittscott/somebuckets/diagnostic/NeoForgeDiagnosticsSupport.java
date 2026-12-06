@@ -13,6 +13,7 @@ public final class NeoForgeDiagnosticsSupport implements DiagnosticsSupport {
 
     /** Creates a neo forge diagnostics support. */
     public NeoForgeDiagnosticsSupport() {}
+
     @Override
     public Path configDir() {
         return FMLPaths.CONFIGDIR.get();

@@ -25,10 +25,10 @@ public final class JunkBucketRenderData {
 
     /**
      * A bucket's decoded stored stacks and the placements drawn for them, oldest entry in front.
-      *
-      * @param contents the contents
-      * @param placements the placements
-      * @param source the source
+     *
+     * @param contents the contents
+     * @param placements the placements
+     * @param source the source
      */
     public record Frame(
             @Nullable JunkContents source,

@@ -17,11 +17,12 @@ public class ModCreativeTabs {
 
     /** Creates a mod creative tabs. */
     public ModCreativeTabs() {}
+
     /** Tabs. */
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, SomeBuckets.MODID);
-    /** Bb tab. */
 
+    /** Bb tab. */
     public static final RegistryObject<CreativeModeTab> BB_TAB =
             TABS.register(
                     SomeBuckets.MODID,
@@ -34,12 +35,12 @@ public class ModCreativeTabs {
                                     .displayItems((params, output) ->
                                             CreativeBucketCatalog.populate(output::accept))
                                     .build());
+
     /**
      * Register.
      *
      * @param bus the bus
      */
-
     public static void register(IEventBus bus) {
         TABS.register(bus);
     }

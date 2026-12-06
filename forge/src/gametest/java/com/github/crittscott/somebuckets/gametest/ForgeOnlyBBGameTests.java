@@ -23,8 +23,8 @@ import net.minecraftforge.gametest.GameTestHolder;
 
 import java.util.List;
 import java.util.function.Consumer;
-/** GameTests for forge only bb. */
 
+/** GameTests for forge only bb. */
 @GameTestHolder(SomeBuckets.MODID)
 public final class ForgeOnlyBBGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);

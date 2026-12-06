@@ -45,7 +45,6 @@ public class SBItem extends Item implements FluidBucketItem, VariableStackItem {
      *
      * @param props the props
      */
-
     public SBItem(Properties props) {
         super(props.stacksTo(EMPTY_STACK_SIZE).rarity(Rarity.RARE));
     }

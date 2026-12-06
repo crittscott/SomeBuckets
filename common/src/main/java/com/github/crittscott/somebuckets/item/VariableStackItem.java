@@ -10,6 +10,7 @@ import net.minecraft.world.item.ItemStack;
 public interface VariableStackItem {
     /** Empty stack size. */
     int EMPTY_STACK_SIZE = 16;
+
     /** Filled stack size. */
     int FILLED_STACK_SIZE = 1;
 
@@ -18,12 +19,12 @@ public interface VariableStackItem {
 
     /** Fallback bar color used when content has no fluid-derived tint. */
     int DEFAULT_BUCKET_BAR_COLOR = 0x4A90E2;
+
     /**
      * Checks whether empty.
      *
      * @param stack the item stack
      * @return whether empty
      */
-
     boolean isEmpty(ItemStack stack);
 }

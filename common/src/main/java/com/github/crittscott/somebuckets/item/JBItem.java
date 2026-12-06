@@ -53,23 +53,23 @@ public class JBItem extends Item implements VariableStackItem {
     private static final double PICKUP_RADIUS = 1.5D;
 
     private final int capacity;
+
     /**
      * Creates jbitem.
      *
      * @param properties the item properties
      * @param capacity the capacity
      */
-
     public JBItem(Properties properties, int capacity) {
         super(properties.stacksTo(EMPTY_STACK_SIZE));
         this.capacity = capacity;
     }
+
     /**
      * Returns capacity.
      *
      * @return the capacity
      */
-
     public int getCapacity() {
         return capacity;
     }

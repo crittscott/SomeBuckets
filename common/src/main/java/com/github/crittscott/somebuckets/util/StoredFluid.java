@@ -10,10 +10,10 @@ import javax.annotation.Nullable;
  * Immutable loader-neutral fluid identity, amount in millibuckets, and optional variant payload.
  * Variant NBT is defensively copied on construction; the accessor returns that detached copy
  * directly, so callers persisting it back into storage must copy it again.
-  *
-  * @param amount the amount
-  * @param fluid the fluid
-  * @param variantTag the variant tag
+ *
+ * @param amount the amount
+ * @param fluid the fluid
+ * @param variantTag the variant tag
  */
 public record StoredFluid(Fluid fluid, int amount, @Nullable CompoundTag variantTag) {
     public static final StoredFluid EMPTY = new StoredFluid(Fluids.EMPTY, 0, null);

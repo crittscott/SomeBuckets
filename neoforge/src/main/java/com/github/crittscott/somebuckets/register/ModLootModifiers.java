@@ -22,12 +22,12 @@ public final class ModLootModifiers {
             ADD_BUCKET = TYPES.register("add_bucket", () -> AddBucketLootModifier.CODEC);
 
     private ModLootModifiers() {}
+
     /**
      * Register.
      *
      * @param eventBus the event bus
      */
-
     public static void register(IEventBus eventBus) {
         TYPES.register(eventBus);
     }

@@ -24,8 +24,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-/** GameTest scenarios for automation. */
 
+/** GameTest scenarios for automation. */
 final class AutomationScenarios {
     private AutomationScenarios() {}
 

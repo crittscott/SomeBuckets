@@ -257,9 +257,9 @@ public final class MilkTransfers {
     /**
      * Adds milk to a Some Buckets container, selecting milk mode on an empty one. The caller has
      * checked {@link #milkRoomMb}.
-      *
-      * @param mb the mb
-      * @param stack the item stack
+     *
+     * @param mb the mb
+     * @param stack the item stack
      */
     public static void addMilk(ItemStack stack, int mb) {
         int held =
@@ -273,9 +273,9 @@ public final class MilkTransfers {
      * Room for milk in a Some Buckets container, in millibuckets: its whole capacity when empty,
      * the unfilled part when it holds milk, and none when it holds anything else. A Source Bucket's
      * capacity is one bucket, so an assigned milk Source Bucket reports none.
-      *
-      * @param stack the item stack
-      * @return the result of milk room mb
+     *
+     * @param stack the item stack
+     * @return the result of milk room mb
      */
     public static int milkRoomMb(ItemStack stack) {
         BucketState.Mode mode = BucketState.getMode(stack);

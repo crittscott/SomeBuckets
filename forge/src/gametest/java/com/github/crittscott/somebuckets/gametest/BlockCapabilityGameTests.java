@@ -21,8 +21,8 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.gametest.GameTestHolder;
-/** GameTests for block capability. */
 
+/** GameTests for block capability. */
 @GameTestHolder(SomeBuckets.MODID)
 public final class BlockCapabilityGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);

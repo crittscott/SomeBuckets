@@ -16,13 +16,13 @@ import net.minecraft.world.level.block.state.BlockState;
 /** Powder snow cauldron entries not represented by Fabric's fluid Transfer API. */
 public final class FabricCauldronInteractions {
     private FabricCauldronInteractions() {}
+
     /**
      * Register.
      *
      * @param big8 the big8
      * @param big64 the big64
      */
-
     public static void register(Item big8, Item big64) {
         register(big8);
         register(big64);

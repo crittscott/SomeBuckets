@@ -26,214 +26,214 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.gametest.GameTestHolder;
 
 import java.util.List;
-/** GameTests for sb. */
 
+/** GameTests for sb. */
 @GameTestHolder(SomeBuckets.MODID)
 public final class SBGameTests {
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     private SBGameTests() {}
-    /**
-    * In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
-    * bucket becomes a lava Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: right-click a lava source with an empty Source Bucket; the lava disappears and the
+     * bucket becomes a lava Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void empty_source_acquires_world_fluid(GameTestHelper helper) {
         SBScenarios.empty_source_acquires_world_fluid(helper);
     }
+
     /**
      * In game: right-click a lava source with an empty Source Bucket; it counts as filling a bucket
      * for advancements, and the Source Bucket's "used" statistic rises by exactly one.
      *
      * @param helper the GameTest helper
      */
-
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
             GameTestHelper helper) {
         SBScenarios.player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(helper);
     }
-    /**
-    * In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
-    * its water, and the bucket becomes a water Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: right-click a waterlogged fence with an empty Source Bucket; the fence stays, loses
+     * its water, and the bucket becomes a water Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void waterlogged_block_assigns_source_and_survives(GameTestHelper helper) {
         SBScenarios.waterlogged_block_assigns_source_and_survives(helper);
     }
-    /**
-    * No in-game form: guards the take rule alone, that a water Source Bucket never takes lava. A
-    * player's sneak-use on lava is covered by {@link
-    * #assigned_source_sneak_right_click_ignores_different_world_fluid}.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * No in-game form: guards the take rule alone, that a water Source Bucket never takes lava. A
+     * player's sneak-use on lava is covered by {@link
+     * #assigned_source_sneak_right_click_ignores_different_world_fluid}.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void assigned_source_refuses_reassignment(GameTestHelper helper) {
         SBScenarios.assigned_source_refuses_reassignment(helper);
     }
+
     /**
      * In game: sneak and right-click a water source with a water Source Bucket; the source
      * disappears and the bucket stays a water Source Bucket.
      *
      * @param helper the GameTest helper
      */
-
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void assigned_source_sneak_right_click_takes_matching_world_source(
             GameTestHelper helper) {
         SBScenarios.assigned_source_sneak_right_click_takes_matching_world_source(helper);
     }
+
     /**
      * In game: sneak and right-click a lava source with a water Source Bucket; the lava stays and
      * the bucket stays a water Source Bucket.
      *
      * @param helper the GameTest helper
      */
-
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void assigned_source_sneak_right_click_ignores_different_world_fluid(
             GameTestHelper helper) {
         SBScenarios.assigned_source_sneak_right_click_ignores_different_world_fluid(helper);
     }
+
     /**
      * In game: right-click the side of a stone block with a water Source Bucket; water appears
      * beside the stone and the bucket stays a water Source Bucket.
      *
      * @param helper the GameTest helper
      */
-
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void assigned_source_normal_right_click_places_without_consumption(
             GameTestHelper helper) {
         SBScenarios.assigned_source_normal_right_click_places_without_consumption(helper);
     }
-    /**
-    * In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
-    * loses its water and the bucket stays a water Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: sneak and right-click a waterlogged fence with a water Source Bucket; the fence
+     * loses its water and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void assigned_source_takes_matching_waterlogged_source(GameTestHelper helper) {
         SBScenarios.assigned_source_takes_matching_waterlogged_source(helper);
     }
-    /**
-    * In game: right-click the floor in two places with a water Source Bucket; water appears in
-    * both and the bucket stays a water Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: right-click the floor in two places with a water Source Bucket; water appears in
+     * both and the bucket stays a water Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_places_repeatedly_without_consumption(GameTestHelper helper) {
         SBScenarios.source_places_repeatedly_without_consumption(helper);
     }
-    /**
-    * No in-game form: guards the Source Bucket's cauldron take rule that player clicks and
-    * dispensers share: a full water cauldron empties and assigns water. Each loader's {@code
-    * CauldronGameTests} clicks a cauldron as a player.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * No in-game form: guards the Source Bucket's cauldron take rule that player clicks and
+     * dispensers share: a full water cauldron empties and assigns water. Each loader's {@code
+     * CauldronGameTests} clicks a cauldron as a player.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void empty_source_acquires_full_water_cauldron(GameTestHelper helper) {
         SBScenarios.empty_source_acquires_full_water_cauldron(helper);
     }
-    /**
-    * No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
-    * dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.
-    * Each loader's {@code CauldronGameTests} clicks a cauldron as a player.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * No in-game form: guards the Source Bucket's cauldron fill rule that player clicks and
+     * dispensers share: an empty cauldron becomes a lava cauldron and the bucket keeps its lava.
+     * Each loader's {@code CauldronGameTests} clicks a cauldron as a player.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_fills_empty_cauldron_without_consumption(GameTestHelper helper) {
         SBScenarios.source_fills_empty_cauldron_without_consumption(helper);
     }
-    /**
-    * In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
-    * Bucket. Right-click a calf; nothing happens.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: right-click an adult cow with an empty Source Bucket; it becomes a milk Source
+     * Bucket. Right-click a calf; nothing happens.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void adult_cow_assigns_milk_but_baby_does_not(GameTestHelper helper) {
         SBScenarios.adult_cow_assigns_milk_but_baby_does_not(helper);
     }
-    /**
-    * In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
-    * still a milk Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: while poisoned, drink from a milk Source Bucket; the poison ends and the bucket is
+     * still a milk Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_milk_is_not_consumed_by_drinking(GameTestHelper helper) {
         SBScenarios.source_milk_is_not_consumed_by_drinking(helper);
     }
-    /**
-    * In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
-    * Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: look at the sky and right-click with a lava Source Bucket; it stays a lava Source
+     * Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void normal_use_in_air_preserves_source_assignment(GameTestHelper helper) {
         SBScenarios.normal_use_in_air_preserves_source_assignment(helper);
     }
-    /**
-    * In game: sneak, look at the sky, and right-click with a lava Source Bucket; it becomes an
-    * empty Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: sneak, look at the sky, and right-click with a lava Source Bucket; it becomes an
+     * empty Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void sneak_use_in_air_clears_source_assignment(GameTestHelper helper) {
         SBScenarios.sneak_use_in_air_clears_source_assignment(helper);
     }
-    /**
-    * In game: sneak, look at the sky, and right-click with a milk Source Bucket; it becomes an
-    * empty Source Bucket.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: sneak, look at the sky, and right-click with a milk Source Bucket; it becomes an
+     * empty Source Bucket.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void sneak_use_in_air_clears_source_milk_assignment(GameTestHelper helper) {
         SBScenarios.sneak_use_in_air_clears_source_milk_assignment(helper);
     }
+
     /**
      * In game: look at the sky and right-click with a milk Source Bucket without sneaking; you
      * start drinking and it stays a milk Source Bucket.
      *
      * @param helper the GameTest helper
      */
-
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void normal_use_in_air_on_source_milk_preserves_assignment(
             GameTestHelper helper) {
         SBScenarios.normal_use_in_air_on_source_milk_preserves_assignment(helper);
     }
-    /**
-    * In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: right-click a powder snow block with an empty Source Bucket; nothing is collected.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void source_does_not_support_powder_snow(GameTestHelper helper) {
         SBScenarios.source_does_not_support_powder_snow(helper);
@@ -377,25 +377,25 @@ public final class SBGameTests {
                     ServerConfig.SOURCE_BUCKET_ALLOWED_CONTENTS.get(), "SBGameTests cleanup", true);
         }
     }
-    /**
-    * No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
-    * fluid and no milk.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * No in-game form: guards that a server config whose Source Bucket allowlist is empty allows no
+     * fluid and no milk.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void empty_allow_list_disables_all_source_contents(GameTestHelper helper) {
         SBScenarios.empty_allow_list_disables_all_source_contents(helper);
     }
-    /**
-    * In game: hold a stack of 16 empty Source Buckets and right-click a lava source; the lava
-    * disappears, 15 empty Source Buckets stay in hand, and one lava Source Bucket appears in the
-    * inventory.
-    *
-    * @param helper the GameTest helper
-     */
 
+    /**
+     * In game: hold a stack of 16 empty Source Buckets and right-click a lava source; the lava
+     * disappears, 15 empty Source Buckets stay in hand, and one lava Source Bucket appears in the
+     * inventory.
+     *
+     * @param helper the GameTest helper
+     */
     @GameTest(template = GameTestSupport.TEMPLATE, timeoutTicks = GameTestSupport.SHORT_TIMEOUT)
     public static void stacked_empty_source_buckets_assign_one(GameTestHelper helper) {
         SBScenarios.stacked_empty_source_buckets_assign_one(helper);

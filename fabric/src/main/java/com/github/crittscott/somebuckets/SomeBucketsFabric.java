@@ -36,6 +36,7 @@ public final class SomeBucketsFabric implements ModInitializer {
 
     /** Creates a some buckets fabric. */
     public SomeBucketsFabric() {}
+
     @Override
     public void onInitialize() {
         AutomationPlayers.install(

@@ -23,6 +23,7 @@ import net.minecraft.world.phys.BlockHitResult;
 /** Fabric-native arbitrary-fluid world placement and variant-aware bucket sounds. */
 public final class FabricFluidPlacement {
     private FabricFluidPlacement() {}
+
     /**
      * Resolve target.
      *
@@ -32,7 +33,6 @@ public final class FabricFluidPlacement {
      * @param allowFaceOffset the allow face offset
      * @return the target position
      */
-
     public static BlockPos resolveTarget(
             Level level, BlockHitResult hit, StoredFluid stored, boolean allowFaceOffset) {
         return FluidPlacement.resolveTarget(

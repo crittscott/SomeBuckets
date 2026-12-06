@@ -18,9 +18,8 @@ public final class SidedFluidColors {
      *
      * @return the client-resolved RGB color, or the exact fallback when client resolution does not
      *     run
-      *
-      * @param fallbackRgb the fallback rgb
-      * @param stack the item stack
+     * @param fallbackRgb the fallback rgb
+     * @param stack the item stack
      */
     public static int getColorRgb(@Nullable FluidStack stack, int fallbackRgb) {
         if (stack == null || stack.isEmpty()) return fallbackRgb;

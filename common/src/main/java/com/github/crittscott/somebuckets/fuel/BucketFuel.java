@@ -12,13 +12,13 @@ import net.minecraft.world.level.material.Fluids;
 /** Shared stack-sensitive furnace-fuel policy for fluid buckets. */
 public final class BucketFuel {
     private BucketFuel() {}
+
     /**
      * Checks whether lava fuel.
      *
      * @param stack the item stack
      * @return whether lava fuel
      */
-
     public static boolean isLavaFuel(ItemStack stack) {
         if (!(stack.getItem() instanceof FluidBucketItem)
                 || BucketState.getMode(stack) != BucketState.Mode.FLUID) return false;

@@ -42,8 +42,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-/** GameTest scenarios for mb. */
 
+/** GameTest scenarios for mb. */
 final class MBScenarios {
     private MBScenarios() {}
 

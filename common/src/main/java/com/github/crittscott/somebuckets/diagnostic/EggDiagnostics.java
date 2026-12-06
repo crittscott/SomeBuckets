@@ -40,7 +40,8 @@ public final class EggDiagnostics {
 
     private EggDiagnostics() {}
 
-    /** Server registration: {@code /sb eggs}, permission level 2, for headless use.
+    /**
+     * Server registration: {@code /sb eggs}, permission level 2, for headless use.
      *
      * @param dispatcher the dispatcher
      */
@@ -61,8 +62,8 @@ public final class EggDiagnostics {
     /**
      * Runs the sweep, writes {@code config/somebuckets/eggs-report.txt}, and routes the summary
      * lines to {@code feedback}. Shared by the server command and the client {@code /sb} tree.
-      *
-      * @param feedback the feedback
+     *
+     * @param feedback the feedback
      */
     public static void runReport(Consumer<Component> feedback) {
         List<Row> rows = collect();

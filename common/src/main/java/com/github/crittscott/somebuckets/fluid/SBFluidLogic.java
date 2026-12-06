@@ -46,12 +46,11 @@ public final class SBFluidLogic {
      * Tries to assign an empty Source Bucket or sink matching fluid for a real player.
      *
      * @return {@code true} for an accepted client prediction or completed server intake
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static boolean tryTake(
             Level level, BlockHitResult hit, ItemStack stack, Player player, InteractionHand hand) {
@@ -67,11 +66,10 @@ public final class SBFluidLogic {
      * accepts only matching input and retains its identity.
      *
      * @return {@code true} for an accepted client prediction or completed server intake
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryTakeWithContext(
             Level level, BlockHitResult hit, ItemStack stack, ProtectionContext context) {
@@ -139,10 +137,9 @@ public final class SBFluidLogic {
      * Classifies the exact target for an assigned Source Bucket's take-or-place decision.
      *
      * @return whether the target holds the matching fluid, a blocking fluid, or no fluid
-      *
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static SourceTarget classifyTarget(Level level, BlockHitResult hit, ItemStack stack) {
         if (BucketState.getMode(stack) != BucketState.Mode.FLUID)
@@ -184,12 +181,11 @@ public final class SBFluidLogic {
      * face-offset target selection.
      *
      * @return {@code true} for an accepted client prediction or a completed server transaction
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static boolean tryPlace(
             Level level, BlockHitResult hit, ItemStack stack, Player player, InteractionHand hand) {
@@ -204,12 +200,11 @@ public final class SBFluidLogic {
      * Otherwise the loader's arbitrary-fluid world placement runs. The bucket is never debited.
      *
      * @return {@code true} for an accepted client prediction or a completed server transaction
-      *
-      * @param allowFaceOffset the allow face offset
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param allowFaceOffset the allow face offset
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryPlace(
             Level level,
@@ -251,12 +246,11 @@ public final class SBFluidLogic {
      *
      * @param allowFaceOffset whether world placement may target the neighbor along the clicked face
      * @return the candidate target; placement is not guaranteed to succeed there
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     public static BlockPos resolvePlaceTarget(
             Level level,
@@ -284,9 +278,9 @@ public final class SBFluidLogic {
     /**
      * Whether a Source Bucket can be assigned milk: it is unassigned and the allowlist permits
      * milk.
-      *
-      * @param stack the item stack
-      * @return whether milk can be assigned
+     *
+     * @param stack the item stack
+     * @return whether milk can be assigned
      */
     public static boolean canAssignMilk(ItemStack stack) {
         return BucketState.getMode(stack) == BucketState.Mode.NONE && SBPolicy.allowsMilk();
@@ -298,12 +292,11 @@ public final class SBFluidLogic {
      * milking sound after assignment.
      *
      * @return {@code true} only when the bucket was assigned
-      *
-      * @param context the protection context
-      * @param face the targeted face
-      * @param front the front
-      * @param level the world
-      * @param stack the item stack
+     * @param context the protection context
+     * @param face the targeted face
+     * @param front the front
+     * @param level the world
+     * @param stack the item stack
      */
     public static boolean tryMilkDispenser(
             ServerLevel level,

@@ -80,7 +80,8 @@ public final class Protections {
                 || claimsAllow(serverLevel, context, action, pos, face, stack, targetEntity);
     }
 
-    /** Authorizes removal from the world through the claim provider and native break hook.
+    /**
+     * Authorizes removal from the world through the claim provider and native break hook.
      *
      * @param action the action
      * @param context the protection context
@@ -105,7 +106,8 @@ public final class Protections {
                         || BucketOperations.get().permitsBlockBreak(server, player, pos));
     }
 
-    /** Authorizes bucket intake through the claim provider and the loader's player pickup hook.
+    /**
+     * Authorizes bucket intake through the claim provider and the loader's player pickup hook.
      *
      * @param context the protection context
      * @param face the targeted face

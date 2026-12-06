@@ -62,7 +62,8 @@ public interface BucketOperations {
         /** The store accepted the preview or completed the server transaction. */
         SUCCESS;
 
-        /** Whether a block store, rather than world fallback, owns this operation.
+        /**
+         * Whether a block store, rather than world fallback, owns this operation.
          *
          * @return whether a block store handled the operation
          */
@@ -70,7 +71,8 @@ public interface BucketOperations {
             return this != NO_STORE;
         }
 
-        /** Whether the block store accepted the operation.
+        /**
+         * Whether the block store accepted the operation.
          *
          * @return whether the operation succeeded
          */
@@ -79,7 +81,8 @@ public interface BucketOperations {
         }
     }
 
-    /** Checks the native player break hook before a direct world removal.
+    /**
+     * Checks the native player break hook before a direct world removal.
      *
      * @param level the world
      * @param player the player
@@ -88,7 +91,8 @@ public interface BucketOperations {
      */
     boolean permitsBlockBreak(ServerLevel level, ServerPlayer player, BlockPos pos);
 
-    /** Checks the native player pickup hook where the loader exposes one.
+    /**
+     * Checks the native player pickup hook where the loader exposes one.
      *
      * @param item the item
      * @param player the player
@@ -96,7 +100,8 @@ public interface BucketOperations {
      */
     boolean allowsItemPickup(ItemEntity item, ServerPlayer player);
 
-    /** Runs a fluid placement, with rollback on loaders that offer a native place veto.
+    /**
+     * Runs a fluid placement, with rollback on loaders that offer a native place veto.
      *
      * @param context the protection context
      * @param face the targeted face
@@ -129,14 +134,15 @@ public interface BucketOperations {
     /**
      * Installs the loader implementation used by common item code, replacing any previous instance.
      * Called once during single-threaded mod bootstrap.
-      *
-      * @param operations the operations
+     *
+     * @param operations the operations
      */
     static void install(BucketOperations operations) {
         Holder.instance = operations;
     }
 
-    /** Returns the installed loader implementation.
+    /**
+     * Returns the installed loader implementation.
      *
      * @return the result of get
      */
@@ -151,13 +157,12 @@ public interface BucketOperations {
      * other} before the reverse direction.
      *
      * @return {@code true} if at least one content transfer was accepted
-      *
-      * @param bucket the bucket
-      * @param bucketHand the bucket hand
-      * @param level the world
-      * @param other the other
-      * @param otherHand the other hand
-      * @param player the player
+     * @param bucket the bucket
+     * @param bucketHand the bucket hand
+     * @param level the world
+     * @param other the other
+     * @param otherHand the other hand
+     * @param player the player
      */
     boolean tryHeldTransfer(
             Level level,
@@ -173,10 +178,9 @@ public interface BucketOperations {
      * Tests whether the specified block face exposes loader fluid storage.
      *
      * @return {@code true} when storage exists, whether or not it can accept the current operation
-      *
-      * @param face the targeted face
-      * @param level the world
-      * @param pos the block position
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
      */
     boolean hasBlockStorage(Level level, BlockPos pos, Direction face);
 
@@ -186,8 +190,7 @@ public interface BucketOperations {
      * even when it leaves {@link net.minecraft.world.item.Item#canFitInsideContainerItems()} set.
      *
      * @return {@code true} when the stack carries a loader-native item inventory
-      *
-      * @param stack the item stack
+     * @param stack the item stack
      */
     boolean carriesItemContainer(ItemStack stack);
 
@@ -197,8 +200,8 @@ public interface BucketOperations {
      * Whether this loader fires a world bucket-use event, so shared item code should pre-resolve
      * the affected block and call {@link #beforeWorldBucketUse}. Only Forge does; NeoForge and
      * Fabric return {@code false}.
-      *
-      * @return whether the loader fires the world bucket event
+     *
+     * @return whether the loader fires the world bucket event
      */
     boolean firesWorldBucketEvent();
 
@@ -208,11 +211,10 @@ public interface BucketOperations {
      *
      * @return the final interaction result when a Forge listener claimed the interaction, or {@code
      *     null} to continue
-      *
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
      */
     @Nullable
     InteractionResultHolder<ItemStack> beforeWorldBucketUse(
@@ -220,7 +222,8 @@ public interface BucketOperations {
 
     // ---- Effects ----
 
-    /** Removes the effects drinking a vanilla milk bucket removes on this loader. Server-only.
+    /**
+     * Removes the effects drinking a vanilla milk bucket removes on this loader. Server-only.
      *
      * @param entity the entity
      */
@@ -228,7 +231,8 @@ public interface BucketOperations {
 
     // ---- Fluid presentation ----
 
-    /** The loader-native display name for the stored fluid and its variant payload.
+    /**
+     * The loader-native display name for the stored fluid and its variant payload.
      *
      * @param fluid the fluid
      * @return the result of fluid display name
@@ -240,19 +244,20 @@ public interface BucketOperations {
      *
      * @param fallback color returned when the loader has no tint for the fluid
      * @return the loader tint, or {@code fallback}
-      *
-      * @param fluid the fluid
+     * @param fluid the fluid
      */
     int fluidColor(StoredFluid fluid, int fallback);
 
-    /** The loader-resolved bucket fill sound for {@code fluid}.
+    /**
+     * The loader-resolved bucket fill sound for {@code fluid}.
      *
      * @param fluid the fluid
      * @return the result of fill sound
      */
     SoundEvent fillSound(StoredFluid fluid);
 
-    /** The loader-resolved bucket empty sound for {@code fluid}.
+    /**
+     * The loader-resolved bucket empty sound for {@code fluid}.
      *
      * @param fluid the fluid
      * @return the result of empty sound
@@ -266,11 +271,10 @@ public interface BucketOperations {
      * pickup contract, including its sound and fluid-pickup game event.
      *
      * @return {@code true} when the block gave up its water or the client predicted it
-      *
-      * @param expected the expected
-      * @param level the world
-      * @param player the player
-      * @param pos the block position
+     * @param expected the expected
+     * @param level the world
+     * @param player the player
+     * @param pos the block position
      */
     boolean takeAquaticSourceWater(
             Level level, BlockPos pos, StoredFluid expected, @Nullable Player player);
@@ -281,12 +285,11 @@ public interface BucketOperations {
      * authorization itself and including the applicable sound and fluid-place game event.
      *
      * @return {@code true} when the water was placed or evaporated in an ultra-warm dimension
-      *
-      * @param context the protection context
-      * @param face the targeted face
-      * @param level the world
-      * @param pos the block position
-      * @param stack the item stack
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
      */
     boolean placeAquaticSourceWater(
             Level level, BlockPos pos, ItemStack stack, ProtectionContext context, Direction face);
@@ -296,11 +299,11 @@ public interface BucketOperations {
     /**
      * Read-only preview of whether a finite bucket could take one bucket-volume from a sided block
      * store at the hit. Protection is not evaluated and no state changes.
-      *
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
-      * @return the result of preview block take
+     *
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
+     * @return the result of preview block take
      */
     BlockFluidOutcome previewBlockTake(Level level, BlockHitResult hit, ItemStack stack);
 
@@ -311,12 +314,11 @@ public interface BucketOperations {
      * refuses.
      *
      * @param asSource whether the acting bucket is a Source Bucket
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
-      * @return the result of block take
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
+     * @return the result of block take
      */
     BlockFluidOutcome blockTake(
             Level level,
@@ -331,12 +333,11 @@ public interface BucketOperations {
      * leaving a Source Bucket unchanged. A present store owns dispatch even when it refuses.
      *
      * @param asSource whether the acting bucket is a Source Bucket
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
-      * @return the result of block place
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
+     * @return the result of block place
      */
     BlockFluidOutcome blockPlace(
             Level level,
@@ -350,10 +351,9 @@ public interface BucketOperations {
      * protection or mutating either side.
      *
      * @return the classification, or {@code null} when no sided store is present
-      *
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     @Nullable
     SourceTarget classifyBlockTarget(Level level, BlockHitResult hit, ItemStack stack);
@@ -368,13 +368,12 @@ public interface BucketOperations {
      * here and rely on {@link #blockTake}.
      *
      * @return {@code true} when the transition happened
-      *
-      * @param context the protection context
-      * @param face the targeted face
-      * @param fluid the fluid
-      * @param level the world
-      * @param pos the block position
-      * @param stack the item stack
+     * @param context the protection context
+     * @param face the targeted face
+     * @param fluid the fluid
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
      */
     boolean cauldronTake(
             Level level,
@@ -392,13 +391,12 @@ public interface BucketOperations {
      * #blockPlace}.
      *
      * @return {@code true} when the transition happened
-      *
-      * @param context the protection context
-      * @param face the targeted face
-      * @param fluid the fluid
-      * @param level the world
-      * @param pos the block position
-      * @param stack the item stack
+     * @param context the protection context
+     * @param face the targeted face
+     * @param fluid the fluid
+     * @param level the world
+     * @param pos the block position
+     * @param stack the item stack
      */
     boolean cauldronPlace(
             Level level,
@@ -420,12 +418,11 @@ public interface BucketOperations {
      * @param asSource whether the acting bucket is a Source Bucket
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a completed server placement
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
-      * @param stored the stored
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
+     * @param stored the stored
      */
     boolean placeArbitraryFluid(
             Level level,
@@ -442,13 +439,12 @@ public interface BucketOperations {
      *
      * @param allowFaceOffset whether placement may target the neighbor along the clicked face
      * @return the candidate target; placement is not guaranteed to succeed there
-      *
-      * @param hand the hand
-      * @param hit the block hit result
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
-      * @param stored the stored
+     * @param hand the hand
+     * @param hit the block hit result
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
+     * @param stored the stored
      */
     BlockPos resolveArbitraryPlaceTarget(
             Level level,
@@ -472,11 +468,10 @@ public interface BucketOperations {
      *
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a committed server placement
-      *
-      * @param context the protection context
-      * @param hit the block hit result
-      * @param level the world
-      * @param stack the item stack
+     * @param context the protection context
+     * @param hit the block hit result
+     * @param level the world
+     * @param stack the item stack
      */
     boolean placeStoredPowder(
             Level level,

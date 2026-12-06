@@ -47,7 +47,8 @@ public final class BlockFluidTransfers {
         /** The handler accepted the preview or completed the server transaction. */
         SUCCESS;
 
-        /** Returns whether a block handler, rather than world fallback, owns this operation.
+        /**
+         * Returns whether a block handler, rather than world fallback, owns this operation.
          *
          * @return whether a block store handled the operation
          */
@@ -55,7 +56,8 @@ public final class BlockFluidTransfers {
             return this != NO_HANDLER;
         }
 
-        /** Returns whether the block handler accepted the operation.
+        /**
+         * Returns whether the block handler accepted the operation.
          *
          * @return whether the operation succeeded
          */
@@ -72,8 +74,7 @@ public final class BlockFluidTransfers {
      *
      * @return the stack's fluid-handler-item capability
      * @throws IllegalStateException if the stack does not expose one
-      *
-      * @param stack the item stack
+     * @param stack the item stack
      */
     public static IFluidHandlerItem requireBucketHandler(ItemStack stack) {
         return stack.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM)
@@ -82,7 +83,8 @@ public final class BlockFluidTransfers {
                                 "Some Buckets item is missing its fluid capability"));
     }
 
-    /** Read-only preview of an exact one-bucket-volume block drain.
+    /**
+     * Read-only preview of an exact one-bucket-volume block drain.
      *
      * @param bucketHandler the bucket handler
      * @param face the targeted face
@@ -105,7 +107,8 @@ public final class BlockFluidTransfers {
                 : BlockTransferResult.REFUSED;
     }
 
-    /** Classifies the contents of a present sided block handler for Source Bucket dispatch.
+    /**
+     * Classifies the contents of a present sided block handler for Source Bucket dispatch.
      *
      * @param bucketHandler the bucket handler
      * @param face the targeted face
@@ -135,14 +138,14 @@ public final class BlockFluidTransfers {
     /**
      * Takes exactly one bucket volume from the sided block capability into the supplied BB/SB item
      * handler. A present handler owns dispatch even when it refuses the transaction.
-      *
-      * @param bucketHandler the bucket handler
-      * @param bucketStack the bucket stack
-      * @param context the protection context
-      * @param face the targeted face
-      * @param level the world
-      * @param pos the block position
-      * @return the result of try take from block
+     *
+     * @param bucketHandler the bucket handler
+     * @param bucketStack the bucket stack
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @return the result of try take from block
      */
     public static BlockTransferResult tryTakeFromBlock(
             Level level,
@@ -187,14 +190,14 @@ public final class BlockFluidTransfers {
     /**
      * Places exactly one bucket volume from the supplied BB/SB item handler into the sided block
      * capability. Finite versus infinite consumption is expressed by that item handler's drain.
-      *
-      * @param bucketHandler the bucket handler
-      * @param bucketStack the bucket stack
-      * @param context the protection context
-      * @param face the targeted face
-      * @param level the world
-      * @param pos the block position
-      * @return the result of try place into block
+     *
+     * @param bucketHandler the bucket handler
+     * @param bucketStack the bucket stack
+     * @param context the protection context
+     * @param face the targeted face
+     * @param level the world
+     * @param pos the block position
+     * @return the result of try place into block
      */
     public static BlockTransferResult tryPlaceIntoBlock(
             Level level,
@@ -242,7 +245,8 @@ public final class BlockFluidTransfers {
         return BlockTransferResult.SUCCESS;
     }
 
-    /** Whether the block at {@code pos} exposes a fluid handler on {@code face}.
+    /**
+     * Whether the block at {@code pos} exposes a fluid handler on {@code face}.
      *
      * @param face the targeted face
      * @param level the world

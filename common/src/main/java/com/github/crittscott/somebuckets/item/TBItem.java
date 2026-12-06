@@ -39,12 +39,12 @@ import javax.annotation.Nullable;
 public class TBItem extends JBItem {
     private static final int ENTITIES_PER_USE = 1;
     private static final double PICKUP_RADIUS = 2.25D; // one-entity-per-click within this radius
+
     /**
      * Creates tbitem.
      *
      * @param properties the item properties
      */
-
     public TBItem(Item.Properties properties) {
         super(properties.rarity(Rarity.RARE), 1);
     }

@@ -14,8 +14,8 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 /** Adds Some Buckets rolls to vanilla structure loot tables on Fabric. */
 public final class FabricBucketLoot {
     private FabricBucketLoot() {}
-    /** Register. */
 
+    /** Register. */
     public static void register() {
         LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
             if (!source.isBuiltin()) return;

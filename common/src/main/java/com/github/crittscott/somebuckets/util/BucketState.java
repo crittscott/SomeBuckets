@@ -161,13 +161,13 @@ public final class BucketState {
         stack.set(ModDataComponentTypes.MILK_AMOUNT, mb);
         afterMutation(stack);
     }
+
     /**
      * Returns powder units.
      *
      * @param stack the item stack
      * @return the number of powder snow units
      */
-
     public static int getPowderUnits(ItemStack stack) {
         Integer units = stack.get(ModDataComponentTypes.POWDER_UNITS);
         return units != null ? units : 0;
@@ -225,13 +225,13 @@ public final class BucketState {
         }
         return 0;
     }
+
     /**
      * Returns entity count.
      *
      * @param stack the item stack
      * @return the number of stored entities
      */
-
     public static int getEntityCount(ItemStack stack) {
         CapturedMobs mobs = stack.get(ModDataComponentTypes.CAPTURED_MOBS);
         return mobs == null ? 0 : mobs.entities().size();

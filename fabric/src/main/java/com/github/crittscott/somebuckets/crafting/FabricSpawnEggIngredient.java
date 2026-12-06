@@ -18,6 +18,7 @@ import java.util.List;
 public final class FabricSpawnEggIngredient implements CustomIngredient {
     /** Creates fabric spawn egg ingredient. */
     public static final FabricSpawnEggIngredient INSTANCE = new FabricSpawnEggIngredient();
+
     /** Creates serializer. */
     public static final Serializer SERIALIZER = new Serializer();
 
@@ -45,18 +46,19 @@ public final class FabricSpawnEggIngredient implements CustomIngredient {
     public CustomIngredientSerializer<?> getSerializer() {
         return SERIALIZER;
     }
-    /** Register. */
 
+    /** Register. */
     public static void register() {
         CustomIngredientSerializer.register(SERIALIZER);
     }
-    /** Serializer class. */
 
+    /** Serializer class. */
     public static final class Serializer
             implements CustomIngredientSerializer<FabricSpawnEggIngredient> {
 
         /** Creates a serializer. */
         public Serializer() {}
+
         private static final MapCodec<FabricSpawnEggIngredient> CODEC = MapCodec.unit(INSTANCE);
         private static final StreamCodec<RegistryFriendlyByteBuf, FabricSpawnEggIngredient>
                 PACKET_CODEC = StreamCodec.unit(INSTANCE);

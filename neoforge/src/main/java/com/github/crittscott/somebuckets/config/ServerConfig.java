@@ -12,6 +12,7 @@ import java.util.List;
 public final class ServerConfig {
     /** Spec. */
     public static final ModConfigSpec SPEC;
+
     /** Configured fluid and milk identifiers allowed in Source Buckets. */
     public static final ModConfigSpec.ConfigValue<List<? extends String>>
             SOURCE_BUCKET_ALLOWED_CONTENTS;

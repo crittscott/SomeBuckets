@@ -10,7 +10,6 @@ import net.minecraftforge.fml.common.Mod;
 @Mod("somebuckets_gametest")
 public final class SomeBucketsGameTestMod {
 
-
     /** Creates a some buckets game test mod. */
     public SomeBucketsGameTestMod() {}
 }

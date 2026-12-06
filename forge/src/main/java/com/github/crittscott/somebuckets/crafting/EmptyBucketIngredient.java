@@ -25,7 +25,6 @@ import javax.annotation.Nullable;
  */
 public final class EmptyBucketIngredient extends AbstractIngredient {
     /** Codec. */
-
     public static final MapCodec<EmptyBucketIngredient> CODEC =
             RecordCodecBuilder.mapCodec(instance ->
                     instance.group(
@@ -34,6 +33,7 @@ public final class EmptyBucketIngredient extends AbstractIngredient {
                                             .fieldOf(BucketDefinitions.INGREDIENT_ITEM_KEY)
                                             .forGetter(ingredient -> ingredient.item))
                             .apply(instance, EmptyBucketIngredient::new));
+
     /** Creates serializer. */
     public static final IIngredientSerializer<EmptyBucketIngredient> SERIALIZER = new Serializer();
 

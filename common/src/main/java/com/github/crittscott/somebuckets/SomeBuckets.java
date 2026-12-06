@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 public final class SomeBuckets {
     /** Modid. */
     public static final String MODID = "somebuckets";
+
     /** Logger. */
     public static final Logger LOGGER = LogUtils.getLogger();
 

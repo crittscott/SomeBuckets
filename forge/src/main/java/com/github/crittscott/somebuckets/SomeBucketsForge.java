@@ -54,12 +54,12 @@ public class SomeBucketsForge {
                 BucketDefinitions.SPAWN_EGG_INGREDIENT_ID.getPath(),
                 () -> SpawnEggIngredient.SERIALIZER);
     }
+
     /**
      * Creates some buckets forge.
      *
      * @param context the protection context
      */
-
     public SomeBucketsForge(FMLJavaModLoadingContext context) {
         BucketOperations.install(new ForgeBucketOperations());
         DiagnosticsSupport.install(new ForgeDiagnosticsSupport());

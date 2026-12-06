@@ -19,6 +19,7 @@ public abstract class BucketDispenseBehavior extends OptionalDispenseItemBehavio
 
     /** Creates a bucket dispense behavior. */
     public BucketDispenseBehavior() {}
+
     private static final int RESULT_EJECTION_SPEED = 6;
 
     @Override
@@ -49,7 +50,8 @@ public abstract class BucketDispenseBehavior extends OptionalDispenseItemBehavio
         return false;
     }
 
-    /** Mutates {@code stack} only when the corresponding world operation succeeds.
+    /**
+     * Mutates {@code stack} only when the corresponding world operation succeeds.
      *
      * @param source the source
      * @param stack the item stack

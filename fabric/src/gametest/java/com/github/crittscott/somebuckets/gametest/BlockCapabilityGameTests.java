@@ -26,6 +26,7 @@ public final class BlockCapabilityGameTests {
 
     /** Creates a block capability game tests. */
     public BlockCapabilityGameTests() {}
+
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     /**

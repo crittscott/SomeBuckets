@@ -11,8 +11,8 @@ import net.minecraft.world.item.ItemStack;
 /** Gives an off-hand Some Buckets container priority when the main hand holds another container. */
 public final class FabricHeldTransferEvents {
     private FabricHeldTransferEvents() {}
-    /** Register. */
 
+    /** Register. */
     public static void register() {
         UseItemCallback.EVENT.register((player, level, hand) -> {
             ItemStack used = player.getItemInHand(hand);

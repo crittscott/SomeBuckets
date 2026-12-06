@@ -11,7 +11,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-/** Positions and action context derived from one dispenser activation.
+/**
+ * Positions and action context derived from one dispenser activation.
  *
  * @param context the protection context
  * @param face the targeted face
@@ -51,7 +52,8 @@ public record DispenserTarget(
                 ProtectionContext.dispenser(sourcePos));
     }
 
-    /** The one-block bounding box of the space directly in front of the dispenser.
+    /**
+     * The one-block bounding box of the space directly in front of the dispenser.
      *
      * @return the result of front bounds
      */

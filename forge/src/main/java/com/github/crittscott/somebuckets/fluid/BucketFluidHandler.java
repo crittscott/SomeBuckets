@@ -23,12 +23,12 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 public final class BucketFluidHandler implements IFluidHandlerItem {
     private final ItemStack container;
     private final boolean source;
+
     /**
      * Creates bucket fluid handler.
      *
      * @param container the container
      */
-
     public BucketFluidHandler(ItemStack container) {
         this.container = container;
         this.source = container.getItem() instanceof SBItem;
