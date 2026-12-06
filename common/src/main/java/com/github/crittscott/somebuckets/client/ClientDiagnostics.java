@@ -211,12 +211,10 @@ public final class ClientDiagnostics {
     /**
      * Builds the whole client {@code /sb} tree ({@code eggs} and {@code fluids}) for any Brigadier
      * source whose loader adapter can supply a component feedback consumer.
-      *
-      * @param <S> the command source type
-      *
-      * @return the diagnostics command tree
-      *
-      * @param feedback the feedback callback
+     *
+     * @param <S> the command source type
+     * @return the diagnostics command tree
+     * @param feedback the feedback callback
      */
     public static <S> LiteralArgumentBuilder<S> commandTree(
             Function<S, Consumer<Component>> feedback) {

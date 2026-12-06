@@ -8,6 +8,7 @@ public final class AutomationGameTests {
 
     /** Creates the GameTest suite. */
     public AutomationGameTests() {}
+
     /**
      * See {@link AutomationScenarios#dispenser_big_bucket_collects_world_source}.
      *

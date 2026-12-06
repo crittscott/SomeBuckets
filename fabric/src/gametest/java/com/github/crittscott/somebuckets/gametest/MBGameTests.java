@@ -8,6 +8,7 @@ public final class MBGameTests {
 
     /** Creates the GameTest suite. */
     public MBGameTests() {}
+
     /**
      * See {@link MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity}.
      *

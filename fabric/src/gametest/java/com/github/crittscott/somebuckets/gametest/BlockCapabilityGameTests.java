@@ -8,6 +8,7 @@ public final class BlockCapabilityGameTests {
 
     /** Creates the GameTest suite. */
     public BlockCapabilityGameTests() {}
+
     /**
      * See {@link
      * BlockCapabilityScenarios#player_big_bucket_take_is_exact_observable_and_accounted}.

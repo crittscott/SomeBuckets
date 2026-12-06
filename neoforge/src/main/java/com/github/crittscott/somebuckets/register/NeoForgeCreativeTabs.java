@@ -34,7 +34,8 @@ public final class NeoForgeCreativeTabs {
 
     private NeoForgeCreativeTabs() {}
 
-    /** Attaches creative-tab registration to the mod event bus.
+    /**
+     * Attaches creative-tab registration to the mod event bus.
      *
      * @param bus the registration event bus
      */

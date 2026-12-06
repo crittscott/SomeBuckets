@@ -10,6 +10,7 @@ public final class PresentationGameTests {
 
     /** Creates the GameTest suite. */
     public PresentationGameTests() {}
+
     /**
      * See {@link
      * PresentationScenarios#dynamic_bucket_names_match_registered_identity_and_language}.

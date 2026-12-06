@@ -11,13 +11,13 @@ public final class ForgeFuel {
     public static final int LAVA_BUCKET_BURN_TIME_TICKS = 20_000;
 
     private ForgeFuel() {}
-    /** Determines the furnace burn time of the stack.
+
+    /**
+     * Determines the furnace burn time of the stack.
      *
      * @param stack the item stack
-      *
-      * @return the furnace burn time in ticks
+     * @return the furnace burn time in ticks
      */
-
     public static int burnTime(ItemStack stack) {
         return FluidBucketItem.isLavaFuel(stack) ? LAVA_BUCKET_BURN_TIME_TICKS : 0;
     }

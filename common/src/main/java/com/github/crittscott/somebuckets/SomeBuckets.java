@@ -18,11 +18,11 @@ public final class SomeBuckets {
 
     private SomeBuckets() {}
 
-    /** Creates an id in the Some Buckets namespace.
+    /**
+     * Creates an id in the Some Buckets namespace.
      *
      * @return the resource location in the mod namespace
-      *
-      * @param path the resource path
+     * @param path the resource path
      */
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MODID, path);

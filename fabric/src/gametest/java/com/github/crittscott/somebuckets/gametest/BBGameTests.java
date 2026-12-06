@@ -8,6 +8,7 @@ public final class BBGameTests {
 
     /** Creates the GameTest suite. */
     public BBGameTests() {}
+
     /**
      * See {@link BBScenarios#empty_bucket_collects_source}.
      *

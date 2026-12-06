@@ -8,6 +8,7 @@ public final class StorageBucketGameTests {
 
     /** Creates the GameTest suite. */
     public StorageBucketGameTests() {}
+
     /**
      * See {@link StorageBucketScenarios#junk_bucket_absorbs_and_merges_nearby_items}.
      *

@@ -8,6 +8,7 @@ public final class RecipeAndFuelGameTests {
 
     /** Creates the GameTest suite. */
     public RecipeAndFuelGameTests() {}
+
     /**
      * See {@link RecipeScenarios#all_shipped_recipe_ids_load}.
      *

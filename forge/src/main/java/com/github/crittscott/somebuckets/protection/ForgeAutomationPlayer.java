@@ -29,11 +29,11 @@ public final class ForgeAutomationPlayer extends ServerPlayer {
                 ClientInformation.createDefault());
     }
 
-    /** Returns this mod's cached automation player for the supplied server level.
+    /**
+     * Returns this mod's cached automation player for the supplied server level.
      *
      * @param level the world
-      *
-      * @return the automation player for the server level
+     * @return the automation player for the server level
      */
     public static ServerPlayer get(ServerLevel level) {
         return PLAYERS.computeIfAbsent(level, ForgeAutomationPlayer::new);
@@ -41,8 +41,8 @@ public final class ForgeAutomationPlayer extends ServerPlayer {
 
     /**
      * Drops the unloading level's cached player, which would otherwise keep that level reachable.
-      *
-      * @param event the event being handled
+     *
+     * @param event the event being handled
      */
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) PLAYERS.remove(level);

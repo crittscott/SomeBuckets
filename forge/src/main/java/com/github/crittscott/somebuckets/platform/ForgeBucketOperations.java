@@ -58,6 +58,7 @@ public final class ForgeBucketOperations implements BucketOperations {
 
     /** Creates the loader bucket operations adapter. */
     public ForgeBucketOperations() {}
+
     @Override
     public ServerPlayer automationPlayer(ServerLevel level) {
         return ForgeAutomationPlayer.get(level);

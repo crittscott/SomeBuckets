@@ -8,6 +8,7 @@ public final class CauldronGameTests {
 
     /** Creates the GameTest suite. */
     public CauldronGameTests() {}
+
     /**
      * See {@link CauldronScenarios#both_big_bucket_tiers_are_registered}.
      *

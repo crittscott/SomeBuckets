@@ -15,8 +15,10 @@ import net.minecraft.resources.ResourceLocation;
 public final class ClientModelTypes {
     /** Identifier for the fluid bucket item model. */
     public static final ResourceLocation FLUID_BUCKET = SomeBuckets.id("fluid_bucket");
+
     /** Identifier for the junk contents special renderer. */
     public static final ResourceLocation JUNK_CONTENTS = SomeBuckets.id("junk_contents");
+
     /** Identifier for the mob egg item tint. */
     public static final ResourceLocation MOB_EGG = SomeBuckets.id("mob_egg");
 

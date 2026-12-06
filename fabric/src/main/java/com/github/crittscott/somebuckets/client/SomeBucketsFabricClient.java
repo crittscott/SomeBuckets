@@ -35,6 +35,7 @@ public final class SomeBucketsFabricClient implements ClientModInitializer {
 
     /** Creates the Fabric client initializer. */
     public SomeBucketsFabricClient() {}
+
     private static final ResourceLocation COLOR_CACHE_RELOADER = SomeBuckets.id("color_caches");
 
     /**

@@ -29,6 +29,7 @@ public final class ProtectionGameTests {
 
     /** Creates the GameTest suite. */
     public ProtectionGameTests() {}
+
     private static final ThreadLocal<List<BlockPos>> DENIED_BREAKS = new ThreadLocal<>();
     private static final ThreadLocal<ClaimProbe> COMMON_PROTECTION_PROBE = new ThreadLocal<>();
 

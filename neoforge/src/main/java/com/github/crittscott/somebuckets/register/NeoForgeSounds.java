@@ -22,7 +22,8 @@ public final class NeoForgeSounds {
 
     private NeoForgeSounds() {}
 
-    /** Attaches sound-event registration to the mod event bus.
+    /**
+     * Attaches sound-event registration to the mod event bus.
      *
      * @param eventBus the event bus used for registration
      */

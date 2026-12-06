@@ -39,10 +39,12 @@ import java.util.Objects;
 final class GameTestSupport extends SharedGameTestSupport {
     /** Template. */
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
+
     /** Droplets per mb. */
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 
     private GameTestSupport() {}
+
     /**
      * Fluid tank.
      *
@@ -53,7 +55,6 @@ final class GameTestSupport extends SharedGameTestSupport {
      * @param contents the contents
      * @return the fluid tank block entity
      */
-
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
             BlockPos relative,
@@ -70,14 +71,12 @@ final class GameTestSupport extends SharedGameTestSupport {
      * matching one simulate-then-execute block-store transfer.
      *
      * @param helper the GameTest helper
-      *
-      * @param executeLimitMb the execution limit in millibuckets
-      * @param relative the position relative to the test structure
-      *
-      * @param capacityMb the tank capacity in millibuckets
-      * @param contents the initial fluid contents
-      * @param exposedFace the exposed face of the test tank
-      * @return the installed test tank
+     * @param executeLimitMb the execution limit in millibuckets
+     * @param relative the position relative to the test structure
+     * @param capacityMb the tank capacity in millibuckets
+     * @param contents the initial fluid contents
+     * @param exposedFace the exposed face of the test tank
+     * @return the installed test tank
      */
     static SidedFluidBlockEntity fluidTank(
             GameTestHelper helper,
@@ -107,6 +106,7 @@ final class GameTestSupport extends SharedGameTestSupport {
      * A single-slot container holding one bucket stack, standing in for a player inventory slot so
      * a bare {@link ItemStack} can expose its {@code FluidStorage.ITEM} the way production code
      * only ever does through a real container context.
+     *
      * @param stack the item stack
      * @return the result of container of
      */
@@ -117,6 +117,7 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * The stack a recipe that consumes {@code stack} leaves in the crafting grid, as Fabric reports
      * it.
+     *
      * @param stack the item stack
      * @return the result of crafting remainder
      */
@@ -127,6 +128,7 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click in air as the server does: Fabric's {@link
      * UseItemCallback}, then, when every listener passes, the held item's own {@code use}.
+     *
      * @param hand the hand
      * @param player the player
      * @return the result of use item
@@ -140,12 +142,11 @@ final class GameTestSupport extends SharedGameTestSupport {
     /**
      * Dispatches a player's right-click on an entity as the server does: Fabric's {@link
      * UseEntityCallback}, then, when every listener passes, vanilla's {@link Player#interactOn}.
-      *
-      * @param entity the entity involved
-      * @param hand the hand used
-      * @param player the player
-      *
-      * @return the entity interaction result
+     *
+     * @param entity the entity involved
+     * @param hand the hand used
+     * @param player the player
+     * @return the entity interaction result
      */
     static InteractionResult interactWithEntity(
             Player player, Entity entity, InteractionHand hand) {
@@ -155,13 +156,13 @@ final class GameTestSupport extends SharedGameTestSupport {
                         .interact(player, player.level(), hand, entity, null);
         return event != InteractionResult.PASS ? event : player.interactOn(entity, hand);
     }
+
     /**
      * Fluid storage.
      *
      * @param container the container
      * @return the fluid storage for the container
      */
-
     static Storage<FluidVariant> fluidStorage(SimpleContainer container) {
         ContainerItemContext context =
                 ContainerItemContext.ofSingleSlot(InventoryStorage.of(container, null).getSlot(0));
@@ -169,6 +170,7 @@ final class GameTestSupport extends SharedGameTestSupport {
                 FluidStorage.ITEM.find(container.getItem(0), context),
                 "Fixture item has no fluid storage");
     }
+
     /**
      * Insert.
      *
@@ -178,7 +180,6 @@ final class GameTestSupport extends SharedGameTestSupport {
      * @param execute the execute
      * @return the amount inserted
      */
-
     static long insert(
             Storage<FluidVariant> storage,
             FluidVariant variant,
@@ -190,6 +191,7 @@ final class GameTestSupport extends SharedGameTestSupport {
             return moved;
         }
     }
+
     /**
      * Extract.
      *
@@ -199,7 +201,6 @@ final class GameTestSupport extends SharedGameTestSupport {
      * @param execute the execute
      * @return the amount extracted
      */
-
     static long extract(
             Storage<FluidVariant> storage,
             FluidVariant variant,
@@ -211,21 +212,21 @@ final class GameTestSupport extends SharedGameTestSupport {
             return moved;
         }
     }
+
     /**
      * Checks whether empty.
      *
      * @param storage the storage
      * @return whether empty
      */
-
     static boolean isEmpty(Storage<FluidVariant> storage) {
         for (var view : storage) {
             if (!view.isResourceBlank() && view.getAmount() > 0) return false;
         }
         return true;
     }
-    /** Sided fluid block entity class. */
 
+    /** Sided fluid block entity class. */
     static final class SidedFluidBlockEntity extends BlockEntity {
         private static volatile boolean registered = false;
 
@@ -287,12 +288,12 @@ final class GameTestSupport extends SharedGameTestSupport {
                 storage.amount = (long) contents.amount() * DROPLETS_PER_MB;
             }
         }
+
         /**
          * Contents.
          *
          * @return the stored fluid contents
          */
-
         StoredFluid contents() {
             FluidVariant variant = storage.getResource();
             if (variant.isBlank() || storage.getAmount() == 0) return StoredFluid.EMPTY;

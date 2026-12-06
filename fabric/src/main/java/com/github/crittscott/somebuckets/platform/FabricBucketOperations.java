@@ -57,6 +57,7 @@ public final class FabricBucketOperations implements BucketOperations {
 
     /** Creates the loader bucket operations adapter. */
     public FabricBucketOperations() {}
+
     private static final long BUCKET = FluidConstants.BUCKET;
     private static final int MAX_CONTEXT_REPLACEMENTS = 64;
 
@@ -64,7 +65,8 @@ public final class FabricBucketOperations implements BucketOperations {
     private static final boolean COMMON_PROTECTION =
             FabricLoader.getInstance().isModLoaded("common-protection-api");
 
-    /** The optional protection integrations this class consults, by display name.
+    /**
+     * The optional protection integrations this class consults, by display name.
      *
      * @return the detected integration names
      */

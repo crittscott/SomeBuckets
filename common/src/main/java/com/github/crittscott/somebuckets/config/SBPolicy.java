@@ -86,7 +86,8 @@ public final class SBPolicy {
         return List.copyOf(ids);
     }
 
-    /** Replaces this process's policy with a server-resolved network snapshot.
+    /**
+     * Replaces this process's policy with a server-resolved network snapshot.
      *
      * @param fluidIds the permitted fluid identifiers
      * @param milkAllowed whether milk is allowed

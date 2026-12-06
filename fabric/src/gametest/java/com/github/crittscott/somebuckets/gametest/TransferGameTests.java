@@ -21,6 +21,7 @@ public final class TransferGameTests {
 
     /** Creates the GameTest suite. */
     public TransferGameTests() {}
+
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     /**

@@ -13,7 +13,8 @@ import javax.annotation.Nullable;
  * remainder is the unchanged bucket.
  */
 public final class NeoForgeSBItem extends SBItem {
-    /** Creates a NeoForge Source Bucket.
+    /**
+     * Creates a NeoForge Source Bucket.
      *
      * @param properties the item properties
      */

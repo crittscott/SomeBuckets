@@ -38,13 +38,12 @@ public final class ForgeFluidPlacement {
      *     the hit face
      * @return the clicked position, or the neighbor when it is allowed and the clicked position
      *     cannot be targeted
-      *
-      * @param hand the hand used
-      * @param hit the targeted block hit
-      * @param level the world
-      * @param player the player
-      * @param stack the item stack
-      * @param stored the stored contents
+     * @param hand the hand used
+     * @param hit the targeted block hit
+     * @param level the world
+     * @param player the player
+     * @param stack the item stack
+     * @param stored the stored contents
      */
     public static BlockPos resolveTarget(
             Level level,
@@ -77,10 +76,8 @@ public final class ForgeFluidPlacement {
      * @param allowFaceOffset whether an unusable clicked position may resolve to the neighbor
      * @return {@code true} for an accepted client prediction or a completed server placement;
      *     {@code false} leaves the world unchanged
-      *
-      * @param level the world
-      *
-      * @param hit the targeted block hit
+     * @param level the world
+     * @param hit the targeted block hit
      */
     public static boolean place(
             Level level,

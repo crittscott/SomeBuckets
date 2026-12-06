@@ -426,7 +426,8 @@ final class StateScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: round-trips Mob Bucket state through its network codec.
+    /**
+     * No in-game form: round-trips Mob Bucket state through its network codec.
      *
      * @param helper the GameTest helper
      */
@@ -493,7 +494,8 @@ final class StateScenarios {
         helper.succeed();
     }
 
-    /** No in-game form: round-trips complete Junk state and rejects a tenth set-aside entry.
+    /**
+     * No in-game form: round-trips complete Junk state and rejects a tenth set-aside entry.
      *
      * @param helper the GameTest helper
      */

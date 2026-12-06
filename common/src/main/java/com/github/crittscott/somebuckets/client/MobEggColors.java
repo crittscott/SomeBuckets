@@ -192,8 +192,8 @@ public final class MobEggColors {
      * Mob Bucket overlay tint, registered as {@code somebuckets:mob_egg}: {@code {"type":
      * "somebuckets:mob_egg", "index": 0|1}} selects the primary or secondary color of the captured
      * type. Gray when the bucket is empty or the type has no resolvable colors.
-      *
-      * @param index the tint index
+     *
+     * @param index the tint index
      */
     public record Tint(int index) implements ItemTintSource {
         public static final MapCodec<Tint> MAP_CODEC =

@@ -43,11 +43,12 @@ final class BBScenarios {
     private BBScenarios() {}
 
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
-    /** Runs an action with a scoped placement cancellation. */
 
+    /** Runs an action with a scoped placement cancellation. */
     @FunctionalInterface
     interface ScopedPlaceCancellation {
-        /** Runs an action with placement cancellation at the target.
+        /**
+         * Runs an action with placement cancellation at the target.
          *
          * @param absoluteTarget the absolute target position
          * @param action the action to run
@@ -62,8 +63,7 @@ final class BBScenarios {
      * canceled, places nothing and leaves the Big Bucket unchanged.
      *
      * @param helper the GameTest helper
-      *
-      * @param cancelPlacement the scoped placement cancellation
+     * @param cancelPlacement the scoped placement cancellation
      */
     static void powder_snow_place_event_cancellation_is_atomic(
             GameTestHelper helper, ScopedPlaceCancellation cancelPlacement) {

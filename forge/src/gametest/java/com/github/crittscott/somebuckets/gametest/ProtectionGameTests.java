@@ -259,10 +259,8 @@ public final class ProtectionGameTests {
      * and reported placed block, while {@code action} runs.
      *
      * @param helper the GameTest helper
-      *
-      * @param action the action to execute
-      *
-      * @param denied the positions or placements to deny
+     * @param action the action to execute
+     * @param denied the positions or placements to deny
      */
     static void denyingPlacements(
             GameTestHelper helper,

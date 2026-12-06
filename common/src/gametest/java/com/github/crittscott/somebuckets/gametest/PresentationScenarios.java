@@ -71,9 +71,8 @@ final class PresentationScenarios {
      * conditions selecting its models match the components each serialized bucket state carries.
      *
      * @param helper the GameTest helper
-      *
-      * @param big the Big Bucket item
-      * @param mob the Mob Bucket item
+     * @param big the Big Bucket item
+     * @param mob the Mob Bucket item
      */
     static void item_definitions_match_bucket_state(GameTestHelper helper, Item big, Item mob) {
         for (String item :

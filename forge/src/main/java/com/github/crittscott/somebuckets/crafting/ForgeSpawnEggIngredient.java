@@ -41,7 +41,8 @@ public final class ForgeSpawnEggIngredient extends AbstractIngredient {
         SERIALIZERS.register(BucketDefinitions.SPAWN_EGG_INGREDIENT_ID.getPath(), () -> SERIALIZER);
     }
 
-    /** Subscribes the ingredient-serializer registration to the mod event bus.
+    /**
+     * Subscribes the ingredient-serializer registration to the mod event bus.
      *
      * @param modEventBus the mod event bus used for registration
      */

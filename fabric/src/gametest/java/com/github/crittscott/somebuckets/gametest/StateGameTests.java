@@ -25,6 +25,7 @@ public final class StateGameTests {
 
     /** Creates the GameTest suite. */
     public StateGameTests() {}
+
     /** Mod id of the GameTest suite whose {@code fabric-gametest} entrypoints Fabric API runs. */
     private static final String TEST_MOD_ID = "somebuckets_gametest";
 

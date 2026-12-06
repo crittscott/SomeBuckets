@@ -64,7 +64,8 @@ public final class JunkContentsRenderer
         this.mouth = mouth;
     }
 
-    /** A bucket's stored stacks and the placements drawn for them, oldest entry in front.
+    /**
+     * A bucket's stored stacks and the placements drawn for them, oldest entry in front.
      *
      * @param contents the stored item stacks
      * @param placements the computed icon placements
@@ -193,8 +194,8 @@ public final class JunkContentsRenderer
     /**
      * Item-definition form: {@code {"type": "somebuckets:junk_contents", "texture": <vessel sprite
      * for the cover>}}.
-      *
-      * @param texture the texture location
+     *
+     * @param texture the texture location
      */
     public record Unbaked(ResourceLocation texture) implements SpecialModelRenderer.Unbaked {
         public static final MapCodec<Unbaked> MAP_CODEC =

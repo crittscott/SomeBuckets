@@ -31,6 +31,7 @@ public final class SBGameTests {
 
     /** Creates the GameTest suite. */
     public SBGameTests() {}
+
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     /**
