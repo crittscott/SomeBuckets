@@ -223,6 +223,7 @@ final class GameTestSupport extends SharedGameTestSupport {
     static final class SidedFluidBlockEntity extends BlockEntity {
         /** The face through which the tank is exposed. */
         final Direction exposedFace;
+
         /** The native tank exposed on {@code exposedFace}. */
         final Tank handler;
 

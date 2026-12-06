@@ -41,6 +41,7 @@ import java.util.Objects;
 final class GameTestSupport extends SharedGameTestSupport {
     /** Structure template used by the GameTests. */
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
+
     /** Fabric Transfer API droplets in one millibucket. */
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 

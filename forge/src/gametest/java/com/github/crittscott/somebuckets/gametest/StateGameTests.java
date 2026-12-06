@@ -15,7 +15,8 @@ import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 public final class StateGameTests {
     private StateGameTests() {}
 
-    /** See {@link StateScenarios#vanilla_fluids_report_their_bucket_sounds}.
+    /**
+     * See {@link StateScenarios#vanilla_fluids_report_their_bucket_sounds}.
      *
      * @param helper the game test helper
      */

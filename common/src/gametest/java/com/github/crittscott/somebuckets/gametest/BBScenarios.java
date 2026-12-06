@@ -44,9 +44,7 @@ final class BBScenarios {
 
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
-    /**
-     * Runs an action with the loader's block-place event canceled.
-     */
+    /** Runs an action with the loader's block-place event canceled. */
     @FunctionalInterface
     interface ScopedPlaceCancellation {
         /**

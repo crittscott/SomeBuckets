@@ -45,6 +45,7 @@ import javax.annotation.Nullable;
 public final class MobEggColors {
     /** Width and height in pixels of a sampled egg thumbnail. */
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
+
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Identifier OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
     private static final Codec<Integer> RGB_CODEC =

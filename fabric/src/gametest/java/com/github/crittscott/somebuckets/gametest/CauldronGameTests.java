@@ -8,7 +8,8 @@ public final class CauldronGameTests {
     /** Creates an instance. */
     public CauldronGameTests() {}
 
-    /** See {@link CauldronScenarios#both_big_bucket_tiers_are_registered}.
+    /**
+     * See {@link CauldronScenarios#both_big_bucket_tiers_are_registered}.
      *
      * @param helper the game test helper
      */
