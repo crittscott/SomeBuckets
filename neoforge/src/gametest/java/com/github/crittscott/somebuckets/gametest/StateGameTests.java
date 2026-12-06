@@ -22,7 +22,8 @@ public final class StateGameTests {
      * Automation-only: aborts nested native transfers and final fluid/milk extraction, checking the
      * entire item state, then commits a variant-bearing fill. A machine that cancels its transfer
      * must leave the bucket's contents, stack limit, consumable state, and unrelated data intact.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void native_fluid_transactions_restore_bucket_state_on_abort(
             GameTestHelper helper) {
@@ -137,7 +138,8 @@ public final class StateGameTests {
 
     /**
      * See {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_components}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void stored_item_reads_are_detached_and_empty_writes_clean_components(
             GameTestHelper helper) {
@@ -192,7 +194,8 @@ public final class StateGameTests {
 
     /**
      * See {@link StateScenarios#fluid_content_network_sync_preserves_variant_and_rejects_empty}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void fluid_content_network_sync_preserves_variant_and_rejects_empty(
             GameTestHelper helper) {
@@ -258,7 +261,8 @@ public final class StateGameTests {
     /**
      * No in-game form: simulates fluid-capability fill and drain calls and verifies the Big Bucket
      * stack is unchanged.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void big_bucket_capability_simulation_does_not_mutate(GameTestHelper helper) {
         NativeFluidStorageScenarios.big_bucket_capability_simulation_does_not_mutate(
@@ -268,7 +272,8 @@ public final class StateGameTests {
     /**
      * No in-game form: exercises simulated and partial capability drains and verifies amount,
      * identity, and components are preserved.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void big_bucket_capability_partial_drain_and_simulation_preserve_state(
             GameTestHelper helper) {
@@ -280,7 +285,8 @@ public final class StateGameTests {
     /**
      * No in-game form: fills through the item capability to capacity, rejects excess, and verifies
      * the final drain returns canonical empty state.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
             GameTestHelper helper) {
@@ -300,7 +306,8 @@ public final class StateGameTests {
     /**
      * No in-game form: offers a different fluid to a nonempty Big Bucket capability and verifies no
      * content is accepted or changed.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void big_bucket_capability_rejects_incompatible_fluid(GameTestHelper helper) {
         NativeFluidStorageScenarios.big_bucket_capability_rejects_incompatible_fluid(
@@ -310,7 +317,8 @@ public final class StateGameTests {
     /**
      * No in-game form: queries a powder-snow Big Bucket through the fluid capability and requires
      * it to appear empty.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void powder_snow_is_hidden_from_fluid_capability(GameTestHelper helper) {
         NativeFluidStorageScenarios.powder_snow_is_hidden_from_fluid_capability(
@@ -322,7 +330,8 @@ public final class StateGameTests {
      * With a mod that enables NeoForge's milk fluid, such as Create (this test mod enables it),
      * pipe milk into an empty Big Bucket in a tank or machine slot: it becomes drinkable milk, and
      * a milk Big or Source Bucket supplies milk to machines.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void milk_is_exchanged_as_the_loader_milk_fluid(GameTestHelper helper) {
         NativeFluidStorageScenarios.milk_is_exchanged_as_the_loader_milk_fluid(
@@ -332,7 +341,8 @@ public final class StateGameTests {
     /**
      * No in-game form: fills and drains an assigned Source Bucket capability repeatedly and
      * verifies its identity never changes or depletes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void source_capability_is_an_infinite_source_and_sink(GameTestHelper helper) {
         NativeFluidStorageScenarios.source_capability_is_an_infinite_source_and_sink(
@@ -375,7 +385,8 @@ public final class StateGameTests {
     /**
      * No in-game form: verifies every shared scenario is wrapped by a GameTest method of this
      * loader, so none silently goes unrun.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void every_shared_scenario_has_a_loader_wrapper(GameTestHelper helper) {
         GameTestSupport.assertEveryScenarioRegistered(helper);

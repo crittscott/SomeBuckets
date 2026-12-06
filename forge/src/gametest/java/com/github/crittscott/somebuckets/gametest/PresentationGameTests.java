@@ -11,7 +11,8 @@ public final class PresentationGameTests {
     /**
      * See {@link
      * PresentationScenarios#dynamic_bucket_names_match_registered_identity_and_language}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dynamic_bucket_names_match_registered_identity_and_language(
             GameTestHelper helper) {

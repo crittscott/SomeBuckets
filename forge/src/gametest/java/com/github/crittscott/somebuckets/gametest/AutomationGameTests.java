@@ -17,7 +17,8 @@ public final class AutomationGameTests {
 
     /**
      * See {@link AutomationScenarios#dispenser_big_bucket_places_world_fluid_and_consumes_unit}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_big_bucket_places_world_fluid_and_consumes_unit(
             GameTestHelper helper) {
@@ -53,7 +54,8 @@ public final class AutomationGameTests {
 
     /**
      * See {@link AutomationScenarios#dispenser_partial_big_bucket_takes_from_full_water_cauldron}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_partial_big_bucket_takes_from_full_water_cauldron(
             GameTestHelper helper) {
@@ -62,7 +64,8 @@ public final class AutomationGameTests {
 
     /**
      * See {@link AutomationScenarios#dispenser_source_round_trips_cauldron_without_consumption}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_source_round_trips_cauldron_without_consumption(
             GameTestHelper helper) {
@@ -128,7 +131,8 @@ public final class AutomationGameTests {
 
     /**
      * See {@link AutomationScenarios#dispenser_stacked_empty_buckets_settle_each_bucket_family}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_stacked_empty_buckets_settle_each_bucket_family(
             GameTestHelper helper) {
@@ -148,7 +152,8 @@ public final class AutomationGameTests {
     /**
      * See {@link
      * AutomationScenarios#dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_full_mob_bucket_does_nothing_when_matching_mob_occupies_front(
             GameTestHelper helper) {
@@ -178,7 +183,8 @@ public final class AutomationGameTests {
     /**
      * See {@link
      * AutomationScenarios#dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_mob_bucket_releases_second_aquatic_entity_after_front_is_cleared(
             GameTestHelper helper) {
@@ -189,7 +195,8 @@ public final class AutomationGameTests {
     /**
      * See {@link
      * AutomationScenarios#dispenser_nonempty_mob_bucket_does_not_capture_another_entity}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_nonempty_mob_bucket_does_not_capture_another_entity(
             GameTestHelper helper) {
@@ -208,7 +215,8 @@ public final class AutomationGameTests {
     /**
      * See {@link
      * AutomationScenarios#dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_full_junk_bucket_does_not_eject_when_input_is_blocked(
             GameTestHelper helper) {
@@ -263,7 +271,8 @@ public final class AutomationGameTests {
     /**
      * See {@link
      * AutomationScenarios#dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void dispenser_animal_blocks_junk_bucket_output_when_it_cannot_be_fed(
             GameTestHelper helper) {

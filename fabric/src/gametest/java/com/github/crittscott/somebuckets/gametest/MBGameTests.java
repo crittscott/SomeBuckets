@@ -8,6 +8,7 @@ public final class MBGameTests {
 
     /** Creates the GameTest suite. */
     public MBGameTests() {}
+
     /**
      * See {@link MBScenarios#eligible_mob_capture_stores_snapshot_and_discards_entity}.
      *
@@ -30,7 +31,8 @@ public final class MBGameTests {
 
     /**
      * See {@link MBScenarios#player_capture_fires_filled_bucket_criterion_but_automation_does_not}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void player_capture_fires_filled_bucket_criterion_but_automation_does_not(

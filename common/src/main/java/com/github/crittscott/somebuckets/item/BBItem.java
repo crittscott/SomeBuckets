@@ -145,8 +145,10 @@ public class BBItem extends FluidBucketItem {
     /**
      * Whether the bucket can take one more powder-snow block: empty, or holding powder snow below
      * capacity.
-      * @param stack the bucket or item stack involved
-      * @return whether the bucket can take one more powder-snow block: empty, or holding powder snow below capacity
+     *
+     * @param stack the bucket or item stack involved
+     * @return whether the bucket can take one more powder-snow block: empty, or holding powder snow
+     *     below capacity
      */
     public boolean canTakePowderUnit(ItemStack stack) {
         BucketState.Mode mode = BucketState.getMode(stack);

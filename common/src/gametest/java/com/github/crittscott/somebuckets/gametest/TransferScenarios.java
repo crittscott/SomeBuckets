@@ -30,7 +30,8 @@ final class TransferScenarios {
      * In game: hold a water bucket in the main hand and an empty Big Bucket in the off hand, look
      * at the sky, and right-click; the water bucket empties and the Big Bucket holds one unit of
      * water.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void vanilla_water_fills_empty_big_bucket(GameTestHelper helper) {
         Player player =
@@ -51,7 +52,8 @@ final class TransferScenarios {
      * In game: hold a milk bucket in the main hand and a Big Bucket with one unit of milk in the
      * off hand, look at the sky, and right-click; the milk bucket empties and the Big Bucket holds
      * two units.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void vanilla_milk_adds_to_compatible_big_bucket(GameTestHelper helper) {
         Player player =
@@ -74,7 +76,8 @@ final class TransferScenarios {
     /**
      * In game: hold a water bucket in the main hand and a full Big Bucket of water in the off hand,
      * look at the sky, and right-click; nothing changes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void vanilla_fluid_refuses_full_big_bucket_without_mutation(GameTestHelper helper) {
         ItemStack big = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 8000);
@@ -95,7 +98,8 @@ final class TransferScenarios {
      * In game: hold a lava bucket in the main hand and an empty Source Bucket in the off hand, look
      * at the sky, and right-click; the lava bucket empties and the Source Bucket becomes a lava
      * Source Bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void vanilla_bucket_assigns_source_bucket(GameTestHelper helper) {
         Player player =
@@ -114,7 +118,8 @@ final class TransferScenarios {
      * In game: hold a Big Bucket with two units of water in the main hand and an empty bucket in
      * the off hand, look at the sky, and right-click; the empty bucket becomes a water bucket and
      * the Big Bucket has one unit left.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void big_bucket_fills_empty_vanilla_bucket_and_loses_one_unit(GameTestHelper helper) {
         Player player =
@@ -137,7 +142,8 @@ final class TransferScenarios {
      * In game: hold an empty bucket in the main hand and a Big Bucket with two units of water in
      * the off hand, look at the sky, and right-click; the empty bucket becomes a water bucket and
      * the Big Bucket has one unit left.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void empty_vanilla_main_hand_accepts_big_bucket_offhand_transfer(GameTestHelper helper) {
         Player player =
@@ -161,7 +167,8 @@ final class TransferScenarios {
     /**
      * In game: hold a Big Bucket with two units of water in the main hand and a lava bucket in the
      * off hand, look at the sky, and right-click; nothing changes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void big_bucket_refuses_filled_vanilla_destination(GameTestHelper helper) {
         ItemStack big = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -182,7 +189,8 @@ final class TransferScenarios {
      * In game: hold a Big Bucket with one unit of milk in the main hand and an empty Source Bucket
      * in the off hand, look at the sky, and right-click; the Source Bucket becomes a milk Source
      * Bucket and the Big Bucket is empty.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void big_bucket_assigns_source_and_final_unit_normalizes(GameTestHelper helper) {
         Player player =
@@ -204,7 +212,8 @@ final class TransferScenarios {
      * In game: hold a Big Bucket with three units of lava in the main hand and a lava Source Bucket
      * in the off hand, look at the sky, and right-click; the Big Bucket drops to two units and the
      * Source Bucket stays a lava Source Bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void big_bucket_drains_into_compatible_assigned_source(GameTestHelper helper) {
         Player player =
@@ -226,7 +235,8 @@ final class TransferScenarios {
      * In game: hold a water Source Bucket in the main hand and a Big Bucket with three units of
      * water in the off hand, look at the sky, and right-click; the Big Bucket fills to eight units
      * and the Source Bucket stays a water Source Bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void source_bucket_fills_big_bucket_to_capacity(GameTestHelper helper) {
         Player player =
@@ -248,7 +258,8 @@ final class TransferScenarios {
      * in the off hand, look at the sky, and right-click; all five units move. Then hold a full Huge
      * Bucket in the main hand and an empty Big Bucket in the off hand and right-click again; the
      * Big Bucket fills to capacity and the rest stays in the Huge Bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void finite_bucket_transfers_to_finite_bucket(GameTestHelper helper) {
         Player player =
@@ -282,7 +293,8 @@ final class TransferScenarios {
      * In game: hold a Big Bucket with three units of water in the main hand and one with two units
      * in the off hand, look at the sky, and right-click; the main-hand bucket empties into the
      * off-hand one. With both directions legal, the used bucket gives before it takes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void held_transfer_tries_bucket_to_other_first(GameTestHelper helper) {
         Player player =
@@ -305,7 +317,8 @@ final class TransferScenarios {
      * In game: hold a milk Source Bucket in the main hand and an empty bucket in the off hand, look
      * at the sky, and right-click; the empty bucket becomes a milk bucket and the Source Bucket
      * keeps its milk.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void source_bucket_fills_vanilla_bucket_without_consumption(GameTestHelper helper) {
         Player player =
@@ -328,7 +341,8 @@ final class TransferScenarios {
     /**
      * In game: hold a Big Bucket with two units of water in the main hand and a lava Source Bucket
      * in the off hand, look at the sky, and right-click; neither bucket changes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void incompatible_big_and_source_buckets_do_not_transfer(GameTestHelper helper) {
         ItemStack big = GameTestSupport.fluid(GameTestSupport.big8(), Fluids.WATER, 2000);
@@ -351,7 +365,8 @@ final class TransferScenarios {
      * In game: hold a full Big Bucket of milk in the main hand and a water bucket in the off hand,
      * look at the sky, and right-click; no milk moves, the water bucket stays, and you start
      * drinking from the Big Bucket instead.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void milk_big_bucket_refuses_incompatible_destination(GameTestHelper helper) {
         ItemStack big = GameTestSupport.milk(GameTestSupport.big8(), 8000);
@@ -374,7 +389,8 @@ final class TransferScenarios {
      * Big Buckets in the off hand, look at the sky, and right-click; one empty bucket fills with
      * milk and goes to the inventory, three stay empty in the off hand, and the main-hand bucket is
      * empty.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void milk_into_stacked_empty_big_buckets_fills_one(GameTestHelper helper) {
         Player player =
@@ -408,7 +424,8 @@ final class TransferScenarios {
      * a stack of four empty Source Buckets in the off hand, look at the sky, and right-click; one
      * empty bucket is assigned to milk and goes to the inventory, three stay empty in the off hand,
      * and the main-hand bucket keeps its milk.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void milk_source_into_stacked_empty_source_buckets_fills_one(GameTestHelper helper) {
         Runnable restorePolicy = GameTestSupport.sourcePolicyRestorer();
@@ -451,7 +468,8 @@ final class TransferScenarios {
      * sixteen empty buckets in the off hand, look at the sky, and right-click; one water bucket
      * stays in the off hand, ten go into the free slots, and the other five drop at your feet as
      * separate water buckets.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void settlement_overflow_fills_inventory_before_dropping(GameTestHelper helper) {
         Player player =

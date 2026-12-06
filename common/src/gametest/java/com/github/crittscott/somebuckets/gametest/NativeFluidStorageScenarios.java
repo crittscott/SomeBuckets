@@ -36,7 +36,8 @@ final class NativeFluidStorageScenarios {
     /**
      * No in-game form: simulated and partial native drains preserve identity, components, and
      * state.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      * @param probes factory for loader-specific fluid storage probes
      */
     static void big_bucket_capability_partial_drain_and_simulation_preserve_state(
@@ -75,7 +76,8 @@ final class NativeFluidStorageScenarios {
     /**
      * No in-game form: native fill honors capacity and the final drain restores canonical
      * emptiness.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      * @param probes factory for loader-specific fluid storage probes
      */
     static void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
@@ -141,7 +143,8 @@ final class NativeFluidStorageScenarios {
     /**
      * No in-game form: milk is exchanged through the native fluid API as the loader milk fluid and
      * stays drinkable milk in the bucket. Without a loader milk fluid, milk appears empty.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      * @param probes factory for loader-specific fluid storage probes
      */
     static void milk_is_exchanged_as_the_loader_milk_fluid(
@@ -207,8 +210,8 @@ final class NativeFluidStorageScenarios {
         GameTestSupport.assertFluid(probe.stack(), Fluids.WATER, 1_000);
         helper.succeed();
     }
-    /** Opens a loader-specific probe for a stack fluid store. */
 
+    /** Opens a loader-specific probe for a stack fluid store. */
     @FunctionalInterface
     interface ProbeFactory {
         /**

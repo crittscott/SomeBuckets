@@ -8,6 +8,7 @@ public final class LootGameTests {
 
     /** Creates the GameTest suite. */
     public LootGameTests() {}
+
     /**
      * See {@link LootScenarios#loot_manifest_has_intended_targets_and_overlaps}.
      *

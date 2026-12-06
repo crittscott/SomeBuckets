@@ -59,6 +59,7 @@ public final class NeoForgeBucketOperations implements BucketOperations {
 
     /** Creates the neo forge bucket operations. */
     public NeoForgeBucketOperations() {}
+
     /* Dispenser actions run with Survival abilities, as a dispenser has no creative bypasses. */
     @Override
     public ServerPlayer automationPlayer(ServerLevel level) {

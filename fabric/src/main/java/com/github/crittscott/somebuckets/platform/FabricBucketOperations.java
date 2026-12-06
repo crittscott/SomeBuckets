@@ -57,6 +57,7 @@ public final class FabricBucketOperations implements BucketOperations {
 
     /** Creates the fabric bucket operations. */
     public FabricBucketOperations() {}
+
     private static final long BUCKET = FluidConstants.BUCKET;
     private static final int MAX_CONTEXT_REPLACEMENTS = 64;
 

@@ -61,6 +61,7 @@ public record FabricEmptyBucketIngredient(Item item) implements CustomIngredient
 
         /** Creates the serializer. */
         public Serializer() {}
+
         private static final MapCodec<FabricEmptyBucketIngredient> CODEC =
                 RecordCodecBuilder.mapCodec(instance ->
                         instance.group(

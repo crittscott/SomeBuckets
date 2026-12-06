@@ -8,6 +8,7 @@ public final class RecipeAndFuelGameTests {
 
     /** Creates the GameTest suite. */
     public RecipeAndFuelGameTests() {}
+
     /**
      * See {@link RecipeScenarios#all_shipped_recipe_ids_load}.
      *
@@ -30,7 +31,8 @@ public final class RecipeAndFuelGameTests {
 
     /**
      * See {@link RecipeScenarios#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(

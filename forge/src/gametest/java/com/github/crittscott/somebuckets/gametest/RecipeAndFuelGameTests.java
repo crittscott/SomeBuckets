@@ -26,7 +26,8 @@ public final class RecipeAndFuelGameTests {
 
     /**
      * See {@link RecipeScenarios#mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
             GameTestHelper helper) {

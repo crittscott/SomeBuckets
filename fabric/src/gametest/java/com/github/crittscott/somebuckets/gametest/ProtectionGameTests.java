@@ -29,6 +29,7 @@ public final class ProtectionGameTests {
 
     /** Creates the GameTest suite. */
     public ProtectionGameTests() {}
+
     private static final ThreadLocal<List<BlockPos>> DENIED_BREAKS = new ThreadLocal<>();
     private static final ThreadLocal<ClaimProbe> COMMON_PROTECTION_PROBE = new ThreadLocal<>();
 
@@ -120,7 +121,8 @@ public final class ProtectionGameTests {
 
     /**
      * See {@link ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void adventure_player_without_placement_permission_cannot_collect(
@@ -222,7 +224,8 @@ public final class ProtectionGameTests {
      * In game: configure a protection mod to deny a player access to source water; the player's
      * empty Big Bucket cannot collect it, while a dispenser can. Automation: cancels Fabric's
      * player block-break callback and verifies it names only the player's exact target.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void cancelled_break_check_denies_player_but_not_automation(GameTestHelper helper) {
@@ -236,7 +239,8 @@ public final class ProtectionGameTests {
      * and the floor with Big Buckets of water and of powder snow; nothing is collected or placed
      * and no bucket changes, while a dispenser holding an empty Big Bucket inside the claim still
      * collects water.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void common_protection_denies_player_world_edits_but_not_automation(

@@ -29,12 +29,13 @@ public final class AddTableLootModifier extends LootModifier {
                             .apply(instance, AddTableLootModifier::new));
 
     private final ResourceKey<LootTable> table;
-    /** Creates a loot modifier for the specified table and conditions.
+
+    /**
+     * Creates a loot modifier for the specified table and conditions.
      *
      * @param conditions the conditions
      * @param table the table
      */
-
     public AddTableLootModifier(LootItemCondition[] conditions, ResourceKey<LootTable> table) {
         super(conditions);
         this.table = table;

@@ -43,7 +43,8 @@ public final class SBGameTests {
     /**
      * See {@link
      * SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
             GameTestHelper helper) {
@@ -216,7 +217,8 @@ public final class SBGameTests {
      * an unknown id, and milk; nothing changes until the next {@code /reload}, after which lava and
      * milk are allowed and water is not. Automation: applies each resolved list directly and checks
      * every path in one scenario.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void source_allow_list_blocks_input_output_and_fuel_without_affecting_big_buckets(
             GameTestHelper helper) {

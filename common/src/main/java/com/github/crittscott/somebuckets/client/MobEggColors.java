@@ -44,6 +44,7 @@ import javax.annotation.Nullable;
 public final class MobEggColors {
     /** Width and height of the square egg texture sample in pixels. */
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
+
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Identifier OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
     private static final Codec<Integer> RGB_CODEC =
@@ -213,6 +214,7 @@ public final class MobEggColors {
 
     /**
      * Queues every registered egg, including overridden ones, and completes after their readbacks.
+     *
      * @return a future completing with the sampled egg colors
      */
     public static CompletableFuture<ReportSamples> sampleAll() {

@@ -43,7 +43,8 @@ public final class ForgeAutomationPlayer extends ServerPlayer {
 
     /**
      * Drops the unloading level's cached player, which would otherwise keep that level reachable.
-      * @param event the loader event being handled
+     *
+     * @param event the loader event being handled
      */
     public static void onLevelUnload(LevelEvent.Unload event) {
         if (event.getLevel() instanceof ServerLevel level) PLAYERS.remove(level);

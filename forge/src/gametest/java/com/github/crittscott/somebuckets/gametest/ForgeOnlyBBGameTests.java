@@ -53,7 +53,8 @@ public final class ForgeOnlyBBGameTests {
     /**
      * No in-game form: a dispenser placing powder snow from a Big Bucket does not post a player
      * place event, so protection mods do not see a placement by a player who is not there.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void powder_snow_automation_posts_no_player_place_event(GameTestHelper helper) {
         BlockPos dispenserPos = TARGET.west();
@@ -88,7 +89,8 @@ public final class ForgeOnlyBBGameTests {
      * turning one bucket of fluid into a stack of filled buckets: filling Forge's item fluid
      * handler on a stack of 16 empty Big or Source Buckets accepts nothing, while a single empty
      * Big Bucket still fills.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void item_fluid_handler_refuses_a_stack_of_empties(GameTestHelper helper) {
         for (ItemStack stack :

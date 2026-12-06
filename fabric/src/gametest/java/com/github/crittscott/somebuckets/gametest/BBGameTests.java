@@ -8,6 +8,7 @@ public final class BBGameTests {
 
     /** Creates the GameTest suite. */
     public BBGameTests() {}
+
     /**
      * See {@link BBScenarios#empty_bucket_collects_source}.
      *
@@ -20,7 +21,8 @@ public final class BBGameTests {
 
     /**
      * See {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(

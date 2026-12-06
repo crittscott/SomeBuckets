@@ -22,6 +22,7 @@ public final class ForgeItems {
 
     /** Creates the forge items. */
     public ForgeItems() {}
+
     /** Deferred register for all mod items. */
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, SomeBuckets.MODID);

@@ -57,13 +57,13 @@ public final class BucketState {
     private static final long ENTRY_COUNT_MULTIPLIER = 0xD1B54A32D192ED03L;
 
     private BucketState() {}
-    /**
-    * Returns the stored payload mode.
-    *
-    * @param stack bucket stack to inspect
-    * @return the current mode, or {@link Mode#NONE} when no content component is present
-    */
 
+    /**
+     * Returns the stored payload mode.
+     *
+     * @param stack bucket stack to inspect
+     * @return the current mode, or {@link Mode#NONE} when no content component is present
+     */
     public static Mode getMode(ItemStack stack) {
         if (stack.has(ModDataComponentTypes.FLUID_CONTENT)) return Mode.FLUID;
         if (stack.has(ModDataComponentTypes.MILK_AMOUNT)) return Mode.MILK;
@@ -511,6 +511,7 @@ public final class BucketState {
     /**
      * Advances the render-layout seed from insertion state shared by client and server. Registry-id
      * characters are mixed directly, avoiding identity-dependent object hashes.
+     *
      * @param amountMoved the amount moved by the insertion
      * @param container the container holding the stored contents
      * @param incoming the incoming item stack

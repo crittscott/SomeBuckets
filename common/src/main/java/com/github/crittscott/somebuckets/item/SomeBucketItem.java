@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 public abstract class SomeBucketItem extends Item {
     /** Maximum stack size while the bucket is empty. */
     public static final int EMPTY_STACK_SIZE = 16;
+
     /** Maximum stack size while the bucket contains something. */
     public static final int FILLED_STACK_SIZE = 1;
 
@@ -38,7 +39,8 @@ public abstract class SomeBucketItem extends Item {
     /**
      * Restores readable set-aside storage-bucket entries, then discards malformed Some Buckets
      * state, when the stack is decoded from storage or the network.
-      * @param stack the bucket or item stack involved
+     *
+     * @param stack the bucket or item stack involved
      */
     public static void admit(ItemStack stack) {
         if (!(stack.getItem() instanceof SomeBucketItem)) return;
@@ -58,9 +60,11 @@ public abstract class SomeBucketItem extends Item {
 
     /**
      * A bar width proportional to {@code amount} of {@code capacity}, rounded to the nearest pixel.
-      * @param amount the amount involved
-      * @param capacity the maximum amount the container holds
-      * @return a bar width proportional to {@code amount} of {@code capacity}, rounded to the nearest pixel
+     *
+     * @param amount the amount involved
+     * @param capacity the maximum amount the container holds
+     * @return a bar width proportional to {@code amount} of {@code capacity}, rounded to the
+     *     nearest pixel
      */
     protected static int barWidth(int amount, int capacity) {
         return Math.round(ITEM_BAR_WIDTH * (float) amount / (float) capacity);

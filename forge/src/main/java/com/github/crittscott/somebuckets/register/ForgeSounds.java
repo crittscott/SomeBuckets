@@ -13,6 +13,7 @@ public final class ForgeSounds {
 
     /** Creates the forge sounds. */
     public ForgeSounds() {}
+
     /** Deferred register for the mod's sound events. */
     public static final DeferredRegister<SoundEvent> SOUNDS =
             DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, SomeBuckets.MODID);

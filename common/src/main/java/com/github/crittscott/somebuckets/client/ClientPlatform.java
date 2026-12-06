@@ -120,9 +120,11 @@ public final class ClientPlatform {
     /**
      * The still texture's average opaque color, or {@code fallbackRgb} when it has none, multiplied
      * by the stack-aware tint.
-      * @param fallbackRgb the RGB color to use when no opaque texture color is available
-      * @param fluid the fluid being examined or transferred
-      * @return the still texture's average opaque color, or {@code fallbackRgb} when it has none, multiplied by the stack-aware tint
+     *
+     * @param fallbackRgb the RGB color to use when no opaque texture color is available
+     * @param fluid the fluid being examined or transferred
+     * @return the still texture's average opaque color, or {@code fallbackRgb} when it has none,
+     *     multiplied by the stack-aware tint
      */
     public static int barColor(StoredFluid fluid, int fallbackRgb) {
         if (fluid.isEmpty()) return fallbackRgb;
@@ -142,6 +144,7 @@ public final class ClientPlatform {
 
         /** Creates the color reload listener. */
         public ColorReloadListener() {}
+
         @Override
         protected MobEggColors.Loaded prepare(
                 ResourceManager resourceManager, ProfilerFiller profiler) {

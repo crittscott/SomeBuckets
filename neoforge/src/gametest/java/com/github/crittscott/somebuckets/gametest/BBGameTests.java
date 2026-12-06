@@ -17,7 +17,8 @@ public final class BBGameTests {
 
     /**
      * See {@link BBScenarios#player_big_world_pickup_awards_one_use_and_filled_bucket_criterion}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void player_big_world_pickup_awards_one_use_and_filled_bucket_criterion(
             GameTestHelper helper) {

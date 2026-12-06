@@ -49,7 +49,8 @@ public final class LootGameTests {
     /**
      * No in-game form: decodes NeoForge global-loot-modifier resources and compares their targets
      * and inject tables with the shared manifest.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void neoforge_loot_modifier_resources_match_shared_manifest(
             GameTestHelper helper) {

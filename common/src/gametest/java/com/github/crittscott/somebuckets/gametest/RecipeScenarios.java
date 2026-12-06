@@ -37,7 +37,8 @@ final class RecipeScenarios {
     /**
      * In game: craft a Big, Huge, Junk, Trash, Source, and Mob Bucket from their recipes; each
      * recipe is available and yields an empty bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void all_shipped_recipe_ids_load(GameTestHelper helper) {
         checkRecipeResult(helper, "big_bucket_8", GameTestSupport.big8());
@@ -53,7 +54,8 @@ final class RecipeScenarios {
      * In game: put cobblestone in a furnace and a Big Bucket holding two units of lava in the fuel
      * slot; the furnace lights and the fuel slot keeps the Big Bucket with one unit left. With one
      * unit of lava, the furnace lights and the fuel slot ends holding an empty Big Bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void furnace_burns_one_lava_unit_and_returns_the_big_bucket(GameTestHelper helper) {
         BlockPos twoUnits = new BlockPos(2, 2, 4);
@@ -92,7 +94,8 @@ final class RecipeScenarios {
     /**
      * In game: put cobblestone in a furnace and a lava Source Bucket in the fuel slot; the furnace
      * lights and the fuel slot keeps the same lava Source Bucket.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void lava_source_bucket_is_permanent_furnace_fuel(GameTestHelper helper) {
         BlockPos pos = new BlockPos(4, 2, 4);
@@ -115,7 +118,8 @@ final class RecipeScenarios {
      * In game: put cobblestone in three furnaces, with a Big Bucket holding less than a unit of
      * lava, a full Big Bucket of water, and a full Big Bucket of milk in the fuel slots; none
      * lights and each fuel slot keeps its bucket unchanged.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void non_lava_buckets_do_not_fuel_a_furnace(GameTestHelper helper) {
         List<BlockPos> positions =
@@ -179,7 +183,8 @@ final class RecipeScenarios {
     /**
      * In game: lay out the Huge Bucket recipe with empty Big Buckets; it yields a Huge Bucket.
      * Replace one with a Big Bucket holding water; the recipe no longer matches.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void huge_bucket_recipe_accepts_only_empty_big_buckets(GameTestHelper helper) {
         CraftingRecipe recipe = recipe(helper, "big_bucket_64");
@@ -199,7 +204,8 @@ final class RecipeScenarios {
      * In game: shapeless-craft an empty Source Bucket with a pig spawn egg; a Mob Bucket results. A
      * water-assigned Source Bucket in place of the empty one, or a porkchop in place of the egg,
      * gives no result.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void mob_bucket_recipe_accepts_empty_source_and_standard_spawn_egg(
             GameTestHelper helper) {
@@ -228,7 +234,8 @@ final class RecipeScenarios {
     /**
      * In game: shapeless-craft the Trash Bucket ingredients with an empty and then nonempty Junk
      * Bucket; only the empty one matches.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void trash_bucket_recipe_accepts_only_empty_junk_buckets(GameTestHelper helper) {
         CraftingRecipe recipe = recipe(helper, "trash_bucket");
@@ -248,7 +255,8 @@ final class RecipeScenarios {
     /**
      * In game: shapeless-craft the Source Bucket ingredients with an empty and then nonempty Trash
      * Bucket; only the empty one matches.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void source_bucket_recipe_accepts_only_empty_trash_buckets(GameTestHelper helper) {
         CraftingRecipe recipe = recipe(helper, "source_bucket");

@@ -89,8 +89,8 @@ public final class HeldTransfers {
      * @param otherHand hand holding the other container
      * @param other the other container
      * @return {@code true} when either ordered one-way attempt succeeds
-      * @param level the world in which the operation occurs
-      * @param player the player performing or affected by the operation
+     * @param level the world in which the operation occurs
+     * @param player the player performing or affected by the operation
      */
     public static boolean tryTransfer(
             Level level,

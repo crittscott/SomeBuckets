@@ -45,7 +45,8 @@ public record ProtectionContext(Player actor, @Nullable InteractionHand hand) {
     /**
      * Returns the hand the action is performed with: the player's hand, or the main hand for
      * automation.
-      * @return the acting hand, or the main hand for automation
+     *
+     * @return the acting hand, or the main hand for automation
      */
     public InteractionHand interactionHand() {
         return hand == null ? InteractionHand.MAIN_HAND : hand;

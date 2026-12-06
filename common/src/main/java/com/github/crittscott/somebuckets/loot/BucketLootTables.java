@@ -77,8 +77,9 @@ public final class BucketLootTables {
 
     /**
      * Returns the independent bucket rolls applicable to {@code lootTableId}, in manifest order.
-      * @param lootTableId the loot table identifier to match
-      * @return the independent bucket rolls applicable to {@code lootTableId}, in manifest order
+     *
+     * @param lootTableId the loot table identifier to match
+     * @return the independent bucket rolls applicable to {@code lootTableId}, in manifest order
      */
     public static List<Reward> rewardsFor(Identifier lootTableId) {
         return REWARDS_BY_TABLE.getOrDefault(lootTableId, List.of());

@@ -25,6 +25,7 @@ public final class StateGameTests {
 
     /** Creates the GameTest suite. */
     public StateGameTests() {}
+
     /** Mod id of the GameTest suite whose {@code fabric-gametest} entrypoints Fabric API runs. */
     private static final String TEST_MOD_ID = "somebuckets_gametest";
 
@@ -91,7 +92,8 @@ public final class StateGameTests {
 
     /**
      * See {@link StateScenarios#stored_item_reads_are_detached_and_empty_writes_clean_components}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void stored_item_reads_are_detached_and_empty_writes_clean_components(
@@ -151,7 +153,8 @@ public final class StateGameTests {
 
     /**
      * See {@link StateScenarios#fluid_content_network_sync_preserves_variant_and_rejects_empty}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void fluid_content_network_sync_preserves_variant_and_rejects_empty(
@@ -222,7 +225,8 @@ public final class StateGameTests {
     /**
      * No in-game form: simulates fluid-capability fill and drain calls and verifies the Big Bucket
      * stack is unchanged.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_simulation_does_not_mutate(GameTestHelper helper) {
@@ -233,7 +237,8 @@ public final class StateGameTests {
     /**
      * No in-game form: exercises simulated and partial capability drains and verifies amount,
      * identity, and components are preserved.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_partial_drain_and_simulation_preserve_state(
@@ -246,7 +251,8 @@ public final class StateGameTests {
     /**
      * No in-game form: fills through the item capability to capacity, rejects excess, and verifies
      * the final drain returns canonical empty state.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_honors_capacity_and_clears_on_final_drain(
@@ -268,7 +274,8 @@ public final class StateGameTests {
     /**
      * No in-game form: offers a different fluid to a nonempty Big Bucket capability and verifies no
      * content is accepted or changed.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void big_bucket_capability_rejects_incompatible_fluid(GameTestHelper helper) {
@@ -280,7 +287,8 @@ public final class StateGameTests {
      * No in-game form: converts a component-carrying fluid through {@link FabricFluidVariants},
      * inserts it into a Big Bucket through Transfer API storage, and verifies the variant is kept
      * and a plain variant of the same fluid is neither accepted nor extracted.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void fluid_variant_components_survive_storage_round_trip(GameTestHelper helper) {
@@ -340,7 +348,8 @@ public final class StateGameTests {
     /**
      * No in-game form: moves bottle-sized amounts through Big Bucket storage and verifies each
      * transfer rounds down to whole millibuckets and reports exactly the droplets it moved.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void bottle_transfers_round_down_to_whole_millibuckets(GameTestHelper helper) {
@@ -378,7 +387,8 @@ public final class StateGameTests {
     /**
      * No in-game form: queries a powder-snow Big Bucket through the fluid capability and requires
      * it to appear empty.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void powder_snow_is_hidden_from_fluid_capability(GameTestHelper helper) {
@@ -390,7 +400,8 @@ public final class StateGameTests {
      * No in-game form: exchanges milk with Big and Source Buckets through the fluid capability.
      * Fabric has no shared milk fluid, so a milk Big Bucket in a tank or machine slot appears empty
      * to the machine.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void milk_is_exchanged_as_the_loader_milk_fluid(GameTestHelper helper) {
@@ -401,7 +412,8 @@ public final class StateGameTests {
     /**
      * No in-game form: fills and drains an assigned Source Bucket capability repeatedly and
      * verifies its identity never changes or depletes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_capability_is_an_infinite_source_and_sink(GameTestHelper helper) {
@@ -462,7 +474,8 @@ public final class StateGameTests {
      * No in-game form: verifies every shared scenario is wrapped by a GameTest method of this
      * loader, so none silently goes unrun. The loader test classes are the suite's {@code
      * fabric-gametest} entrypoints, the classes Fabric API actually runs.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void every_shared_scenario_has_a_loader_wrapper(GameTestHelper helper) {

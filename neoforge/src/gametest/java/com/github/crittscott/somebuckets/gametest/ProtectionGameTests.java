@@ -69,7 +69,8 @@ public final class ProtectionGameTests {
 
     /**
      * See {@link ProtectionScenarios#adventure_player_without_placement_permission_cannot_collect}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void adventure_player_without_placement_permission_cannot_collect(
             GameTestHelper helper) {
@@ -161,7 +162,8 @@ public final class ProtectionGameTests {
      * In game: configure a protection mod to deny a player access to source water; the player's
      * empty Big Bucket cannot collect it, while a dispenser can. Automation: cancels NeoForge's
      * block-break event and verifies it names only the player's exact target.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void cancelled_break_check_denies_player_but_not_automation(
             GameTestHelper helper) {
@@ -174,7 +176,8 @@ public final class ProtectionGameTests {
      * water-filled Big Bucket on that block; no water is placed and the bucket is unchanged.
      * Automation: cancels NeoForge's entity-place event and verifies it reports water at the
      * resolved neighbor.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void cancelled_place_check_denies_player_fluid_place(GameTestHelper helper) {
         ProtectionScenarios.cancelled_place_check_denies_player_fluid_place(
@@ -183,7 +186,8 @@ public final class ProtectionGameTests {
 
     /**
      * See {@link ProtectionScenarios#cancelled_place_check_restores_replaced_plant_without_drops}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void cancelled_place_check_restores_replaced_plant_without_drops(
             GameTestHelper helper) {
@@ -193,7 +197,8 @@ public final class ProtectionGameTests {
 
     /**
      * See {@link ProtectionScenarios#source_bucket_stack_on_cauldron_is_block_use_not_placement}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     public static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
             GameTestHelper helper) {
@@ -224,8 +229,9 @@ public final class ProtectionGameTests {
     /**
      * Cancels NeoForge entity block-place events inside this test's structure, recording each
      * position and reported placed block, while {@code action} runs.
-      * @param helper the GameTest helper
-      * @param action the action to run
+     *
+     * @param helper the GameTest helper
+     * @param action the action to run
      * @param denied the positions or placements to deny
      */
     static void denyingPlacements(

@@ -31,6 +31,7 @@ public final class SBGameTests {
 
     /** Creates the GameTest suite. */
     public SBGameTests() {}
+
     private static final BlockPos TARGET = new BlockPos(4, 2, 4);
 
     /**
@@ -46,7 +47,8 @@ public final class SBGameTests {
     /**
      * See {@link
      * SBScenarios#player_source_world_pickup_awards_one_use_and_filled_bucket_criterion}.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void player_source_world_pickup_awards_one_use_and_filled_bucket_criterion(
@@ -235,7 +237,8 @@ public final class SBGameTests {
      * each other; Big Buckets still take lava. Then set the list to lava, an unknown id, and milk
      * and reload; lava and milk become allowed and water does not. Automation: applies each
      * resolved list directly and checks every path in one scenario.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void source_allow_list_blocks_input_and_output_without_affecting_big_buckets(
@@ -359,7 +362,8 @@ public final class SBGameTests {
      * config/somebuckets-server.json}, restart, and verify only lava is allowed; then stop the
      * server, delete the file, restart, and verify it is recreated with the shipped defaults.
      * Automation: restores the original file and resolved policy after exercising both loads.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     @GameTest(structure = GameTestSupport.TEMPLATE, maxTicks = GameTestSupport.SHORT_TIMEOUT)
     public void server_config_file_loads_entries_and_recreates_defaults(GameTestHelper helper) {

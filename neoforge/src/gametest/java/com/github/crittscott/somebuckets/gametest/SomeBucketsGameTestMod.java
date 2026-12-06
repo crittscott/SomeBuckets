@@ -8,10 +8,10 @@ import net.neoforged.neoforge.common.NeoForgeMod;
 @Mod("somebuckets_gametest")
 public final class SomeBucketsGameTestMod {
     /**
-    * Creates some buckets game test mod.
-    *
-    * @param modEventBus the mod event bus
-    */
+     * Creates some buckets game test mod.
+     *
+     * @param modEventBus the mod event bus
+     */
     public SomeBucketsGameTestMod(IEventBus modEventBus) {
         GameTestFunctions.register(modEventBus);
         modEventBus.addListener(GameTestSupport::registerTestCapabilities);

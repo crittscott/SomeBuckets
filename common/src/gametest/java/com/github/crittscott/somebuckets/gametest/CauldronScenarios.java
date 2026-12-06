@@ -32,7 +32,8 @@ final class CauldronScenarios {
      * In game: with a Big Bucket and then a Huge Bucket, collect from full water, lava, and powder
      * snow cauldrons and right-click an empty cauldron with each filled bucket; every interaction
      * works with both tiers.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void both_big_bucket_tiers_are_registered(GameTestHelper helper) {
         assertRegistered(GameTestSupport.big8().getItem());
@@ -43,7 +44,8 @@ final class CauldronScenarios {
     /**
      * In game: use an empty Big Bucket on a full water cauldron; the cauldron empties and the
      * bucket gains one unit.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void full_water_cauldron_fills_empty_big_bucket(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -65,7 +67,8 @@ final class CauldronScenarios {
     /**
      * In game: use a partly water-filled Big Bucket on a full water cauldron; it collects before
      * considering placement.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void partial_big_bucket_takes_from_full_water_cauldron_first(GameTestHelper helper) {
         ItemStack bucket =
@@ -89,7 +92,8 @@ final class CauldronScenarios {
     /**
      * In game: use an empty Big Bucket on a partially filled water cauldron; neither cauldron nor
      * bucket changes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void partial_water_cauldron_is_not_collected(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -110,7 +114,8 @@ final class CauldronScenarios {
     /**
      * In game: hold a Big Bucket of water and right-click a partly filled water cauldron; nothing
      * is poured.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void big_bucket_use_on_partial_water_cauldron_places_nothing(GameTestHelper helper) {
         BlockState state =
@@ -139,7 +144,8 @@ final class CauldronScenarios {
     /**
      * In game: sneak while holding a Big Bucket of water and right-click a partly filled water
      * cauldron; one unit is poured on top of it, as a vanilla water bucket does.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void sneaking_big_bucket_use_on_partial_water_cauldron_places_above(
             GameTestHelper helper) {
@@ -170,7 +176,8 @@ final class CauldronScenarios {
     /**
      * In game: hold a Big Bucket of powder snow and right-click a full water cauldron; no powder
      * snow is placed on top of it.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void powder_big_bucket_on_water_cauldron_places_nothing(GameTestHelper helper) {
         helper.setBlock(
@@ -201,7 +208,8 @@ final class CauldronScenarios {
     /**
      * In game: use a water-filled Big Bucket on an empty cauldron; it becomes full and the bucket
      * spends one unit.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void big_bucket_fills_empty_water_cauldron_and_consumes_one_unit(GameTestHelper helper) {
         ItemStack bucket =
@@ -227,7 +235,8 @@ final class CauldronScenarios {
      * In game: right-click a lava cauldron with an empty Big Bucket, then right-click the now-empty
      * cauldron; the cauldron is full of lava again and the bucket is empty and stacks with fresh
      * empty Big Buckets.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void lava_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -250,7 +259,8 @@ final class CauldronScenarios {
      * In game: right-click a full powder snow cauldron with an empty Big Bucket, then right-click
      * the now-empty cauldron; the cauldron is full of powder snow again and the bucket is empty and
      * stacks with fresh empty Big Buckets.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void powder_cauldron_round_trip_normalizes_final_unit(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.big8();
@@ -276,7 +286,8 @@ final class CauldronScenarios {
     /**
      * In game: use a milk-filled Big Bucket on an empty cauldron; neither cauldron nor bucket
      * changes.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void milk_does_not_fill_empty_cauldron(GameTestHelper helper) {
         ItemStack bucket =
@@ -299,7 +310,8 @@ final class CauldronScenarios {
      * now-empty cauldron; the cauldron empties and refills, the Big Bucket's "used" statistic rises
      * by two, the cauldron-use and cauldron-fill statistics each rise by one, a nearby sculk sensor
      * hears both, and no filled-bucket advancement fires, as with vanilla buckets.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void player_big_bucket_cauldron_round_trip_has_vanilla_accounting(
             GameTestHelper helper) {
@@ -372,7 +384,8 @@ final class CauldronScenarios {
      * now-empty cauldron; the bucket is assigned to lava and stays assigned after refilling the
      * cauldron, its "used" statistic rises by two, and the cauldron-use and cauldron-fill
      * statistics each rise by one.
-      * @param helper the GameTest helper
+     *
+     * @param helper the GameTest helper
      */
     static void player_source_cauldron_round_trip_assigns_and_remains_infinite(
             GameTestHelper helper) {

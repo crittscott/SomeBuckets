@@ -96,7 +96,7 @@ public final class Cauldrons {
          *
          * @return the cauldron content, or {@code null} when no vanilla cauldron holds {@code
          *     fluid}
-          * @param fluid the fluid being examined or transferred
+         * @param fluid the fluid being examined or transferred
          */
         @Nullable
         public static CauldronFluid of(Fluid fluid) {
@@ -113,7 +113,7 @@ public final class Cauldrons {
      *
      * @return the content of a full water cauldron or a lava cauldron, or {@code null} for any
      *     other state, including a partly filled water cauldron
-      * @param state the block state being examined
+     * @param state the block state being examined
      */
     @Nullable
     public static CauldronFluid fullFluidAt(BlockState state) {
@@ -137,7 +137,8 @@ public final class Cauldrons {
      * Whether {@code state} is one of the four vanilla cauldron blocks handled by this class.
      *
      * @param state the block state being examined
-     * @return whether {@code state} is one of the four vanilla cauldron blocks handled by this class
+     * @return whether {@code state} is one of the four vanilla cauldron blocks handled by this
+     *     class
      */
     public static boolean isVanillaCauldron(BlockState state) {
         return state.is(Blocks.CAULDRON)
@@ -168,12 +169,12 @@ public final class Cauldrons {
      * and on server success credits a finite bucket while leaving a Source Bucket unchanged.
      *
      * @return {@code true} when the transition happened
-      * @param context the context for the operation
-      * @param face the side of the block being accessed
-      * @param fluid the fluid being examined or transferred
-      * @param level the world in which the operation occurs
-      * @param pos the block position involved
-      * @param stack the bucket or item stack involved
+     * @param context the context for the operation
+     * @param face the side of the block being accessed
+     * @param fluid the fluid being examined or transferred
+     * @param level the world in which the operation occurs
+     * @param pos the block position involved
+     * @param stack the bucket or item stack involved
      */
     public static boolean take(
             Level level,
@@ -192,12 +193,12 @@ public final class Cauldrons {
      * cauldron of {@code fluid} reports success without changing either side.
      *
      * @return {@code true} when the transition happened
-      * @param context the context for the operation
-      * @param face the side of the block being accessed
-      * @param fluid the fluid being examined or transferred
-      * @param level the world in which the operation occurs
-      * @param pos the block position involved
-      * @param stack the bucket or item stack involved
+     * @param context the context for the operation
+     * @param face the side of the block being accessed
+     * @param fluid the fluid being examined or transferred
+     * @param level the world in which the operation occurs
+     * @param pos the block position involved
+     * @param stack the bucket or item stack involved
      */
     public static boolean place(
             Level level,

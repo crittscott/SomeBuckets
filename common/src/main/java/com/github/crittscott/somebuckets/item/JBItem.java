@@ -751,7 +751,8 @@ public class JBItem extends SomeBucketItem {
     /**
      * Whether this already-storable candidate can contribute anything without changing storage.
      *
-     * @return whether this already-storable candidate can contribute anything without changing storage
+     * @return whether this already-storable candidate can contribute anything without changing
+     *     storage
      * @param incoming the incoming item stack
      * @param stored the existing stored contents
      */
