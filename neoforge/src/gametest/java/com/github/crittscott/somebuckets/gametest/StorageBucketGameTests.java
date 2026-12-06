@@ -34,8 +34,8 @@ public final class StorageBucketGameTests {
 
     /**
      * See {@link StorageBucketScenarios#junk_bucket_absorbs_multiple_entities_in_one_activation}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void junk_bucket_absorbs_multiple_entities_in_one_activation(
             GameTestHelper helper) {
@@ -81,8 +81,8 @@ public final class StorageBucketGameTests {
 
     /**
      * See {@link StorageBucketScenarios#full_junk_bucket_still_merges_compatible_partial_entry}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void full_junk_bucket_still_merges_compatible_partial_entry(
             GameTestHelper helper) {
@@ -146,8 +146,8 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#trash_bucket_compatible_overflow_replaces_instead_of_partially_merging}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void trash_bucket_compatible_overflow_replaces_instead_of_partially_merging(
             GameTestHelper helper) {
@@ -158,8 +158,8 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void trash_bucket_overflow_rule_matches_slot_cursor_and_world_intake(
             GameTestHelper helper) {
@@ -169,8 +169,8 @@ public final class StorageBucketGameTests {
 
     /**
      * See {@link StorageBucketScenarios#trash_bucket_world_intake_preserves_excess_entity_items}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void trash_bucket_world_intake_preserves_excess_entity_items(
             GameTestHelper helper) {
@@ -188,8 +188,8 @@ public final class StorageBucketGameTests {
 
     /**
      * See {@link StorageBucketScenarios#junk_bucket_inventory_right_click_inserts_and_extracts}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void junk_bucket_inventory_right_click_inserts_and_extracts(
             GameTestHelper helper) {
@@ -208,8 +208,8 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#storage_eligibility_rule_accepts_buckets_and_refuses_containers}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void storage_eligibility_rule_accepts_buckets_and_refuses_containers(
             GameTestHelper helper) {
@@ -238,8 +238,8 @@ public final class StorageBucketGameTests {
     /**
      * See {@link
      * StorageBucketScenarios#stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void stacked_empty_junk_vacuum_moves_one_filled_bucket_to_inventory(
             GameTestHelper helper) {
@@ -286,8 +286,8 @@ public final class StorageBucketGameTests {
     /**
      * No in-game form: vetoes {@code ItemEntityPickupEvent.Pre} and verifies a Junk Bucket leaves
      * the item in the world, then collects it once the veto is removed.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void junk_bucket_honors_item_pickup_veto(GameTestHelper helper) {
         ItemStack bucket = GameTestSupport.junk();

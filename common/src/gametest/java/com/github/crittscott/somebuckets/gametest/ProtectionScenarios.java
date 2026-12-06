@@ -70,7 +70,8 @@ final class ProtectionScenarios {
      * loader's break event and verifies it was posted once, at the player's target only.
      *
      * @param helper the game test helper
-     * @param denyingBreaks runs an action while block breaking is denied, collecting the refused positions
+     * @param denyingBreaks runs an action while block breaking is denied, collecting the refused
+     *     positions
      */
     static void cancelled_break_check_denies_player_but_not_automation(
             GameTestHelper helper, ScopedDenial denyingBreaks) {
@@ -134,7 +135,8 @@ final class ProtectionScenarios {
      * water above the stone.
      *
      * @param helper the game test helper
-     * @param denyingPlacements runs an action while fluid placement is denied, collecting the refused placements
+     * @param denyingPlacements runs an action while fluid placement is denied, collecting the
+     *     refused placements
      */
     static void cancelled_place_check_denies_player_fluid_place(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -184,7 +186,8 @@ final class ProtectionScenarios {
      * without drops.
      *
      * @param helper the game test helper
-     * @param denyingPlacements runs an action while fluid placement is denied, collecting the refused placements
+     * @param denyingPlacements runs an action while fluid placement is denied, collecting the
+     *     refused placements
      */
     static void cancelled_place_check_restores_replaced_plant_without_drops(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {
@@ -239,7 +242,8 @@ final class ProtectionScenarios {
      * not as a placement.
      *
      * @param helper the game test helper
-     * @param denyingPlacements runs an action while fluid placement is denied, collecting the refused placements
+     * @param denyingPlacements runs an action while fluid placement is denied, collecting the
+     *     refused placements
      */
     static void source_bucket_stack_on_cauldron_is_block_use_not_placement(
             GameTestHelper helper, ScopedPlaceDenial denyingPlacements) {

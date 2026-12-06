@@ -38,13 +38,10 @@ import net.minecraft.world.phys.Vec3;
  * block-capability scenarios.
  */
 final class GameTestSupport extends SharedGameTestSupport {
-    /**
-     * Structure template shared by the Fabric game tests.
-     */
+    /** Structure template shared by the Fabric game tests. */
     static final String TEMPLATE = "somebuckets:empty_9x6x9";
-    /**
-     * Droplets in one millibucket.
-     */
+
+    /** Droplets in one millibucket. */
     static final long DROPLETS_PER_MB = FluidConstants.BUCKET / FluidBucketItem.BUCKET_VOLUME_MB;
 
     private GameTestSupport() {}
@@ -229,9 +226,7 @@ final class GameTestSupport extends SharedGameTestSupport {
         return true;
     }
 
-    /**
-     * Test block entity exposing a single-fluid tank on one side.
-     */
+    /** Test block entity exposing a single-fluid tank on one side. */
     static final class SidedFluidBlockEntity extends BlockEntity {
         private static volatile boolean registered = false;
 

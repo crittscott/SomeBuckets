@@ -1,3 +1,10 @@
+// Common and Forge share packages and have no ExpectPlatform stubs; dev runs load one module.
+configurations.developmentForge.setExtendsFrom(
+        configurations.developmentForge.extendsFrom.findAll { it != configurations.common })
+loom.mods.named('main') {
+    sourceSet project(':common').sourceSets.main
+}
+
 // Some Buckets native loot data, access rules, and loader additions.
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

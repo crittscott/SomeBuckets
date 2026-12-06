@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 public abstract class SomeBucketItem extends Item {
     /** Stack size of an empty bucket. */
     public static final int EMPTY_STACK_SIZE = 16;
+
     /** Stack size of a bucket holding any content. */
     public static final int FILLED_STACK_SIZE = 1;
 

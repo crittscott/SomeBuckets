@@ -24,7 +24,8 @@ public final class ForgeOnlyBBGameTests {
 
     private ForgeOnlyBBGameTests() {}
 
-    /** See {@link BBScenarios#powder_snow_place_event_cancellation_is_atomic}.
+    /**
+     * See {@link BBScenarios#powder_snow_place_event_cancellation_is_atomic}.
      *
      * @param helper the game test helper
      */

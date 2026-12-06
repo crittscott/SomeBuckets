@@ -9,8 +9,8 @@ public final class BlockCapabilityGameTests {
     /**
      * See {@link
      * BlockCapabilityScenarios#player_big_bucket_take_is_exact_observable_and_accounted}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void player_big_bucket_take_is_exact_observable_and_accounted(
             GameTestHelper helper) {
@@ -20,8 +20,8 @@ public final class BlockCapabilityGameTests {
     /**
      * See {@link
      * BlockCapabilityScenarios#source_bucket_place_uses_handler_infinity_and_automation_event}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void source_bucket_place_uses_handler_infinity_and_automation_event(
             GameTestHelper helper) {
@@ -49,8 +49,8 @@ public final class BlockCapabilityGameTests {
 
     /**
      * See {@link BlockCapabilityScenarios#short_executed_block_transfers_move_what_actually_moved}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void short_executed_block_transfers_move_what_actually_moved(
             GameTestHelper helper) {
@@ -69,8 +69,8 @@ public final class BlockCapabilityGameTests {
     /**
      * See {@link
      * BlockCapabilityScenarios#dispenser_source_bucket_fills_sided_tank_without_consumption}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void dispenser_source_bucket_fills_sided_tank_without_consumption(
             GameTestHelper helper) {
@@ -81,8 +81,8 @@ public final class BlockCapabilityGameTests {
     /**
      * See {@link
      * BlockCapabilityScenarios#dispenser_assigned_source_bucket_drains_matching_sided_tank}.
-      *
-      * @param helper the game test helper
+     *
+     * @param helper the game test helper
      */
     public static void dispenser_assigned_source_bucket_drains_matching_sided_tank(
             GameTestHelper helper) {

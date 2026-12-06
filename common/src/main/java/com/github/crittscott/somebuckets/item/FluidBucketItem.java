@@ -47,9 +47,7 @@ import javax.annotation.Nullable;
  * identity, and supplies or sinks one bucket volume per call without depleting.
  */
 public abstract class FluidBucketItem extends SomeBucketItem {
-    /**
-     * Millibuckets in one bucket volume.
-     */
+    /** Millibuckets in one bucket volume. */
     public static final int BUCKET_VOLUME_MB = 1_000;
 
     /**
@@ -58,21 +56,16 @@ public abstract class FluidBucketItem extends SomeBucketItem {
      */
     public static final String NAME_SUFFIX_WATER = ".water";
 
-    /**
-     * Name suffix for lava contents.
-     */
+    /** Name suffix for lava contents. */
     public static final String NAME_SUFFIX_LAVA = ".lava";
-    /**
-     * Name suffix for other fluid contents.
-     */
+
+    /** Name suffix for other fluid contents. */
     public static final String NAME_SUFFIX_FLUID = ".fluid";
-    /**
-     * Name suffix for milk contents.
-     */
+
+    /** Name suffix for milk contents. */
     public static final String NAME_SUFFIX_MILK = ".milk";
-    /**
-     * Name suffix for powder snow contents.
-     */
+
+    /** Name suffix for powder snow contents. */
     public static final String NAME_SUFFIX_POWDER_SNOW = ".powder_snow";
 
     /**

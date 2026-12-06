@@ -120,9 +120,7 @@ final class MBScenarios {
         helper.succeed();
     }
 
-    /**
-     * Hook that lets a test veto an entity spawn for a stored mob.
-     */
+    /** Hook that lets a test veto an entity spawn for a stored mob. */
     @FunctionalInterface
     interface SpawnVeto {
         /**

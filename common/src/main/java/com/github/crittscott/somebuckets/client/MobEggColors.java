@@ -42,10 +42,9 @@ import javax.annotation.Nullable;
 /** Reload-scoped Mob Bucket palettes, sampled lazily from rendered spawn eggs on the client. */
 @Environment(EnvType.CLIENT)
 public final class MobEggColors {
-    /**
-     * Edge length in pixels of a sampled spawn egg image.
-     */
+    /** Edge length in pixels of a sampled spawn egg image. */
     public static final int SAMPLE_SIZE = EggPaletteSampler.IMAGE_SIZE;
+
     private static final int MISSING_COLOR = 0xFF808080;
     private static final Identifier OVERRIDES_FILE = SomeBuckets.id("mob_egg_colors.json");
     private static final Codec<Integer> RGB_CODEC =
